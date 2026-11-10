@@ -172,3 +172,33 @@ def test_the_committed_decomposition_agrees_with_what_5_21_claims():
     # 3. and not on tg2, where the control is the same order as the effect.
     tg2 = d[(d.target == "tg2") & (d.split == "paper_lopo")]
     assert tg2.shift_gap.mean() < 4 * abs(tg2.size_effect.mean())
+
+
+def test_the_wichka_decomposition_shares_this_module_s_grouping_logic():
+    """The comparison in §5.21 is only valid if their pipeline went through the same decomposition.
+    The grouping and the inner fold count are imported rather than reimplemented, and this asserts
+    that, so a later fork of the logic breaks the test instead of quietly breaking the comparison."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import run_overfitting
+    import run_overfitting_wichka as w
+
+    assert w.inner_groups is run_overfitting.inner_groups
+    assert w.K is run_overfitting.K
+    assert w.auroc is run_overfitting.auroc
+
+
+def test_the_wichka_decomposition_output_is_internally_consistent():
+    path = ROOT / "results" / "overfitting_wichka.csv"
+    if not path.exists():
+        pytest.skip("run scripts/run_overfitting_wichka.py first")
+    d = pd.read_csv(path).dropna(subset=["oof", "test_small"])
+    assert len(d) > 0
+    # The three gaps must be exactly the differences they are defined as.
+    assert np.allclose(d.overfit_gap, d.in_sample - d.oof)
+    assert np.allclose(d.shift_gap, d.oof - d.test_small)
+    assert np.allclose(d.size_effect, d.test - d.test_small)
+    # Inner models train on less data than the outer one, by construction.
+    assert (d.n_train_inner < d.n_train).all()
+    # And their pipeline's selection is refit per fold, so the retained bit count is not constant
+    # across folds the way their published fixed 457 would be.
+    assert d.n_bits.nunique() > 1

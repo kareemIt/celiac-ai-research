@@ -107,21 +107,41 @@ random forest on 2048 Morgan bits is a property of the evaluation, not of either
 families — that gap measures the train-fit ceiling of 2048 fingerprint bits against a few hundred
 molecules, not inflation of any reported score.
 
-**For their model, not answered.** We have not run the in-sample / out-of-fold / test / reduced-size
-decomposition on their pipeline. What we can say is bounded and worth stating precisely:
+**For their model, now answered: no evidence of overfitting either, and no distribution-shift term
+distinguishable from zero on any arm.** Their pipeline was put through the same decomposition, with
+the grouping and inner-fold logic imported from `run_overfitting.py` rather than reimplemented, and
+with their correlation filter, variance filter and scaler refit on each training set so the inner
+folds stay contained. 50 scored folds, 6 fits each.
 
-- Their published **feature-selection leakage was immaterial**: refitting their correlation and
-  variance filters inside each training fold changed AUROC by +0.008 (sd 0.029). *Demonstrated.*
-- Their drop from 0.931 on their data to 0.809 on ours is **not** evidence of overfitting. Different
-  molecules, different labels, different class balance; it is a dataset change, not a
-  generalisation gap.
-- Their model's capacity is smaller than the specification suggests, because AdaBoost halts at zero
-  training error: it fitted **71–80 of their 279 estimators** on their own data, and the full 279 on
-  ours.
+| Arm | folds | overfit_gap | shift_gap | size_effect |
+|---|---|---|---|---|
+| `scaffold` | 20 | +0.163 [+0.155, +0.171] | +0.031 [−0.007, +0.068] | +0.002 [−0.008, +0.012] |
+| `scaffold_pub` | 20 | +0.181 [+0.173, +0.189] | +0.019 [−0.018, +0.057] | +0.005 [−0.007, +0.016] |
+| `paper_lopo` | 10 | +0.394 [+0.342, +0.452] | −0.002 [−0.121, +0.116] | +0.003 [−0.028, +0.034] |
 
-Closing this properly means running their pipeline through the §5.21 decomposition on our folds —
-about 204 fits, roughly 1.4 h CPU at the current throughput. It is the one question of the seven
-that remains open, and it should not be answered by inference from the numbers above.
+**Their in-sample AUROC is 0.9999–1.0000, exactly 1 on 8 of the 50 folds.** Our three families ran
+0.975–0.997; theirs is saturated. So `overfit_gap` is larger for their model than for any of ours —
+0.394 under publication held-out — and it is *more* uninformative, not less: a column pinned at the
+ceiling cannot distinguish a model that generalises from one that does not. §5.21's argument arrives
+here on a fourth architecture, built by another group on different features, in its most extreme
+form.
+
+**The shift term crosses zero on all three arms**, with the learning-curve control an order of
+magnitude smaller than the interval width. We do not claim a demonstrated null: with 10 folds the
+publication arm's interval is ±0.12, wide enough to hide a real effect. What is demonstrated is
+narrower and more useful.
+
+**Under leave-one-publication-out their model scores 0.606 out-of-fold inside the training data and
+0.611 on the held-out publication** — a paired difference of −0.005. The collapse is not something
+that happens when the model meets an unseen publication. It is already fully present inside the
+training fold, measurable without touching the test set. That is the same conclusion §5.21 reached
+for our models on TG2, where the shift term also failed to separate from zero, and it is now
+supported by an independently built pipeline.
+
+This bears directly on what the publication protocol measures. A decline that appears only on the
+test set invites a distribution-shift story. A decline already visible out-of-fold within the
+training data does not: it says that predicting across publication boundaries is simply a harder
+task, on this target, for every architecture tried.
 
 ## 7. Is the architecture worth incorporating into our final research system?
 
@@ -169,7 +189,6 @@ using their work:
 
 ## What remains open
 
-- **Question 6 for their model** — the overfitting decomposition on their pipeline, ~1.4 h CPU.
 - **Phase 4's container run** — their pretrained `celiac_clf.joblib` needs an environment pinned to
   python 3.9.13 / numpy 1.25.0 / scikit-learn 1.2.2 / rdkit 2023.09.6, because it stores
   `algorithm='SAMME.R'` and that was removed in scikit-learn 1.6. The recipe is specified; it would

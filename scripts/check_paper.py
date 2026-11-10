@@ -395,6 +395,17 @@ def claims():
         out.append(("wichka lopo theirs sensitivity", p.loc["paper_lopo"].sensitivity_theirs,
                     3, "8"))
         out.append(("wichka lopo our rf sensitivity", p.loc["paper_lopo"].sensitivity_rf, 3, "8"))
+    if os.path.exists("results/overfitting_wichka.csv"):
+        ow = pd.read_csv("results/overfitting_wichka.csv").dropna(subset=["test_small"])
+        g = ow.groupby("split")
+        out.append(("wichka in-sample floor", ow.in_sample.min(), 4, "8"))
+        out.append(("wichka folds at in-sample 1", int((ow.in_sample == 1.0).sum()), 0, "8"))
+        out.append(("wichka lopo overfit_gap", g.overfit_gap.mean()["paper_lopo"], 3, "8"))
+        for split in ("scaffold", "scaffold_pub", "paper_lopo"):
+            out.append((f"wichka {split} shift_gap", g.shift_gap.mean()[split], 3, "8"))
+        lopo = ow[ow.split == "paper_lopo"]
+        out.append(("wichka lopo oof", lopo.oof.mean(), 3, "8"))
+        out.append(("wichka lopo oof-minus-test", (lopo.oof - lopo.test).mean(), 3, "8"))
     if os.path.exists("results/wichka_phase3_provenance.csv"):
         p3 = pd.read_csv("results/wichka_phase3_provenance.csv").set_index("negatives")
         out.append(("wichka phase3 ki auroc", p3.loc["Ki against an IC50 threshold"].auroc, 3, "8"))

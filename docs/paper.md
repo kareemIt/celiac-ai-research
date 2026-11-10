@@ -2110,6 +2110,20 @@ their negative class mixes measurement types: of 120 negatives, 36 entered on a 
 IC50 threshold, 19 carry no value at all, and 31 are censored `>` bounds treated as exact. So 93%
 may not be placed beside any AUROC in this paper.
 
+**Their model is not overfitting either, and its in-sample column is even less able to show it
+than ours.** Putting their pipeline through §5.21's decomposition on the same folds, with their
+feature selection and scaler refit inside each inner fold, gives an in-sample AUROC of
+**0.9999–1.0000** — exactly 1 on 8 of 50 folds, against 0.975–0.997 for our three families. So their
+`overfit_gap` is the largest we have measured, 0.394 under leave-one-publication-out, and it is the
+least informative: a saturated column cannot separate a model that generalises from one that does
+not. The shift term crosses zero on all three arms (`scaffold` +0.031 [−0.007, +0.068],
+`scaffold_pub` +0.019 [−0.018, +0.057], `paper_lopo` −0.002 [−0.121, +0.116]) with the
+learning-curve control at +0.002 to +0.005, and on the publication arm their model scores **0.606
+out-of-fold inside the training data against 0.611 on the held-out publication**, a paired
+difference of −0.005. The publication-held-out collapse is therefore already present inside the
+training fold rather than appearing when the model meets unseen chemistry — the same conclusion
+§5.21 reached for our models on TG2, now with a fourth architecture behind it.
+
 **That negative class is unsound in the opposite way to the one we first alleged, and it inflates
 their figure by a measurable amount.** We had read their 75 "unspecified" compounds as the
 untrustworthy half. They are not: every one carries a measured 11–300 µM value against a 0.6 µM
