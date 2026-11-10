@@ -2110,6 +2110,20 @@ their negative class mixes measurement types: of 120 negatives, 36 entered on a 
 IC50 threshold, 19 carry no value at all, and 31 are censored `>` bounds treated as exact. So 93%
 may not be placed beside any AUROC in this paper.
 
+**That negative class is unsound in the opposite way to the one we first alleged, and it inflates
+their figure by a measurable amount.** We had read their 75 "unspecified" compounds as the
+untrustworthy half. They are not: every one carries a measured 11–300 µM value against a 0.6 µM
+active cut, and none appears as active elsewhere in their export. It is their 45 *documented*
+inactives that are weak, 19 of them carrying no value at all. Retraining their pipeline with only
+IC50-backed negatives — dropping the Ki-only and no-value compounds rather than relabelling them —
+takes it from **AUROC 0.931 to 0.877** over the same 20 scaffold folds, so roughly 0.054 of their
+reported performance rests on negatives that should not have been in the set. Their model is also
+better at rejecting the weakly-evidenced negatives (AUROC 0.956 against Ki-based, 0.966 against
+censored bounds) than genuine exact-IC50 non-potent compounds (0.908), which is the ordering
+expected if part of what it separates is the provenance of a record rather than potency; that
+ordering is consistent across all four provenance classes but the intervals overlap and we do not
+claim it as established. `docs/wichka_phase3_2026-11-11.md` records it.
+
 **What we previously left implied, and now withdraw, is that their random split was doing the work.**
 We have since reproduced their pipeline and run it under our protocols. On their own 327 molecules
 under a Bemis–Murcko scaffold split it reaches **AUROC 0.931 over 20 folds**, so it is not an

@@ -221,3 +221,47 @@ def test_phase2_arm_b_shows_their_global_selection_was_immaterial():
     # Fold-contained selection is not worse than their leaky global selection, and the difference
     # is well inside fold-to-fold noise. If this ever fails, the leakage mattered after all.
     assert abs(delta.mean()) < delta.std()
+
+
+def test_phase3_negative_tagging_matches_their_published_class_counts():
+    """The provenance tagging must partition exactly their 120 negatives and 216 actives, merged to
+    327 parents. A tag that silently dropped molecules would make every Phase 3 rate wrong."""
+    path = ROOT / "results" / "wichka_phase3_negatives.csv"
+    if not path.exists():
+        pytest.skip("run scripts/run_wichka_phase3.py first")
+    d = pd.read_csv(path)
+    assert len(d) == 327
+    assert int((d.y == 1).sum()) == 212          # 216 rows merge to 212 parent structures
+    counts = d[d.y == 0].provenance.value_counts().to_dict()
+    assert set(counts) == {"exact IC50", "censored lower bound",
+                           "Ki against an IC50 threshold", "no value at all"}
+    assert sum(counts.values()) == 115           # 120 negative rows, merged to parents
+
+
+def test_phase3_unspecified_compounds_all_carry_a_measured_value():
+    """Phase 3's central factual claim, and the one that corrected our own write-up twice: the
+    compounds their label field leaves blank are the ones WITH measurements. If this ever fails,
+    the claim that they are sound negatives at a 0.6 uM threshold fails with it."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    if not RAW.exists():
+        pytest.skip("their TG2_compound_smiles.csv is not present")
+    built, _ = their_labels(pd.read_csv(RAW))
+    unspec = built[built.Activity == "Unspecified"]
+    inactive = built[built.Activity == "Inactive"]
+    assert unspec.Value.notna().all()                  # all 75 have a value
+    assert int(inactive.Value.isna().sum()) == 19       # and 19 "inactives" have none
+    assert unspec.Value.min() > 10                      # every value is well above the active cut
+
+
+def test_phase3_errors_run_opposite_to_evidence_quality():
+    """Direction-consistent, not significant -- so this asserts the ordering and NOT a gap. It also
+    asserts the intervals overlap, because a test that let the claim harden into significance would
+    be worse than no test."""
+    path = ROOT / "results" / "wichka_phase3_provenance.csv"
+    if not path.exists():
+        pytest.skip("run scripts/run_wichka_phase3.py first")
+    d = pd.read_csv(path).set_index("negatives")
+    exact, ki = d.loc["exact IC50"], d.loc["Ki against an IC50 threshold"]
+    assert exact.auroc < ki.auroc                       # weak evidence is the easier negative
+    assert exact.specificity < ki.specificity
+    assert exact.specificity_hi > ki.specificity_lo     # and the difference is not established

@@ -395,6 +395,14 @@ def claims():
         out.append(("wichka lopo theirs sensitivity", p.loc["paper_lopo"].sensitivity_theirs,
                     3, "8"))
         out.append(("wichka lopo our rf sensitivity", p.loc["paper_lopo"].sensitivity_rf, 3, "8"))
+    if os.path.exists("results/wichka_phase3_provenance.csv"):
+        p3 = pd.read_csv("results/wichka_phase3_provenance.csv").set_index("negatives")
+        out.append(("wichka phase3 ki auroc", p3.loc["Ki against an IC50 threshold"].auroc, 3, "8"))
+        out.append(("wichka phase3 censored auroc", p3.loc["censored lower bound"].auroc, 3, "8"))
+        out.append(("wichka phase3 exact ic50 auroc", p3.loc["exact IC50"].auroc, 3, "8"))
+    if os.path.exists("results/wichka_phase3_strict.csv"):
+        st = pd.read_csv("results/wichka_phase3_strict.csv")
+        out.append(("wichka phase3 strict auroc", st.auroc.mean(), 3, "8"))
     if os.path.exists("results/label_policy_summary.csv"):
         s = pd.read_csv("results/label_policy_summary.csv").set_index("quantity").value
         out.append(("wichka negatives from a Ki", s["their negatives selected on a Ki value"],

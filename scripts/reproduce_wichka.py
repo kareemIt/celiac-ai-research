@@ -47,9 +47,18 @@ DIVERGENCE that cannot be corrected, only reported:
 Usage: python scripts/reproduce_wichka.py [--repeats N] [--section rebuild|holdout|cv|all]
 """
 import argparse
+import os
 import sys
 import time
 from pathlib import Path
+
+# One BLAS thread per process, set before numpy is imported. Their base estimator is a 50-unit MLP
+# on 667 features and a few hundred rows, which is far too small for threaded BLAS to pay for
+# itself: measured here, 20 boosting rounds took 5.4s pinned to one thread and over two minutes
+# unpinned while a second job was running. The repeats below are sequential, so nothing is lost.
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
+           "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
+    os.environ.setdefault(_v, "1")
 
 import numpy as np
 import pandas as pd
