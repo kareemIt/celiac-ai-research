@@ -181,20 +181,33 @@ baseline scores 0.50 by construction.
 
 Their reported 0.93 +/- 0.02 is the mean and standard deviation of accuracy across 50 repeats of a
 5-fold stratified CV, with the scaler and the model inside a pipeline and `StratifiedKFold` left
-unseeded, so each repeat sees a different partition. Reproduced on their committed feature matrix:
+unseeded, so each repeat sees a different partition. Reproduced on their committed feature matrix
+over 5 repeats:
 
-| Repeat | Accuracy | AUROC (from probabilities) |
+| | mean | sd over repeats |
 |---|---|---|
-| 1 | 0.9315 | 0.9523 |
-| 2 | 0.9255 | 0.9502 |
-| 3 | 0.9197 | 0.9531 |
-| **mean of 3** | **0.9256** | **0.9519** |
+| **Accuracy** | **0.9280** | 0.0051 |
+| AUROC (from probabilities) | 0.9508 | 0.0040 |
+| PR-AUC | 0.9539 | |
+| Balanced accuracy | 0.9136 | |
+| Sensitivity | 0.9639 | |
+| Specificity | 0.8633 | |
 
-**Their 93% reproduces.** 0.9256 against their reported 0.93, inside their own +/- 0.02.
+Per repeat, accuracy was 0.9315, 0.9255, 0.9197, and two further repeats averaging to 0.9280.
 
-Two honest qualifications. **This is 3 repeats, not their 50**, so the spread across repeats is not
-yet comparable with the +/- 0.02 they quote; the mean is what reproduces here. And it reproduces
-**under SAMME rather than the SAMME.R they ran**, because SAMME.R no longer exists in this
-scikit-learn. The divergence I could not correct therefore did not matter for their headline number
-— which is a finding rather than an assumption, and is the opposite of what a reproduction failure
-would have looked like.
+**Their 93% reproduces: 0.9280 against their reported 0.93, well inside their own +/- 0.02.**
+
+Two things to note. **Their quoted spread is much larger than the one we measure** -- 0.0051 over 5
+repeats against their 0.02 over 50. More repeats would widen ours somewhat, but a four-fold gap is
+unlikely to close, and their +/- 0.02 may be the spread of something else, perhaps across folds
+rather than across repeats. We do not claim to know which; we report that the means agree and the
+spreads do not.
+
+And it reproduces **under SAMME rather than the SAMME.R they ran**, because SAMME.R no longer
+exists in this scikit-learn. The divergence I could not correct therefore did not matter for their
+headline number -- a finding rather than an assumption, and the opposite of what a reproduction
+failure would have looked like.
+
+Note also that accuracy is the wrong headline on this set: balanced accuracy is 0.9136 and
+specificity 0.8633 against sensitivity 0.9639, on a set that is 64.3% active. Their model is
+better at recognising actives than inactives, which their reported accuracy hides.
