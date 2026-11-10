@@ -265,3 +265,36 @@ def test_phase3_errors_run_opposite_to_evidence_quality():
     assert exact.auroc < ki.auroc                       # weak evidence is the easier negative
     assert exact.specificity < ki.specificity
     assert exact.specificity_hi > ki.specificity_lo     # and the difference is not established
+
+
+def test_phase4_independence_check_rejects_stereoisomers_of_training_molecules():
+    """The 233-molecule candidate set failed on exactly this: their fingerprints are stereo-blind,
+    so a stereoisomer of a training molecule is the same input vector, not a similar one. A test
+    that only compared SMILES would have passed the bad set."""
+    path = ROOT / "results" / "pretrained_independence.csv"
+    if not path.exists():
+        pytest.skip("run scripts/check_pretrained_independence.py first")
+    d = pd.read_csv(path)
+    assert len(d) == 631
+    # Nothing in their training set may be called independent, and nor may a near-duplicate.
+    assert not d.loc[d.in_their_training_set, "independent"].any()
+    assert not d.loc[d.max_tanimoto_to_training >= 0.99, "independent"].any()
+    assert not d.loc[d.shares_skeleton, "independent"].any()
+    # The candidate set we first nominated was about half contaminated.
+    cand = d[~d.in_their_export]
+    assert len(cand) == 233
+    assert int(cand.shares_skeleton.sum()) > 100
+    # And the usable set is bigger than that candidate set, not smaller.
+    assert int(d.independent.sum()) > len(cand)
+
+
+def test_phase4_independent_set_is_not_a_novel_chemistry_test():
+    """Guards the caveat, not the result: most of the independent molecules sit on scaffolds their
+    training set already contains, so this set tests unseen molecules and not unseen chemistry."""
+    path = ROOT / "results" / "pretrained_independence.csv"
+    if not path.exists():
+        pytest.skip("run scripts/check_pretrained_independence.py first")
+    d = pd.read_csv(path)
+    ind = d[d.independent]
+    assert ind.shares_scaffold.mean() > 0.5
+    assert ind.y.mean() < 0.3          # and it is far more inactive-skewed than their own data
