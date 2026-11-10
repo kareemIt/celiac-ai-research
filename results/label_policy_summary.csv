@@ -1,0 +1,20 @@
+quantity,value
+their molecules,336
+their molecules as distinct parent structures,327
+our TG2 classification molecules,631
+their parents also in our set,215
+IC50 rows in their export,724
+IC50 rows qualified '=',383
+IC50 rows with a value and a blank qualifier,234
+IC50 rows qualified '>',94
+molecules whose only exact-looking IC50 values are blank-qualifier,137
+"of those, still in our set via the censored-negative branch",48
+"of those, we call inactive although that median IC50 <= 1 uM",8
+their negatives selected on a Ki value,36
+their negatives with no value at all,19
+their negatives that are censored '>' bounds,31
+their actives that are IC50 rows,216
+their class: active,216
+their class: inactive,45
+their class: unspecified,75
+their class: non_ic50_negatives,44

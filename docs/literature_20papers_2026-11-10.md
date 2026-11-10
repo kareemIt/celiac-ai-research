@@ -75,10 +75,25 @@ read in full, does not support using 93% as a benchmark for our AUROCs.
 - **Dataset.** PubChem bioactivity for TG2 as of August 2023. 1,130 raw rows → 672 after
   deduplication by CID → **336 molecules** used for classification.
 - **Labels.** Actives are IC50 < 0.6 µM (stated in Results, not Methods). The inactive class is
-  **45 documented inactives pooled with 75 "unspecified" compounds** sliced at < 300 µM. So about
-  five eighths of the negative class are compounds with no confirmed inactivity. This is precisely
-  the practice brief 1 told us not to adopt, and it inflates any metric that rewards calling
-  non-actives inactive.
+  **45 documented inactives pooled with 75 "unspecified" compounds** sliced at 10–301 µM.
+
+  > **Corrected 2026-11-11, after running their pipeline.** This entry previously read: "So about
+  > five eighths of the negative class are compounds with no confirmed inactivity. This is
+  > precisely the practice brief 1 told us not to adopt, and it inflates any metric that rewards
+  > calling non-actives inactive." **That was wrong.** Those 75 compounds carry *measured* values
+  > between 10 and 301 µM; what is blank is PubChem's activity-outcome field, not the measurement.
+  > Against a 0.6 µM active threshold a measured 10–301 µM value is real evidence of non-potency,
+  > so pooling them is more defensible than this entry claimed, and brief 1's instruction about
+  > untested molecules does not bite here. The error came from reading the activity-outcome label
+  > and not the value column. See `docs/wichka_reproduction_2026-11-11.md`.
+
+  The sharper objections are different, and they only became visible on reproducing the pipeline.
+  Neither the inactive nor the unspecified branch filters `Type == "IC50"`, and the inactive branch
+  applies no value filter at all. Of their 120 negatives: **36 entered on a Ki judged against an
+  IC50 threshold**, 8 more on a row with no type recorded, **19 carry no value at all**, and **31
+  are censored `>` bounds treated as exact**. All 216 actives, by contrast, are IC50 rows. So the
+  defensible criticism is that their negative class mixes three measurement types and treats
+  censored bounds as exact — not that it lacks evidence.
 - **Internal contradiction.** Methods 2.1 says inconclusive molecules were sliced in near the
   inactives; Results 3.1 says the inconclusive class was unfit for use because it lacked potency
   values. The two cannot both be true, and the paper does not resolve it.

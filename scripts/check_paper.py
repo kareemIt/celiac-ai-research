@@ -372,6 +372,37 @@ def claims():
         out.append(("5.21 cdk2+maob lopo folds positive", int((lopo.shift_gap > 0).sum()), 0, "5.21"))
         for m, med in scored.groupby("model").in_sample.median().items():
             out.append((f"5.21 {m} median in-sample", med, 3, "5.21"))
+    # --- 8: the reproduction of the prior TG2 model and the comparison against it ------------
+    if os.path.exists("results/wichka_phase2_armB.csv"):
+        b = pd.read_csv("results/wichka_phase2_armB.csv")
+        w = b.pivot(index="seed", columns="selection", values="auroc")
+        out.append(("wichka arm B scaffold auroc", b[b.selection == "contained"].auroc.mean(),
+                    3, "8"))
+        out.append(("wichka arm B contained-minus-global", (w["contained"] - w["global"]).mean(),
+                    3, "8"))
+        out.append(("wichka arm B sd of that difference", (w["contained"] - w["global"]).std(),
+                    3, "8"))
+        out.append(("wichka arm B folds", b.seed.nunique(), 0, "8"))
+    if os.path.exists("results/wichka_phase2_paired.csv"):
+        p = pd.read_csv("results/wichka_phase2_paired.csv").set_index("split")
+        for split in ("scaffold", "scaffold_pub", "paper_lopo"):
+            if split not in p.index:
+                continue
+            r = p.loc[split]
+            out.append((f"wichka {split} theirs auroc", r.auroc_theirs, 3, "8"))
+            out.append((f"wichka {split} our rf auroc", r.auroc_rf, 3, "8"))
+            out.append((f"wichka {split} auroc delta", r.auroc_delta, 3, "8"))
+        out.append(("wichka lopo theirs sensitivity", p.loc["paper_lopo"].sensitivity_theirs,
+                    3, "8"))
+        out.append(("wichka lopo our rf sensitivity", p.loc["paper_lopo"].sensitivity_rf, 3, "8"))
+    if os.path.exists("results/label_policy_summary.csv"):
+        s = pd.read_csv("results/label_policy_summary.csv").set_index("quantity").value
+        out.append(("wichka negatives from a Ki", s["their negatives selected on a Ki value"],
+                    0, "8"))
+        out.append(("wichka negatives with no value", s["their negatives with no value at all"],
+                    0, "8"))
+        out.append(("wichka negatives censored", s["their negatives that are censored '>' bounds"],
+                    0, "8"))
     if os.path.exists("results/overfitting_tier1_cells.csv"):
         c = pd.read_csv("results/overfitting_tier1_cells.csv").set_index("target")
         out.append(("5.21 tg2 lopo pooled shift_gap", c.loc["tg2 paper_lopo pooled"].shift_gap, 3, "5.21"))

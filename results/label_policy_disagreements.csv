@@ -1,0 +1,122 @@
+parent,their_label,our_label,cid,ic50_rows,ki_rows,exact_ic50,blank_ic50,censored_ic50,min_ic50_um,max_ic50_um,reason
+C=C1CC(C(=O)NC(C(=O)NC(C(N)=O)C2CCCCC2)C2CCCCC2)N(C(=O)C(NC(=O)C(CCC=CC(=O)OC)NC(=O)c2cc([N+](=O)[O-])ccc2C(=O)O)C(C)(C)C)C1,1,excluded,147881890,2,0,0,2,0,0.018,0.063,"only blank-qualifier IC50 values, which we discard"
+C=C1CC(C(=O)NC(CC(C)C)C(=O)N2CCCC2C(=O)O)N(C(=O)C(NC(=O)C(CCC=CC(=O)OC)NC(=O)c2cc(C(=O)O)cc([N+](=O)[O-])c2)C(C)(C)C)C1,1,excluded,146197594,2,0,0,2,0,0.158,0.856,"only blank-qualifier IC50 values, which we discard"
+C=C1CC(C(=O)NC(CC(C)C)C(=O)NC(C(N)=O)C2CCCCC2)N(C(=O)C(NC(=O)C(CCC=CC(=O)OCC)NC(=O)c2ccc([N+](=O)[O-])cc2C(=O)O)C(C)(C)C)C1,1,excluded,153353439,4,0,0,4,0,0.056,1.207,"only blank-qualifier IC50 values, which we discard"
+C=CC(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,1,excluded,73775527,5,0,0,5,0,0.125,37.0,"only blank-qualifier IC50 values, which we discard"
+C=CC(=O)NCC(=O)N1CCN(C(=O)OCc2ccc3ccccc3c2)CC1,1,0,73775091,4,0,0,1,3,0.44,100.0,"their potency value has a blank qualifier, which we discard as not exact"
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCC(NC(=O)OCc3ccccc3)CC2)cc1,1,0,52939643,2,0,2,0,0,0.22,5.0,we take the median of replicate values that span orders of magnitude
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCCN(C(=O)OCc3ccccc3)CC2)cc1,1,0,52939518,2,0,2,0,0,0.46,3.2,we take the median of replicate values that span orders of magnitude
+C=CCOC(=O)NCCCCC(NC(=O)C(CC(C)C)NC(=O)C(CC(C)C)NC(=O)C(NC(=O)C(CC(C)C)NC(=O)C1CCCN1C(=O)C(CO)NC(=O)C(NC(=O)C(CCC(N)=O)NC(=O)C(CCC(=O)O)NC(=O)C(CCC=CC(=O)OC)NC(=O)C(CC(N)=O)NC(C)=O)C(C)C)C(C)O)C(=O)O,1,excluded,156374335,2,0,0,2,0,0.169,0.306,"only blank-qualifier IC50 values, which we discard"
+C=c1[nH]c2ccc(I)cc2c1=Cc1cc(Br)c(O)c(Br)c1,1,excluded,53348178,1,0,0,1,0,0.01,0.01,"only blank-qualifier IC50 values, which we discard"
+CC(=CC(=O)n1nnc2ccccc21)c1ccc([N+](=O)[O-])cc1,0,excluded,145949887,1,0,0,1,0,,,"only censored IC50 bounds below our threshold, which prove nothing"
+CC(=O)N1CCN(C(=O)n2sc3ncccc3c2=O)CC1,1,excluded,134612086,1,0,0,1,0,0.34,0.34,"only blank-qualifier IC50 values, which we discard"
+CC(=O)NC(Cc1ccccc1)C(=O)NCC1CC(Br)=NO1,0,excluded,644322,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+CC(=O)NCCC(NC(=O)C1CCCN1C(=O)C(CCC(N)=O)NC(=O)C1CCCN1C(=O)c1ccc2c(c1)C(=O)OC21c2ccc(O)cc2Oc2cc(O)ccc21)C(=O)NC(CC(C)C)C(=O)N1CCCC1C(=O)NC(Cc1ccccc1)C(=O)O,0,excluded,44437816,0,0,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+CC(=O)c1c(O)c(C)c(O)c(Cc2c(O)c3c(c(C(=O)C=Cc4ccccc4)c2O)OC(C)(C)C=C3)c1O,0,excluded,5281847,1,0,0,1,0,20.0,20.0,"only blank-qualifier IC50 values, which we discard"
+CC(C)(C)C(NC(=O)C(CCC=CC(N)=O)NC(=O)c1ccncc1C(=O)O)C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1,1,excluded,146213701,2,0,0,2,0,0.069,0.483,"only blank-qualifier IC50 values, which we discard"
+CC(C)C(=CC(=O)n1nnc2ccccc21)c1ccc([N+](=O)[O-])cc1,0,excluded,145957479;145972894,2,0,0,2,0,,,"only censored IC50 bounds below our threshold, which prove nothing"
+CC(C)CC(NC(=O)C(CCCCNC(=O)C=O)NC(=O)C1CCCN1C(=O)C(CCC(N)=O)NC(=O)C1CCCN1)C(=O)N1CCCC1C(=O)NC(Cc1ccccc1)C(=O)O,0,excluded,44437815,0,0,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+CC(C)CC(NC(=O)C(CCCNC(=O)C=O)NC(=O)C1CCCN1C(=O)C(CCC(N)=O)NC(=O)C1CCCN1)C(=O)N1CCCC1C(=O)NC(Cc1ccccc1)C(=O)O,0,excluded,44437814,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+CC(C)CC(NC(=O)C(CCNC(=O)C=O)NC(=O)C1CCCN1C(=O)C(CCC(N)=O)NC(=O)C1CCCN1)C(=O)N1CCCC1C(=O)NC(Cc1ccccc1)C(=O)O,0,excluded,44437813,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+CC(C)CC(NC(=O)C(CNC(=O)C=O)NC(=O)C1CCCN1C(=O)C(CCC(N)=O)NC(=O)C1CCCN1)C(=O)N1CCCC1C(=O)NC(Cc1ccccc1)C(=O)O,0,excluded,44437812,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+CC(C)CC(NC(=O)C(NC(=O)C=O)NC(=O)C1CCCN1C(=O)C(CCC(N)=O)NC(=O)C1CCCN1)C(=O)N1CCCC1C(=O)NC(Cc1ccccc1)C(=O)O,0,excluded,44437811,0,0,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+CC(C)N(CCC(=O)c1ccc2ccccc2c1)Cc1ccccc1,0,excluded,3797,1,0,0,1,0,18.0,18.0,"only blank-qualifier IC50 values, which we discard"
+CC(NC(=O)OCc1ccccc1)C(=O)NCC1CC(Br)=NO1,0,excluded,5497205,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+CCC(=O)NCCCCC(NC(=O)Cc1ccccc1)C(=O)N1CCN(c2ccc([N+](=O)[O-])nc2)CC1,0,excluded,145987285,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+CCC(=O)NCCCCC(NC(=O)Cc1ccccc1)C(=O)N1CCN(c2cccc(C)n2)CC1,0,excluded,145967697,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+CCCCC(NC(=O)C(CCC=CC(=O)OC)NC(=O)C(CC(=O)O)NC(C)=O)C(=O)NC(CCCC)C(=O)NC(CC(C)C)C(=O)N1CCCC1C(=O)NC(Cc1c[nH]c2ccccc12)C(=O)N1CCCC1C(=O)O,1,excluded,90222125,2,0,0,2,0,0.11,2.919,"only blank-qualifier IC50 values, which we discard"
+CCCCC(NC(=O)C(CCC=CC(=O)OC)NC(=O)C(CC(=O)O)NC(C)=O)C(=O)NC(CCCC)C(=O)NC(CC(C)C)C(=O)N1CCCC1C(=O)NC(Cc1c[nH]c2ccccc12)C(=O)O,1,excluded,146213654,2,0,0,2,0,0.465,2.8,"only blank-qualifier IC50 values, which we discard"
+CCCCC(NC(=O)C(CCC=CC(=O)OC)NC(=O)C1CC(=O)CN1)C(=O)NC(C(=O)NC(CC(C)C)C(=O)N1CCCC1C(=O)NC(Cc1c[nH]c2ccccc12)C(=O)N1CCCC1C(=O)O)C(C)CC,1,excluded,90222120,2,0,0,2,0,0.056,0.102,"only blank-qualifier IC50 values, which we discard"
+CCCCC(NC(=O)C(CCC=CC(=O)OC)NC(=O)C1CC(=O)CN1)C(=O)NC(C(=O)NC(CC(C)C)C(=O)N1CCCC1C(=O)NC(Cc1c[nH]c2ccccc12)C(=O)O)C(C)CC,1,excluded,156374263,2,0,0,2,0,0.117,0.226,"only blank-qualifier IC50 values, which we discard"
+CCCCC(NC(=O)C(CCC=CC(=O)OC)NC(=O)C1CC(=O)CN1)C(=O)NC(C(=O)NC(CC(C)C)C(=O)N1CCCC1C(=O)O)C(C)CC,1,excluded,146213718,2,0,0,1,1,0.01,0.196,"only blank-qualifier IC50 values, which we discard"
+CCOC(=O)C=CCCC(NC(=O)OCc1ccccc1)C(=O)NC(C(=O)N1C(C(=O)NC(CC(C)C)C(N)=O)CC2CCCCC21)C(C)C,1,0,44204014,2,0,0,1,1,0.032,10.0,"their potency value has a blank qualifier, which we discard as not exact"
+CCOC(=O)C=CCCC(NC(=O)OCc1ccccc1)C(=O)NC(C(=O)N1CCCCC1C(=O)NC(CC(C)C)C(=O)OC)C(C)C,1,0,68237420,2,0,0,1,1,0.048,10.0,"their potency value has a blank qualifier, which we discard as not exact"
+CCOC(=O)C=CCCC(NC(=O)c1cc(C(=O)O)cc([N+](=O)[O-])c1)C(=O)NC(C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NCCC(C)C)C1CCCCC1)C(C)(C)C,1,excluded,146197601,2,0,0,2,0,0.081,0.848,"only blank-qualifier IC50 values, which we discard"
+CCOC(=O)C=CCCC(NC(=O)c1cc(Cl)c(Cl)cc1C(=O)O)C(=O)NC(C(=O)N1CCCC1C(=O)NC(CC(C)C)C(=O)NC(C(N)=O)C1CCCCC1)C(C)C,1,excluded,146197614,2,0,0,2,0,0.047,0.76,"only blank-qualifier IC50 values, which we discard"
+CCOC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1,excluded,153353351,2,0,0,2,0,0.021,0.61,"only blank-qualifier IC50 values, which we discard"
+CCOC(=O)C=CCCC(NC(=O)c1ccncc1C(=O)O)C(=O)NC(C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1,excluded,146209741,2,0,0,2,0,0.021,0.417,"only blank-qualifier IC50 values, which we discard"
+CN(CC1CC(Br)=NO1)C(=O)C(Cc1ccccc1)NC(=O)OCc1ccccc1,0,excluded,644321,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+CNC(=O)C(NC(=O)C(NC(=O)C1CC(=O)CN1C(=O)C(NC(=O)C(CCC=CC(=O)OC)NC(=O)c1ccncc1C(=O)O)C(C)(C)C)C1CCCCC1)C1CCCCC1,1,excluded,146209712,2,0,0,2,0,0.041,0.168,"only blank-qualifier IC50 values, which we discard"
+CNC(=O)C=CCCC(NC(=O)c1ccncc1C(=O)O)C(=O)NC(C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1,excluded,156374253,2,0,0,2,0,0.041,0.295,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)C(CC(N)=O)NC(C)=O)C(=O)NC(CCC(=O)O)C(=O)NC(CCC(N)=O)C(=O)NC(C(=O)NC(CO)C(=O)N1CCCC1C(=O)NC(CC(C)C)C(=O)NC(C(=O)NC(CC(C)C)C(=O)NC(CC(C)C)C(=O)NC(CCCCN)C(=O)O)C(C)O)C(C)C,1,excluded,146213657,2,0,0,2,0,0.227,0.42,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)C(CC(N)=O)NC(C)=O)C(=O)NC(CCC(=O)O)C(=O)NC(CCC(N)=O)C(=O)NC(C(=O)NC(CO)C(=O)N1CCCC1C(=O)NC(CC(C)C)C(=O)O)C(C)C,1,excluded,146197612,2,0,0,1,1,0.01,0.421,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)C1CC(=O)CN1)C(=O)NC(CC1CC1)C(=O)N1CCOCC1C(=O)NC(CC(C)C)C(=O)N1CCCC1C(=O)O,1,excluded,146213544,2,0,0,2,0,0.141,0.798,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1c[nH]c(=O)c([N+](=O)[O-])c1)C(=O)NC(C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1,excluded,146197087,2,0,0,2,0,0.012,0.017,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1c[nH]c(=O)c([N+](=O)[O-])c1)C(=O)NC(C(=O)N1CC2CCCC2C1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1,excluded,153353274,2,0,0,2,0,0.036,0.041,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1cc(C(=O)O)cc([N+](=O)[O-])c1)C(=O)NC(C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1,excluded,146197095,2,0,0,2,0,0.013,0.014,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1cc(Cl)c(Cl)cc1C(=O)O)C(=O)NC(C(=O)N1CC2C(C1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C2(C)C)C(C)(C)C,1,excluded,146197089,4,0,0,4,0,0.012,0.072,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1C(C(=O)NC(C(=O)NC(C(N)=O)C2CCCCC2)C2CCCCC2)CC2CCCCC21)C(C)(C)C,1,excluded,166178144,2,0,0,2,0,0.141,0.298,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1,excluded,153353292,2,0,0,2,0,0.011,0.075,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1CC(F)(F)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1,excluded,149388744,2,0,0,2,0,0.091,0.16,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1CC(F)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1,excluded,153353291;153353319,4,0,0,4,0,0.059,0.218,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1CC(O)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1,excluded,153353283,2,0,0,2,0,0.139,0.501,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1CC(OCc2ccccc2)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1,excluded,153353261,2,0,0,2,0,0.051,0.257,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1CC(Oc2ccccc2)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1,excluded,153353299;153353350,4,0,0,4,0,0.038,0.178,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1CC2C(C1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C2(C)C)C(C)(C)C,1,excluded,153353311,2,0,0,2,0,0.239,0.51,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1CC=CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1,excluded,166178145,2,0,0,2,0,0.042,0.056,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1CCC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1,excluded,153353242,2,0,0,2,0,0.096,0.221,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1CCCC(C(=O)NC(C(=O)NC(C(N)=O)C2CCCCC2)C2CCCCC2)C1)C(C)(C)C,1,excluded,166178143,2,0,0,2,0,0.106,0.204,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1CCCCC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1,excluded,166178142,2,0,0,2,0,0.026,0.059,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1CCOCC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1,excluded,148396705,2,0,0,2,0,0.02,0.035,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1COCC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1,excluded,166178146,2,0,0,2,0,0.043,0.098,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(CC1CC1)C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1,1,excluded,153353435,2,0,0,2,0,0.016,0.069,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1ccc([N+](=O)[O-])cc1C(=O)O)C(=O)NC(C(=O)N1COCC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1,excluded,153353314,2,0,0,2,0,0.015,0.016,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1ccncc1C(=O)O)C(=O)NC(C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(=O)O)C1CCCCC1)C(C)C)C(C)(C)C,1,excluded,146213587,2,0,0,2,0,0.035,0.705,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1ccncc1C(=O)O)C(=O)NC(C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(=O)O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1,excluded,146209710,2,0,0,2,0,0.123,0.356,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1ccncc1C(=O)O)C(=O)NC(C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(=O)OC)C1CCCCC1)C1CCCCC1)C(C)(C)C,1,excluded,146213566,2,0,0,2,0,0.086,0.198,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1ccncc1C(=O)O)C(=O)NC(C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1,excluded,146210020,24,0,0,24,0,0.004,66.511,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1ccncc1C(=O)O)C(=O)NC(CCSC)C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1,1,excluded,146197080,2,0,0,2,0,0.069,0.324,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1cncc(C(=O)O)c1)C(=O)NC(C(=O)N1CCCC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1,excluded,146197101,4,0,0,4,0,0.01,0.064,"only blank-qualifier IC50 values, which we discard"
+COC(=O)C=CCCC(NC(=O)c1nccnc1C(=O)O)C(=O)NC(C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1,excluded,146197099,2,0,0,2,0,0.016,0.02,"only blank-qualifier IC50 values, which we discard"
+COC(=O)c1ccc(COC(=O)N2CCN(C(=O)CNC(=O)CBr)CC2)cc1,1,excluded,73504704,1,0,0,1,0,0.0021,0.0021,"only blank-qualifier IC50 values, which we discard"
+COC(=O)c1ccc2cc(COC(=O)N3CCN(C(=O)CNC(=O)CBr)CC3)ccc2c1,1,0,73775092,4,0,0,3,1,0.015,100.0,"their potency value has a blank qualifier, which we discard as not exact"
+COC(=O)c1ccc2cc(COC(=O)N3CCN(C(=O)CNC(=O)CCl)CC3)ccc2c1,1,excluded,73775246,1,0,0,1,0,0.00665,0.00665,"only blank-qualifier IC50 values, which we discard"
+COc1ccc(C(=O)N2CCN(C(=O)n3sc4ncccc4c3=O)CC2)cc1OC,1,excluded,134612088,1,0,0,1,0,0.065,0.065,"only blank-qualifier IC50 values, which we discard"
+COc1ccc(Cn2cc(C(=O)c3cn(Cc4ccc([N+](=O)[O-])cc4)nn3)nn2)cc1,0,excluded,145957545,1,0,0,1,0,,,"only censored IC50 bounds below our threshold, which prove nothing"
+COc1ccc2[nH]cc(CC(NC(=O)OCc3cnc4ccccc4c3)C(=O)NCC3CC(Br)=NO3)c2c1,0,excluded,11512608,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+COc1cccc(COC(=O)N2CCCC2C(=O)NCC2CC(Br)=NO2)c1OC,0,excluded,118722326,0,0,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+C[S+](C)CC(=O)NCC(=O)N1CCN(C(=O)OC(C)(C)C)CC1,1,0,73774929,4,0,0,1,3,0.273,100.0,"their potency value has a blank qualifier, which we discard as not exact"
+Cc1c(C)[n+](C)c(SCC(=O)NCC(=O)N2CCN(C(=O)OCc3ccccc3)CC2)n1C,0,excluded,73774922,1,0,0,1,0,100.0,100.0,"only blank-qualifier IC50 values, which we discard"
+Cc1ccc(Cn2cc(C(=O)c3cn(Cc4ccc([N+](=O)[O-])cc4)nn3)nn2)cc1,0,excluded,145949368,1,0,0,1,0,,,"only censored IC50 bounds below our threshold, which prove nothing"
+Cn1c(COC(=O)N2CCCC2C(=O)NCC2CC(Br)=NO2)nc2ccccc21,0,excluded,118722337,0,0,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+Nc1c(C(=O)c2ccccc2)sc2[nH]c(=O)c(C(=O)O)cc12,0,excluded,950368;45265922,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+Nc1nc2c(ncn2C2OC(COP(=O)(O)OP(=O)(O)NP(=O)(O)O)C(O)C2O)c(=O)[nH]1,0,excluded,135403657,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(C1CC1)N1CCN(C(=O)n2sc3ncccc3c2=O)CC1,1,excluded,134612087,1,0,0,1,0,0.42,0.42,"only blank-qualifier IC50 values, which we discard"
+O=C(CBr)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,1,0,73775396,4,0,0,3,1,0.0039,100.0,"their potency value has a blank qualifier, which we discard as not exact"
+O=C(CBr)NCC(=O)N1CCN(C(=O)OCC23CC4CC(CC(C4)C2)C3)CC1,1,excluded,73775247,1,0,0,1,0,0.00629,0.00629,"only blank-qualifier IC50 values, which we discard"
+O=C(CBr)NCC(=O)N1CCN(C(=O)OCc2ccc3ccccc3c2)CC1,1,excluded,73775088,1,0,0,1,0,0.029,0.029,"only blank-qualifier IC50 values, which we discard"
+O=C(CC(NC(=O)OCc1ccccc1)C(=O)NCC1CC(Br)=NO1)NCc1ccccc1,0,excluded,644317,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(CCl)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,1,excluded,73775528,1,0,0,1,0,0.00875,0.00875,"only blank-qualifier IC50 values, which we discard"
+O=C(NC(CCc1ccc(F)cc1)C(=O)NCC1CC(Br)=NO1)OCc1ccccc1,0,excluded,53348035,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(NC(CCc1ccc(O)cc1)C(=O)NCC1CC(Br)=NO1)OCc1ccccc1,0,excluded,53348034,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(NC(CCc1cccc(F)c1)C(=O)NCC1CC(Br)=NO1)OCc1ccccc1,0,excluded,53348036,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(NC(CCc1ccccc1)C(=O)NCC1CC(Br)=NO1)OCc1ccccc1,0,excluded,53348033,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(NC(Cc1c[nH]c2cc(F)ccc12)C(=O)NCC1CC(Br)=NO1)OCc1ccccc1,0,excluded,11677975,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(NC(Cc1c[nH]c2ccc(F)cc12)C(=O)NCC1CC(Br)=NO1)OCc1ccccc1,0,excluded,11642087,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(NC(Cc1c[nH]c2ccc(F)cc12)C(=O)NCC1CC(Br)=NO1)OCc1cnc2ccccc2c1,0,excluded,11606581,0,3,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(NC(Cc1c[nH]c2ccc(O)cc12)C(=O)NCC1CC(Br)=NO1)OCC1=Cc2ccccc2S1(=O)=O,0,excluded,11284884,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(NC(Cc1c[nH]c2ccc(O)cc12)C(=O)NCC1CC(Br)=NO1)OCc1ccccc1,0,excluded,11477825,0,2,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(NC(Cc1c[nH]c2ccc(O)cc12)C(=O)NCC1CC(Br)=NO1)OCc1cnc2ccccc2c1,0,excluded,11512486,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(NC(Cc1c[nH]c2cccc(F)c12)C(=O)NCC1CC(Br)=NO1)OCc1ccccc1,0,excluded,11526422,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(NC(Cc1c[nH]c2ncccc12)C(=O)NCC1CC(Br)=NO1)OCc1ccccc1,0,excluded,11620297,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(NC(Cc1ccc(O)cc1)C(=O)NCC1CC(Br)=NO1)OCc1ccccc1,0,excluded,14159824,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(NC(Cc1ccc(O)cc1)C(=O)NCC1CC(Br)=NO1)OCc1cnc2ccccc2c1,0,excluded,16094735;16094739,0,2,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(NC(Cc1ccc(O)cc1)C(=O)NCC1CC(Br)=NO1)Oc1ccncc1,0,excluded,53348037,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(NC(Cc1ccccc1)C(=O)NCC1CC(Br)=NO1)OCC1=Cc2ccccc2S1(=O)=O,0,excluded,53348041,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(NC(Cc1ccccc1)C(=O)NCC1CC(Br)=NO1)OCCc1ccccc1,0,excluded,53348039,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(NC(Cc1ccccc1)C(=O)NCC1CC(Br)=NO1)OCc1ccccc1,0,excluded,644311,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(NC(Cc1ccccc1)C(=O)NCC1CC(Br)=NO1)Oc1ccc2ccccc2c1,0,excluded,53348040,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(NC(Cc1ccccc1)C(=O)NCC1CC(Br)=NO1)Oc1cccnc1,0,excluded,53348038,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(NC(Cc1ccccc1)C(=O)OCC1CC(Br)=NO1)OCc1ccccc1,0,excluded,644320,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(NCC1CC(Br)=NO1)C1CCCN1C(=O)OCc1cnc2ccccc2c1,0,excluded,16094751,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(NCC1CC(Br)=NO1)C1CCCN1C(=O)OCc1nc2ccccc2[nH]1,0,excluded,118722336,0,0,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(NCC1CC(Br)=NO1)C1Cc2ccccc2N1C(=O)OCc1ccccc1,0,excluded,11626706,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(OCc1ccc2ccccc2n1)C1CCCN1C(=O)NCC1CC(Br)=NO1,0,excluded,16094746,0,1,0,0,0,,,no IC50 row at all: they labelled it from a Ki or an outcome field
+O=C(c1cn(Cc2ccc(Br)cc2)nn1)c1cn(Cc2ccc([N+](=O)[O-])cc2)nn1,0,excluded,145962281,1,0,0,1,0,,,"only censored IC50 bounds below our threshold, which prove nothing"
+O=C(c1cn(Cc2ccc(C(F)(F)F)cc2)nn1)c1cn(Cc2ccc(C(F)(F)F)cc2)nn1,0,excluded,145957092,1,0,0,1,0,,,"only censored IC50 bounds below our threshold, which prove nothing"
+O=C(c1cn(Cc2ccc(F)cc2)nn1)c1cn(Cc2ccc([N+](=O)[O-])cc2)nn1,0,excluded,145950717,1,0,0,1,0,,,"only censored IC50 bounds below our threshold, which prove nothing"
+O=C(c1cn(Cc2ccc([N+](=O)[O-])cc2)nn1)c1cn(CC2CCCCC2)nn1,0,excluded,145950998,1,0,0,1,0,,,"only censored IC50 bounds below our threshold, which prove nothing"
+O=C(c1cn(Cc2ccccc2)nn1)c1cn(Cc2ccc([N+](=O)[O-])cc2)nn1,0,excluded,145952075,1,0,0,1,0,,,"only censored IC50 bounds below our threshold, which prove nothing"
+O=C1Nc2ccc(Br)cc2C1=CC(=O)c1cccnc1,1,0,54583771,2,2,2,0,0,0.56,4.8,we take the median of replicate values that span orders of magnitude
+O=C1Nc2ccc(I)cc2C1=Cc1cc(Br)c(O)c(Br)c1,0,excluded,5924208,1,0,0,1,0,15.0,15.0,"only blank-qualifier IC50 values, which we discard"
+O=[N+]([O-])c1cccc(-c2cc(-c3cccnc3)on2)c1,0,excluded,145957045,1,0,0,1,0,,,"only censored IC50 bounds below our threshold, which prove nothing"

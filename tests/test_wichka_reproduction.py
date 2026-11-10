@@ -109,3 +109,115 @@ def test_the_feature_rebuild_still_matches_their_matrix():
     assert d.loc["paired labels identical", "value"] == 1.0
     # 207 of 210 descriptors reproduce exactly; the three that do not are RDKit definition changes.
     assert d.loc["descriptor columns reproducing on every paired row", "value"] >= 207
+
+
+def test_label_policy_summary_reports_both_policies_failing_differently():
+    """The comparison is only useful if it is two-sided. Our stricter policy is better on the
+    molecules their rules admitted without an IC50, and worse on the ones whose potency value has a
+    blank qualifier -- where we discard the value and then label the molecule from a censored bound
+    in the same record. Both directions must survive in the committed summary."""
+    path = ROOT / "results" / "label_policy_summary.csv"
+    if not path.exists():
+        pytest.skip("run scripts/compare_label_policy.py first")
+    s = pd.read_csv(path).set_index("quantity").value
+    assert s["their class: active"] == 216 and s["their class: inactive"] == 45
+    # against them: negatives admitted on a Ki, with no value, or as a censored bound
+    assert s["their negatives selected on a Ki value"] == 36
+    assert s["their negatives with no value at all"] == 19
+    assert s["their negatives that are censored '>' bounds"] == 31
+    # against us: potency values discarded for a blank qualifier, then labelled from a bound
+    assert s["IC50 rows with a value and a blank qualifier"] > s["IC50 rows qualified '>'"]
+    assert s["of those, we call inactive although that median IC50 <= 1 uM"] >= 1
+
+
+def test_disagreements_are_all_explained_rather_than_left_as_a_count():
+    path = ROOT / "results" / "label_policy_disagreements.csv"
+    if not path.exists():
+        pytest.skip("run scripts/compare_label_policy.py first")
+    d = pd.read_csv(path)
+    assert len(d) > 0
+    assert not d.reason.str.startswith("unexplained").any()
+    assert not (d.reason == "excluded by us for another reason").any()
+    assert not (d.reason == "agree").any()          # agreements are not written to this file
+    # Every disagreement is one of the three shapes: they say active and we say inactive, they say
+    # inactive and we say active, or we exclude the molecule. Anything else is a bug in the join.
+    assert set(d.our_label.unique()) <= {"0", "1", "excluded", 0, 1}
+
+
+def test_fold_contained_selection_uses_only_the_training_fold():
+    """The leakage control Phase 2 rests on. `select` must decide which bits to keep from the rows
+    it is given and nothing else, so a column that is constant in the training fold is dropped even
+    when the held-out rows vary on it -- that is the whole point of containing the selection."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from run_wichka_phase2 import select
+
+    rng = np.random.default_rng(0)
+    fp = rng.integers(0, 2, (60, 12)).astype(float)
+    fp[:40, 3] = 1.0          # constant in the training fold, varying outside it
+    fp[40:, 3] = rng.integers(0, 2, 20)
+    fp[:, 7] = fp[:, 6]       # perfectly correlated pair: one of them must go
+
+    kept_train, n_train = select(fp[:40], fp)
+    kept_all, n_all = select(fp, fp)
+    assert kept_train.shape == (60, n_train)
+    assert n_train < n_all          # the fold-blind selection keeps the column the fold cannot see
+    # and the correlated duplicate is removed either way
+    assert n_all <= fp.shape[1] - 1
+
+
+def test_selection_refuses_to_continue_when_almost_nothing_survives():
+    """The design's own failure criterion: too few bits is a result to report, not a run to fudge."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from run_wichka_phase2 import select
+
+    flat = np.ones((30, 20))
+    flat[:, 0] = np.arange(30)      # one informative column, the rest constant
+    with pytest.raises(SystemExit):
+        select(flat, flat)
+
+
+def test_phase2_arm_c_compares_both_models_on_identical_test_molecules():
+    """The comparison is only a comparison if the folds are shared. Our random forest is scored
+    from its committed predictions, so a mismatch in fold coverage would silently compare different
+    molecules -- this asserts every arm C fold has a paired random-forest row."""
+    t = ROOT / "results" / "wichka_phase2_armC.csv"
+    r = ROOT / "results" / "wichka_phase2_rf.csv"
+    if not (t.exists() and r.exists()):
+        pytest.skip("run scripts/run_wichka_phase2.py first")
+    theirs, rf = pd.read_csv(t), pd.read_csv(r)
+    key = ["split", "seed"]
+    assert len(theirs) == len(theirs.drop_duplicates(key))
+    assert set(map(tuple, theirs[key].values)) == set(map(tuple, rf[key].values))
+    merged = theirs.merge(rf, on=key, suffixes=("_t", "_rf"))
+    # Same test molecules means the same count and the same positives in the ground truth.
+    assert (merged.n_test_t == merged.n_test_rf).all()
+    assert (merged.tp_t + merged.fn_t == merged.tp_rf + merged.fn_rf).all()
+
+
+def test_phase2_paired_result_still_says_what_the_write_up_says():
+    path = ROOT / "results" / "wichka_phase2_paired.csv"
+    if not path.exists():
+        pytest.skip("run scripts/run_wichka_phase2.py --arm summarise first")
+    d = pd.read_csv(path).set_index("split")
+    # Our random forest wins on both scaffold arms, with intervals excluding zero.
+    for split in ("scaffold", "scaffold_pub"):
+        assert d.loc[split, "auroc_delta"] < 0
+        assert d.loc[split, "auroc_delta_hi"] < 0
+    # Under publication shift the two are indistinguishable: the interval must straddle zero.
+    assert d.loc["paper_lopo", "auroc_delta_lo"] < 0 < d.loc["paper_lopo", "auroc_delta_hi"]
+    # And the sensitivity difference there is not established either, however large it looks.
+    assert d.loc["paper_lopo", "sensitivity_delta"] > 0
+    assert d.loc["paper_lopo", "sensitivity_delta_lo"] < 0
+
+
+def test_phase2_arm_b_shows_their_global_selection_was_immaterial():
+    path = ROOT / "results" / "wichka_phase2_armB.csv"
+    if not path.exists():
+        pytest.skip("run scripts/run_wichka_phase2.py --arm B first")
+    b = pd.read_csv(path)
+    w = b.pivot(index="seed", columns="selection", values="auroc")
+    assert set(w.columns) == {"contained", "global"}
+    delta = (w["contained"] - w["global"]).dropna()
+    # Fold-contained selection is not worse than their leaky global selection, and the difference
+    # is well inside fold-to-fold noise. If this ever fails, the leakage mattered after all.
+    assert abs(delta.mean()) < delta.std()

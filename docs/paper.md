@@ -2099,17 +2099,32 @@ that are not a defect. The effect is an order of magnitude below every reported 
 affect. XGBoost's float32 leaf sums introduce a separate, smaller discrepancy (3.8e-8) already
 noted in §4.6.
 
-**The reported accuracy of the prior TG2 model is not comparable to the figures in this paper, and
-we do not compare them.** Wichka and Lai report 93% [1]; read against its own methods, that figure
-is a stratified 5-fold cross-validation mean over all 336 classified molecules rather than a
-held-out test score, on a set that is 64.3% active, against a majority-class baseline whose AUROC is
-0.50. Their negative class pools 45 documented inactives with 75 compounds recorded as
-"unspecified", and their split is stratified random with no scaffold, publication or temporal
-holdout. Every quantity we report is threshold-free AUROC under scaffold- or publication-grouped
-splits with censored records handled explicitly, so the two numbers measure different things on
-differently constructed labels. A faithful reproduction is feasible — their winning model is fully
-specified — but it must report their protocol and ours separately rather than placing 93% beside any
-AUROC in this paper. `docs/literature_20papers_2026-11-10.md` records the full reading.
+**The reported accuracy of the prior TG2 model is not a comparable quantity, but their model is not
+fragile, and an earlier draft of this limitation implied otherwise.** Wichka and Lai report 93% [1].
+Read against its own methods, that figure is a stratified 5-fold cross-validation mean over all 336
+classified molecules rather than a held-out test score, on a set that is 64.3% active, against a
+majority-class baseline whose AUROC is 0.50 — and their reported "AUC-ROC" is scored on predicted
+labels rather than probabilities, which makes it the mean of sensitivity and specificity rather than
+an AUROC. Their split is stratified random with no scaffold, publication or temporal holdout, and
+their negative class mixes measurement types: of 120 negatives, 36 entered on a Ki judged against an
+IC50 threshold, 19 carry no value at all, and 31 are censored `>` bounds treated as exact. So 93%
+may not be placed beside any AUROC in this paper.
+
+**What we previously left implied, and now withdraw, is that their random split was doing the work.**
+We have since reproduced their pipeline and run it under our protocols. On their own 327 molecules
+under a Bemis–Murcko scaffold split it reaches **AUROC 0.931 over 20 folds**, so it is not an
+artefact of their splitting; and refitting their feature selection inside each training fold, rather
+than once on all molecules as they published it, changes AUROC by **+0.008 (sd 0.029)**, so the
+leakage in their selection was immaterial. On our 631 molecules with our labels and our committed
+folds their pipeline scores **0.809 against our random forest's 0.864** on `scaffold`
+(Δ −0.055 [−0.091, −0.025]) and **0.804 against 0.854** on `scaffold_pub`
+(Δ −0.050 [−0.082, −0.020]), while under leave-one-publication-out the two are indistinguishable at
+**0.611 against 0.612** (Δ −0.001 [−0.119, +0.120]). That last figure adds a third architecture to
+§5.14's finding that the publication collapse is not model-specific. Their model is more sensitive
+and less specific than ours under publication shift (0.438 against 0.252), but the interval on that
+difference crosses zero and identical AUROC means it is a threshold property, not a ranking
+advantage. `docs/wichka_reproduction_2026-11-11.md` and `docs/wichka_phase2_2026-11-11.md` record the
+reproduction and the comparison; `docs/literature_20papers_2026-11-10.md` records the reading.
 
 ---
 

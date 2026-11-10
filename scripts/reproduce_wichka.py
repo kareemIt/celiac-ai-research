@@ -242,7 +242,7 @@ def scored(y, p, label, **extra):
     return {"evaluation": label, "n": len(y), "accuracy": pc["accuracy"],
             "auroc": m["auroc"], "auroc_on_labels": float(np.mean([pc["sensitivity"],
                                                                    pc["specificity"]])),
-            "average_precision": m.get("average_precision", np.nan),
+            "pr_auc": m["auprc"], "mcc_prob": m["mcc"],
             "balanced_accuracy": pc["balanced_accuracy"], "sensitivity": pc["sensitivity"],
             "specificity": pc["specificity"], "fnr": pc["fnr"], "fpr": pc["fpr"],
             "mcc": pc["mcc"], "tp": pc["tp"], "fn": pc["fn"], "fp": pc["fp"], "tn": pc["tn"],
