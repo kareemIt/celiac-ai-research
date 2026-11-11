@@ -464,6 +464,28 @@ def claims():
         out.append(("5.22 flipped rf vs carried", e.loc[("flipped", "rf")].vs_carried, 3, "5.22"))
         out.append(("5.22 flipped false positives",
                     int(e.loc["flipped"].fp.sum()), 0, "5.22"))
+    # The Qwen re-fit shares only 10 of the sweep's 20 scaffold seeds, so its claims come from the
+    # merged files (--extra), never from the sweep's own ranking.
+    if os.path.exists("results/tg2v2_ranking_auprc_with_extra.csv"):
+        q = pd.read_csv("results/tg2v2_ranking_auprc_with_extra.csv").set_index(["split", "model"])
+        out.append(("5.22 qwen scaffold auprc", q.loc[("scaffold", "jev_qlora_kl0")]["mean"],
+                    3, "5.22"))
+    if os.path.exists("results/jev_qlora_tg2_tg2v2.csv") and os.path.exists("results/sota_tg2v2.csv"):
+        q = pd.read_csv("results/jev_qlora_tg2_tg2v2.csv")
+        s = pd.read_csv("results/sota_tg2v2.csv")
+        s = s[(s.split == "scaffold") & s.seed.isin(q.seed)]
+        out.append(("5.22 xgb auprc on qwen's seeds", s[s.model == "xgb"].auprc.mean(), 3, "5.22"))
+    for metric in ("auroc", "auprc"):
+        f = f"results/tg2v2_paired_{metric}_with_extra.csv"
+        if not os.path.exists(f):
+            continue
+        p = pd.read_csv(f)
+        row = p[(p.model_a == "jev_qlora_kl0") & (p.model_b == "xgb")]
+        assert len(row) == 1, f"{f}: qwen-vs-xgb row is not unique"
+        row = row.iloc[0]
+        out.append((f"5.22 qwen vs xgb {metric}", row.delta, 3, "5.22"))
+        out.append((f"5.22 qwen folds lost to xgb {metric}",
+                    int(row.folds - row.a_wins_folds), 0, "5.22"))
     return out
 
 

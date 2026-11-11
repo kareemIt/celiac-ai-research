@@ -18,7 +18,8 @@ scaffold_split` over `tg2.combined("classification")` reproduces the sweep's `sc
 seeds, which `tests/test_tg2v2_errors.py` pins. An extra entrant scored on fewer seeds pairs against
 the others on the seeds they share, and the `folds` column of each row says how many that was.
 
-Output: results/tg2v2_ranking.csv and results/tg2v2_paired.csv
+Output: results/tg2v2_ranking.csv and results/tg2v2_paired.csv, or, with --extra,
+results/tg2v2_ranking_<metric>_with_extra.csv and tg2v2_paired_<metric>_with_extra.csv
 Usage: python scripts/analyse_tg2v2.py [--metric auroc]
                                        [--extra results/jev_qlora_tg2_tg2v2.csv]
 """
@@ -111,8 +112,13 @@ def main():
 
     rank = pd.DataFrame(rank_rows).sort_values(["split", "mean"], ascending=[True, False])
     pair = pd.DataFrame(pair_rows)
-    rank.to_csv(ROOT / "results" / "tg2v2_ranking.csv", index=False)
-    pair.to_csv(ROOT / "results" / "tg2v2_paired.csv", index=False)
+    # A merged run is not the sweep, so it writes beside the sweep's own files rather than over
+    # them: results/tg2v2_ranking.csv must keep describing exactly the ten entrants run_sota.py ran.
+    suffix = f"_{m}_with_extra" if a.extra else ""
+    rank_csv = f"results/tg2v2_ranking{suffix}.csv"
+    pair_csv = f"results/tg2v2_paired{suffix}.csv"
+    rank.to_csv(ROOT / rank_csv, index=False)
+    pair.to_csv(ROOT / pair_csv, index=False)
 
     pd.set_option("display.width", 200, "display.max_columns", 30)
     for split, g in rank.groupby("split"):
@@ -120,6 +126,14 @@ def main():
         print(g[["model", "folds", "mean", "sd", "lo", "hi"]].round(3).to_string(index=False))
         best = g.iloc[0].model
         print(f"  top entrant: {best}")
+        if g.folds.nunique() > 1:
+            # The means above are over each entrant's own folds, so an entrant run on fewer seeds
+            # is ranked on a different, possibly easier subset. Only the paired rows compare like
+            # with like, and they can disagree with this ordering.
+            short = g[g.folds < g.folds.max()]
+            print("  WARNING: not a like-for-like ranking -- "
+                  + ", ".join(f"{r.model} has {r.folds} folds" for r in short.itertuples())
+                  + f" against {g.folds.max()} for the rest; read the paired rows, not these means")
         if "significant" not in pair.columns or pair.empty:
             continue
         sig = pair[(pair.split == split) & pair.significant.fillna(False)]
@@ -133,7 +147,7 @@ def main():
         top = pair.reindex(pair.p_holm.sort_values().index).head(8)
         print(top[["split", "model_a", "model_b", "folds", "delta", "delta_lo", "delta_hi",
                    "a_wins_folds", "p_holm"]].round(4).to_string(index=False))
-    print("\nwrote results/tg2v2_ranking.csv and results/tg2v2_paired.csv")
+    print(f"\nwrote {rank_csv} and {pair_csv}")
 
 
 if __name__ == "__main__":

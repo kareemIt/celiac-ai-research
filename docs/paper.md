@@ -882,7 +882,10 @@ local replication of a known result, not as evidence against learned representat
 One result deserves its own line because it qualifies the headline. **Qwen QLoRA has the best AUPRC
 in the study, 0.896 ± 0.041**, while being significantly worse on AUROC. It ranks the top of the
 list well and the remainder poorly. Prioritising compounds is a top-of-list task, so this is a real
-qualification on "the random forest wins", not a footnote.
+qualification on "the random forest wins", not a footnote. **It does not survive the label
+correction: re-fit on the corrected 720-molecule set, Qwen QLoRA is behind every cheap baseline on
+AUPRC as well, losing 9 of 10 paired folds to XGBoost (§5.22).** Read this paragraph as a result on
+the superseded 631-molecule labels.
 
 ### 5.11 The ranking inverts under publication held-out evaluation, inconclusively — *not established*
 
@@ -1802,10 +1805,27 @@ four significant against two. The 89 newly admitted molecules, by contrast, are 
 carried ones for any entrant, though 68.6% of them are active and the models over-call the minority
 that are not, at a false-positive rate of 0.44 to 0.67.
 
-**What this re-run does not cover.** The uncertainty, conformal and Qwen results (§5.6, §5.12,
-§5.13, §5.16) are not re-evaluated here; each needs a retraining run outside the approved sweep, and
-the uncertainty scripts additionally derive their own split and would overwrite the v1 outputs they
-are being compared against. §8 records that exposure.
+**The one metric on which a learned representation beat the baselines no longer does.** Qwen QLoRA
+was re-fit on the corrected set — ten seeds, three epochs each, 2.4 h, peak VRAM 8.05 GiB — and its
+AUPRC is 0.894 against v1's 0.896. That comparison is not the evidence for anything: two v1 runs of
+this configuration differ by 0.028 AUROC, and the molecule sets differ besides. The within-v2
+pairing is. Its runner derives its own split, so it has 10 of the sweep's 20 scaffold seeds, and
+**on those ten seeds XGBoost scores 0.927 AUPRC against Qwen's 0.894** — the unpaired table, which
+puts Qwen top, is ranking it on an easier subset. Paired, Qwen is behind all four
+fingerprint-and-table baselines on both AUROC and AUPRC, losing **9 of 10 folds to XGBoost on each**
+(ΔAUROC −0.038 [−0.073, −0.008]; ΔAUPRC −0.033 [−0.069, −0.010]), and ahead only of the
+message-passing and frozen-transformer entrants. Nothing survives Holm correction over the 55 pairs
+— ten folds is too few — so this is a direction, not an effect size. But §5.10's qualification that
+"Qwen QLoRA has the best AUPRC in the study" does not hold on the corrected labels, and **"no
+learned representation beats the fingerprint baselines" now holds including a fine-tuned 9B LLM, on
+the metric that previously excepted it.** The label-memorisation and zero-shot probes of §5.2 and
+§5.12 were also re-run and reproduce unchanged: 720 of 720 abstentions, including 89 of 89 newly
+admitted molecules, and a zero-shot readout 0.17 below the baselines.
+
+**What this re-run does not cover.** The uncertainty and conformal results (§5.6, §5.13, §5.16) are
+not re-evaluated here; each needs a retraining run outside the approved sweep, and the uncertainty
+scripts additionally derive their own split and would overwrite the v1 outputs they are being
+compared against. §8 records that exposure.
 
 ---
 
@@ -2153,7 +2173,9 @@ superseded policy and a test fails if that pinning is ever quietly undone. The c
 given its own target name and its own split, metrics and prediction files, and the ten-model sweep
 was re-run on it (§5.22): **every entrant loses about 0.03 AUROC on the scaffold arm and the random
 forest ceases to lead**, but the publication arms are byte-identical under the two policies and so
-cannot be re-evaluated at all, and §5.6, §5.12, §5.13 and §5.16 have not been re-run.
+cannot be re-evaluated at all. §5.2, §5.12 and the Qwen QLoRA fit of §5.10 were re-run too and are
+reported in §5.22 — the probes reproduce, the QLoRA AUPRC advantage does not — so what remains
+un-re-run is the uncertainty and conformal work of §5.6, §5.13 and §5.16.
 
 **Three further exposures follow from the correction being a default rather than a migration.**
 First, `BLANK_DEFAULT` is now `"exact"` while about thirty analysis scripts call `tg2.combined(...)`
