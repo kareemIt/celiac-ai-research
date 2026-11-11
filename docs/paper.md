@@ -599,22 +599,38 @@ to prevent.
 **Where prediction stops working.** Below 0.4 Tanimoto to the training set, every model ranks at
 chance *on this dataset*. This is the single most practically consequential number for TG2 — and
 §5.9 shows it does not transfer: CDK2 retains AUROC 0.739 in the same regime. The applicability
-floor must be measured per dataset, not assumed from a published threshold.
+floor must be measured per dataset, not assumed from a published threshold. **It survives the label
+correction** (§5.22): 7 of 10 entrants at or below chance in that band against 8 of 10, median
+AUROC 0.300 against 0.370. Its one apparent exception does not. TabPFN scored 0.804 in that band on
+the 631-molecule set, reading as a tabular foundation model still working where the others had
+stopped; on the corrected labels the same model in the same band scores **0.283**. The band holds
+25 molecules on v1 and 32 on v2, which is what a swing of 0.52 means.
 
 **Post-hoc calibration fails under scaffold shift** for every fingerprint model, and the mechanism
 is measurable: the fitted temperature swings from 0.4 to 3.7 across folds, i.e. it is
 unidentifiable on a scaffold-split validation fold, and a random-split control confirms the
-mechanism. The one exception is the fine-tuned language model, where temperature scaling does work
-(ΔECE −0.029, p = 0.010), because it is overconfident in the same direction on every fold.
+mechanism. On the 631-molecule labels the one exception was the fine-tuned language model, where
+temperature scaling did work (ΔECE −0.029, p = 0.010), explained as overconfidence in the same
+direction on every fold. **That exception does not survive the correction, and its explanation is
+contradicted** (§5.22): ΔECE becomes **+0.007 (p = 0.759)** and the fitted temperature goes from
+1.57 ± 0.77 to **2.06 ± 1.38**, range 0.23 to 5.09 — the same unidentifiability as the fingerprint
+models, whose own range widens to 0.52–9.17 on the corrected set. Read the claim without the
+exception: post-hoc calibration fails under scaffold shift for every model here.
 
 **Conformal prediction holds its coverage** under the same shift: 0.922 against a 0.90 target, with
 mean set size 1.32 and 66% of predictions decisive. It absorbs the shift by widening its sets rather
-than by breaking its guarantee. This is the clearest methodological success in the project.
+than by breaking its guarantee. This is the clearest methodological success in the project, and the
+only §5.6 result the correction strengthens: on the corrected labels coverage is **0.912** against
+the same target with mean set size **1.227** and **77.3%** decisive, while the random-split control
+sits on target at 0.896 rather than above it (§5.22).
 
 **Selective prediction works on confidence but not on similarity.** Keeping the 40% of molecules the
 ensemble is most confident about cuts the error rate from 15.5% to 6.5%; abstaining on low
 similarity to the training set does not help at all — a counter-intuitive result given that
-similarity governs where the model is valid in aggregate.
+similarity governs where the model is valid in aggregate. The correction sharpens both halves
+(§5.22): keeping the 10% the ensemble agrees most about gives **0.029** against 0.160 at full
+coverage, while similarity-based abstention gives **0.157** against a *random* abstention baseline
+of **0.120** at the same coverage — not merely useless but worse than abstaining at random.
 
 **Consequence for screening.** Scoring 2,414 approved drugs, **99.2% fall below the 0.4 Tanimoto
 applicability floor** where the models rank at chance, so the nominal 35 hits are not candidates.
@@ -1822,10 +1838,19 @@ the metric that previously excepted it.** The label-memorisation and zero-shot p
 §5.12 were also re-run and reproduce unchanged: 720 of 720 abstentions, including 89 of 89 newly
 admitted molecules, and a zero-shot readout 0.17 below the baselines.
 
-**What this re-run does not cover.** The uncertainty and conformal results (§5.6, §5.13, §5.16) are
-not re-evaluated here; each needs a retraining run outside the approved sweep, and the uncertainty
-scripts additionally derive their own split and would overwrite the v1 outputs they are being
-compared against. §8 records that exposure.
+**§5.6 was re-run too, in five minutes of CPU, and one of its four claims does not survive.** The
+scaffold and random arms are the ones the correction reaches, so calibration, conformal prediction
+and selective prediction can all be re-measured; `paper_lopo` cannot, which is why §5.13 and §5.16
+are not re-run — their input is byte-identical, so a re-run would measure nondeterminism. The
+applicability floor survives and its TabPFN exception does not. Post-hoc calibration still fails,
+and now fails for the fine-tuned language model too, so the claim loses its one exception. Conformal
+coverage holds at 0.912 against a 0.90 target with more decisive sets than before, 77.3% against
+65.9%. Selective prediction on ensemble agreement improves to a 0.029 error rate at 10% coverage,
+and similarity-based abstention becomes worse than random rather than merely useless. The ensemble
+still does not beat its best single member (+0.019 AUROC against the random forest, p = 0.135, 5 of
+10 seeds). Full tables in [`tg2v2_sweep_2026-11-11.md`](tg2v2_sweep_2026-11-11.md) §11; the
+v1-to-v2 figures there are descriptive, since the molecule sets and folds differ, and every p-value
+quoted is computed within one policy.
 
 ---
 
@@ -2173,18 +2198,21 @@ superseded policy and a test fails if that pinning is ever quietly undone. The c
 given its own target name and its own split, metrics and prediction files, and the ten-model sweep
 was re-run on it (§5.22): **every entrant loses about 0.03 AUROC on the scaffold arm and the random
 forest ceases to lead**, but the publication arms are byte-identical under the two policies and so
-cannot be re-evaluated at all. §5.2, §5.12 and the Qwen QLoRA fit of §5.10 were re-run too and are
-reported in §5.22 — the probes reproduce, the QLoRA AUPRC advantage does not — so what remains
-un-re-run is the uncertainty and conformal work of §5.6, §5.13 and §5.16.
+cannot be re-evaluated at all. §5.2, §5.12, the Qwen QLoRA fit of §5.10 and the whole of §5.6 were
+re-run too and are reported in §5.22 — the probes reproduce, the QLoRA AUPRC advantage does not,
+and §5.6 keeps three of its four claims while losing the calibration exception. What remains
+un-re-run is §5.13 and §5.16, and only because their `paper_lopo` input is byte-identical under the
+two policies, so a re-run would measure nondeterminism rather than the correction.
 
 **Three further exposures follow from the correction being a default rather than a migration.**
 First, `BLANK_DEFAULT` is now `"exact"` while about thirty analysis scripts call `tg2.combined(...)`
 without pinning a policy, so each would now compute on 720 molecules and write to a file that holds
-a 631-molecule result. Only `export_splits.py`, `check_pretrained_independence.py` and
-`analyse_cliffs.py` are pinned. The 673-test suite and the 298 recomputed values of
-`scripts/check_paper.py` both pass, so nothing committed has drifted, but nothing prevents it.
-Second, `run_uncertainty.py` is in that set and derives its own split, which is why §5.6's and
-§5.16's re-evaluation is blocked on a change of output paths rather than on compute. Third, a
+a 631-molecule result. `export_splits.py`, `check_pretrained_independence.py`, `analyse_cliffs.py`,
+`run_uncertainty.py` and `run_calibration.py` are pinned; the rest are not. The test suite and the
+recomputed values of `scripts/check_paper.py` both pass, so nothing committed has drifted, but
+nothing prevents it. Second, the two scripts behind §5.6 were in that set and derive their own
+splits, so the re-evaluation reported in §5.22 was blocked on output paths rather than on compute
+until each was given a `--target`; `calibrate_qlora.py` needed the same for its output file. Third, a
 separate defect in the same loader is still reported rather than fixed: 15 molecules have usable
 IC50 values spanning at least 1.5 log, the widest 4.25 log, and taking a median across those treats
 different assays as replicates. `docs/label_policy_fix_2026-11-11.md` and

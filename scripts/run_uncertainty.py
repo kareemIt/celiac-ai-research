@@ -33,6 +33,21 @@ from src.evaluation import metrics
 
 CONF_OUT = "results/uncertainty_conformal.csv"
 SEL_OUT = "results/uncertainty_selective.csv"
+ENS_OUT = "results/uncertainty_ensemble.csv"
+
+
+def target_paths(target):
+    """Label policy and the three output files for one TG2 label policy.
+
+    "tg2" is the superseded 631-molecule policy that every committed uncertainty result was
+    computed under, so it is pinned to "drop" rather than following `tg2.BLANK_DEFAULT`, which is
+    now "exact". "tg2v2" is the corrected 720 of docs/label_policy_fix_2026-11-11.md and gets its
+    own three files, because all three of these describe a molecule set.
+    """
+    outs = (CONF_OUT, SEL_OUT, ENS_OUT)
+    if target == "tg2":
+        return ("drop", *outs)
+    return ("exact", *(o.replace(".csv", f"_{target}.csv") for o in outs))
 ALPHAS = (0.1, 0.2)
 COVERAGES = np.arange(0.1, 1.01, 0.1)
 
@@ -65,8 +80,11 @@ def conformal(p_va, y_va, p_te, alpha, mondrian):
     return np.stack([s_te[k] <= qs[k] for k in (0, 1)])  # [2, n_test] membership
 
 
-def main(seeds, data):
-    table = tg2.combined("classification") if data == "combined" else tg2.classification(tg2.load_raw())
+def main(seeds, data, target="tg2"):
+    policy, conf_out, sel_out, ens_out = target_paths(target)
+    table = (tg2.combined("classification", blank_qualifier=policy) if data == "combined"
+             else tg2.classification(tg2.load_raw(), blank_qualifier=policy))
+    print(f"{target}: {len(table)} molecules under the {policy!r} blank-qualifier policy")
     smiles, y = table["smiles"].tolist(), table["y"].to_numpy()
     X = chem.morgan(smiles)
 
@@ -117,10 +135,11 @@ def main(seeds, data):
 
     conf = pd.DataFrame(conf_rows)
     sel = pd.DataFrame(sel_rows)
-    conf.to_csv(CONF_OUT, index=False)
-    sel.to_csv(SEL_OUT, index=False)
+    conf.to_csv(conf_out, index=False)
+    sel.to_csv(sel_out, index=False)
     ens = pd.DataFrame(ens_rows)
-    ens.to_csv("results/uncertainty_ensemble.csv", index=False)
+    ens.to_csv(ens_out, index=False)
+    print(f"-> {conf_out}, {sel_out}, {ens_out}")
 
     print("\n## Ensemble vs its members (scaffold split, mean ± sd over seeds)")
     e = ens[ens.split == "scaffold"].drop(columns=["split", "seed"]).groupby("model").agg(["mean", "std"])
@@ -154,5 +173,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, default=10)
     ap.add_argument("--data", default="combined", choices=["pubchem", "combined"])
+    ap.add_argument("--target", default="tg2", choices=["tg2", "tg2v2"],
+                    help="TG2 label policy: tg2 is the superseded 631, tg2v2 the corrected 720")
     a = ap.parse_args()
-    main(a.seeds, a.data)
+    main(a.seeds, a.data, a.target)

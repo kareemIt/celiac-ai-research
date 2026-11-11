@@ -475,6 +475,35 @@ def claims():
         s = pd.read_csv("results/sota_tg2v2.csv")
         s = s[(s.split == "scaffold") & s.seed.isin(q.seed)]
         out.append(("5.22 xgb auprc on qwen's seeds", s[s.model == "xgb"].auprc.mean(), 3, "5.22"))
+    # --- 5.6 re-run on the corrected labels (sweep doc §11) -------------------------------------
+    if os.path.exists("results/sota_tg2v2_bands_scaffold.csv"):
+        b = pd.read_csv("results/sota_tg2v2_bands_scaffold.csv")
+        lo = b[b.band == "[0.0, 0.4)"]
+        out.append(("5.6 v2 lowest band at or below chance", int((lo.auroc <= 0.5).sum()), 0, "5.6"))
+        out.append(("5.6 v2 lowest band median auroc", lo.auroc.median(), 3, "5.6"))
+        out.append(("5.6 v2 tabpfn lowest band",
+                    lo.set_index("model").loc["tabpfn"].auroc, 3, "5.6"))
+        out.append(("5.6 v2 lowest band n", int(lo.n_molecules.iloc[0]), 0, "5.6"))
+    if os.path.exists("results/uncertainty_conformal_tg2v2.csv"):
+        c = pd.read_csv("results/uncertainty_conformal_tg2v2.csv")
+        c = c[(c.split == "scaffold") & (c.alpha == 0.1) & (~c.mondrian)]
+        out.append(("5.6 v2 conformal coverage", c.coverage.mean(), 3, "5.6"))
+        out.append(("5.6 v2 conformal set size", c.mean_set_size.mean(), 3, "5.6"))
+        out.append(("5.6 v2 conformal singleton pct", 100 * c.singleton.mean(), 1, "5.6"))
+    if os.path.exists("results/uncertainty_selective_tg2v2.csv"):
+        sel = pd.read_csv("results/uncertainty_selective_tg2v2.csv")
+        sel = sel[sel.split == "scaffold"].groupby(["criterion", "coverage"]).error.mean()
+        for crit in ("agreement", "similarity", "random"):
+            out.append((f"5.6 v2 selective {crit} at 0.1",
+                        sel.loc[(crit, 0.1)], 3, "5.6"))
+        out.append(("5.6 v2 selective full coverage", sel.loc[("agreement", 1.0)], 3, "5.6"))
+    if os.path.exists("results/calibration_qlora_tg2v2.csv"):
+        q = pd.read_csv("results/calibration_qlora_tg2v2.csv")
+        base = q[q.calibration == "none"].set_index("seed")
+        temp = q[q.calibration == "temperature"].set_index("seed")
+        out.append(("5.6 v2 qlora temperature dece", (temp.ece - base.ece).mean(), 3, "5.6"))
+        out.append(("5.6 v2 qlora fitted temperature mean", base.temperature.mean(), 2, "5.6"))
+        out.append(("5.6 v2 qlora fitted temperature sd", base.temperature.std(), 2, "5.6"))
     for metric in ("auroc", "auprc"):
         f = f"results/tg2v2_paired_{metric}_with_extra.csv"
         if not os.path.exists(f):

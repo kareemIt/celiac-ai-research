@@ -24,7 +24,7 @@ SOTA = "results/sota_tg2.csv"
 PREDS = "results/sota_preds.csv"
 SPLITS = "results/splits_tg2.csv"
 FIGDIR = "results/figures"
-TARGETS = {"tg2": "TG2", "cdk2": "CDK2", "maob": "MAO-B"}
+TARGETS = {"tg2": "TG2", "tg2v2": "TG2 (corrected labels)", "cdk2": "CDK2", "maob": "MAO-B"}
 
 METRICS = ["auroc", "auprc", "mcc", "ece", "brier", "logloss"]
 HIGHER_BETTER = {"auroc", "auprc", "mcc"}

@@ -33,7 +33,11 @@ def main(data):
                          "temperature": calibration.fit_temperature(va.logodds.to_numpy(), va.y.to_numpy()),
                          **metrics.classification(te.y.to_numpy(), p)})
     out = pd.DataFrame(rows)
-    out.to_csv(OUT, index=False)
+    # results/calibration_qlora.csv holds the 631-molecule label policy's fit, so a run on any
+    # other prediction file (--data tg2v2) writes beside it rather than over it.
+    out_csv = OUT if data == "combined" else OUT.replace(".csv", f"_{data}.csv")
+    out.to_csv(out_csv, index=False)
+    print(f"-> {out_csv}")
     print(f"## Jev QLoRA calibration ({data}, {out.seed.nunique()} seeds)\n"
           f"{summarize(out.drop(columns=['temperature', 'model']), ['calibration']).to_string()}")
     t = out[out.calibration == 'none']['temperature']
