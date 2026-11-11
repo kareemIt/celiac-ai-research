@@ -395,6 +395,16 @@ def claims():
         out.append(("wichka lopo theirs sensitivity", p.loc["paper_lopo"].sensitivity_theirs,
                     3, "8"))
         out.append(("wichka lopo our rf sensitivity", p.loc["paper_lopo"].sensitivity_rf, 3, "8"))
+    if os.path.exists("results/pretrained_evaluation.csv"):
+        pe = pd.read_csv("results/pretrained_evaluation.csv").set_index("features")
+        t = pe.loc["training_cols"]
+        out.append(("pretrained auroc", t.auroc, 3, "8"))
+        out.append(("pretrained pr_auc", t.pr_auc, 3, "8"))
+        out.append(("pretrained false positives", t.fp, 0, "8"))
+        out.append(("pretrained estimators fitted", t.estimators_fitted, 0, "8"))
+        # The paper quotes the cost of the serving bug, not the two AUROCs either side of it.
+        out.append(("pretrained features.py auroc cost",
+                    t.auroc - pe.loc["features_py_cols"].auroc, 3, "8"))
     if os.path.exists("results/overfitting_wichka.csv"):
         ow = pd.read_csv("results/overfitting_wichka.csv").dropna(subset=["test_small"])
         g = ow.groupby("split")

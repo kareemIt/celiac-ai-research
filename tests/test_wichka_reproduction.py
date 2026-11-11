@@ -298,3 +298,37 @@ def test_phase4_independent_set_is_not_a_novel_chemistry_test():
     ind = d[d.independent]
     assert ind.shares_scaffold.mean() > 0.5
     assert ind.y.mean() < 0.3          # and it is far more inactive-skewed than their own data
+
+
+def test_pretrained_model_is_a_34_estimator_samme_r_ensemble():
+    """Read from the live object inside the sandbox. Two things matter: the algorithm is SAMME.R,
+    which is why it cannot be loaded on current scikit-learn, and only 34 of its 279 advertised
+    estimators were ever fitted."""
+    path = ROOT / "results" / "pretrained_model_report.csv"
+    if not path.exists():
+        pytest.skip("run scripts/run_pretrained_sandbox.sh first")
+    r = pd.read_csv(path, index_col=0).value
+    assert r["algorithm"] == "SAMME.R"
+    assert r["base_estimator"] == "CustomMLPClassifier"
+    assert int(r["n_estimators_param"]) == 279
+    assert int(r["estimators_fitted"]) == 34
+    assert int(r["n_features_in"]) == 667
+    assert int(r["bits_features_py_gets_wrong"]) == 21
+
+
+def test_pretrained_model_ranks_better_than_chance_but_does_not_filter():
+    """Both halves are the finding: real signal on unseen molecules, and uselessness at its own
+    threshold on data whose prevalence differs from its training set."""
+    path = ROOT / "results" / "pretrained_evaluation.csv"
+    if not path.exists():
+        pytest.skip("run scripts/analyse_pretrained.py first")
+    d = pd.read_csv(path).set_index("features")
+    t = d.loc["training_cols"]
+    assert t.n == 299 and t.n_active == 60
+    assert t.auroc > 0.6                       # ranks better than chance
+    assert t.pr_auc > t.n_active / t.n         # and better than the prevalence baseline
+    assert t.specificity < 0.4                 # but calls most of the set active
+    assert t.fp > 2 * t.tp
+    # The features.py bug is real but small: it must not be allowed to read as catastrophic.
+    gap = t.auroc - d.loc["features_py_cols"].auroc
+    assert 0 < gap < 0.05

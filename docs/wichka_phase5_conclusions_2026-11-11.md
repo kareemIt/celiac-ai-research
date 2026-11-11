@@ -189,9 +189,13 @@ using their work:
 
 ## What remains open
 
-- **Phase 4's container run** — their pretrained `celiac_clf.joblib` needs an environment pinned to
-  python 3.9.13 / numpy 1.25.0 / scikit-learn 1.2.2 / rdkit 2023.09.6, because it stores
-  `algorithm='SAMME.R'` and that was removed in scikit-learn 1.6. The recipe is specified; it would
-  quantify what the `features.py` bug costs users of their web server.
+- ~~Phase 4's container run~~ — **done.** Their `celiac_clf.joblib` was scored in a sandbox with no
+  network and no view of the project, under their pinned python 3.9.13 / numpy 1.25.0 /
+  scikit-learn 1.2.2 / rdkit 2023.09.6. It is a **34-estimator** SAMME.R ensemble, not the 279 its
+  hyperparameter advertises. On 299 unseen molecules it reaches AUROC 0.714 and PR-AUC 0.443
+  against a 0.201 prevalence baseline, but at its own 0.5 threshold it returns 167 false positives
+  against 53 true positives — a ranker, not a filter, on data of this prevalence. The
+  `features.py` bug costs **0.010 AUROC and flips 8 labels in 299**: real, and smaller than the
+  finding sounded. See `docs/wichka_phase4_2026-11-11.md`.
 - **Our own label policy**, which Phase 2 showed is wrong on 9 molecules in the opposite direction
   from theirs.

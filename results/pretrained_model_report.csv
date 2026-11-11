@@ -1,0 +1,15 @@
+,value
+rdkit_descriptors_available,210
+their_matrix_descriptors,210
+training_bits,457
+features_py_bits,457
+bits_features_py_gets_wrong,21
+model_class,AdaBoostClassifier
+algorithm,SAMME.R
+n_estimators_param,279
+estimators_fitted,34
+base_estimator,CustomMLPClassifier
+learning_rate,0.022977463078217686
+n_features_in,667
+training_cols_shape,"[299, 667]"
+features_py_cols_shape,"[299, 667]"

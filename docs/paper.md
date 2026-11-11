@@ -2110,6 +2110,24 @@ their negative class mixes measurement types: of 120 negatives, 36 entered on a 
 IC50 threshold, 19 carry no value at all, and 31 are censored `>` bounds treated as exact. So 93%
 may not be placed beside any AUROC in this paper.
 
+**Their shipped model is an eighth of the size its hyperparameter advertises, and it ranks better
+than chance on molecules it has never seen while being unusable at its own threshold.** Scored in a
+sandbox with no network and no view of this project, under their pinned environment
+(python 3.9.13, scikit-learn 1.2.2, rdkit 2023.09.6), `celiac_clf.joblib` proves to be a
+**34-estimator** SAMME.R ensemble over their `CustomMLPClassifier` rather than the 279 estimators its
+parameter names — AdaBoost halted at zero training error. On the 299 of our molecules that pass every
+independence check against its training set it reaches **AUROC 0.714** and **PR-AUC 0.443** against
+the 0.201 that these molecules' 20% prevalence gives a random ranker, so it carries real signal on
+unfamiliar chemistry. At the 0.5 threshold its own `predict()` applies, however, it calls 220 of 299
+molecules active when 60 are: **167 false positives against 53 true positives**, sensitivity 0.883
+against specificity 0.301. That is what applying a model trained on a 64%-active set to a 20%-active
+one does, and it makes the shipped artefact a ranker rather than a filter. We do not compare these
+figures with §5.10's or with their retrained pipeline above: this is one fitted instance on a
+different molecule set at a different prevalence. The bit-selection bug in their serving code costs
+**0.010 AUROC** here and flips 8 of the 299 hard labels, with the two scorings correlated at Spearman
+0.990 — real, and smaller than the defect sounds. `docs/wichka_phase4_2026-11-11.md` records the
+sandbox and what it does not cover.
+
 **Their model is not overfitting either, and its in-sample column is even less able to show it
 than ours.** Putting their pipeline through §5.21's decomposition on the same folds, with their
 feature selection and scaler refit inside each inner fold, gives an in-sample AUROC of

@@ -127,4 +127,108 @@ and the comparison would be one fitted instance against our cross-validated swee
   — *demonstrated* from the pickle's own bytes.
 - **Nothing suspicious in the model file** — *demonstrated* for the opcode stream; not a security
   clearance, and a pinned venv would not be isolation.
-- **Evaluation is feasible in a pinned container, and the recipe is fully specified** — not run.
+- **Evaluation is feasible in a pinned container, and the recipe is fully specified** — **run; see
+  below.**
+
+
+---
+
+# Phase 4, completed — their shipped model, scored in a sandbox
+
+Run 2026-11-11. Code `scripts/score_pretrained_sandbox.py` (the in-sandbox scorer) and
+`scripts/analyse_pretrained.py`; outputs `results/pretrained_evaluation.csv`,
+`results/pretrained_predictions.csv`, `results/pretrained_model_report.csv`.
+
+## The sandbox, and what it does not cover
+
+Docker Desktop was not running and the WSL distro has no daemon, but **unprivileged user namespaces
+work**, which is enough to build a real sandbox without root:
+
+```
+unshare --user --map-root-user --net --mount --pid --fork --mount-proc
+  + bind-mount an empty directory over /mnt
+```
+
+Verified from inside, and printed in the run log rather than asserted: the only network interface is
+a `DOWN` loopback, `getent hosts pypi.org` fails, and `ls` on the project directory returns *no such
+file or directory*. So the pickle ran with **no network, no view of the Windows filesystem — the
+project, the paper, the user's files — and a private process table.**
+
+What it does not cover, stated plainly: the Linux home directory stays readable, because the pinned
+interpreter and virtual environment live there. That is a residual exposure, smaller than the
+default by a wide margin but not zero. The environment was built with their pinned versions and
+nothing of ours:
+
+```
+python 3.9.13   numpy 1.25.0   scikit-learn 1.2.2   rdkit 2023.09.6
+```
+
+## What the model turned out to be
+
+Loading it confirmed, from the live object, everything Phase 4 had read statically — and added one
+fact that static inspection could not reach:
+
+| | |
+|---|---|
+| class | `AdaBoostClassifier` |
+| `algorithm` | **`SAMME.R`** |
+| base estimator | **`CustomMLPClassifier`** |
+| `n_estimators` parameter | 279 |
+| **estimators actually fitted** | **34** |
+| `n_features_in_` | 667 |
+
+**Their shipped model is a 34-member ensemble, not the 279 its hyperparameter advertises.** AdaBoost
+halted when a round reached zero training error. Phase 2 saw the same mechanism stop at 71–80 rounds
+on fold-contained splits; the shipped artefact, fitted on 75% of all 336 molecules, stopped at 34.
+Anyone reading `n_estimators=279` as the model's capacity is out by a factor of eight.
+
+`rdkit` 2023.09.6 provides exactly the 210 descriptors their matrix contains, so the descriptor half
+of their featurisation reproduces with no ambiguity in their own environment.
+
+## How it scores on 299 molecules it has never seen
+
+| features | AUROC | PR-AUC | balanced acc. | sensitivity | specificity | tp | fn | fp | tn |
+|---|---|---|---|---|---|---|---|---|---|
+| training columns | **0.714** | 0.443 | 0.592 | 0.883 | 0.301 | 53 | 7 | 167 | 72 |
+| `features.py` columns | 0.704 | 0.428 | 0.594 | 0.867 | 0.322 | 52 | 8 | 162 | 77 |
+
+**It carries real signal and is nearly useless at its own threshold.** AUROC 0.714 against 0.5, and
+PR-AUC 0.443 against the 0.201 these 299 molecules' prevalence gives a random ranker — so the model
+does rank unseen chemistry better than chance. But at the 0.5 cut its own `predict()` uses, it calls
+**220 of 299 molecules active when 60 are**: sensitivity 0.883 against specificity 0.301, and 167
+false positives. That is what applying a model trained on a 64%-active set to a 20%-active set does,
+and it is a property of the deployment rather than of the ranking.
+
+**This is not comparable with Phase 2 and we do not compare them.** Phase 2 retrained their
+*pipeline* on our folds; this is one fitted instance scored on a different molecule set with
+different prevalence. Nothing here says their model is better or worse than ours.
+
+## What the `features.py` bug actually costs
+
+Phase 1 found their serving featuriser selects 21 fingerprint bits the training matrix did not.
+Scoring the same 299 molecules both ways measures it:
+
+| | |
+|---|---|
+| AUROC, training columns → `features.py` columns | 0.714 → 0.704 (**−0.010**) |
+| mean absolute probability difference | 0.025 |
+| largest probability difference | 0.215 |
+| molecules whose hard label flips | **8 of 299** |
+| Spearman between the two scorings | 0.990 |
+
+**Real, and smaller than the finding sounds.** Their web server's predictions are not the ones its
+model was trained to make, but the two rankings correlate at 0.990 and the cost is about 0.01 AUROC
+with eight labels in 299 changing. It is a bug worth reporting to them and not a reason to discard
+their tool. We had described it as the server featurising "differently from how its model was
+trained", which is true; this is the quantification that keeps it proportionate.
+
+## Status
+
+- **Their shipped model loads and scores faithfully in their pinned environment** — *demonstrated*,
+  in a sandbox with no network and no view of the project.
+- **It is a 34-estimator SAMME.R ensemble over `CustomMLPClassifier`** — *demonstrated* from the
+  live object, confirming Phase 1's resolution of the undefined base estimator.
+- **On 299 unseen molecules it reaches AUROC 0.714 and PR-AUC 0.443 against a 0.201 baseline** —
+  *demonstrated*; and at its default threshold it returns 167 false positives against 53 true
+  positives, so it is a ranker and not a filter on data of this prevalence.
+- **The `features.py` bug costs about 0.010 AUROC and flips 8 labels in 299** — *demonstrated*.
