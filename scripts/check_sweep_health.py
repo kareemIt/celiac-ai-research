@@ -54,6 +54,8 @@ def main():
                 problems.append(f"{model}/{split} has {got} of {want} folds (partial cell)")
             elif want and got == 0:
                 notes.append(f"{model}/{split} not run")
+    for split in set(expected) - set(grid.columns):
+        notes.append(f"{split} not run by any entrant ({expected[split]} folds exported)")
 
     # --- numerics -------------------------------------------------------------------------
     single_class = set()

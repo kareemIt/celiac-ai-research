@@ -447,6 +447,23 @@ def claims():
         c = pd.read_csv("results/overfitting_tier1_cells.csv").set_index("target")
         out.append(("5.21 tg2 lopo pooled shift_gap", c.loc["tg2 paper_lopo pooled"].shift_gap, 3, "5.21"))
         out.append(("5.21 tg2 lopo pooled size_effect", c.loc["tg2 paper_lopo pooled"].size_effect, 3, "5.21"))
+    # --- 5.22: the corrected-label sweep ---------------------------------------------------
+    if os.path.exists("results/tg2v2_ranking.csv"):
+        r = pd.read_csv("results/tg2v2_ranking.csv").set_index(["split", "model"])
+        for model in ("xgb", "rf", "logreg", "chemprop"):
+            out.append((f"5.22 scaffold {model} auroc", r.loc[("scaffold", model)]["mean"], 3, "5.22"))
+        out.append(("5.22 scaffold_pub rf auroc", r.loc[("scaffold_pub", "rf")]["mean"], 3, "5.22"))
+        out.append(("5.22 lopo top auroc", r.loc[("paper_lopo", "chemberta_frozen")]["mean"], 3, "5.22"))
+    if os.path.exists("results/tg2v2_paired.csv"):
+        p = pd.read_csv("results/tg2v2_paired.csv")
+        out.append(("5.22 significant pairs", int(p.significant.sum()), 0, "5.22"))
+        out.append(("5.22 pairs tested", len(p), 0, "5.22"))
+    if os.path.exists("results/tg2v2_errors.csv"):
+        e = pd.read_csv("results/tg2v2_errors.csv").set_index(["group", "model"])
+        out.append(("5.22 flipped rf error rate", e.loc[("flipped", "rf")].error_rate, 3, "5.22"))
+        out.append(("5.22 flipped rf vs carried", e.loc[("flipped", "rf")].vs_carried, 3, "5.22"))
+        out.append(("5.22 flipped false positives",
+                    int(e.loc["flipped"].fp.sum()), 0, "5.22"))
     return out
 
 

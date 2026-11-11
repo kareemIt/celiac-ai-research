@@ -1,0 +1,3 @@
+smiles,group,y,mean,size
+C=CS(=O)(=O)NCC(=O)N1CCN(C(=O)OCc2ccccc2)CC1,new,0,1.0,10
+O=C1C(SCCO)=C(SCCO)C(=O)c2ccccc21,new,1,1.0,20

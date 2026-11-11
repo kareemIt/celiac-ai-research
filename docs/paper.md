@@ -1751,6 +1751,62 @@ MAO-B** under leave-one-publication-out with its learning-curve confound bounded
 it, **not established on TG2**, and **its identity is not established on any target**. Full table in
 `docs/overfitting_2026-11-10.md`; per-fold output in `results/overfitting_tier1.csv`.
 
+### 5.22 The corrected labels cost every entrant about 0.03 AUROC and unseat the random forest — *demonstrated on the scaffold arm, untestable on the publication arms*
+
+§3.3 and `docs/label_policy_fix_2026-11-11.md` record a defect in our own label policy, found by
+reproducing someone else's: PubChem records whose activity qualifier is blank were discarded rather
+than read as exact measurements, which cost 89 molecules and mislabelled 8. Correcting it takes the
+TG2 set from 631 to 720 molecules. Because every committed result was computed on the 631, the
+corrected set was given its own target name, its own split file and its own output files, and §5.10
+was re-run on it in full: ten entrants × three protocols, 510 cells, 5.4 hours of compute. The old
+results are untouched. Protocol and full tables in [`tg2v2_sweep_2026-11-11.md`](tg2v2_sweep_2026-11-11.md).
+
+**Two of the three protocols turn out not to be corrected at all, which has to be said before any
+number is read.** `paper_lopo` and `scaffold_pub` are byte-identical under the two policies — the
+same 444 molecules, the same labels, the same folds — because all 97 affected molecules come from
+the PubChem export and none carries a ChEMBL document, so none can enter a publication-grouped arm.
+Their v1-to-v2 differences therefore measure nondeterminism on identical input, and the random
+forest's `paper_lopo` mean moves **0.612 → 0.668 with no change whatever in its data**: fold 5, with
+eleven molecules, alone moves 0.600 → 0.900. That is a sharper statement of §5.4 than §5.4 made, and
+it bounds §5.11 from a second direction — the leave-one-publication-out arm cannot resolve 0.05 on
+this dataset because its own re-run does not.
+
+**On `scaffold`, the arm the correction reaches, every entrant falls and the leader changes without
+the ranking changing.** XGBoost 0.833 (v1 0.853), random forest 0.822 (0.864), logistic regression
+0.816 (0.849), TabPFN 0.812, ChemBERTa-2 fine-tuned 0.793, CheMeleon 0.775, ChemBERTa-2 frozen
+0.772, Chemprop+RDKit 0.765, MoLFormer-XL 0.760, Chemprop 0.701 (0.749). Comparisons are paired over
+the 20 shared folds — per-fold differences, Wilcoxon signed-rank, Holm correction over the 45 pairs
+of each protocol, never an overlap of separate intervals — and 34 of 135 pairs are significant.
+XGBoost beats five entrants after correction and does not beat the random forest, logistic
+regression or TabPFN. **The three cheap baselines are statistically indistinguishable on both
+scaffold arms**, agreeing to three decimals on `scaffold_pub` (0.863), so §5.10's "the random forest
+wins" becomes "a tuned fingerprint baseline wins, and which of the three it is, is not determined".
+§5.10's actual claim — that no learned molecular representation beats them — survives with larger
+margins: Chemprop is last by 0.132 against XGBoost on `scaffold` and 0.158 against the random forest
+on `scaffold_pub`.
+
+**The eight relabelled molecules are missed by exactly the models that lead the ranking.** Scoring
+the corrected molecules apart from the 623 carried ones, at a 0.5 threshold, differenced within each
+seed so the comparison is paired on the model fit: every error on the flipped molecules is a false
+negative — **0 false positives across all ten entrants** — and the random forest gets **0.786** of
+their test appearances wrong against 0.208 on carried molecules, a paired difference of **+0.563**
+[0.245, 0.850]. TabPFN (+0.411) and XGBoost (+0.337) also exclude zero, the other seven do not, and
+the intervals are unadjusted across twenty comparisons, so only the random forest's would survive
+multiplicity. Eight molecules cannot establish an effect size; the direction is the finding. It is
+corroborated by an independent measurement that does not share the threshold or the subset: on the
+corrected set the random forest's activity-cliff ranking accuracy falls 0.776 → 0.682 while its
+accuracy on distant pairs is unchanged at 0.881, and its cliff penalty becomes significant on both
+scaffold arms (−0.195, p_holm 0.005; −0.206, p_holm 0.039) where neither was on v1. §5.18's finding
+that cliffs are harder for every model survives and strengthens — 30 of 30 model-arm comparisons,
+four significant against two. The 89 newly admitted molecules, by contrast, are no harder than the
+carried ones for any entrant, though 68.6% of them are active and the models over-call the minority
+that are not, at a false-positive rate of 0.44 to 0.67.
+
+**What this re-run does not cover.** The uncertainty, conformal and Qwen results (§5.6, §5.12,
+§5.13, §5.16) are not re-evaluated here; each needs a retraining run outside the approved sweep, and
+the uncertainty scripts additionally derive their own split and would overwrite the v1 outputs they
+are being compared against. §8 records that exposure.
+
 ---
 
 ## 6. Discussion I: six failures, six different controls
@@ -2078,8 +2134,9 @@ the sweep — every entrant tunes on it. The group was redefined by what the fol
 fit was run, and the original specification is recorded in the experiment's write-up, but a
 pre-registration amended after inspecting the code is weaker than one that held.
 
-**Every TG2 number in this paper was computed under a label policy we have since found to be
-wrong, and have corrected without re-running.** `src/data/tg2.py` admitted an IC50 measurement only
+**Every TG2 number in §5.1–§5.21 was computed under a label policy we have since found to be
+wrong; §5.22 re-runs the model comparison under the corrected one, and the rest stands uncorrected.**
+`src/data/tg2.py` admitted an IC50 measurement only
 when its qualifier field read `=`. Of the source export's 724 IC50 rows, 383 are qualified `=`, 94
 are `>`, and **234 carry a value and no qualifier at all**, and we were discarding those. The
 consequence was not merely conservative: 137 molecules have no `=`-qualified IC50 at all, so their
@@ -2092,12 +2149,24 @@ blank-relation rows carry no value.
 
 The corrected policy is now the default in the loader, but `results/splits_tg2.csv` and therefore
 every committed result still describe the 631-molecule set, so the split export is pinned to the
-superseded policy and a test fails if that pinning is ever quietly undone. **Adopting the corrected
-dataset means a new split file and a full re-run of the ten-model TG2 sweep, which we have not
-done**, so the direction and size of its effect on every TG2 figure here is unknown. A further
-defect is reported rather than fixed: 15 molecules have usable IC50 values spanning at least 1.5
-log, the widest 4.25 log, and taking a median across those treats different assays as replicates.
-`docs/label_policy_fix_2026-11-11.md` records all of it.
+superseded policy and a test fails if that pinning is ever quietly undone. The corrected dataset was
+given its own target name and its own split, metrics and prediction files, and the ten-model sweep
+was re-run on it (§5.22): **every entrant loses about 0.03 AUROC on the scaffold arm and the random
+forest ceases to lead**, but the publication arms are byte-identical under the two policies and so
+cannot be re-evaluated at all, and §5.6, §5.12, §5.13 and §5.16 have not been re-run.
+
+**Three further exposures follow from the correction being a default rather than a migration.**
+First, `BLANK_DEFAULT` is now `"exact"` while about thirty analysis scripts call `tg2.combined(...)`
+without pinning a policy, so each would now compute on 720 molecules and write to a file that holds
+a 631-molecule result. Only `export_splits.py`, `check_pretrained_independence.py` and
+`analyse_cliffs.py` are pinned. The 673-test suite and the 298 recomputed values of
+`scripts/check_paper.py` both pass, so nothing committed has drifted, but nothing prevents it.
+Second, `run_uncertainty.py` is in that set and derives its own split, which is why §5.6's and
+§5.16's re-evaluation is blocked on a change of output paths rather than on compute. Third, a
+separate defect in the same loader is still reported rather than fixed: 15 molecules have usable
+IC50 values spanning at least 1.5 log, the widest 4.25 log, and taking a median across those treats
+different assays as replicates. `docs/label_policy_fix_2026-11-11.md` and
+`docs/tg2v2_sweep_2026-11-11.md` record all of it.
 
 **Random-forest AUROCs in this paper are not bit-reproducible, and are quoted to more digits than
 that supports.** The forests are fitted with `n_jobs=-1`, so scikit-learn accumulates per-tree
@@ -2116,8 +2185,15 @@ for it, so bit-exactness on a fold carrying tied pairs is a draw between known v
 property of the pipeline. Consequently
 no random-forest figure here should be read as stable beyond three decimal places, and any
 reproduction check that demands bit-exactness should be expected to fail occasionally for reasons
-that are not a defect. The effect is an order of magnitude below every reported difference it could
-affect. XGBoost's float32 leaf sums introduce a separate, smaller discrepancy (3.8e-8) already
+that are not a defect. On the scaffold arms the effect is an order of magnitude below every reported
+difference it could affect. **On leave-one-publication-out it is not**, and §5.22 measures that
+directly: the corrected sweep re-ran `paper_lopo` on input the label correction leaves byte-identical,
+and the random forest's mean moved **0.612 → 0.668** on data that did not change, with one
+eleven-molecule fold moving 0.600 → 0.900. Folds that small admit few enough pairs that a single tie
+is worth tenths of an AUROC, so on that arm no random-forest figure should be read as stable in the
+second decimal place, and the arm cannot resolve differences of the size §5.11 and §5.14 discuss.
+Logistic regression and frozen ChemBERTa-2 were bit-stable across the same re-run; the GPU entrants
+moved by up to 0.32 on a single fold. XGBoost's float32 leaf sums introduce a separate, smaller discrepancy (3.8e-8) already
 noted in §4.6.
 
 **The reported accuracy of the prior TG2 model is not a comparable quantity, but their model is not
@@ -2316,7 +2392,10 @@ rivals within-publication spread (0.57 log); QLoRA training can be made bit-exac
 its nondeterminism is backward-pass kernel selection; on CDK2 and MAO-B, holding out whole publications costs
 more AUROC than scaffold splitting (0.898 → 0.830 and 0.865 → 0.789, non-overlapping intervals);
 **no specialized molecular model beats the tuned random forest under scaffold evaluation** (nine
-entrants, best Δ −0.033 at Holm p = 0.045, §5.10); **base Qwen holds none of the TG2 labels these
+entrants, best Δ −0.033 at Holm p = 0.045, §5.10) — **a finding the corrected labels keep while
+narrowing it**, since on the 720-molecule set the three fingerprint baselines are indistinguishable
+from one another (XGBoost 0.833, random forest 0.822, logistic regression 0.816, no significant pair
+among them) and every learned representation still loses, Chemprop by 0.132 (§5.22); **base Qwen holds none of the TG2 labels these
 prompts can retrieve** — 631 of 631 abstentions, six distinct answers when forced, and re-rooting
 the SMILES *improves* every metric (§5.12); **i.i.d. conformal calibration under-covers under
 publication shift while publication-wise calibration empirically does not, on all three targets**
@@ -2403,6 +2482,18 @@ association with wide intervals (48–80% across models and targets, residual cr
 everywhere), not as a causal decomposition, and not estimable on TG2 (§5.14). **Mondrian
 calibration is the variant to use** — true on TG2 (30% more decisive answers), null on both
 replication targets, so withdrawn as a recommendation (§5.13, §9).
+
+**Found by correcting our own labels, and the least expected result of the re-run:** **two of our
+three evaluation protocols cannot be corrected.** All 97 molecules the label fix touches come from
+the PubChem export with no ChEMBL document, so the publication-grouped arms hold the same 444
+molecules, labels and folds under either policy, and their v1-to-v2 differences are nondeterminism
+on identical input — the random forest's leave-one-publication-out mean moves 0.612 → 0.668 with no
+change in its data (§5.22). On the one arm the correction does reach, every entrant loses about 0.03
+AUROC and **the eight molecules relabelled active are missed rather than over-called**: zero false
+positives on them across ten entrants, the random forest wrong on 0.786 of their appearances against
+0.208 on carried molecules (+0.563 [0.245, 0.850], unadjusted, eight molecules), corroborated by its
+cliff ranking accuracy falling 0.776 → 0.682 while its accuracy on distant pairs does not move.
+Direction, not effect size.
 
 ### 10.2 The contribution
 

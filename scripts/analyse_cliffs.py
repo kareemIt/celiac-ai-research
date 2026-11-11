@@ -7,11 +7,12 @@ github.com/molML/MoleculeACE), with its published parameters rather than any of 
                                             Tanimoto >= 0.9 on the generic Murcko scaffold's Morgan
   AND potency differs   -- fold change > 10, i.e. |delta pIC50| > 1
 
-Deviation, recorded: MoleculeACE ORs in a third test, normalised SMILES Levenshtein similarity
->= 0.9. No edit-distance library is installed and adding one would touch the pinned environment
-every committed result was produced under. Because the three tests are OR-ed, dropping one can only
-*shrink* the cliff set -- every pair called a cliff here is a cliff by MoleculeACE's rule, but some
-cliffs are missed. Counts are reported so the shortfall is visible.
+                  OR normalised SMILES Levenshtein similarity >= 0.9
+
+MoleculeACE's third test is computed by `_edit_distance` here rather than by an edit-distance
+library, so the pinned environment every committed result was produced under is untouched. The
+`two_test` definition, which drops it, is kept alongside `three_test` so its contribution stays
+visible; counts of the pairs each test admits are printed.
 
 Scoring is pairwise: for a discordant pair (one potent, one not) whose two molecules land in the
 same test fold, the model is right if it gives the potent one the higher probability. Ties score
@@ -43,13 +44,22 @@ LOG_FOLD_CUT = 1.0  # fold change > 10
 # similar", 0.8 and 0.7 exist because 0.9 may leave too few pairs to score.
 STRICT_CUTS = (0.9, 0.8, 0.7)
 TARGETS = ("tg2", "cdk2", "maob")
+OPTIONAL = ("tg2v2",)  # analysed on request; not part of the three-target default run
 
 
 def potency(target):
-    """pIC50 per canonical SMILES, from the same loaders that built the labels."""
-    if target == "tg2":
+    """pIC50 per canonical SMILES, from the same loaders that built the labels.
+
+    The blank-qualifier policy is pinned per target rather than left to tg2.BLANK_DEFAULT, because
+    the potencies here must come from the same policy as the split file the pairs are built over:
+    "tg2" is results/splits_tg2.csv, the 631-molecule set the superseded policy produced, and
+    "tg2v2" is the corrected 720 (docs/label_policy_fix_2026-11-11.md). Following the default for
+    both would score the committed cliff pairs with potencies the committed splits never saw.
+    """
+    if target in ("tg2", "tg2v2"):
         from src.data import tg2
-        return tg2.combined("regression").set_index("smiles").y
+        policy = "drop" if target == "tg2" else "exact"
+        return tg2.combined("regression", blank_qualifier=policy).set_index("smiles").y
     from src.data import chembl
     raw = chembl.load_raw(f"data/raw/chembl/{target}_activities.csv")
     return chembl.regression(raw).set_index("smiles").y
@@ -355,6 +365,6 @@ def run(target):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--target", action="append", choices=TARGETS, default=None)
+    ap.add_argument("--target", action="append", choices=TARGETS + OPTIONAL, default=None)
     for t in ap.parse_args().target or TARGETS:
         run(t)
