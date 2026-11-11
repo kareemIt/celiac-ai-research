@@ -11,8 +11,16 @@ v1-versus-v2 comparisons are not here. They cannot be paired: the molecule sets 
 molecules and 8 labels, and v2's folds are a fresh partition of a larger set, so they are described
 in `scripts/compare_label_policy_sweep.py` and never tested.
 
+Entrants trained outside `run_sota.py` -- Qwen QLoRA, whose runner derives its own split -- are
+merged in with `--extra` rather than appended to `results/sota_tg2v2.csv`, which must keep describing
+exactly what the sweep ran. That is sound only because the folds are the same folds: `chem.
+scaffold_split` over `tg2.combined("classification")` reproduces the sweep's `scaffold` arm on all 20
+seeds, which `tests/test_tg2v2_errors.py` pins. An extra entrant scored on fewer seeds pairs against
+the others on the seeds they share, and the `folds` column of each row says how many that was.
+
 Output: results/tg2v2_ranking.csv and results/tg2v2_paired.csv
 Usage: python scripts/analyse_tg2v2.py [--metric auroc]
+                                       [--extra results/jev_qlora_tg2_tg2v2.csv]
 """
 import argparse
 import itertools
@@ -51,10 +59,25 @@ def boot_ci(x, rng):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--metric", default="auroc", choices=["auroc", "auprc", "mcc", "brier"])
+    ap.add_argument("--extra", action="append", default=[],
+                    help="per-fold metrics for an entrant trained outside run_sota.py")
+    ap.add_argument("--extra-split", default="scaffold",
+                    help="protocol the --extra files were scored on, if they do not say")
     a = ap.parse_args()
     if not SWEEP.exists():
         raise SystemExit(f"{SWEEP} does not exist yet")
     d = pd.read_csv(SWEEP)
+    for path in a.extra:
+        e = pd.read_csv(ROOT / path if not Path(path).is_absolute() else path)
+        if "split" not in e:
+            e = e.assign(split=a.extra_split)
+        clash = set(e.model) & set(d.model)
+        if clash:
+            raise SystemExit(f"{path}: {sorted(clash)} already in the sweep; rename to compare")
+        d = pd.concat([d, e[[c for c in e.columns if c in d.columns or c == a.metric]]],
+                      ignore_index=True)
+        print(f"merged {path}: {sorted(set(e.model))} on {sorted(set(e.split))}, "
+              f"{e.seed.nunique()} seeds")
     rng = np.random.default_rng(SEED)
     m = a.metric
 

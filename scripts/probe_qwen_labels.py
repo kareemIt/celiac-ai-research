@@ -43,6 +43,11 @@ from src.data import tg2
 
 RAW = "results/qwen_label_probe_raw.csv"
 OUT = "results/qwen_label_probe.csv"
+TAG = ""   # set by --tag; both defaults hold the 631-molecule policy's answers
+
+
+def _p(path):
+    return path.replace(".csv", f"_{TAG}.csv") if TAG else path
 MAX_NEW = 24
 
 ASK = ("What is the half-maximal inhibitory concentration (IC50) of this compound against human "
@@ -145,8 +150,8 @@ def generate(table, names):
             if (i + 1) % 200 == 0:
                 print(f"  {arm}: {i + 1}/{len(table)}  {time.perf_counter() - t0:.0f}s", flush=True)
         print(f"  {arm} done: {time.perf_counter() - t0:.0f}s", flush=True)
-        pd.DataFrame(rows).to_csv(RAW, index=False)   # checkpoint after each arm
-    print(f"-> {RAW}")
+        pd.DataFrame(rows).to_csv(_p(RAW), index=False)   # checkpoint after each arm
+    print(f"-> {_p(RAW)}")
 
 
 def boot_spearman(x, y, n=2000, seed=0):
@@ -159,7 +164,7 @@ def boot_spearman(x, y, n=2000, seed=0):
 
 
 def analyse():
-    raw = pd.read_csv(RAW)
+    raw = pd.read_csv(_p(RAW))
     truth = tg2.combined("regression").set_index("smiles")["y"]          # pIC50, exact values only
     label = tg2.combined("classification").set_index("smiles")["y"]      # potent at 1 uM
     # to_numeric, not the raw map: an arm that abstains on every molecule gives an all-None object
@@ -202,7 +207,7 @@ def analyse():
             "auroc_1um": auroc,
         })
     out = pd.DataFrame(rows)
-    out.to_csv(OUT, index=False)
+    out.to_csv(_p(OUT), index=False)
 
     pd.set_option("display.width", 200)
     print("\n## Can base Qwen3.5-9B recall these IC50s?\n")
@@ -228,14 +233,16 @@ def analyse():
             print(f"  {a} vs {b}: Δspearman {idx.loc[a, 'spearman'] - idx.loc[b, 'spearman']:+.3f}, "
                   f"Δanswered {idx.loc[a, 'answered_frac'] - idx.loc[b, 'answered_frac']:+.3f}, "
                   f"Δauroc {idx.loc[a, 'auroc_1um'] - idx.loc[b, 'auroc_1um']:+.3f}")
-    print(f"-> {OUT}")
+    print(f"-> {_p(OUT)}")
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--analyse", action="store_true", help="skip generation, use the cached answers")
     ap.add_argument("--limit", type=int, help="smoke test: first N molecules only")
+    ap.add_argument("--tag", default=None, help="output suffix, for a run on another label policy")
     a = ap.parse_args()
+    TAG = a.tag or ""
 
     if not a.analyse:
         table = tg2.combined("classification")

@@ -23,12 +23,24 @@ from scripts.run_baselines import summarize
 from src.data import chem, tg2
 from src.evaluation import metrics
 
-SCORES = "results/jev_tg2_scores.csv"
+SCORES = "results/jev_tg2_scores.csv"   # reset by --tag; see paths()
+PROBE = "results/jev_probe_tg2.csv"
+
+
+def paths(tag):
+    """Cache and output paths, suffixed by `tag`.
+
+    Both default names hold results for the 631-molecule label policy, and the score cache is keyed
+    by SMILES rather than by policy, so a run on a different molecule set must not write either.
+    """
+    if not tag:
+        return SCORES, PROBE
+    return (SCORES.replace(".csv", f"_{tag}.csv"), PROBE.replace(".csv", f"_{tag}.csv"))
 QUESTION = "Is this compound a potent inhibitor of human tissue transglutaminase 2 (TG2)?"
 POTENT, WEAK = "Potent TG2 inhibitor (IC50 <= 1 uM)", "Not potent (IC50 > 1 uM)"
 
 
-def score(table, names):
+def score(table, names, out_csv=None):
     from src.models.jev_readout import build_prompt, option_logprobs
     from src.models.qwen import load_qwen_4bit
 
@@ -46,19 +58,20 @@ def score(table, names):
                 logodds = (lp[0] - lp[1]) if order == 0 else (lp[1] - lp[0])  # log P(potent) - log P(not)
                 rows.append({"prompt": kind, "smiles": s, "order": order, "logodds": float(logodds)})
         print(f"  scored {kind}: {time.perf_counter() - t0:.0f}s", flush=True)
-    pd.DataFrame(rows).to_csv(SCORES, index=False)
+    pd.DataFrame(rows).to_csv(out_csv or SCORES, index=False)
 
 
 def sigmoid(x):
     return 1 / (1 + np.exp(-x))
 
 
-def main(seeds, rescore, data="pubchem"):
+def main(seeds, rescore, data="pubchem", tag=None):
+    scores_csv, probe_csv = paths(tag)
     d = tg2.load_raw()
     table = tg2.combined("classification") if data == "combined" else tg2.classification(d)
-    if rescore or not os.path.exists(SCORES):
-        score(table, d.groupby("smiles")["Compound_Name"].first().to_dict())
-    sc = pd.read_csv(SCORES)
+    if rescore or not os.path.exists(scores_csv):
+        score(table, d.groupby("smiles")["Compound_Name"].first().to_dict(), scores_csv)
+    sc = pd.read_csv(scores_csv)
     y, smiles = table["y"].to_numpy(), table["smiles"].tolist()
 
     print(f"\n## Position bias check (all {len(table)} molecules, single fixed order)")
@@ -79,7 +92,11 @@ def main(seeds, rescore, data="pubchem"):
             for name, p in [(f"jev_{kind}", sigmoid(x[te])), (f"jev_{kind}+platt", platt.predict_proba(x[te, None])[:, 1])]:
                 rows.append({"model": name, "seed": seed, **metrics.classification(y[te], p)})
     out = pd.DataFrame(rows)
-    out.to_csv("results/jev_probe_tg2.csv", index=False)
+    out.to_csv(probe_csv, index=False)
+    if tag:
+        # The baselines file below is scored on the default policy's molecules; see paths().
+        print(f"skipping the baseline comparison: --tag {tag}\n-> {probe_csv}")
+        return
 
     base = pd.read_csv(f"results/baselines_tg2{'' if data == 'pubchem' else '_' + data}.csv")
     base = base[(base.task == "classification") & (base.seed < seeds)]
@@ -101,5 +118,6 @@ if __name__ == "__main__":
     ap.add_argument("--seeds", type=int, default=10)
     ap.add_argument("--rescore", action="store_true")
     ap.add_argument("--data", default="pubchem", choices=["pubchem", "combined"])
+    ap.add_argument("--tag", default=None, help="output suffix, for a run on another label policy")
     a = ap.parse_args()
-    main(a.seeds, a.rescore, a.data)
+    main(a.seeds, a.rescore, a.data, a.tag)
