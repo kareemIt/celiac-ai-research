@@ -142,15 +142,24 @@ def splits(df, seeds, grouped_k=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--target", default="tg2", choices=["tg2", "cdk2", "maob"])
+    ap.add_argument("--target", default="tg2", choices=["tg2", "tg2v2", "cdk2", "maob"])
     ap.add_argument("--seeds", type=int, default=20)
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
     out_path = args.out or OUT.format(target=args.target)
-    df = dataset() if args.target == "tg2" else chembl_dataset(args.target)
+    # tg2v2 is the same TG2 target under the corrected blank-qualifier policy, exported to
+    # its own file so results/splits_tg2.csv -- which every committed result was scored on --
+    # is never touched. See docs/label_policy_fix_2026-11-11.md.
+    if args.target == "tg2":
+        df = dataset()
+    elif args.target == "tg2v2":
+        df = dataset(blank_qualifier="exact")
+    else:
+        df = chembl_dataset(args.target)
     sub = publication_subset(df)
-    out = splits(df, range(args.seeds), grouped_k=None if args.target == "tg2" else GROUPED_K)
+    out = splits(df, range(args.seeds),
+                 grouped_k=None if args.target.startswith("tg2") else GROUPED_K)
     out.to_csv(out_path, index=False)
 
     print(f"{len(df)} molecules, {int(df.y.sum())} potent ({df.y.mean():.1%}); "

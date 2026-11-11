@@ -42,7 +42,12 @@ PREDS = "results/sota_preds.csv"
 
 def paths(target):
     """Splits, metrics and predictions for one target. TG2's existing filenames are kept exactly,
-    so the published results are never written by a replication run."""
+    so the published results are never written by a replication run.
+
+    "tg2v2" is the same TG2 target under the corrected blank-qualifier label policy. It gets its own
+    splits, metrics and predictions files for the same reason: results/sota_tg2.csv and
+    results/sota_preds.csv describe the 631-molecule set and must stay that way.
+    """
     return (f"results/splits_{target}.csv", f"results/sota_{target}.csv",
             PREDS if target == "tg2" else f"results/sota_preds_{target}.csv")
 BUDGET = 12  # configurations per entrant per fold; the existing tuned RF grid is exactly 12
@@ -426,7 +431,8 @@ def main():
     ap.add_argument("--model", default="all")
     ap.add_argument("--split", default="scaffold",
                     choices=["scaffold", "random", "scaffold_pub", "paper_lopo", "paper_grouped"])
-    ap.add_argument("--target", default="tg2", choices=["tg2", "cdk2", "maob"])
+    ap.add_argument("--target", default="tg2",
+                    choices=["tg2", "tg2v2", "cdk2", "maob"])
     ap.add_argument("--seeds", type=int, default=None, help="use seeds < N; default all exported")
     ap.add_argument("--only-seeds", default=None,
                     help="comma-separated fold ids to run instead, e.g. a random LOPO sample")
