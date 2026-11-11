@@ -395,6 +395,17 @@ def claims():
         out.append(("wichka lopo theirs sensitivity", p.loc["paper_lopo"].sensitivity_theirs,
                     3, "8"))
         out.append(("wichka lopo our rf sensitivity", p.loc["paper_lopo"].sensitivity_rf, 3, "8"))
+    # --- 8: our own label-policy defect ---------------------------------------------------
+    if os.path.exists("results/label_policy_fix.csv"):
+        lf = pd.read_csv("results/label_policy_fix.csv")
+        out.append(("label fix molecules added", int((lf.change == "added by the fix").sum()),
+                    0, "8"))
+        out.append(("label fix labels flipped",
+                    int(lf.change.str.startswith("label flipped").sum()), 0, "8"))
+        out.append(("label fix new total", int(lf.new_y.notna().sum()), 0, "8"))
+        out.append(("label fix old total", int(lf.old_y.notna().sum()), 0, "8"))
+        out.append(("label fix wide-spread molecules", int((lf.spread_log >= 1.5).sum()), 0, "8"))
+        out.append(("label fix widest spread", lf.spread_log.max(), 2, "8"))
     if os.path.exists("results/pretrained_evaluation.csv"):
         pe = pd.read_csv("results/pretrained_evaluation.csv").set_index("features")
         t = pe.loc["training_cols"]

@@ -47,15 +47,23 @@ def chembl_dataset(target):
     return lab.assign(paper=lab.smiles.map(doc)).dropna(subset=["paper"]).reset_index(drop=True)
 
 
-def dataset():
+def dataset(blank_qualifier="drop"):
     """The 631-molecule combined set, with the source publication where ChEMBL records one.
+
+    `blank_qualifier` is pinned to "drop" rather than following `tg2.BLANK_DEFAULT`, deliberately.
+    Every result in results/ was computed on the folds in results/splits_tg2.csv, and those folds
+    are the 631 molecules the superseded policy produced. Following the corrected default here
+    would silently regenerate a 720-molecule split file, leaving every committed comparison scored
+    on molecules the new splits no longer contain. Exporting under the corrected policy is a
+    separate and deliberate act: it needs a new split file and a full re-run of the sweep, not a
+    changed default. See docs/label_policy_fix_2026-11-11.md.
 
     Provenance is taken from ChEMBL for every molecule ChEMBL knows, including the 173 the PubChem
     export also carries: the label still comes from tg2.combined (PubChem wins where both have a
     value), only the paper attribution is added. The PubChem export records no provenance of its
     own, so molecules ChEMBL has never seen get no paper and stay out of the publication arms.
     """
-    df = tg2.combined("classification")
+    df = tg2.combined("classification", blank_qualifier=blank_qualifier)
     raw = chembl.load_raw()
     doc = chembl._usable(raw).groupby("smiles")["document_chembl_id"].first()
     return df.assign(paper=df["smiles"].map(doc))

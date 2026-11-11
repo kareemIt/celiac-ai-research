@@ -68,7 +68,10 @@ def main():
 
     train = sorted(set(trained.parent))          # what the shipped model was fitted on
     export = set(raw.parent)                     # everything in their export, trained on or not
-    ours = tg2.combined("classification")
+    # Pinned to the superseded "drop" policy: these are the molecules the Phase 4 sandbox
+    # evaluation actually scored. Re-running under tg2's corrected default would nominate a
+    # different, larger candidate set and would require re-scoring their model to match.
+    ours = tg2.combined("classification", blank_qualifier="drop")
 
     gen = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=2048)
     def fp(s):

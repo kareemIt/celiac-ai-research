@@ -2078,6 +2078,27 @@ the sweep — every entrant tunes on it. The group was redefined by what the fol
 fit was run, and the original specification is recorded in the experiment's write-up, but a
 pre-registration amended after inspecting the code is weaker than one that held.
 
+**Every TG2 number in this paper was computed under a label policy we have since found to be
+wrong, and have corrected without re-running.** `src/data/tg2.py` admitted an IC50 measurement only
+when its qualifier field read `=`. Of the source export's 724 IC50 rows, 383 are qualified `=`, 94
+are `>`, and **234 carry a value and no qualifier at all**, and we were discarding those. The
+consequence was not merely conservative: 137 molecules have no `=`-qualified IC50 at all, so their
+only potency value was dropped, and **8 of them were then labelled inactive on the strength of a
+`>` bound in the same record** whose exact value had just been discarded — values as low as
+0.032 µM against a 1 µM cut. Reading a blank qualifier as reported, which is how the source paper
+itself selected 83 of its 216 actives, gives **720 molecules rather than 631**, with 89 added, 8
+labels flipped from inactive to active, and none removed. ChEMBL is unaffected, because its
+blank-relation rows carry no value.
+
+The corrected policy is now the default in the loader, but `results/splits_tg2.csv` and therefore
+every committed result still describe the 631-molecule set, so the split export is pinned to the
+superseded policy and a test fails if that pinning is ever quietly undone. **Adopting the corrected
+dataset means a new split file and a full re-run of the ten-model TG2 sweep, which we have not
+done**, so the direction and size of its effect on every TG2 figure here is unknown. A further
+defect is reported rather than fixed: 15 molecules have usable IC50 values spanning at least 1.5
+log, the widest 4.25 log, and taking a median across those treats different assays as replicates.
+`docs/label_policy_fix_2026-11-11.md` records all of it.
+
 **Random-forest AUROCs in this paper are not bit-reproducible, and are quoted to more digits than
 that supports.** The forests are fitted with `n_jobs=-1`, so scikit-learn accumulates per-tree
 probabilities in thread-completion order and repeated `predict_proba` calls on a single fitted model

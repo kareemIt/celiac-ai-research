@@ -23,7 +23,9 @@ def exported(df):
 
 
 def test_dataset_matches_the_published_combined_set(df):
-    base = tg2.combined("classification")
+    # Pinned to the superseded "drop" policy on purpose: these 631 molecules are the ones every
+    # committed result was scored on. tg2's default is now "exact", which gives 720.
+    base = tg2.combined("classification", blank_qualifier="drop")
     assert len(df) == 631
     assert df["smiles"].tolist() == base["smiles"].tolist()
     assert df["y"].tolist() == base["y"].tolist()
@@ -182,3 +184,54 @@ def test_fold_sampling_is_not_a_prefix():
 def test_fold_sampling_returns_everything_when_asked_for_too_many():
     from scripts.run_sota import sample_folds
     assert sample_folds([3, 1, 2], 10) == [3, 1, 2]
+
+
+def test_the_corrected_label_policy_is_not_what_the_committed_splits_hold():
+    """The fix to tg2.regression must stay visible rather than drifting into the committed folds.
+
+    If this ever fails, either the corrected policy has been quietly pinned back to the old one or
+    the split file has been regenerated under the new one -- and in the second case every number in
+    results/ describes molecules the splits no longer contain.
+    """
+    old = tg2.combined("classification", blank_qualifier="drop")
+    new = tg2.combined("classification", blank_qualifier="exact")
+    assert len(old) == 631 and len(new) == 720
+    assert set(old.smiles) < set(new.smiles)          # strictly more molecules, none removed
+    assert len(set(new.smiles) - set(old.smiles)) == 89
+    merged = old.set_index("smiles").y.rename("old").to_frame().join(
+        new.set_index("smiles").y.rename("new"), how="inner")
+    flipped = merged[merged.old != merged.new]
+    assert len(flipped) == 8
+    assert (flipped.old == 0).all() and (flipped.new == 1).all()   # all were wrongly inactive
+    assert dataset().smiles.tolist() == old.smiles.tolist()
+
+
+def test_the_blank_qualifier_contradiction_is_gone_under_the_corrected_policy():
+    """The defect was not that values were discarded, but that a molecule could be labelled
+    inactive from a '>' bound in the same record whose exact value had just been thrown away. No
+    molecule may be called inactive under the corrected policy while holding a usable IC50 at or
+    below the threshold."""
+    raw = tg2.load_raw()
+    labels = tg2.combined("classification", blank_qualifier="exact").set_index("smiles").y
+    usable = raw[raw.Type.eq("IC50") & (raw.Acqual.eq("=") | raw.Acqual.isna()) & raw.Value.gt(0)]
+    median_um = usable.groupby("smiles").Value.median()
+    for smiles, um in median_um.items():
+        if smiles in labels.index and um <= 1.0:
+            assert labels[smiles] == 1, f"{smiles} has a median IC50 of {um} uM but is labelled 0"
+
+
+def test_replicate_spread_is_reported_rather_than_filtered():
+    """The median rule stands, so the molecules it papers over must at least be countable."""
+    s = tg2.replicate_spread(tg2.load_raw())
+    assert {"smiles", "n_meas", "spread_log"} <= set(s.columns)
+    assert (s.n_meas >= 1).all()
+    assert (s.spread_log >= 0).all()
+    wide = s[s.spread_log >= 1.5]
+    assert len(wide) == 15                      # reported in the paper and docs
+    assert (wide.n_meas > 1).all()              # a single measurement cannot have a spread
+    assert s.spread_log.max() == pytest.approx(4.25, abs=0.01)
+
+
+def test_blank_qualifier_rejects_an_unknown_policy():
+    with pytest.raises(ValueError):
+        tg2.regression(tg2.load_raw(), blank_qualifier="whatever")

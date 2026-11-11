@@ -1,0 +1,721 @@
+smiles,old_y,new_y,source,n_meas,spread_log,change
+C/C(=C/C(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OC(C)(C)C)CC2)cc1)C(F)(F)F,0.0,0,chembl,,,unchanged
+C/C=C(\C)C(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OC(C)(C)C)CC2)cc1,0.0,0,chembl,,,unchanged
+C/C=C/C(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OC(C)(C)C)CC2)cc1,0.0,0,chembl,,,unchanged
+C/C=C\C(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OC(C)(C)C)CC2)cc1,0.0,0,chembl,,,unchanged
+C=C(C)C(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OC(C)(C)C)CC2)cc1,0.0,0,pubchem,,,unchanged
+C=C(F)C(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OC(C)(C)C)CC2)cc1,0.0,0,pubchem,1.0,0.0,unchanged
+C=C1CC(C(=O)NC(C(=O)NC(C(N)=O)C2CCCCC2)C2CCCCC2)N(C(=O)C(NC(=O)C(CCC=CC(=O)OC)NC(=O)c2cc([N+](=O)[O-])ccc2C(=O)O)C(C)(C)C)C1,,1,pubchem,2.0,0.5440680443502757,added by the fix
+C=C1CC(C(=O)NC(CC(C)C)C(=O)N2CCCC2C(=O)O)N(C(=O)C(NC(=O)C(CCC=CC(=O)OC)NC(=O)c2cc(C(=O)O)cc([N+](=O)[O-])c2)C(C)(C)C)C1,,1,pubchem,2.0,0.7338166777227304,added by the fix
+C=C1CC(C(=O)NC(CC(C)C)C(=O)NC(C(N)=O)C2CCCCC2)N(C(=O)C(NC(=O)C(CCC=CC(=O)OCC)NC(=O)c2ccc([N+](=O)[O-])cc2C(=O)O)C(C)(C)C)C1,,1,pubchem,4.0,1.3335192430911489,added by the fix
+C=C1C[C@@H](C(=O)N[C@@H](CC(C)C)C(=O)N2CCC[C@H]2C(=O)O)N(C(=O)[C@@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)c2cc(C(=O)O)cc([N+](=O)[O-])c2)C(C)(C)C)C1,1.0,1,chembl,,,unchanged
+C=C1C[C@@H](C(=O)N[C@@H](CC(C)C)C(=O)N[C@H](C(N)=O)C2CCCCC2)N(C(=O)[C@@H](NC(=O)[C@H](CC/C=C/C(=O)OCC)NC(=O)c2ccc([N+](=O)[O-])cc2C(=O)O)C(C)(C)C)C1,1.0,1,chembl,,,unchanged
+C=C1C[C@@H](C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C2CCCCC2)C2CCCCC2)N(C(=O)[C@@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)c2cc([N+](=O)[O-])ccc2C(=O)O)C(C)(C)C)C1,1.0,1,chembl,,,unchanged
+C=CC(=O)N(C)c1ccc(S(=O)(=O)N2CCN(C(=O)OC(C)(C)C)CC2)cc1,0.0,0,pubchem,2.0,0.8519374645445623,unchanged
+C=CC(=O)N1CCC(CC(NC(=O)OC(C)(C)C)C(=O)O)CC1,0.0,0,pubchem,,,unchanged
+C=CC(=O)N1CCC(C[C@H](NC(=O)OC(C)(C)C)C(=O)O)CC1,0.0,0,chembl,,,unchanged
+C=CC(=O)N1CCN(S(=O)(=O)c2ccc(NC(=O)OCc3ccccc3)cc2)CC1,0.0,0,pubchem,2.0,0.0,unchanged
+C=CC(=O)NC1CCCN(S(=O)(=O)c2ccc(NC(=O)OCc3ccccc3)cc2)C1,0.0,0,pubchem,,,unchanged
+C=CC(=O)NC1CCN(C(=O)c2ccc(NC(=O)OCc3ccccc3)cc2)CC1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(Cc2ccc(NC(=O)OCc3ccccc3)cc2)CC1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)N(C)CCc3ccccc3)cc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)N(C)Cc3ccccc3)cc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)N3CCc4ccccc4C3)cc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)NC3CC3c3ccccc3)cc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)NC3CCCc4ccccc43)cc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)NC3Cc4ccccc4C3)cc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)NCCC34CC5CC(CC(C5)C3)C4)cc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)NCCC3CCCCC3)cc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)NCCC3CCOCC3)cc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)NCCCc3ccccc3)cc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)NCCN3CCOCC3)cc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)NCCc3ccc(-c4ccccc4)cc3)cc2)CC1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)NCCc3ccc(C(C)(C)C)cc3)cc2)CC1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)NCCc3ccc(C(F)(F)F)cc3)cc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)NCCc3ccc(C)c(C)c3)cc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)NCCc3ccc(Cl)cc3)cc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)NCCc3ccc(OC)c(OC)c3)cc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)NCCc3ccc(OC)cc3)cc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)NCCc3ccc4ccccc4c3)cc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)NCCc3ccc4cccnc4c3)cc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)NCCc3cccc(Cl)c3)cc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)NCCc3cccc4c3OCC4)cc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)NCCc3cccc4c3OCO4)cc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)NCCc3ccccc3)cc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)NCCc3ccccc3OC)cc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)NCc3cccc4ccccc34)cc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)NCc3ccccc3)cc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)N[C@@H]3C[C@H]3c3ccccc3)cc2)CC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(NC(=O)OCc3ccccc3)cc2)C1,0.0,0,pubchem,2.0,0.2632414347745815,unchanged
+C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(NC(=O)OCc3ccccc3)cc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NC1CN(S(=O)(=O)c2ccc(NC(=O)OCc3ccccc3)cc2)C1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,,0,pubchem,5.0,2.4712917110589387,added by the fix
+C=CC(=O)NCC(=O)N1CCN(C(=O)OCC23CC4CC(CC(C4)C2)C3)CC1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCC(=O)N1CCN(C(=O)OCCC23CC4CC(CC(C4)C2)C3)CC1,0.0,1,pubchem,1.0,0.0,label flipped 0->1
+C=CC(=O)NCC(=O)N1CCN(C(=O)OCc2ccc(C(=O)OC)cc2)CC1,,0,pubchem,1.0,0.0,added by the fix
+C=CC(=O)NCC(=O)N1CCN(C(=O)OCc2ccc3cc(C(=O)OC)ccc3c2)CC1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCC(=O)N1CCN(C(=O)OCc2ccc3ccccc3c2)CC1,0.0,1,pubchem,1.0,0.0,label flipped 0->1
+C=CC(=O)NCC(=O)N1CCN(C(=O)OCc2ccccc2)CC1,,0,pubchem,1.0,0.0,added by the fix
+C=CC(=O)NCC(=O)N1CCN(S(=O)(=O)c2cccc3c(N(C)C)cccc23)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCC1CCN(S(=O)(=O)c2ccc(NC(=O)OCc3ccccc3)cc2)CC1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCC1CC(C(=O)N2CCN(c3cccc(C)n3)CC2)N(C(=O)OC(C)(C)C)C1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCC1C[C@@H](C(=O)N2CCN(c3cccc(C)n3)CC2)N(C(=O)OC(C)(C)C)C1,0.0,0,chembl,,,unchanged
+C=CC(=O)NCCCCC(CO)NC(=O)OCc1ccccc1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)Cc1ccccc1)C(=O)N1CCN(c2ccc([N+](=O)[O-])nc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)Cc1ccccc1)C(=O)N1CCN(c2cccc(-c3ccccc3)n2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)Cc1ccccc1)C(=O)N1CCN(c2cccc(Br)n2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)Cc1ccccc1)C(=O)N1CCN(c2cccc(C(C)(C)C)n2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)Cc1ccccc1)C(=O)N1CCN(c2cccc(C)n2)CC1,1.0,1,pubchem,3.0,1.7514990556122036,unchanged
+C=CC(=O)NCCCCC(NC(=O)Cc1ccccc1)C(=O)N1CCN(c2cccc(Cl)n2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)Cc1ccccc1)C(=O)N1CCN(c2cccc(F)n2)CC1,1.0,1,pubchem,2.0,1.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)Cc1ccccc1)C(=O)N1CCN(c2cccc(I)n2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)Cc1ccccc1)C(=O)N1CCN(c2cccc(OCCF)n2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)Cc1ccccc1)C(=O)N1CCN(c2cccc([N+](=O)[O-])n2)CC1,1.0,1,pubchem,2.0,0.6020599913279625,unchanged
+C=CC(=O)NCCCCC(NC(=O)Cc1ccccc1)C(=O)N1CCN(c2ccccn2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OC(C)(C)C)C(=O)N1CCN(c2cccc(C)n2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OC)C(=O)O,0.0,0,pubchem,,,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1c(F)cccc1F)C(=O)O,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccc(C(C)(C)C)cc1)C(=O)O,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccc(C(F)(F)F)cc1)C(=O)O,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccc(C)cc1)C(=O)O,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccc(CCCC)cc1)C(=O)O,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccc(F)cc1)C(=O)O,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccc([N+](=O)[O-])cc1)C(=O)O,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccc2ccccc2c1)C(=O)O,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1cccc(C(F)(F)F)c1)C(=O)O,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1cccc2ccccc12)C(=O)O,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccccc1)C(=O)N(C)C,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccccc1)C(=O)N(CC)CC,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccccc1)C(=O)N1CCC(F)(F)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccccc1)C(=O)N1CCC(c2ccccc2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccccc1)C(=O)N1CCC1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccccc1)C(=O)N1CCCC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccccc1)C(=O)N1CCCCC1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccccc1)C(=O)N1CCCCCC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccccc1)C(=O)N1CCN(C)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccccc1)C(=O)N1CCN(c2cc(Cl)ccc2OC)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccccc1)C(=O)N1CCN(c2ccc(C(F)(F)F)cn2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccccc1)C(=O)N1CCN(c2ccc3ccccc3c2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccccc1)C(=O)N1CCN(c2cccc(C)n2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccccc1)C(=O)N1CCN(c2ccccc2Cl)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccccc1)C(=O)N1CCN(c2ccccn2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccccc1)C(=O)N1CCN(c2ncccc2C(F)(F)F)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccccc1)C(=O)N1CCN(c2ncccc2C)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccccc1)C(=O)N1CCOCC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccccc1)C(=O)N1Cc2ccccc2C1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccccc1)C(=O)NCC(=O)OC(C)(C)C,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccccc1)C(=O)O,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccccc1C(F)(F)F)C(=O)O,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)OCc1ccccc1Cl)C(=O)O,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)c1ccc2ccccc2c1)C(=O)N1CCN(c2cccc(C)n2)CC1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(=O)c1ccccc1)C(=O)N1CCN(c2cccc(C)n2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCC(NC(C)=O)C(=O)N1CCN(c2cccc(C)n2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCCCNC(=O)OCc1ccccc1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCCCC[C@@H](CO)NC(=O)OCc1ccccc1,0.0,0,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)Cc1ccccc1)C(=O)N1CCN(c2ccc([N+](=O)[O-])nc2)CC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)Cc1ccccc1)C(=O)N1CCN(c2cccc(-c3ccccc3)n2)CC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)Cc1ccccc1)C(=O)N1CCN(c2cccc(Br)n2)CC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)Cc1ccccc1)C(=O)N1CCN(c2cccc(C(C)(C)C)n2)CC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)Cc1ccccc1)C(=O)N1CCN(c2cccc(C)n2)CC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)Cc1ccccc1)C(=O)N1CCN(c2cccc(Cl)n2)CC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)Cc1ccccc1)C(=O)N1CCN(c2cccc(F)n2)CC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)Cc1ccccc1)C(=O)N1CCN(c2cccc(I)n2)CC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)Cc1ccccc1)C(=O)N1CCN(c2cccc(OCCF)n2)CC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)Cc1ccccc1)C(=O)N1CCN(c2cccc([N+](=O)[O-])n2)CC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)Cc1ccccc1)C(=O)N1CCN(c2ccccn2)CC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OC(C)(C)C)C(=O)N1CCN(c2cccc(C)n2)CC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OC)C(=O)O,0.0,0,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1c(F)cccc1F)C(=O)O,0.0,0,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccc(C(C)(C)C)cc1)C(=O)O,0.0,0,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccc(C(F)(F)F)cc1)C(=O)O,0.0,0,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccc(C)cc1)C(=O)O,0.0,0,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccc(CCCC)cc1)C(=O)O,0.0,0,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccc(F)cc1)C(=O)O,0.0,0,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccc([N+](=O)[O-])cc1)C(=O)O,0.0,0,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccc2ccccc2c1)C(=O)O,0.0,0,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1cccc(C(F)(F)F)c1)C(=O)O,0.0,0,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1cccc2ccccc12)C(=O)O,0.0,0,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N(C)C,0.0,0,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N(CC)CC,0.0,0,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCC(F)(F)CC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCC(c2ccccc2)CC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCC1,0.0,0,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCCC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCCCC1,0.0,0,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCCCCC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(C)CC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(c2cc(Cl)ccc2OC)CC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(c2ccc(C(F)(F)F)cn2)CC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(c2ccc3ccccc3c2)CC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(c2cccc(C)n2)CC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(c2ccccc2Cl)CC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(c2ccccn2)CC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(c2ncccc2C(F)(F)F)CC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(c2ncccc2C)CC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCOCC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1Cc2ccccc2C1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)NCC(=O)OC(C)(C)C,0.0,0,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)O,0.0,0,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1C(F)(F)F)C(=O)O,0.0,0,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1Cl)C(=O)O,0.0,0,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)c1ccc2ccccc2c1)C(=O)N1CCN(c2cccc(C)n2)CC1,0.0,0,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(=O)c1ccccc1)C(=O)N1CCN(c2cccc(C)n2)CC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCCC[C@H](NC(C)=O)C(=O)N1CCN(c2cccc(C)n2)CC1,1.0,1,chembl,,,unchanged
+C=CC(=O)NCCN(C)S(=O)(=O)c1ccc(NC(=O)OCc2ccccc2)cc1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)NCc1ccc(Br)cc1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)N[C@@H]1CCCN(S(=O)(=O)c2ccc(NC(=O)OCc3ccccc3)cc2)C1,0.0,0,chembl,,,unchanged
+C=CC(=O)N[C@@H]1CCN(S(=O)(=O)c2ccc(NC(=O)OCc3ccccc3)cc2)C1,0.0,0,chembl,,,unchanged
+C=CC(=O)N[C@H]1CCCN(S(=O)(=O)c2ccc(NC(=O)OCc3ccccc3)cc2)C1,0.0,0,chembl,,,unchanged
+C=CC(=O)N[C@H]1CCN(S(=O)(=O)c2ccc(NC(=O)OCc3ccccc3)cc2)C1,0.0,0,chembl,,,unchanged
+C=CC(=O)Nc1ccc(Br)cc1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(C(F)(F)F)cc1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(C)cc1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(CC(NCOCc2ccccc2)C(=O)O)cc1,0.0,0,pubchem,,,unchanged
+C=CC(=O)Nc1ccc(C[C@H](NCOCc2ccccc2)C(=O)O)cc1,0.0,0,chembl,,,unchanged
+C=CC(=O)Nc1ccc(F)cc1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(NC(=O)N2CCCC2)cc1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(OC)cc1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(Oc2ccccc2)cc1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N(C)CCN(C)C(=O)OCc2ccccc2)cc1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CC3CC2CN3C(=O)OC(C)(C)C)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CC3CN(C(=O)OCc4ccccc4)CC3C2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCC(CNC(=O)OCc3ccccc3)CC2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCC(NC(=O)OCc3ccccc3)C2)cc1,1.0,1,pubchem,2.0,0.017033339298780703,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCC(NC(=O)OCc3ccccc3)CC2)cc1,0.0,0,pubchem,2.0,1.3565473235138121,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCCC2)cc1,0.0,0,pubchem,2.0,1.0287424369603837,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCCN(C(=O)OCc3ccccc3)CC2)cc1,0.0,0,pubchem,2.0,0.842392146638332,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)C34CC5CC(CC(C5)C3)C4)CC2)cc1,1.0,1,pubchem,2.0,1.8864907251724823,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)C34CC5CC(CC(C5)C3)C4)CC2)cn1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)C3CC3)CC2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)C3CC3)CC2)cn1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)C3CC3c3ccccc3)CC2)cc1,1.0,1,pubchem,2.0,1.5477023290053697,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)C3CCCC3)CC2)cc1,1.0,1,pubchem,2.0,1.5740312677277188,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)CCc3ccccc3)CC2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)N3CCC(F)(F)CC3)CC2)cc1,1.0,1,pubchem,2.0,1.295701162158914,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)N3CCC4CCCCC4C3)CC2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)N3CCCC3)CC2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)N3CCCC4CCCCC43)CC2)cc1,1.0,1,pubchem,2.0,1.2382391658045258,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)N3CCCCC3)CC2)cc1,1.0,1,pubchem,2.0,0.9881007767002927,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OC(C)(C)C)CC2)c(C)c1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OC(C)(C)C)CC2)c(Cl)c1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OC(C)(C)C)CC2)c(F)c1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OC(C)(C)C)CC2)c(OC)c1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OC(C)(C)C)CC2)cc1,1.0,1,pubchem,2.0,0.7132104434506283,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OC(C)(C)C)CC2)cn1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OC)CC2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OC3CCCC3)CC2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OCC)CC2)cc1,1.0,1,pubchem,2.0,1.1840601887269564,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3cc(F)cc(F)c3)CC2)cc1,1.0,1,pubchem,2.0,1.6320232147054057,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3ccc(F)cc3)CC2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3ccc(Oc4ccccc4)cc3)CC2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3ccc4ccccc4c3)CC2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3cccc(F)c3F)CC2)cc1,1.0,1,pubchem,2.0,1.5413621509743507,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3cccc(Oc4ccccc4)c3)CC2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3cccc4ccccc34)CC2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3ccccc3)CC2)c(C(F)(F)F)c1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3ccccc3)CC2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3ccccc3)CC2)cc1F,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3ccccc3)CC2)cc1N(C)CC(C)C,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3ccccc3)CC2)cn1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3ccccc3C(F)(F)F)CC2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3ccccc3C)CC2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3ccccc3Cl)CC2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3ccccc3Oc3ccccc3)CC2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)[C@H]3C[C@@H]3c3ccccc3)CC2)cc1,1.0,1,chembl,,,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(CCCCc3ccccc3)CC2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(CCCc3ccccc3)CC2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(c3ccc(C(F)(F)F)cn3)CC2)cc1,1.0,1,pubchem,2.0,1.374458912822515,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(c3cccc(C)n3)CC2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(c3ccccc3)CC2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(c3ccccc3C(F)(F)F)CC2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(c3ccccn3)CC2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(c3ncccc3C(F)(F)F)CC2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(c3ncccc3C)CC2)cc1,1.0,1,pubchem,2.0,1.5976951859255122,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCNCC2)cc1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CC[C@@H](NC(=O)OCc3ccccc3)C2)cc1,1.0,1,chembl,,,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CC[C@H](NC(=O)OCc3ccccc3)C2)cc1,1.0,1,chembl,,,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)NC2CCN(C(=O)OCc3ccccc3)C2)cc1,1.0,1,pubchem,2.0,0.781156760523368,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)NC2CCN(C(=O)OCc3ccccc3)CC2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)NCC2CCN(C(=O)OCc3ccccc3)CC2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N[C@@H]2CCN(C(=O)OCc3ccccc3)C2)cc1,1.0,1,chembl,,,unchanged
+C=CC(=O)Nc1ccc(S(=O)(=O)N[C@H]2CCN(C(=O)OCc3ccccc3)C2)cc1,1.0,1,chembl,,,unchanged
+C=CC(=O)Nc1ccc(S(C)(=O)=O)cc1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccc([N+](=O)[O-])cc1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1cccc(Br)c1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1cccc(S(=O)(=O)N2CCN(C(=O)OCc3ccccc3)CC2)c1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccccc1,0.0,0,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ccccc1Br,0.0,0,pubchem,,,unchanged
+C=CC(=O)Nc1ncc(S(=O)(=O)N2CCN(C(=O)C34CC5CC(CC(C5)C3)C4)CC2)cn1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ncc(S(=O)(=O)N2CCN(C(=O)OC(C)(C)C)CC2)cn1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CC(=O)Nc1ncc(S(=O)(=O)N2CCN(C(=O)OCc3ccccc3)CC2)cn1,1.0,1,pubchem,1.0,0.0,unchanged
+C=CCOC(=O)NCCCCC(NC(=O)C(CC(C)C)NC(=O)C(CC(C)C)NC(=O)C(NC(=O)C(CC(C)C)NC(=O)C1CCCN1C(=O)C(CO)NC(=O)C(NC(=O)C(CCC(N)=O)NC(=O)C(CCC(=O)O)NC(=O)C(CCC=CC(=O)OC)NC(=O)C(CC(N)=O)NC(C)=O)C(C)C)C(C)O)C(=O)O,,1,pubchem,2.0,0.2578347218679058,added by the fix
+C=CCOC(=O)NCCCC[C@H](NC(=O)[C@H](CC(C)C)NC(=O)[C@H](CC(C)C)NC(=O)[C@@H](NC(=O)[C@H](CC(C)C)NC(=O)[C@@H]1CCCN1C(=O)[C@H](CO)NC(=O)C(NC(=O)[C@H](CCC(N)=O)NC(=O)[C@H](CCC(=O)O)NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)[C@H](CC(N)=O)NC(C)=O)C(C)C)C(C)O)C(=O)O,1.0,1,chembl,,,unchanged
+C=CS(=O)(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,,1,pubchem,1.0,0.0,added by the fix
+C=CS(=O)(=O)NCC(=O)N1CCN(C(=O)OCc2ccccc2)CC1,,0,pubchem,1.0,0.0,added by the fix
+C=CS(=O)(=O)Nc1ccc(Br)cc1,0.0,0,pubchem,1.0,0.0,unchanged
+C=c1[nH]c2ccc(I)cc2c1=Cc1cc(Br)c(O)c(Br)c1,,1,pubchem,1.0,0.0,added by the fix
+CC#CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OC(C)(C)C)CC2)cc1,0.0,0,pubchem,1.0,0.0,unchanged
+CC(=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OC(C)(C)C)CC2)cc1)C(F)(F)F,0.0,0,pubchem,,,unchanged
+CC(=O)/C=C1/C(=O)Nc2c(Cl)cccc21,0.0,0,chembl,,,unchanged
+CC(=O)/C=C1/C(=O)Nc2cc(F)ccc21,0.0,0,chembl,,,unchanged
+CC(=O)/C=C1/C(=O)Nc2cc(OC(F)(F)F)ccc21,0.0,0,chembl,,,unchanged
+CC(=O)/C=C1/C(=O)Nc2ccc(Cl)cc21,0.0,0,chembl,,,unchanged
+CC(=O)/C=C1/C(=O)Nc2cccc(Cl)c21,0.0,0,chembl,,,unchanged
+CC(=O)/C=C1/C(=O)Nc2ccccc21,0.0,0,chembl,,,unchanged
+CC(=O)C(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OC(C)(C)C)CC2)cc1,0.0,0,pubchem,,,unchanged
+CC(=O)C=C1C(=O)Nc2c(Cl)cccc21,0.0,0,pubchem,2.0,0.08103325090921842,unchanged
+CC(=O)C=C1C(=O)Nc2cc(F)ccc21,0.0,0,pubchem,2.0,0.2596373105057559,unchanged
+CC(=O)C=C1C(=O)Nc2cc(OC(F)(F)F)ccc21,0.0,0,pubchem,2.0,0.14132915279646951,unchanged
+CC(=O)C=C1C(=O)Nc2ccc(Cl)cc21,0.0,0,pubchem,2.0,0.06526673151259121,unchanged
+CC(=O)C=C1C(=O)Nc2cccc(Cl)c21,0.0,0,pubchem,1.0,0.0,unchanged
+CC(=O)C=C1C(=O)Nc2ccccc21,0.0,0,pubchem,2.0,0.2373609157946035,unchanged
+CC(=O)N1CCCC1C(=O)NC(CCC(=O)C=[N+]=[N-])C(=O)NC(CC(C)C)C(=O)N1CCCC1C(=O)NC(Cc1ccccc1)C(N)=O,1.0,1,pubchem,1.0,0.0,unchanged
+CC(=O)N1CCC[C@H]1C(=O)N[C@@H](CCC(=O)C=[N+]=[N-])C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1ccccc1)C(N)=O,1.0,1,chembl,,,unchanged
+CC(=O)N1CCN(C(=O)n2sc3c(ccc[n+]3[O-])c2=O)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+CC(=O)N1CCN(C(=O)n2sc3ncccc3c2=O)CC1,,1,pubchem,1.0,0.0,added by the fix
+CC(=O)OCC1OC(OC(C)=O)C(NC(=O)n2sc3ncccc3c2=O)C(OC(C)=O)C1OC(C)=O,,0,pubchem,1.0,0.0,added by the fix
+CC(=O)OC[C@H]1O[C@@H](OC(C)=O)[C@H](NC(=O)n2sc3ncccc3c2=O)[C@@H](OC(C)=O)[C@@H]1OC(C)=O,0.0,0,chembl,,,unchanged
+CC(=O)c1c(O)c(C)c(O)c(Cc2c(O)c3c(c(C(=O)C=Cc4ccccc4)c2O)OC(C)(C)C=C3)c1O,,0,pubchem,1.0,0.0,added by the fix
+CC(C)(C)C(NC(=O)C(CCC=CC(N)=O)NC(=O)c1ccncc1C(=O)O)C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1,,1,pubchem,2.0,0.8450980400142569,added by the fix
+CC(C)(C)OC(=O)N1CCN(S(=O)(=O)c2ccc(C#N)cc2)CC1,0.0,0,pubchem,,,unchanged
+CC(C)(C)OC(=O)N1CCN(S(=O)(=O)c2ccc(C(=O)NCC#N)cc2)CC1,0.0,0,pubchem,,,unchanged
+CC(C)(C)OC(=O)N1CCN(S(=O)(=O)c2ccc(NC(=O)/C=C/C(F)(F)F)cc2)CC1,0.0,0,chembl,,,unchanged
+CC(C)(C)OC(=O)N1CCN(S(=O)(=O)c2ccc(NC(=O)/C=C/Cl)cc2)CC1,0.0,0,chembl,,,unchanged
+CC(C)(C)OC(=O)N1CCN(S(=O)(=O)c2ccc(NC(=O)/C=C\Cl)cc2)CC1,1.0,1,chembl,,,unchanged
+CC(C)(C)OC(=O)N1CCN(S(=O)(=O)c2ccc(NC(=O)C=CC(F)(F)F)cc2)CC1,0.0,0,pubchem,,,unchanged
+CC(C)(C)OC(=O)N1CCN(S(=O)(=O)c2ccc(NC(=O)C=CCl)cc2)CC1,1.0,1,pubchem,2.0,1.6863808770279984,unchanged
+CC(C)(C)OC(=O)N1CCN(S(=O)(=O)c2ccc(NC(=O)CC#N)cc2)CC1,0.0,0,pubchem,,,unchanged
+CC(C)(C)OC(=O)N1CCN(S(=O)(=O)c2ccc(NC(=O)NCC#N)cc2)CC1,0.0,0,pubchem,,,unchanged
+CC(C)(C)OC(=O)N1CCc2c(sc3nc(SCC(=O)NN)n(-c4cccc(F)c4)c(=O)c23)C1,0.0,0,pubchem,1.0,0.0,unchanged
+CC(C)(C)[C@H](NC(=O)[C@H](CC/C=C/C(N)=O)NC(=O)c1ccncc1C(=O)O)C(=O)N1CC(=O)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1,1.0,1,chembl,,,unchanged
+CC(C)C(=O)N1CCN(C(=O)n2sc3c(ccc[n+]3[O-])c2=O)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+CC(C)CN1C(=O)/C(=C/C(=O)c2cccnc2)c2c(Cl)cccc21,0.0,0,chembl,,,unchanged
+CC(C)CN1C(=O)C(=CC(=O)c2cccnc2)c2c(Cl)cccc21,0.0,0,pubchem,2.0,0.6127838567197355,unchanged
+CC(C)N(CCC(=O)c1ccc2ccccc2c1)Cc1ccccc1,,0,pubchem,1.0,0.0,added by the fix
+CC(C)N1C(=O)/C(=C/C(=O)c2cccnc2)c2c(Cl)cccc21,0.0,0,chembl,,,unchanged
+CC(C)N1C(=O)C(=CC(=O)c2cccnc2)c2c(Cl)cccc21,0.0,0,pubchem,2.0,0.02996322337744317,unchanged
+CC(C)N1CCC(Oc2ccc(-c3ccc4c(n3)C(=O)C(N)=CC4=O)cc2)CC1,0.0,0,chembl,,,unchanged
+CC(C)c1csc2nc(SCC(=O)NN)n(-c3cccc(F)c3)c(=O)c12,1.0,1,pubchem,1.0,0.0,unchanged
+CC(C)c1sc2nc(SCC(=O)NN)n(-c3cccc(F)c3)c(=O)c2c1-c1ccccc1F,1.0,1,pubchem,1.0,0.0,unchanged
+CC(NC(=O)n1sc2c(ccc[n+]2[O-])c1=O)c1ccc2c(c1)OCCO2,0.0,0,pubchem,1.0,0.0,unchanged
+CC(Sc1nc2scc(-c3ccccc3)c2c(=O)n1-c1ccccc1)C(=O)NN,0.0,0,pubchem,,,unchanged
+CC1(C)CCC2=C(O1)c1ccccc1C(=O)C2=O,,0,pubchem,1.0,0.0,added by the fix
+CC1=CC(=O)c2ccccc2C1=O,,0,pubchem,1.0,0.0,added by the fix
+CC1CCCc2sc3nc(SCC(=O)NN)n(-c4cccc(F)c4)c(=O)c3c21,1.0,1,pubchem,1.0,0.0,unchanged
+CC1CN(C(=O)n2sc3c(ccc[n+]3[O-])c2=O)CC(C)O1,,0,pubchem,1.0,0.0,added by the fix
+CC=C(C)C(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OC(C)(C)C)CC2)cc1,0.0,0,pubchem,,,unchanged
+CC=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OC(C)(C)C)CC2)cc1,0.0,0,pubchem,2.0,0.0,unchanged
+CCC(=O)Nc1ccc(Br)cc1,0.0,0,pubchem,,,unchanged
+CCC(CC)CNC(=O)Cn1cccc(NC(=O)C(CCC=CC(=O)OC)NC(=O)c2cncn2C)c1=O,1.0,1,pubchem,2.0,0.0,unchanged
+CCC(CC)CNC(=O)Cn1cccc(NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)c2cncn2C)c1=O,1.0,1,chembl,,,unchanged
+CCCC(=O)C1CCN(C(=O)n2sc3c(ccc[n+]3[O-])c2=O)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+CCCC(NC(=O)C(CCC=CC(=O)OC)NC(=O)c1ccccc1C(=O)O)C(=O)N1CCCC1(C)C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1,,0,pubchem,2.0,0.4502117397811274,added by the fix
+CCCCC(NC(=O)C(CCC=CC(=O)OC)NC(=O)C(CC(=O)O)NC(C)=O)C(=O)NC(CCCC)C(=O)NC(CC(C)C)C(=O)N1CCCC1C(=O)NC(Cc1c[nH]c2ccccc12)C(=O)N1CCCC1C(=O)O,,1,pubchem,2.0,1.4238414098297891,added by the fix
+CCCCC(NC(=O)C(CCC=CC(=O)OC)NC(=O)C(CC(=O)O)NC(C)=O)C(=O)NC(CCCC)C(=O)NC(CC(C)C)C(=O)N1CCCC1C(=O)NC(Cc1c[nH]c2ccccc12)C(=O)O,,0,pubchem,2.0,0.7797050784522659,added by the fix
+CCCCC(NC(=O)C(CCC=CC(=O)OC)NC(=O)C(CC(=O)O)NC(C)=O)C(=O)NC(CCCC)C(=O)NC(CC(C)C)C(=O)N1CCCC1C(=O)O,,0,pubchem,1.0,0.0,added by the fix
+CCCCC(NC(=O)C(CCC=CC(=O)OC)NC(=O)C1CC(=O)CN1)C(=O)NC(C(=O)NC(CC(C)C)C(=O)N1CCCC1C(=O)NC(Cc1c[nH]c2ccccc12)C(=O)N1CCCC1C(=O)O)C(C)CC,,1,pubchem,2.0,0.2604121447557173,added by the fix
+CCCCC(NC(=O)C(CCC=CC(=O)OC)NC(=O)C1CC(=O)CN1)C(=O)NC(C(=O)NC(CC(C)C)C(=O)N1CCCC1C(=O)NC(Cc1c[nH]c2ccccc12)C(=O)O)C(C)CC,,1,pubchem,2.0,0.28592257740123905,added by the fix
+CCCCC(NC(=O)C(CCC=CC(=O)OC)NC(=O)C1CC(=O)CN1)C(=O)NC(C(=O)NC(CC(C)C)C(=O)N1CCCC1C(=O)O)C(C)CC,,1,pubchem,1.0,0.0,added by the fix
+CCCCC(NC(=O)C(CCC=CC(=O)OC)NC(=O)c1ccc([N+](=O)[O-])cc1C(=O)O)C(=O)N1CCCC1C(=O)Nc1cccn(CC(=O)NC(Cc2c[nH]c3ccccc23)C(=O)N2CCCC2C(N)=O)c1=O,,0,pubchem,2.0,0.5719951904779705,added by the fix
+CCCCC(NC(=O)C(CCC=CC(=O)OC)NC(=O)c1ccccc1C(=O)O)C(=O)Nc1cccn(CC(=O)N2CCCC2C(=O)NC(Cc2c[nH]c3ccccc23)C(=O)N2CCCC2C(N)=O)c1=O,0.0,0,pubchem,,,unchanged
+CCCCC(NC(=O)C(CCC=CC(=O)OC)NC(=O)c1ccccc1C(=O)O)C(=O)Nc1cccn(CC(=O)NC(Cc2c[nH]c3ccccc23)C(=O)N2CCCC2C(N)=O)c1=O,0.0,0,pubchem,,,unchanged
+CCCC[C@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)[C@@H](CC(=O)O)NC(C)=O)C(=O)N[C@@H](CCCC)C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)N1CCC[C@H]1C(=O)O,0.0,0,chembl,,,unchanged
+CCCC[C@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)[C@@H](CC(=O)O)NC(C)=O)C(=O)N[C@@H](CCCC)C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)O,0.0,0,chembl,,,unchanged
+CCCC[C@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)[C@@H](CC(=O)O)NC(C)=O)C(=O)N[C@@H](CCCC)C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(=O)O,0.0,0,chembl,,,unchanged
+CCCC[C@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)[C@@H]1CC(=O)CN1)C(=O)N[C@H](C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)N1CCC[C@H]1C(=O)O)C(C)CC,1.0,1,chembl,,,unchanged
+CCCC[C@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)[C@@H]1CC(=O)CN1)C(=O)N[C@H](C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)O)C(C)CC,1.0,1,chembl,,,unchanged
+CCCC[C@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)[C@@H]1CC(=O)CN1)C(=O)N[C@H](C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(=O)O)C(C)CC,1.0,1,chembl,,,unchanged
+CCCC[C@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)c1ccc([N+](=O)[O-])cc1C(=O)O)C(=O)N1CCC[C@H]1C(=O)Nc1cccn(CC(=O)N[C@@H](Cc2c[nH]c3ccccc23)C(=O)N2CCC[C@H]2C(N)=O)c1=O,0.0,0,chembl,,,unchanged
+CCCC[C@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)c1ccccc1C(=O)O)C(=O)Nc1cccn(CC(=O)N2CCC[C@H]2C(=O)N[C@@H](Cc2c[nH]c3ccccc23)C(=O)N2CCC[C@H]2C(N)=O)c1=O,0.0,0,chembl,,,unchanged
+CCCC[C@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)c1ccccc1C(=O)O)C(=O)Nc1cccn(CC(=O)N[C@@H](Cc2c[nH]c3ccccc23)C(=O)N2CCC[C@H]2C(N)=O)c1=O,0.0,0,chembl,,,unchanged
+CCCCc1ccc(NC(=O)C2OC2C(N)=O)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+CCCCc1ccc(NC(=O)[C@@H]2O[C@@H]2C(N)=O)cc1,1.0,1,chembl,,,unchanged
+CCCN1CCc2c(sc3nc(SCC(=O)NN)n(-c4cccc(F)c4)c(=O)c23)C1,0.0,0,pubchem,1.0,0.0,unchanged
+CCC[C@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)c1ccccc1C(=O)O)C(=O)N1CCC[C@@]1(C)C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1,0.0,0,chembl,,,unchanged
+CCCc1c(CCC)[n+](C)c(SCC(=O)CCC(NC(=O)C(Cc2ccccc2)NC(=O)OCc2ccccc2)C(=O)O)n1C,0.0,0,pubchem,1.0,0.0,unchanged
+CCCc1c(CCC)[n+](C)c(SCC(=O)CCC(NC(=O)CNC(=O)OCc2ccccc2)C(=O)O)n1C,0.0,0,pubchem,1.0,0.0,unchanged
+CCCc1c(CCC)[n+](C)c(SCC(=O)CC[C@H](NC(=O)CNC(=O)OCc2ccccc2)C(=O)O)n1C,0.0,0,chembl,,,unchanged
+CCCc1c(CCC)[n+](C)c(SCC(=O)CC[C@H](NC(=O)[C@H](Cc2ccccc2)NC(=O)OCc2ccccc2)C(=O)O)n1C,0.0,0,chembl,,,unchanged
+CCCn1c(C)c(C)[n+](C)c1SCC(=O)CCC(NC(=O)C(Cc1ccccc1)NC(=O)OCc1ccccc1)C(=O)O,0.0,0,pubchem,,,unchanged
+CCCn1c(C)c(C)[n+](C)c1SCC(=O)CCC(NC(=O)CNC(=O)OCc1ccccc1)C(=O)O,0.0,0,pubchem,,,unchanged
+CCN(CC)CCCOc1ccccc1-c1csc2nc(SCC(=O)NN)n(-c3cccc(F)c3)c(=O)c12,0.0,0,pubchem,1.0,0.0,unchanged
+CCNCC(=O)N1CCN(C(=O)n2sc3c(ccc[n+]3[O-])c2=O)CC1,0.0,0,pubchem,1.0,0.0,unchanged
+CCOC(=O)/C=C/CC[C@H](NC(=O)OCc1ccccc1)C(=O)N[C@@H](CCC(N)=O)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@H](C(N)=O)C1CCCCC1,1.0,1,chembl,,,unchanged
+CCOC(=O)/C=C/CC[C@H](NC(=O)OCc1ccccc1)C(=O)N[C@@H](CCC(N)=O)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)OC,1.0,1,chembl,,,unchanged
+CCOC(=O)/C=C/CC[C@H](NC(=O)OCc1ccccc1)C(=O)N[C@H](C(=O)N1C2CCCCC2C[C@H]1C(=O)N[C@@H](CC(C)C)C(N)=O)C(C)C,1.0,1,chembl,,,unchanged
+CCOC(=O)/C=C/CC[C@H](NC(=O)OCc1ccccc1)C(=O)N[C@H](C(=O)N1CCCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)OC)C(C)C,1.0,1,chembl,,,unchanged
+CCOC(=O)/C=C/CC[C@H](NC(=O)OCc1ccccc1)C(=O)N[C@H](C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@H](C(N)=O)C1CCCCC1)C(C)C,1.0,1,chembl,,,unchanged
+CCOC(=O)/C=C/CC[C@H](NC(=O)OCc1ccccc1)C(=O)N[C@H](C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1,1.0,1,chembl,,,unchanged
+CCOC(=O)/C=C/CC[C@H](NC(=O)OCc1ccccc1)C(=O)N[C@H](C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)OC)C(C)C,1.0,1,chembl,,,unchanged
+CCOC(=O)/C=C/CC[C@H](NC(=O)OCc1ccccc1)C(=O)N[C@H](C(=O)N1CCC[C@H]1C(=O)N[C@H](C(=O)NCCC(C)C)C1CCCCC1)C(C)C,1.0,1,chembl,,,unchanged
+CCOC(=O)/C=C/CC[C@H](NC(=O)c1cc(C(=O)O)cc([N+](=O)[O-])c1)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@H](C(=O)NCCC(C)C)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+CCOC(=O)/C=C/CC[C@H](NC(=O)c1cc(Cl)c(Cl)cc1C(=O)O)C(=O)N[C@H](C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@H](C(N)=O)C1CCCCC1)C(C)C,1.0,1,chembl,,,unchanged
+CCOC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+CCOC(=O)/C=C/CC[C@H](NC(=O)c1cccs1)C(=O)N[C@@H](CCC(N)=O)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@H](C(N)=O)C1CCCCC1,1.0,1,chembl,,,unchanged
+CCOC(=O)/C=C/CC[C@H](NC(=O)c1ccncc1C(=O)O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+CCOC(=O)/C=C/CC[C@H](NC(=O)c1cnccc1C(=O)O)C(=O)N[C@H](C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@H](C(N)=O)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+CCOC(=O)/C=C/Cc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3ccccc3)CC2)cc1,0.0,0,chembl,,,unchanged
+CCOC(=O)/C=C/c1ccc(S(=O)(=O)N2CCN(C(=O)OCc3ccccc3)CC2)cc1,0.0,0,chembl,,,unchanged
+CCOC(=O)C=CCCC(NC(=O)OCc1ccccc1)C(=O)NC(C(=O)N1C(C(=O)NC(CC(C)C)C(N)=O)CC2CCCCC21)C(C)C,0.0,1,pubchem,1.0,0.0,label flipped 0->1
+CCOC(=O)C=CCCC(NC(=O)OCc1ccccc1)C(=O)NC(C(=O)N1CCCC1C(=O)NC(C(=O)NCCC(C)C)C1CCCCC1)C(C)C,,0,pubchem,2.0,1.6673998833619477,added by the fix
+CCOC(=O)C=CCCC(NC(=O)OCc1ccccc1)C(=O)NC(C(=O)N1CCCC1C(=O)NC(CC(C)C)C(=O)NC(C(N)=O)C1CCCCC1)C(C)C,,1,pubchem,2.0,2.0057523288890913,added by the fix
+CCOC(=O)C=CCCC(NC(=O)OCc1ccccc1)C(=O)NC(C(=O)N1CCCC1C(=O)NC(CC(C)C)C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1,,0,pubchem,2.0,1.2928337187241503,added by the fix
+CCOC(=O)C=CCCC(NC(=O)OCc1ccccc1)C(=O)NC(C(=O)N1CCCC1C(=O)NC(CC(C)C)C(=O)OC)C(C)C,1.0,1,pubchem,2.0,0.0,unchanged
+CCOC(=O)C=CCCC(NC(=O)OCc1ccccc1)C(=O)NC(C(=O)N1CCCCC1C(=O)NC(CC(C)C)C(=O)OC)C(C)C,0.0,1,pubchem,1.0,0.0,label flipped 0->1
+CCOC(=O)C=CCCC(NC(=O)OCc1ccccc1)C(=O)NC(CCC(N)=O)C(=O)N1CCCC1C(=O)NC(CC(C)C)C(=O)NC(C(N)=O)C1CCCCC1,,1,pubchem,2.0,2.3401389184242527,added by the fix
+CCOC(=O)C=CCCC(NC(=O)OCc1ccccc1)C(=O)NC(CCC(N)=O)C(=O)N1CCCC1C(=O)NC(CC(C)C)C(=O)OC,1.0,1,pubchem,2.0,0.0,unchanged
+CCOC(=O)C=CCCC(NC(=O)c1cc(C(=O)O)cc([N+](=O)[O-])c1)C(=O)NC(C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NCCC(C)C)C1CCCCC1)C(C)(C)C,,1,pubchem,2.0,1.0199108333780647,added by the fix
+CCOC(=O)C=CCCC(NC(=O)c1cc(Cl)c(Cl)cc1C(=O)O)C(=O)NC(C(=O)N1CCCC1C(=O)NC(CC(C)C)C(=O)NC(C(N)=O)C1CCCCC1)C(C)C,,1,pubchem,2.0,1.2087157343450734,added by the fix
+CCOC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,,1,pubchem,2.0,1.4631105402768476,added by the fix
+CCOC(=O)C=CCCC(NC(=O)c1cccs1)C(=O)NC(CCC(N)=O)C(=O)N1CCCC1C(=O)NC(CC(C)C)C(=O)NC(C(N)=O)C1CCCCC1,,0,pubchem,2.0,1.3261252860494892,added by the fix
+CCOC(=O)C=CCCC(NC(=O)c1ccncc1C(=O)O)C(=O)NC(C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,,1,pubchem,2.0,1.297916760239838,added by the fix
+CCOC(=O)C=CCCC(NC(=O)c1cnccc1C(=O)O)C(=O)NC(C(=O)N1CCCC1C(=O)NC(CC(C)C)C(=O)NC(C(N)=O)C1CCCCC1)C(C)(C)C,,1,pubchem,2.0,1.2527908155966614,added by the fix
+CCOC(=O)C=CCc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3ccccc3)CC2)cc1,0.0,0,pubchem,1.0,0.0,unchanged
+CCOC(=O)C=Cc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3ccccc3)CC2)cc1,0.0,0,pubchem,,,unchanged
+CCOC(=O)CNc1ccc(S(=O)(=O)N2CCN(C(=O)OC(C)(C)C)CC2)cc1,0.0,0,pubchem,,,unchanged
+CCOC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1-c1ccc(F)cc1,0.0,0,pubchem,,,unchanged
+CCOC(=O)N1C(=O)/C(=C/C(=O)c2cccnc2)c2c(Cl)cccc21,0.0,0,chembl,,,unchanged
+CCOC(=O)N1C(=O)C(=CC(=O)c2cccnc2)c2c(Cl)cccc21,0.0,0,pubchem,2.0,0.14266750356873104,unchanged
+CCOc1cc(C=CC(=O)c2cccnc2)ccc1O,0.0,0,pubchem,1.0,0.0,unchanged
+CCS(=O)(=O)N1CCN(C(=O)n2sc3c(ccc[n+]3[O-])c2=O)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+CCS(=O)(=O)N1CCN(C(=O)n2sc3ncccc3c2=O)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+CC[S+](CC)CC(=O)CCC(NC(=O)C(Cc1ccccc1)NC(=O)OCc1ccccc1)C(=O)O,0.0,0,pubchem,1.0,0.0,unchanged
+CC[S+](CC)CC(=O)CCC(NC(=O)CNC(=O)OCc1ccccc1)C(=O)O,0.0,0,pubchem,1.0,0.0,unchanged
+CC[S+](CC)CC(=O)CC[C@H](NC(=O)CNC(=O)OCc1ccccc1)C(=O)O,0.0,0,chembl,,,unchanged
+CC[S+](CC)CC(=O)CC[C@H](NC(=O)[C@H](Cc1ccccc1)NC(=O)OCc1ccccc1)C(=O)O,0.0,0,chembl,,,unchanged
+CC[S+](CC)CC(=O)NCC(=O)N1CCN(C(=O)OCc2ccccc2)CC1,,0,pubchem,1.0,0.0,added by the fix
+CCn1c(C)c(C)[n+](CC)c1SCC(=O)CCC(NC(=O)C(Cc1ccccc1)NC(=O)OCc1ccccc1)C(=O)O,0.0,0,pubchem,,,unchanged
+CCn1c(C)c(C)[n+](CC)c1SCC(=O)CCC(NC(=O)CNC(=O)OCc1ccccc1)C(=O)O,0.0,0,pubchem,,,unchanged
+CCn1nc(-c2ccc(OC)cc2)nc2c(=O)n(C)c(=O)nc1-2,1.0,1,pubchem,1.0,0.0,unchanged
+CN(C)C(=O)N1C(=O)/C(=C/C(=O)c2cccnc2)c2c(Cl)cccc21,0.0,0,chembl,,,unchanged
+CN(C)C(=O)N1C(=O)C(=CC(=O)c2cccnc2)c2c(Cl)cccc21,0.0,0,pubchem,2.0,0.22342513785131146,unchanged
+CN(CC(=O)NN)c1nc2scc(-c3ccccc3)c2c(=O)n1-c1ccccc1,0.0,0,pubchem,,,unchanged
+CN(N)C(=O)CSc1nc2scc(-c3ccc(F)cc3)c2c(=O)n1-c1ccc(F)cc1,0.0,0,pubchem,,,unchanged
+CN(N=O)c1ccc(O)c(O)c1,,0,pubchem,1.0,0.0,added by the fix
+CN1C(=O)/C(=C/C(=O)c2cccnc2)c2c(Cl)cccc21,0.0,0,chembl,,,unchanged
+CN1C(=O)C(=CC(=O)c2cccnc2)c2c(Cl)cccc21,0.0,0,pubchem,2.0,0.43933269383026285,unchanged
+CN1CCC(Oc2ccc(-c3ccc4c(n3)C(=O)C(N)=CC4=O)cc2)CC1,1.0,1,chembl,,,unchanged
+CN1CCN(C2CCN(C(=O)n3sc4c(ccc[n+]4[O-])c3=O)CC2)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+CN1CCc2c(sc3nc(SCC(=O)NN)n(-c4cccc(F)c4)c(=O)c23)C1,1.0,1,pubchem,1.0,0.0,unchanged
+CNC(=O)/C=C/CC[C@H](NC(=O)c1ccncc1C(=O)O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+CNC(=O)C(NC(=O)C(NC(=O)C1CC(=O)CN1C(=O)C(NC(=O)C(CCC=CC(=O)OC)NC(=O)c1ccncc1C(=O)O)C(C)(C)C)C1CCCCC1)C1CCCCC1,,1,pubchem,2.0,0.6125254250061278,added by the fix
+CNC(=O)C=CCCC(NC(=O)c1ccncc1C(=O)O)C(=O)NC(C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,,1,pubchem,2.0,0.857038159258428,added by the fix
+CNC(=O)CSc1nc2scc(-c3ccc(F)cc3)c2c(=O)n1-c1ccc(F)cc1,0.0,0,pubchem,,,unchanged
+CNC(=O)[C@@H](NC(=O)[C@@H](NC(=O)[C@@H]1CC(=O)CN1C(=O)[C@@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)c1ccncc1C(=O)O)C(C)(C)C)C1CCCCC1)C1CCCCC1,1.0,1,chembl,,,unchanged
+CNC(C)(C)C(=O)N1CCN(C(=O)n2sc3c(ccc[n+]3[O-])c2=O)CC1,0.0,0,pubchem,1.0,0.0,unchanged
+CNC1CCN(C(=O)n2sc3c(ccc[n+]3[O-])c2=O)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+CNNC(=O)CSc1nc2scc(-c3ccc(F)cc3)c2c(=O)n1-c1ccc(F)cc1,0.0,0,pubchem,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)[C@@H]1CC(=O)CN1)C(=O)N[C@@H](CC1CC1)C(=O)N1CCOC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(=O)O,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)[C@H](CC(N)=O)NC(C)=O)C(=O)N[C@@H](CCC(=O)O)C(=O)N[C@@H](CCC(N)=O)C(=O)N[C@H](C(=O)N[C@@H](CO)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@H](C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](CCCCN)C(=O)O)C(C)O)C(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)[C@H](CC(N)=O)NC(C)=O)C(=O)N[C@@H](CCC(=O)O)C(=O)N[C@@H](CCC(N)=O)C(=O)N[C@H](C(=O)N[C@@H](CO)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@H](C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](CC(C)C)C(=O)O)C(C)O)C(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)[C@H](CC(N)=O)NC(C)=O)C(=O)N[C@@H](CCC(=O)O)C(=O)N[C@@H](CCC(N)=O)C(=O)N[C@H](C(=O)N[C@@H](CO)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@H](C(=O)N[C@@H](CC(C)C)C(=O)O)C(C)O)C(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)[C@H](CC(N)=O)NC(C)=O)C(=O)N[C@@H](CCC(=O)O)C(=O)N[C@@H](CCC(N)=O)C(=O)N[C@H](C(=O)N[C@@H](CO)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@H](C(=O)O)C(C)O)C(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)[C@H](CC(N)=O)NC(C)=O)C(=O)N[C@@H](CCC(=O)O)C(=O)N[C@@H](CCC(N)=O)C(=O)N[C@H](C(=O)N[C@@H](CO)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)O)C(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1cc(C(=O)O)cc([N+](=O)[O-])c1)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1cc(Cl)c(Cl)cc1C(=O)O)C(=O)N[C@H](C(=O)N1C[C@H]2[C@@H]([C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C2(C)C)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@@H](CC1CC1)C(=O)N1CC(=O)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1C2CCCCC2C[C@H]1C(=O)NC(C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1CC(F)(F)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1CC=C[C@H]1C(=O)NC(C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1CCCC[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1CCC[C@@H](C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C2CCCCC2)C2CCCCC2)C1)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1CCOC[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1CC[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1COC[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1C[C@@H](F)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1C[C@@H](Oc2ccccc2)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1C[C@H](F)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1C[C@H](O)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1C[C@H](OCc2ccccc2)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1C[C@H](Oc2ccccc2)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1C[C@H]2[C@@H]([C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C2(C)C)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1ccc([N+](=O)[O-])cc1C(=O)O)C(=O)N[C@H](C(=O)N1COC[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1ccccc1C(=O)O)C(=O)N[C@H](C(=O)N1CCC[C@H](C(=O)N[C@H](C(=O)N[C@@H](C)C(N)=O)C2CCCCC2)C1)C(C)(C)C,0.0,0,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1ccccc1C(=O)O)C(=O)Nc1cccn(CC(=O)N2CCC[C@H]2C(=O)N[C@@H](Cc2c[nH]c3ccccc23)C(=O)N2CCC[C@H]2C(N)=O)c1=O,0.0,0,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1ccncc1C(=O)O)C(=O)N[C@@H](CCSC)C(=O)N1CC(=O)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1ccncc1C(=O)O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(=O)O)C1CCCCC1)C(C)C)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1ccncc1C(=O)O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(=O)O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1ccncc1C(=O)O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(=O)OC)C1CCCCC1)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1ccncc1C(=O)O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1cnc(O)c([N+](=O)[O-])c1)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1cnc(O)c([N+](=O)[O-])c1)C(=O)N[C@H](C(=O)N1C[C@@H]2CCC[C@@H]2[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1cncc(C(=O)O)c1)C(=O)N[C@H](C(=O)N1CCC[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)/C=C/CC[C@H](NC(=O)c1nccnc1C(=O)O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,1.0,1,chembl,,,unchanged
+COC(=O)C(CC(C)C)NC(=O)C1CCCN1C(=O)C(CCC(N)=O)NC(=O)C(CCC=CS(C)(=O)=O)NC(=O)OCc1ccccc1,1.0,1,pubchem,1.0,0.0,unchanged
+COC(=O)C=CCCC(NC(=O)C(CC(N)=O)NC(C)=O)C(=O)NC(CCC(=O)O)C(=O)NC(CCC(N)=O)C(=O)NC(C(=O)NC(CO)C(=O)N1CCCC1C(=O)NC(CC(C)C)C(=O)NC(C(=O)NC(CC(C)C)C(=O)NC(CC(C)C)C(=O)NC(CCCCN)C(=O)O)C(C)O)C(C)C,,1,pubchem,2.0,0.26722343320477826,added by the fix
+COC(=O)C=CCCC(NC(=O)C(CC(N)=O)NC(C)=O)C(=O)NC(CCC(=O)O)C(=O)NC(CCC(N)=O)C(=O)NC(C(=O)NC(CO)C(=O)N1CCCC1C(=O)NC(CC(C)C)C(=O)NC(C(=O)NC(CC(C)C)C(=O)NC(CC(C)C)C(=O)O)C(C)O)C(C)C,,1,pubchem,2.0,0.46506870175322756,added by the fix
+COC(=O)C=CCCC(NC(=O)C(CC(N)=O)NC(C)=O)C(=O)NC(CCC(=O)O)C(=O)NC(CCC(N)=O)C(=O)NC(C(=O)NC(CO)C(=O)N1CCCC1C(=O)NC(CC(C)C)C(=O)NC(C(=O)NC(CC(C)C)C(=O)O)C(C)O)C(C)C,,0,pubchem,2.0,1.1285913610147489,added by the fix
+COC(=O)C=CCCC(NC(=O)C(CC(N)=O)NC(C)=O)C(=O)NC(CCC(=O)O)C(=O)NC(CCC(N)=O)C(=O)NC(C(=O)NC(CO)C(=O)N1CCCC1C(=O)NC(CC(C)C)C(=O)NC(C(=O)O)C(C)O)C(C)C,,0,pubchem,2.0,1.347214731199501,added by the fix
+COC(=O)C=CCCC(NC(=O)C(CC(N)=O)NC(C)=O)C(=O)NC(CCC(=O)O)C(=O)NC(CCC(N)=O)C(=O)NC(C(=O)NC(CO)C(=O)N1CCCC1C(=O)NC(CC(C)C)C(=O)O)C(C)C,,1,pubchem,1.0,0.0,added by the fix
+COC(=O)C=CCCC(NC(=O)C1CC(=O)CN1)C(=O)NC(CC1CC1)C(=O)N1CCOCC1C(=O)NC(CC(C)C)C(=O)N1CCCC1C(=O)O,,1,pubchem,2.0,0.75278377869535,added by the fix
+COC(=O)C=CCCC(NC(=O)c1c[nH]c(=O)c([N+](=O)[O-])c1)C(=O)NC(C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,,1,pubchem,2.0,0.151267675330649,added by the fix
+COC(=O)C=CCCC(NC(=O)c1c[nH]c(=O)c([N+](=O)[O-])c1)C(=O)NC(C(=O)N1CC2CCCC2C1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,,1,pubchem,2.0,0.05648135595244774,added by the fix
+COC(=O)C=CCCC(NC(=O)c1cc(C(=O)O)cc([N+](=O)[O-])c1)C(=O)NC(C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,,1,pubchem,2.0,0.032184683371401235,added by the fix
+COC(=O)C=CCCC(NC(=O)c1cc(Cl)c(Cl)cc1C(=O)O)C(=O)NC(C(=O)N1CC2C(C1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C2(C)C)C(C)(C)C,,1,pubchem,4.0,0.7781512503836439,added by the fix
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1C(C(=O)NC(C(=O)NC(C(N)=O)C2CCCCC2)C2CCCCC2)CC2CCCCC21)C(C)(C)C,,1,pubchem,2.0,0.3249971514208756,added by the fix
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,,1,pubchem,2.0,0.8336685782334747,added by the fix
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1CC(F)(F)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,,1,pubchem,2.0,0.24507859033483115,added by the fix
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1CC(F)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,,1,pubchem,4.0,0.5676044819624604,added by the fix
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1CC(O)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,,1,pubchem,2.0,0.5568229256131509,added by the fix
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1CC(OCc2ccccc2)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,,1,pubchem,2.0,0.7023629472333575,added by the fix
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1CC(Oc2ccccc2)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,,1,pubchem,4.0,0.6706364056920835,added by the fix
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1CC2C(C1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C2(C)C)C(C)(C)C,,1,pubchem,2.0,0.32917227514979874,added by the fix
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1CC=CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,,1,pubchem,2.0,0.1249387366082999,added by the fix
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1CCC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,,1,pubchem,2.0,0.3621210406455422,added by the fix
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1CCCC(C(=O)NC(C(=O)NC(C(N)=O)C2CCCCC2)C2CCCCC2)C1)C(C)(C)C,,1,pubchem,2.0,0.2843243021611288,added by the fix
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1CCCCC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,,1,pubchem,2.0,0.3558786636713265,added by the fix
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1CCOCC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,,1,pubchem,2.0,0.24303804868629442,added by the fix
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(C(=O)N1COCC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,,1,pubchem,2.0,0.3577576201129089,added by the fix
+COC(=O)C=CCCC(NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)NC(CC1CC1)C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1,,1,pubchem,2.0,0.6347291080813307,added by the fix
+COC(=O)C=CCCC(NC(=O)c1ccc([N+](=O)[O-])cc1C(=O)O)C(=O)NC(C(=O)N1COCC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,,1,pubchem,2.0,0.028028723600243666,added by the fix
+COC(=O)C=CCCC(NC(=O)c1ccccc1C(=O)O)C(=O)NC(C(=O)N1CCCC(C(=O)NC(C(=O)NC(C)C(N)=O)C2CCCCC2)C1)C(C)(C)C,0.0,0,pubchem,1.0,0.0,unchanged
+COC(=O)C=CCCC(NC(=O)c1ccccc1C(=O)O)C(=O)Nc1cccn(CC(=O)N2CCCC2C(=O)NC(Cc2c[nH]c3ccccc23)C(=O)N2CCCC2C(N)=O)c1=O,0.0,0,pubchem,1.0,0.0,unchanged
+COC(=O)C=CCCC(NC(=O)c1ccncc1C(=O)O)C(=O)NC(C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(=O)O)C1CCCCC1)C(C)C)C(C)(C)C,,1,pubchem,2.0,1.3041210726411228,added by the fix
+COC(=O)C=CCCC(NC(=O)c1ccncc1C(=O)O)C(=O)NC(C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(=O)O)C1CCCCC1)C1CCCCC1)C(C)(C)C,,1,pubchem,2.0,0.4615448865334768,added by the fix
+COC(=O)C=CCCC(NC(=O)c1ccncc1C(=O)O)C(=O)NC(C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(=O)OC)C1CCCCC1)C1CCCCC1)C(C)(C)C,,1,pubchem,2.0,0.3621667390179635,added by the fix
+COC(=O)C=CCCC(NC(=O)c1ccncc1C(=O)O)C(=O)NC(C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,,1,pubchem,24.0,4.22083348621927,added by the fix
+COC(=O)C=CCCC(NC(=O)c1ccncc1C(=O)O)C(=O)NC(CCSC)C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1,,1,pubchem,2.0,0.6716959194693564,added by the fix
+COC(=O)C=CCCC(NC(=O)c1cncc(C(=O)O)c1)C(=O)NC(C(=O)N1CCCC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,,1,pubchem,4.0,0.8061799739838875,added by the fix
+COC(=O)C=CCCC(NC(=O)c1nccnc1C(=O)O)C(=O)NC(C(=O)N1CC(=O)CC1C(=O)NC(C(=O)NC(C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,,1,pubchem,2.0,0.09691001300805624,added by the fix
+COC(=O)[C@H](CC(C)C)NC(=O)[C@@H]1CCCN1C(=O)[C@H](CCC(N)=O)NC(=O)[C@H](CC/C=C/S(C)(=O)=O)NC(=O)OCc1ccccc1,1.0,1,chembl,,,unchanged
+COC(=O)c1ccc(CN2C(=O)/C(=C/C(=O)c3cccnc3)c3c(Cl)cccc32)cc1,1.0,1,chembl,,,unchanged
+COC(=O)c1ccc(CN2C(=O)C(=CC(=O)c3cccnc3)c3c(Cl)cccc32)cc1,1.0,1,pubchem,2.0,0.2596373105057568,unchanged
+COC(=O)c1ccc(COC(=O)N2CCN(C(=O)CNC(=O)CBr)CC2)cc1,,1,pubchem,1.0,0.0,added by the fix
+COC(=O)c1ccc(COC(=O)N2CCN(C(=O)CNC(=O)C[S+](C)C)CC2)cc1,0.0,0,pubchem,1.0,0.0,unchanged
+COC(=O)c1ccc2cc(COC(=O)N3CCN(C(=O)CNC(=O)CBr)CC3)ccc2c1,0.0,0,pubchem,3.0,3.6368220975871743,unchanged
+COC(=O)c1ccc2cc(COC(=O)N3CCN(C(=O)CNC(=O)CCl)CC3)ccc2c1,,1,pubchem,1.0,0.0,added by the fix
+COC(=O)c1ccc2cc(COC(=O)N3CCN(C(=O)CNC(=O)C[S+](C)C)CC3)ccc2c1,0.0,0,pubchem,1.0,0.0,unchanged
+COC(=O)c1cccc(CN2C(=O)/C(=C/C(=O)c3cccnc3)c3c(Cl)cccc32)c1,0.0,0,chembl,,,unchanged
+COC(=O)c1cccc(CN2C(=O)C(=CC(=O)c3cccnc3)c3c(Cl)cccc32)c1,0.0,0,pubchem,2.0,0.7067953418479753,unchanged
+COC1=C(N)C(=O)c2nc(-c3cnc(C(F)(F)F)nc3)ccc2C1=O,0.0,0,chembl,,,unchanged
+COC1=C(N)C(=O)c2nc(-c3cnc(OC)nc3)ccc2C1=O,0.0,0,chembl,,,unchanged
+COC1=C(N)C(=O)c2nc(-c3nc(C(=O)O)c(C)c(-c4ccc(OC)c(OC)c4O)c3N)ccc2C1=O,1.0,1,chembl,,,unchanged
+COCCC(=O)N1CCN(C(=O)n2sc3c(ccc[n+]3[O-])c2=O)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+COCCOc1ccc(-c2ccc3c(n2)C(=O)C(N)=CC3=O)cc1,0.0,0,chembl,,,unchanged
+COc1cc(C=CC(=O)c2cccnc2)ccc1O,0.0,0,pubchem,1.0,0.0,unchanged
+COc1ccc(-c2csc3nc(SCC(=O)NN)n(-c4cccc(F)c4)c(=O)c23)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+COc1ccc(-n2c(SCC(=O)NN)nc3scc(-c4ccccc4)c3c2=O)cc1,0.0,0,pubchem,1.0,0.0,unchanged
+COc1ccc(C(=O)/C=C2/C(=O)Nc3cccc(Cl)c32)cc1,0.0,0,chembl,,,unchanged
+COc1ccc(C(=O)C=C2C(=O)Nc3cccc(Cl)c32)cc1,0.0,0,pubchem,2.0,0.07255066714861158,unchanged
+COc1ccc(C(=O)N2CCN(C(=O)n3sc4c(ccc[n+]4[O-])c3=O)CC2)cc1OC,1.0,1,pubchem,1.0,0.0,unchanged
+COc1ccc(C(=O)N2CCN(C(=O)n3sc4ncccc4c3=O)CC2)cc1OC,,1,pubchem,1.0,0.0,added by the fix
+COc1ccc(CNC(=O)n2sc3c(ccc[n+]3[O-])c2=O)cc1OC,1.0,1,pubchem,1.0,0.0,unchanged
+COc1cccc(-c2csc3nc(SCC(=O)NN)n(-c4cccc(F)c4)c(=O)c23)c1,1.0,1,pubchem,2.0,0.17609125905568135,unchanged
+COc1cccc(-n2c(SCC(=O)NN)nc3scc(-c4ccccc4)c3c2=O)c1,1.0,1,pubchem,2.0,0.24171599444799963,unchanged
+COc1cccc(C(=O)/C=C2/C(=O)Nc3cccc(Cl)c32)c1,0.0,0,chembl,,,unchanged
+COc1cccc(C(=O)C=C2C(=O)Nc3cccc(Cl)c32)c1,0.0,0,pubchem,2.0,0.04139268515822536,unchanged
+COc1ccccc1-c1csc2nc(SCC(=O)NN)n(-c3cccc(F)c3)c(=O)c12,1.0,1,pubchem,1.0,0.0,unchanged
+COc1ccccc1-n1c(SCC(=O)NN)nc2scc(-c3ccccc3)c2c1=O,0.0,0,pubchem,1.0,0.0,unchanged
+COc1ccccc1C(=O)/C=C1/C(=O)Nc2cccc(Cl)c21,1.0,1,chembl,,,unchanged
+COc1ccccc1C(=O)C=C1C(=O)Nc2cccc(Cl)c21,1.0,1,pubchem,2.0,0.08501078970834897,unchanged
+COc1ccncc1C(=O)/C=C1/C(=O)Nc2cccc(Cl)c21,0.0,0,chembl,,,unchanged
+COc1ccncc1C(=O)C=C1C(=O)Nc2cccc(Cl)c21,0.0,0,pubchem,2.0,0.16840443038939057,unchanged
+COc1ncc(-c2ccc3c(n2)C(=O)C(N)=CC3=O)cn1,0.0,0,chembl,,,unchanged
+CS(=O)(=O)N1CCN(C(=O)n2sc3c(ccc[n+]3[O-])c2=O)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+C[C@@H]1CCC/C=C\C(=O)Cc2cc(O)cc(O)c2C(=O)O1,0.0,0,chembl,,,unchanged
+C[C@@H]1CN(C(=O)n2sc3c(ccc[n+]3[O-])c2=O)C[C@H](C)O1,0.0,0,chembl,,,unchanged
+C[S+](C)CC(=O)CCC(NC(=O)C(Cc1ccccc1)NC(=O)OCc1ccccc1)C(=O)O,0.0,0,pubchem,1.0,0.0,unchanged
+C[S+](C)CC(=O)CCC(NC(=O)CNC(=O)OCc1ccccc1)C(=O)O,0.0,0,pubchem,1.0,0.0,unchanged
+C[S+](C)CC(=O)CC[C@H](NC(=O)CNC(=O)OCc1ccccc1)C(=O)O,0.0,0,chembl,,,unchanged
+C[S+](C)CC(=O)CC[C@H](NC(=O)[C@H](Cc1ccccc1)NC(=O)OCc1ccccc1)C(=O)O,0.0,0,chembl,,,unchanged
+C[S+](C)CC(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,0.0,1,pubchem,1.0,0.0,label flipped 0->1
+C[S+](C)CC(=O)NCC(=O)N1CCN(C(=O)OC(C)(C)C)CC1,0.0,1,pubchem,1.0,0.0,label flipped 0->1
+C[S+](C)CC(=O)NCC(=O)N1CCN(C(=O)OCC23CC4CC(CC(C4)C2)C3)CC1,0.0,1,pubchem,1.0,0.0,label flipped 0->1
+C[S+](C)CC(=O)NCC(=O)N1CCN(C(=O)OCCC23CC4CC(CC(C4)C2)C3)CC1,,0,pubchem,1.0,0.0,added by the fix
+C[S+](C)CC(=O)NCC(=O)N1CCN(C(=O)OCc2ccc3ccccc3c2)CC1,0.0,0,pubchem,1.0,0.0,unchanged
+C[S+](C)CC(=O)NCC(=O)N1CCN(C(=O)OCc2ccccc2)CC1,0.0,0,pubchem,1.0,0.0,unchanged
+Cc1c(C)[n+](C)c(SCC(=O)CCC(NC(=O)C(Cc2ccccc2)NC(=O)OCc2ccccc2)C(=O)O)n1-c1ccccc1,0.0,0,pubchem,,,unchanged
+Cc1c(C)[n+](C)c(SCC(=O)CCC(NC(=O)C(Cc2ccccc2)NC(=O)OCc2ccccc2)C(=O)O)n1C,0.0,0,pubchem,1.0,0.0,unchanged
+Cc1c(C)[n+](C)c(SCC(=O)CCC(NC(=O)C(Cc2ccccc2)NC(=O)OCc2ccccc2)C(=O)O)n1Cc1ccccc1,0.0,0,pubchem,,,unchanged
+Cc1c(C)[n+](C)c(SCC(=O)CCC(NC(=O)CNC(=O)OCc2ccccc2)C(=O)O)n1-c1ccccc1,0.0,0,pubchem,,,unchanged
+Cc1c(C)[n+](C)c(SCC(=O)CCC(NC(=O)CNC(=O)OCc2ccccc2)C(=O)O)n1C,1.0,1,pubchem,1.0,0.0,unchanged
+Cc1c(C)[n+](C)c(SCC(=O)CCC(NC(=O)CNC(=O)OCc2ccccc2)C(=O)O)n1Cc1ccccc1,0.0,0,pubchem,,,unchanged
+Cc1c(C)[n+](C)c(SCC(=O)CC[C@H](NC(=O)CNC(=O)OCc2ccccc2)C(=O)O)n1C,1.0,1,chembl,,,unchanged
+Cc1c(C)[n+](C)c(SCC(=O)CC[C@H](NC(=O)[C@H](Cc2ccccc2)NC(=O)OCc2ccccc2)C(=O)O)n1C,0.0,0,chembl,,,unchanged
+Cc1c(C)[n+](C)c(SCC(=O)NCC(=O)N2CCN(C(=O)OCc3ccccc3)CC2)n1C,,0,pubchem,1.0,0.0,added by the fix
+Cc1cc(C)c(CN2C(=O)C(=O)c3ccccc32)cc1CN1C(=O)C(=O)c2ccccc21,0.0,0,pubchem,1.0,0.0,unchanged
+Cc1cc(CN2C(=O)C(=O)c3ccccc32)c(C)cc1CN1C(=O)C(=O)c2ccccc21,0.0,0,pubchem,,,unchanged
+Cc1ccc(NC(=O)C2OC2C(N)=O)cc1C,1.0,1,pubchem,1.0,0.0,unchanged
+Cc1ccc(NC(=O)[C@H]2O[C@H]2C(N)=O)cc1C,1.0,1,chembl,,,unchanged
+Cc1ccc2c(c1)/C(=C\C(=O)c1cccnc1)C(=O)N2,0.0,0,chembl,,,unchanged
+Cc1ccc2c(c1)C(=CC(=O)c1cccnc1)C(=O)N2,0.0,0,pubchem,2.0,0.14612803567823818,unchanged
+Cc1cnn(C(=O)c2ccc(Br)s2)c1,0.0,0,pubchem,1.0,0.0,unchanged
+Cc1csc2nc(SCC(=O)NN)n(-c3ccc(F)cc3)c(=O)c12,0.0,0,pubchem,1.0,0.0,unchanged
+Cc1sc2nc(SCC(=O)NN)n(-c3cccc(F)c3)c(=O)c2c1-c1ccccc1F,1.0,1,pubchem,1.0,0.0,unchanged
+Cc1sc2nc(SCC(=O)NN)n(-c3ccccc3)c(=O)c2c1-c1ccccc1,1.0,1,pubchem,1.0,0.0,unchanged
+Cc1sc2nc(SCCC(=O)NN)n(-c3ccccc3)c(=O)c2c1-c1ccccc1,0.0,0,pubchem,1.0,0.0,unchanged
+Cn1c(SCC(=O)NN)nc2scc(-c3ccccc3)c2c1=O,0.0,0,pubchem,1.0,0.0,unchanged
+N#CC(=Cc1ccc(O)c(O)c1)C(N)=S,,0,pubchem,1.0,0.0,added by the fix
+N#Cc1ccc(Cn2cc(C(=O)c3cn(Cc4ccc([N+](=O)[O-])cc4)nn3)nn2)cc1,0.0,0,pubchem,,,unchanged
+N#Cc1ccc(N2CCN(C(=O)n3sc4ncccc4c3=O)CC2)cc1,,0,pubchem,1.0,0.0,added by the fix
+N#Cc1ccccc1-c1ccc2c(n1)C(=O)C(N)=CC2=O,0.0,0,chembl,,,unchanged
+NC(=O)C1OC1C(=O)Nc1ccc(Br)c(Cl)c1,1.0,1,pubchem,1.0,0.0,unchanged
+NC(=O)C1OC1C(=O)Nc1ccc(Br)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+NC(=O)C1OC1C(=O)Nc1ccc(CCNS(=O)(=O)c2ccccc2[N+](=O)[O-])cc1,1.0,1,pubchem,1.0,0.0,unchanged
+NC(=O)C1OC1C(=O)Nc1ccc(Oc2ccc(N)cc2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+NC(=O)C1OC1C(=O)Nc1ccc(Oc2ccc(NC(=O)c3ccc(F)cc3)cc2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+NC(=O)C1OC1C(=O)Nc1ccc(Oc2ccccc2)cc1,1.0,1,pubchem,1.0,0.0,unchanged
+NC(=O)C1OC1C(=O)Nc1cccc(Cl)c1,1.0,1,pubchem,1.0,0.0,unchanged
+NC(=O)C1OC1C(=O)Nc1cccc(Oc2ccccc2)c1,1.0,1,pubchem,1.0,0.0,unchanged
+NC(=O)C1OC1C(=O)Nc1ccccc1,0.0,0,pubchem,1.0,0.0,unchanged
+NC(=O)CSc1nc2scc(-c3ccccc3F)c2c(=O)n1-c1cccc(F)c1,0.0,0,pubchem,,,unchanged
+NC(=O)N1CCN(C(=O)n2sc3c(ccc[n+]3[O-])c2=O)CC1,0.0,0,pubchem,1.0,0.0,unchanged
+NC(=O)[C@@H]1O[C@@H]1C(=O)Nc1ccc(Br)c(Cl)c1,1.0,1,chembl,,,unchanged
+NC(=O)[C@@H]1O[C@@H]1C(=O)Nc1ccc(Br)cc1,1.0,1,chembl,,,unchanged
+NC(=O)[C@@H]1O[C@@H]1C(=O)Nc1ccc(CCNS(=O)(=O)c2ccccc2[N+](=O)[O-])cc1,1.0,1,chembl,,,unchanged
+NC(=O)[C@@H]1O[C@@H]1C(=O)Nc1ccc(Oc2ccc(N)cc2)cc1,1.0,1,chembl,,,unchanged
+NC(=O)[C@@H]1O[C@@H]1C(=O)Nc1ccc(Oc2ccc(NC(=O)c3ccc(F)cc3)cc2)cc1,1.0,1,chembl,,,unchanged
+NC(=O)[C@@H]1O[C@@H]1C(=O)Nc1ccccc1,0.0,0,chembl,,,unchanged
+NC(=O)[C@H]1O[C@H]1C(=O)Nc1ccc(Oc2ccccc2)cc1,1.0,1,chembl,,,unchanged
+NC(=O)[C@H]1O[C@H]1C(=O)Nc1cccc(Cl)c1,1.0,1,chembl,,,unchanged
+NC(=O)[C@H]1O[C@H]1C(=O)Nc1cccc(Oc2ccccc2)c1,1.0,1,chembl,,,unchanged
+NC1=CC(=O)c2ccc(-c3ccc(C(F)(F)F)nc3)nc2C1=O,0.0,0,chembl,,,unchanged
+NC1=CC(=O)c2ccc(-c3ccc(O)cc3)nc2C1=O,0.0,0,chembl,,,unchanged
+NC1=CC(=O)c2ccc(-c3ccc(OC(F)F)cc3)nc2C1=O,0.0,0,chembl,,,unchanged
+NC1=CC(=O)c2ccc(-c3ccc(OC4CCOCC4)cc3)nc2C1=O,0.0,0,chembl,,,unchanged
+NC1=CC(=O)c2ccc(-c3ccc(Oc4ccncc4)cc3)nc2C1=O,0.0,0,chembl,,,unchanged
+NC1=CC(=O)c2ccc(-c3ccccc3)nc2C1=O,0.0,0,chembl,,,unchanged
+NC1=CC(=O)c2ccc(-c3ccccc3N)nc2C1=O,0.0,0,chembl,,,unchanged
+NC1=CC(=O)c2ccc(-c3ccccc3O)nc2C1=O,0.0,0,chembl,,,unchanged
+NC1=CC(=O)c2ccc(-c3cncnc3)nc2C1=O,0.0,0,chembl,,,unchanged
+NC1=CC(=O)c2ccc(Nc3ccccc3)nc2C1=O,0.0,0,chembl,,,unchanged
+NC1=CC(=O)c2cccnc2C1=O,0.0,0,chembl,,,unchanged
+NCC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1-c1cccc(F)c1,0.0,0,pubchem,1.0,0.0,unchanged
+NCC(=O)N1CCN(C(=O)n2sc3c(ccc[n+]3[O-])c2=O)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+NCc1ccc(CNC(=O)c2cccc(-c3noc(CN(Cc4ccccn4)S(=O)(=O)/C=C/c4ccccc4)n3)c2)cc1,0.0,0,chembl,,,unchanged
+NCc1ccc(CNC(=O)c2cccc(-c3noc(CN(Cc4ccccn4)S(=O)(=O)C=Cc4ccccc4)n3)c2)cc1,0.0,0,pubchem,1.0,0.0,unchanged
+NNC(=O)CNc1nc2scc(-c3ccccc3)c2c(=O)n1-c1ccccc1,0.0,0,pubchem,1.0,0.0,unchanged
+NNC(=O)COc1nc2scc(-c3ccccc3)c2c(=O)n1-c1ccccc1,0.0,0,pubchem,1.0,0.0,unchanged
+NNC(=O)CSc1nc2ccc(-c3ccccc3)cc2c(=O)n1-c1cccc(F)c1,0.0,0,pubchem,1.0,0.0,unchanged
+NNC(=O)CSc1nc2ccccc2c(=O)n1-c1ccccc1,0.0,0,pubchem,1.0,0.0,unchanged
+NNC(=O)CSc1nc2sc(-c3ccccc3)cc2c(=O)n1-c1ccccc1,0.0,0,pubchem,,,unchanged
+NNC(=O)CSc1nc2sc(Cl)c(-c3ccccc3F)c2c(=O)n1-c1cccc(F)c1,1.0,1,pubchem,1.0,0.0,unchanged
+NNC(=O)CSc1nc2sc3c(c2c(=O)n1-c1cccc(F)c1)C(Cc1ccccc1)CCC3,0.0,0,pubchem,1.0,0.0,unchanged
+NNC(=O)CSc1nc2sc3c(c2c(=O)n1-c1cccc(F)c1)C(c1ccccc1)CCC3,1.0,1,pubchem,2.0,0.7380340271756607,unchanged
+NNC(=O)CSc1nc2sc3c(c2c(=O)n1-c1cccc(F)c1)CCCC3,1.0,1,pubchem,1.0,0.0,unchanged
+NNC(=O)CSc1nc2sc3c(c2c(=O)n1-c1cccc(F)c1)CCNC3,0.0,0,pubchem,1.0,0.0,unchanged
+NNC(=O)CSc1nc2scc(-c3ccc(F)cc3)c2c(=O)n1-c1ccccc1,1.0,1,pubchem,2.0,0.4406919890929881,unchanged
+NNC(=O)CSc1nc2scc(-c3cccc(F)c3)c2c(=O)n1-c1cccc(F)c1,1.0,1,pubchem,1.0,0.0,unchanged
+NNC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1-c1ccc(Cl)cc1,0.0,0,pubchem,1.0,0.0,unchanged
+NNC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1-c1ccc(F)cc1,1.0,1,pubchem,2.0,0.6087933739869307,unchanged
+NNC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1-c1cccc(Cl)c1,0.0,0,pubchem,1.0,0.0,unchanged
+NNC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1-c1cccc(F)c1,1.0,1,pubchem,2.0,0.14266750356873104,unchanged
+NNC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1-c1ccccc1,1.0,1,pubchem,2.0,0.5051499783199063,unchanged
+NNC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1-c1ccccc1Cl,0.0,0,pubchem,1.0,0.0,unchanged
+NNC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1-c1ccccc1F,1.0,1,pubchem,2.0,0.49485002168009373,unchanged
+NNC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1-c1cccnc1,1.0,1,pubchem,2.0,0.3979400086720375,unchanged
+NNC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1C1CCCCC1,0.0,0,pubchem,1.0,0.0,unchanged
+NNC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1Cc1ccccc1,0.0,0,pubchem,1.0,0.0,unchanged
+NNC(=O)CSc1nc2scc(-c3ccccc3F)c2c(=O)n1-c1cccc(F)c1,1.0,1,pubchem,1.0,0.0,unchanged
+NNC(=O)CSc1nc2scc(-c3ccccc3O)c2c(=O)n1-c1cccc(F)c1,0.0,0,pubchem,1.0,0.0,unchanged
+NS(=O)(=O)N1CCN(C(=O)n2sc3c(ccc[n+]3[O-])c2=O)CC1,1.0,1,pubchem,2.0,1.113943352306837,unchanged
+Nc1ccc(C(=O)/C=C2/C(=O)Nc3cccc(Cl)c32)cc1,0.0,0,chembl,,,unchanged
+Nc1ccc(C(=O)C=C2C(=O)Nc3cccc(Cl)c32)cc1,0.0,0,pubchem,2.0,0.43572856956143724,unchanged
+Nc1ccc(S(=O)(=O)N2CCN(C(=O)C3CC3)CC2)cc1,0.0,0,pubchem,,,unchanged
+Nc1cccc(C(=O)/C=C2/C(=O)Nc3cccc(Cl)c32)c1,0.0,0,chembl,,,unchanged
+Nc1cccc(C(=O)C=C2C(=O)Nc3cccc(Cl)c32)c1,0.0,0,pubchem,2.0,0.10914446942506828,unchanged
+O=C(/C=C/c1cccc([N+](=O)[O-])c1)c1cccnc1,0.0,0,chembl,,,unchanged
+O=C(/C=C1/C(=O)N(CC2CCCCC2)c2cccc(Cl)c21)c1cccnc1,0.0,0,chembl,,,unchanged
+O=C(/C=C1/C(=O)N(CCCc2ccccc2)c2cccc(Cl)c21)c1cccnc1,0.0,0,chembl,,,unchanged
+O=C(/C=C1/C(=O)N(CCc2ccccc2)c2cccc(Cl)c21)c1cccnc1,0.0,0,chembl,,,unchanged
+O=C(/C=C1/C(=O)N(Cc2ccccc2)c2cccc(Cl)c21)c1cccnc1,1.0,1,chembl,,,unchanged
+O=C(/C=C1/C(=O)N(c2ccccc2)c2cccc(Cl)c21)c1cccnc1,1.0,1,chembl,,,unchanged
+O=C(C#Cc1ccc([N+](=O)[O-])cc1)c1cn(Cc2ccc([N+](=O)[O-])cc2)nn1,1.0,1,pubchem,1.0,0.0,unchanged
+O=C(C#Cc1ccc([N+](=O)[O-])cc1)c1cn(Cc2ccccc2)nn1,1.0,1,pubchem,1.0,0.0,unchanged
+O=C(C#Cc1ccc([N+](=O)[O-])cc1)n1nnc2ccccc21,0.0,0,pubchem,1.0,0.0,unchanged
+O=C(C1CC1)N1CCN(C(=O)n2sc3c(ccc[n+]3[O-])c2=O)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+O=C(C1CC1)N1CCN(C(=O)n2sc3ncccc3c2=O)CC1,,1,pubchem,1.0,0.0,added by the fix
+O=C(C1CCCN1)N1CCN(C(=O)n2sc3c(ccc[n+]3[O-])c2=O)CC1,,0,pubchem,1.0,0.0,added by the fix
+O=C(C=C1C(=O)N(CC2CCCCC2)c2cccc(Cl)c21)c1cccnc1,0.0,0,pubchem,2.0,0.5038555079669074,unchanged
+O=C(C=C1C(=O)N(CCCc2ccccc2)c2cccc(Cl)c21)c1cccnc1,0.0,0,pubchem,2.0,0.11394335230683694,unchanged
+O=C(C=C1C(=O)N(CCc2ccccc2)c2cccc(Cl)c21)c1cccnc1,0.0,0,pubchem,2.0,0.2863067388432743,unchanged
+O=C(C=C1C(=O)N(Cc2ccccc2)c2cccc(Cl)c21)c1cccnc1,1.0,1,pubchem,2.0,0.6197887582883936,unchanged
+O=C(C=C1C(=O)N(c2ccccc2)c2cccc(Cl)c21)c1cccnc1,1.0,1,pubchem,2.0,0.1472151313194523,unchanged
+O=C(C=Cc1ccc(O)c(O)c1)c1cccnc1,0.0,0,pubchem,1.0,0.0,unchanged
+O=C(C=Cc1ccc(O)cc1)c1cccnc1,0.0,0,pubchem,,,unchanged
+O=C(C=Cc1cccc(O)c1)c1cccnc1,0.0,0,pubchem,1.0,0.0,unchanged
+O=C(C=Cc1cccc([N+](=O)[O-])c1)c1cccnc1,0.0,0,pubchem,2.0,0.0,unchanged
+O=C(CBr)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,0.0,1,pubchem,3.0,4.254033432987757,label flipped 0->1
+O=C(CBr)NCC(=O)N1CCN(C(=O)OCC23CC4CC(CC(C4)C2)C3)CC1,,1,pubchem,1.0,0.0,added by the fix
+O=C(CBr)NCC(=O)N1CCN(C(=O)OCc2ccc3ccccc3c2)CC1,,1,pubchem,1.0,0.0,added by the fix
+O=C(CCCCNC(=S)Nc1ccc(/C=C/C(=O)c2cccnc2)cc1)NO,0.0,0,chembl,,,unchanged
+O=C(CCOc1ccccc1)N1CCN(C(=O)n2sc3c(ccc[n+]3[O-])c2=O)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+O=C(CCOc1ccccc1)N1CCN(C(=O)n2sc3ncccc3c2=O)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+O=C(CCl)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,,1,pubchem,1.0,0.0,added by the fix
+O=C(CSc1nc2scc(-c3ccc(F)cc3)c2c(=O)n1-c1ccc(F)cc1)NO,0.0,0,pubchem,,,unchanged
+O=C(N1CCC(O)CC1)n1sc2c(ccc[n+]2[O-])c1=O,0.0,0,pubchem,1.0,0.0,unchanged
+O=C(N1CCC2(CCCN2)CC1)n1sc2c(ccc[n+]2[O-])c1=O,0.0,0,pubchem,1.0,0.0,unchanged
+O=C(N1CCN(c2ccc(N3CCCC3)nn2)CC1)n1sc2c(ccc[n+]2[O-])c1=O,1.0,1,pubchem,1.0,0.0,unchanged
+O=C(N1CCNCC1)n1sc2c(ccc[n+]2[O-])c1=O,0.0,0,pubchem,1.0,0.0,unchanged
+O=C(N1CCOCC1)n1sc2c(ccc[n+]2[O-])c1=O,1.0,1,pubchem,1.0,0.0,unchanged
+O=C(NC1OC(O)C(O)C(O)C1O)n1sc2ncccc2c1=O,,1,pubchem,1.0,0.0,added by the fix
+O=C(N[C@H]1OC(O)[C@H](O)[C@@H](O)[C@H]1O)n1sc2ncccc2c1=O,1.0,1,chembl,,,unchanged
+O=C(Nc1ccc(S(=O)(=O)N2CCN(C(=O)C3CCCC3)CC2)cc1)C1CO1,0.0,0,pubchem,1.0,0.0,unchanged
+O=C(O)CN1CCN(C(=O)n2sc3c(ccc[n+]3[O-])c2=O)CC1,0.0,0,pubchem,1.0,0.0,unchanged
+O=C(O)CN1CCN(C(=O)n2sc3ncccc3c2=O)CC1,0.0,0,pubchem,1.0,0.0,unchanged
+O=C(O)CSc1nc2scc(-c3ccc(F)cc3)c2c(=O)n1-c1ccc(F)cc1,0.0,0,pubchem,,,unchanged
+O=C([C@@H]1CCCN1)N1CCN(C(=O)n2sc3c(ccc[n+]3[O-])c2=O)CC1,0.0,0,chembl,,,unchanged
+O=C(c1cc2cc([N+](=O)[O-])ccc2oc1=O)n1nnc2ccccc21,0.0,0,pubchem,1.0,0.0,unchanged
+O=C(c1ccccn1)N1CCN(C(=O)n2sc3c(ccc[n+]3[O-])c2=O)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+O=C(c1ccncc1)C1CC1c1cccc([N+](=O)[O-])c1,0.0,0,pubchem,1.0,0.0,unchanged
+O=C(c1ccncc1)N1CCN(C(=O)n2sc3c(ccc[n+]3[O-])c2=O)CC1,1.0,1,pubchem,1.0,0.0,unchanged
+O=C(c1cn(Cc2ccc(OC(F)(F)F)cc2)nn1)c1cn(Cc2ccc([N+](=O)[O-])cc2)nn1,0.0,0,pubchem,,,unchanged
+O=C(c1cn(Cc2ccc([N+](=O)[O-])cc2)nn1)c1cn(Cc2ccc(C(F)(F)F)cc2)nn1,0.0,0,pubchem,1.0,0.0,unchanged
+O=C(c1cn(Cc2ccc([N+](=O)[O-])cc2)nn1)c1cn(Cc2ccc([N+](=O)[O-])cc2)nn1,0.0,0,pubchem,1.0,0.0,unchanged
+O=C(c1cn(Cc2ccc([N+](=O)[O-])cc2)nn1)c1cn(Cc2cccc([N+](=O)[O-])c2)nn1,0.0,0,pubchem,,,unchanged
+O=C(c1cn(Cc2ccc([N+](=O)[O-])cc2)nn1)c1cn(Cc2ccccc2[N+](=O)[O-])nn1,0.0,0,pubchem,1.0,0.0,unchanged
+O=C1C(=O)N(CN2C(=O)C(=O)c3ccccc32)c2ccccc21,0.0,0,pubchem,1.0,0.0,unchanged
+O=C1C(SCCO)=C(SCCO)C(=O)c2ccccc21,,1,pubchem,1.0,0.0,added by the fix
+O=C1C(c2c(O)[nH]c3ccccc23)=Nc2ccccc21,0.0,0,pubchem,,,unchanged
+O=C1CCC(C(=O)N2CCN(C(=O)n3sc4c(ccc[n+]4[O-])c3=O)CC2)N1,,1,pubchem,1.0,0.0,added by the fix
+O=C1CC[C@@H](C(=O)N2CCN(C(=O)n3sc4c(ccc[n+]4[O-])c3=O)CC2)N1,1.0,1,chembl,,,unchanged
+O=C1CN(C(=O)n2sc3c(ccc[n+]3[O-])c2=O)CCN1,1.0,1,pubchem,1.0,0.0,unchanged
+O=C1N=c2ccccc2=C1c1c(O)[nH]c2ccccc12,0.0,0,pubchem,1.0,0.0,unchanged
+O=C1NCCN1C1CCN(C(=O)n2sc3c(ccc[n+]3[O-])c2=O)CC1,0.0,0,pubchem,1.0,0.0,unchanged
+O=C1Nc2c(Br)cccc2/C1=C\C(=O)c1cccnc1,0.0,0,chembl,,,unchanged
+O=C1Nc2c(Br)cccc2C1=CC(=O)c1cccnc1,0.0,0,pubchem,2.0,0.04275198042095063,unchanged
+O=C1Nc2c(Cl)cccc2/C1=C\C(=O)c1cccnc1,0.0,0,chembl,,,unchanged
+O=C1Nc2c(Cl)cccc2C1=CC(=O)c1cccnc1,0.0,0,pubchem,2.0,0.6592028774645309,unchanged
+O=C1Nc2c(F)cc(F)cc2C1=O,0.0,0,pubchem,1.0,0.0,unchanged
+O=C1Nc2cc(Br)ccc2/C1=C\C(=O)c1cccnc1,1.0,1,chembl,,,unchanged
+O=C1Nc2cc(Br)ccc2C1=CC(=O)c1cccnc1,1.0,1,pubchem,2.0,0.6197887582883936,unchanged
+O=C1Nc2cc(Cl)ccc2/C1=C\C(=O)c1cccnc1,0.0,0,chembl,,,unchanged
+O=C1Nc2cc(Cl)ccc2C1=CC(=O)c1cccnc1,0.0,0,pubchem,2.0,0.9788107009300617,unchanged
+O=C1Nc2cc(Oc3ccc4c(c3)NC(=O)C4=O)ccc2C1=O,0.0,0,pubchem,1.0,0.0,unchanged
+O=C1Nc2ccc(Br)cc2/C1=C\C(=O)c1cccnc1,0.0,0,chembl,,,unchanged
+O=C1Nc2ccc(Br)cc2C1=CC(=O)c1cccnc1,0.0,0,pubchem,2.0,0.9330532103693869,unchanged
+O=C1Nc2ccc(Br)cc2C1=O,0.0,0,pubchem,1.0,0.0,unchanged
+O=C1Nc2ccc(Cc3ccc4c(c3)C(=O)C(=O)N4)cc2C1=O,0.0,0,pubchem,1.0,0.0,unchanged
+O=C1Nc2ccc(Cl)cc2/C1=C\C(=O)c1cccnc1,0.0,0,chembl,,,unchanged
+O=C1Nc2ccc(Cl)cc2C1=CC(=O)c1cccnc1,0.0,0,pubchem,2.0,0.6989700043360187,unchanged
+O=C1Nc2ccc(Cl)cc2C1=O,0.0,0,pubchem,1.0,0.0,unchanged
+O=C1Nc2ccc(I)cc2C1=Cc1cc(Br)c(O)c(Br)c1,,0,pubchem,1.0,0.0,added by the fix
+O=C1Nc2ccc(I)cc2C1=O,0.0,0,pubchem,1.0,0.0,unchanged
+O=C1Nc2ccc(Oc3ccc4c(c3)C(=O)C(=O)N4)cc2C1=O,0.0,0,pubchem,1.0,0.0,unchanged
+O=C1Nc2ccc([N+](=O)[O-])cc2/C1=C\C(=O)c1cccnc1,0.0,0,chembl,,,unchanged
+O=C1Nc2ccc([N+](=O)[O-])cc2C1=CC(=O)c1cccnc1,0.0,0,pubchem,2.0,0.6671781699121677,unchanged
+O=C1Nc2cccc(Br)c2/C1=C\C(=O)c1cccnc1,1.0,1,chembl,,,unchanged
+O=C1Nc2cccc(Br)c2C1=CC(=O)c1cccnc1,1.0,1,pubchem,2.0,0.045757490560674796,unchanged
+O=C1Nc2cccc(Cl)c2/C1=C\C(=O)c1ccc(Cl)cc1,1.0,1,chembl,,,unchanged
+O=C1Nc2cccc(Cl)c2/C1=C\C(=O)c1cccc(Cl)c1,0.0,0,chembl,,,unchanged
+O=C1Nc2cccc(Cl)c2/C1=C\C(=O)c1ccccc1,0.0,0,chembl,,,unchanged
+O=C1Nc2cccc(Cl)c2/C1=C\C(=O)c1ccccn1,1.0,1,chembl,,,unchanged
+O=C1Nc2cccc(Cl)c2/C1=C\C(=O)c1cccnc1,0.0,0,chembl,,,unchanged
+O=C1Nc2cccc(Cl)c2/C1=C\C(=O)c1ccncc1,0.0,0,chembl,,,unchanged
+O=C1Nc2cccc(Cl)c2/C1=C\C(=O)c1cncc(Br)c1,0.0,0,chembl,,,unchanged
+O=C1Nc2cccc(Cl)c2C1=CC(=O)c1ccc(Cl)cc1,1.0,1,pubchem,2.0,0.9488474775526186,unchanged
+O=C1Nc2cccc(Cl)c2C1=CC(=O)c1cccc(Cl)c1,0.0,0,pubchem,2.0,0.6020599913279625,unchanged
+O=C1Nc2cccc(Cl)c2C1=CC(=O)c1ccccc1,0.0,0,pubchem,2.0,0.8538719643217618,unchanged
+O=C1Nc2cccc(Cl)c2C1=CC(=O)c1ccccn1,1.0,1,pubchem,2.0,0.09200267851331301,unchanged
+O=C1Nc2cccc(Cl)c2C1=CC(=O)c1cccnc1,0.0,0,pubchem,2.0,0.2762064119389489,unchanged
+O=C1Nc2cccc(Cl)c2C1=CC(=O)c1ccncc1,0.0,0,pubchem,2.0,0.07918124604762511,unchanged
+O=C1Nc2cccc(Cl)c2C1=CC(=O)c1cncc(Br)c1,0.0,0,pubchem,2.0,0.15935630141199297,unchanged
+O=C1Nc2ccccc2/C1=C1/Nc2ccccc2C1=O,0.0,0,chembl,,,unchanged
+O=C1Nc2ccccc2/C1=C1\C(=O)Nc2ccccc21,0.0,0,chembl,,,unchanged
+O=C1Nc2ccccc2/C1=C\C(=O)c1cccnc1,0.0,0,chembl,,,unchanged
+O=C1Nc2ccccc2C1=CC(=O)c1cccnc1,0.0,0,pubchem,2.0,0.41300375510791376,unchanged
+O=C1Nc2ccccc2C1=O,0.0,0,pubchem,,,unchanged
+O=[N+]([O-])c1cccc(C=CC2(c3cccnc3)CO2)c1,0.0,0,pubchem,1.0,0.0,unchanged
+[N-]=[N+]=CC(=O)CCc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3ccccc3)CC2)cc1,0.0,0,pubchem,1.0,0.0,unchanged
+[N-]=[N+]=CC(=O)Cc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3ccccc3)CC2)cc1,0.0,0,pubchem,1.0,0.0,unchanged
