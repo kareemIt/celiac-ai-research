@@ -161,7 +161,7 @@ def arm_b(limit):
 
 def arm_c(limit):
     RDLogger.DisableLog("rdApp.*")
-    ours = tg2.combined("classification")
+    ours = tg2.combined("classification", blank_qualifier="drop")
     feats = {}
     rows, rf_rows = [], []
     preds = pd.read_csv(PREDS)

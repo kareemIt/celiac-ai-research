@@ -117,7 +117,7 @@ def main():
     rows.append({"section": "mechanism", "quantity": "reversible", "molecules": rev})
 
     print("\n## 6. Does this add anything to the existing IC50 dataset?\n")
-    t = tg2.combined("classification")
+    t = tg2.combined("classification", blank_qualifier="drop")
     known = set(t.smiles)
     new = [s for s in g.index if s not in known]
     sims = tanimoto_to_train(chem.morgan(new), chem.morgan(list(t.smiles)))

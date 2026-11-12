@@ -96,7 +96,7 @@ def main(cutoff_um):
                      "frac_positive": n_pos / len(c)})
 
     # The TG2 set actually used by every model in this project (PubChem + ChEMBL union).
-    tg2_tab = tg2.combined("classification")
+    tg2_tab = tg2.combined("classification", blank_qualifier="drop")
     print(f"\n  project TG2 set (PubChem + ChEMBL union): {len(tg2_tab)} molecules, "
           f"{int(tg2_tab.y.sum())} potent")
 

@@ -32,16 +32,20 @@ JEV_SCORES = "results/jev_tg2_scores.csv"
 def target_paths(target):
     """Label policy, output file and Qwen score cache for one TG2 label policy.
 
-    "tg2" is the superseded 631-molecule policy that every committed calibration result was
-    computed under, so it is pinned to "drop" rather than following `tg2.BLANK_DEFAULT`, which is
-    now "exact". "tg2v2" is the corrected 720 of docs/label_policy_fix_2026-11-11.md and gets its
-    own output file. The score cache is keyed by SMILES, not by policy, so each policy needs the
-    cache computed on its own molecule set; `jev_scores` skips the Qwen arm if the one it is given
-    does not cover every molecule.
+    The policy comes from `tg2.policy_for`, the one place that mapping lives: "tg2" is the
+    superseded 631-molecule set that every committed calibration result was computed under, and
+    "tg2v2" the corrected 720 of docs/label_policy_fix_2026-11-11.md. Neither follows
+    `tg2.BLANK_DEFAULT`, so changing that default cannot move an output file's meaning.
+
+    The score cache is keyed by SMILES, not by policy, so each policy needs the cache computed on
+    its own molecule set; `jev_scores` skips the Qwen arm if the one it is given does not cover
+    every molecule.
     """
+    from src.data import tg2
+    policy = tg2.policy_for(target)
     if target == "tg2":
-        return "drop", OUT, JEV_SCORES
-    return ("exact", OUT.replace("tg2.csv", f"{target}.csv"),
+        return policy, OUT, JEV_SCORES
+    return (policy, OUT.replace("tg2.csv", f"{target}.csv"),
             JEV_SCORES.replace(".csv", f"_{target}.csv"))
 
 

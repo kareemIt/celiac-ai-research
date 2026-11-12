@@ -33,7 +33,7 @@ def tanimoto_to_train(fp_test, fp_train):
 
 
 def main(seeds, data):
-    table = tg2.combined("classification") if data == "combined" else tg2.classification(tg2.load_raw())
+    table = tg2.combined("classification", blank_qualifier="drop") if data == "combined" else tg2.classification(tg2.load_raw(), blank_qualifier="drop")
     smiles = table["smiles"].tolist()
     y = table["y"].to_numpy()
     fp = chem.morgan(smiles)

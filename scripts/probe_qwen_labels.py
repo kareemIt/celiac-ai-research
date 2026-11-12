@@ -44,6 +44,8 @@ from src.data import tg2
 RAW = "results/qwen_label_probe_raw.csv"
 OUT = "results/qwen_label_probe.csv"
 TAG = ""   # set by --tag; both defaults hold the 631-molecule policy's answers
+POLICY = "drop"   # set by --policy, and tied to TAG by tg2.require_tag: the untagged output
+                  # paths hold the 631-molecule policy, so "exact" must not write them
 
 
 def _p(path):
@@ -165,8 +167,8 @@ def boot_spearman(x, y, n=2000, seed=0):
 
 def analyse():
     raw = pd.read_csv(_p(RAW))
-    truth = tg2.combined("regression").set_index("smiles")["y"]          # pIC50, exact values only
-    label = tg2.combined("classification").set_index("smiles")["y"]      # potent at 1 uM
+    truth = tg2.combined("regression", blank_qualifier=POLICY).set_index("smiles")["y"]
+    label = tg2.combined("classification", blank_qualifier=POLICY).set_index("smiles")["y"]
     # to_numeric, not the raw map: an arm that abstains on every molecule gives an all-None object
     # column, and numpy's log10 raises on that instead of propagating NaN
     raw["nm"] = pd.to_numeric(raw["answer"].map(parse_nm), errors="coerce")
@@ -241,11 +243,15 @@ if __name__ == "__main__":
     ap.add_argument("--analyse", action="store_true", help="skip generation, use the cached answers")
     ap.add_argument("--limit", type=int, help="smoke test: first N molecules only")
     ap.add_argument("--tag", default=None, help="output suffix, for a run on another label policy")
+    ap.add_argument("--policy", default="drop", choices=["drop", "exact"],
+                    help="blank-qualifier label policy; 'exact' is the corrected "
+                         "720-molecule set and requires --tag")
     a = ap.parse_args()
     TAG = a.tag or ""
+    POLICY = tg2.require_tag(a.policy, a.tag)
 
     if not a.analyse:
-        table = tg2.combined("classification")
+        table = tg2.combined("classification", blank_qualifier=POLICY)
         if a.limit:
             table = table.head(a.limit)
         raw_p = tg2.load_raw()

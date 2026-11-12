@@ -80,7 +80,7 @@ def main():
 
     print("## 1. Is ZED1227 already in our data?\n")
     sets = {
-        "TG2 IC50 set (631)": tg2.combined("classification").smiles.tolist(),
+        "TG2 IC50 set (631)": tg2.combined("classification", blank_qualifier="drop").smiles.tolist(),
         "kinetic set (219)": kinetic_table(recover=True).smiles.tolist(),
         "TG2/FXIII-A paired (147)": paired().smiles.unique().tolist(),
     }
@@ -129,7 +129,7 @@ def main():
     print("   glutamine-mimetic side chain -- not the acrylamide that dominates our data.")
 
     d_zed = describe(ZED1227, "ZED1227")
-    tg2_tab = tg2.combined("classification")
+    tg2_tab = tg2.combined("classification", blank_qualifier="drop")
     props = pd.DataFrame([describe(s, "our TG2 set") for s in tg2_tab.smiles])
     print(f"\n   {'property':<12}{'ZED1227':>10}{'our TG2 set median':>22}{'our 5-95 pct':>22}")
     for k in ("mw", "clogp", "tpsa", "hbd", "hba", "rotatable"):

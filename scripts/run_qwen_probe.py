@@ -56,7 +56,8 @@ def run_tg2(seeds):
     keys, embs = embed.load("data/processed/qwen_tg2.npz")
     d = tg2.load_raw()
     rows = []
-    for task, table in [("classification", tg2.classification(d)), ("regression", tg2.regression(d))]:
+    for task, table in [("classification", tg2.classification(d, blank_qualifier="drop")),
+                        ("regression", tg2.regression(d, blank_qualifier="drop"))]:
         smiles = table["smiles"].tolist()
         assert list(keys) == smiles, "embedding cache out of date: rerun scripts/embed_molecules.py"
         y, fp = table["y"].to_numpy(), chem.morgan(smiles).astype(np.float32)

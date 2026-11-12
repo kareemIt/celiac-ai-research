@@ -102,7 +102,7 @@ def harmonise(df):
 def main():
     raw = pd.read_csv(RAW)
     tg2_docs = set(pd.read_csv(TG2_ACT).document_chembl_id.dropna())
-    tg2_tab = tg2.combined("classification")
+    tg2_tab = tg2.combined("classification", blank_qualifier="drop")
     ic50 = chembl.regression(chembl.load_raw(TG2_ACT))
     sel = paired()
 

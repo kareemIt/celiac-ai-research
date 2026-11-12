@@ -102,7 +102,7 @@ def fit_and_predict(lib_smiles, seed=0):
     from sklearn.linear_model import LogisticRegression
     from xgboost import XGBClassifier
 
-    table = tg2.combined("classification")
+    table = tg2.combined("classification", blank_qualifier="drop")
     smiles, y = table["smiles"].tolist(), table["y"].to_numpy()
     X = chem.morgan(smiles)
     tr, va, cal = chem.scaffold_split(smiles, seed=seed)

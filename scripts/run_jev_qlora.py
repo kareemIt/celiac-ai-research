@@ -154,14 +154,17 @@ def reset_adapter(model):
             m.reset_lora_parameters("default", True)
 
 
-def main(seeds, epochs, data="pubchem", kl=0.0, tag=None, optim="paged8bit", compare=True):
+def main(seeds, epochs, data="pubchem", kl=0.0, tag=None, optim="paged8bit", compare=True,
+         policy="drop"):
+    tg2.require_tag(policy, tag)   # before the default below: "combined_kl0" is a v1 path
     tag = tag or f"{data}_kl{kl:g}"
     out_csv = f"results/jev_qlora_tg2_{tag}.csv"
     preds_csv = f"results/jev_qlora_preds_{tag}.csv"
     epochs_csv = f"results/jev_qlora_epochs_{tag}.csv"
 
     d = tg2.load_raw()
-    table = tg2.combined("classification") if data == "combined" else tg2.classification(d)
+    table = (tg2.combined("classification", blank_qualifier=policy) if data == "combined"
+             else tg2.classification(d, blank_qualifier=policy))
     names = d.groupby("smiles")["Compound_Name"].first().to_dict()  # ChEMBL rows have no name
     smiles, y = table["smiles"].tolist(), table["y"].to_numpy()
 
@@ -224,11 +227,15 @@ def main(seeds, epochs, data="pubchem", kl=0.0, tag=None, optim="paged8bit", com
     out = pd.DataFrame(rows)
     print(f"best epochs {out.best_epoch.value_counts().to_dict()}, train {out.train_s.mean():.0f}s/seed, "
           f"peak VRAM {out.peak_gib.max():.2f} GiB")
+    # The baseline and zero-shot files below hold the 631-molecule policy. Comparing a run on a
+    # different molecule set against them would print a table whose rows are scored on different
+    # molecules, so a corrected-policy run skips it rather than relying on the operator to pass
+    # --no-compare; the comparison is made separately against results for the matching set.
+    if policy != "drop":
+        print(f"skipping the baseline comparison: it reads 631-molecule files and this run is "
+              f"policy {policy!r}\n-> {out_csv}")
+        return
     if not compare:
-        # The baseline and zero-shot files below describe whichever molecule set they were computed
-        # on. Comparing a run on a different set against them would print a table whose rows are
-        # scored on different molecules, so --no-compare skips it and the comparison is made
-        # separately against results for the matching set.
         print(f"skipping the baseline comparison: --no-compare\n-> {out_csv}")
         return
     base = pd.read_csv(f"results/baselines_tg2{'' if data == 'pubchem' else '_' + data}.csv")
@@ -258,6 +265,9 @@ if __name__ == "__main__":
                     help="with --deterministic, let nondeterministic kernels run instead of raising")
     ap.add_argument("--tag", default=None, help="output suffix; defaults to {data}_kl{kl}")
     ap.add_argument("--optim", default="paged8bit", choices=sorted(OPTIMS))
+    ap.add_argument("--policy", default="drop", choices=["drop", "exact"],
+                    help="blank-qualifier label policy; 'exact' is the corrected "
+                         "720-molecule set and requires --tag")
     ap.add_argument("--no-compare", action="store_true",
                     help="skip the closing table against results/baselines_tg2*.csv and "
                          "results/jev_probe_tg2.csv, which describe the 631-molecule label policy")
@@ -265,4 +275,5 @@ if __name__ == "__main__":
     if a.deterministic:
         from src.models import determinism
         print("determinism:", determinism.enable(seed=0, strict=not a.loose), flush=True)
-    main(a.seeds, a.epochs, a.data, a.kl, a.tag, a.optim, compare=not a.no_compare)
+    main(a.seeds, a.epochs, a.data, a.kl, a.tag, a.optim, compare=not a.no_compare,
+         policy=a.policy)

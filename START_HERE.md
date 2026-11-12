@@ -6,7 +6,10 @@ first time. `README.md` covers the original environment setup; this covers what 
 ## What the project actually found
 
 It began as "can a local 9B language model predict TG2 inhibitors better than cheminformatics?"
-The answer is no (a tuned random forest wins by 0.049 AUROC, p = 0.007). The durable result is
+The answer is no — in direction on both datasets, though the clean significant version of it
+(a tuned random forest ahead by 0.049 AUROC, p = 0.007) was measured on the superseded
+631-molecule set and has not been re-run on the corrected 720; on the corrected data the language
+model trails all four cheap baselines and is significantly behind none. The durable result is
 methodological: **on small, literature-derived bioactivity datasets, the evaluation protocol
 decided the conclusion more often than the model did.** Four distinct failures were documented on
 TG2 and three were reproduced on two unrelated targets.
@@ -40,9 +43,26 @@ Then, by theme:
 - [`docs/experimental_plan.md`](docs/experimental_plan.md) — the preregistered 16-compound study
 - [`docs/collaboration/`](docs/collaboration/) — summary, proposal, and **unsent** outreach drafts
 
+## Two things to read first if you are returning after 2026-11-11
+
+The TG2 dataset is **720 molecules**, not the 631 most documents below describe: a defect in our own
+label policy was found and corrected on 2026-11-11
+([`docs/label_policy_fix_2026-11-11.md`](docs/label_policy_fix_2026-11-11.md)). Every file in
+`results/` still holds the 631-molecule results, deliberately, and the corrected set has its own
+`*_tg2v2` files. Which conclusions survived the correction is in
+[`docs/verification_2026-11-11.md`](docs/verification_2026-11-11.md).
+
+And the project's account of its own reproducibility changed:
+[`docs/determinism_2026-11-11.md`](docs/determinism_2026-11-11.md) shows that the random forest's
+0.056 swing on leave-one-publication-out was **not** nondeterminism but sensitivity to the stored
+row order of the split file, exactly reproducible. The CPU pipeline is bit-exact; what is large is
+the protocol's resolution floor.
+
 ## The state of play, in one paragraph
 
-A random forest beats the fine-tuned LLM. Below ~0.4 Tanimoto every model ranks at chance on TG2
+Cheap fingerprint baselines beat every learned representation, the fine-tuned LLM included; on the
+corrected labels the random forest is one of three indistinguishable baselines rather than the
+winner. Below ~0.4 Tanimoto every model ranks at chance on TG2
 (but not on CDK2 or MAO-B — that floor is dataset-specific). Selectivity against FXIII-A is
 predictable inside *one* 69-molecule series and nowhere else. The clinical compound ZED1227 is
 already in our training data, and our own compounds beat it on both potency and selectivity — what
@@ -57,8 +77,8 @@ justified.**
 ```bash
 cd ~/projects/celiac-ai-research
 bash scripts/setup_env.sh && source .venv/bin/activate
-pytest                                  # 161 tests
-python scripts/check_paper.py           # 61 paper values recomputed from results/
+pytest                                  # 794 tests
+python scripts/check_paper.py           # 325 paper values recomputed from results/
 ```
 
 `scripts/check_paper.py` is worth knowing about: it recomputes every headline number in the paper

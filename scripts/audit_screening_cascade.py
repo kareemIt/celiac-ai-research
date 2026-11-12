@@ -37,7 +37,7 @@ DOMAIN_LO = 0.40                                    # scripts/screen_candidates.
 
 def main():
     rows = []
-    train = tg2.combined("classification")
+    train = tg2.combined("classification", blank_qualifier="drop")
     m = paired()
     print("## 1. Where does each gate's input exist?\n")
 

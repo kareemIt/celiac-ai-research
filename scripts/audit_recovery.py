@@ -80,7 +80,7 @@ def main():
                  "after_papers": int(after.paper.nunique())})
 
     print("\n## 3. Is it new chemistry, or more of the same?\n")
-    t = tg2.combined("classification")
+    t = tg2.combined("classification", blank_qualifier="drop")
     tfp = chem.morgan(list(t.smiles))
     sims_ic50 = tanimoto_to_train(chem.morgan(new), tfp)
     sims_kin = tanimoto_to_train(chem.morgan(new), chem.morgan(list(before.smiles)))

@@ -47,7 +47,7 @@ def load():
     raw["parent"] = raw.Smiles.map(canonical)
     theirs, counts = their_labels(raw)
     theirs["parent"] = theirs.Smiles.map(canonical)
-    ours = tg2.combined("classification")
+    ours = tg2.combined("classification", blank_qualifier="drop")
     return raw, theirs, counts, ours
 
 

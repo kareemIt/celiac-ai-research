@@ -53,7 +53,7 @@ SYSTEMATIC = re.compile(r"[\[\(]|yl\b|amino|oxy|ene\b", re.IGNORECASE)
 def corpus_membership():
     """What we can and cannot establish locally about pretraining-corpus overlap."""
     raw = tg2.load_raw()
-    comb = tg2.combined("classification")
+    comb = tg2.combined("classification", blank_qualifier="drop")
     cid = raw.groupby("smiles")["CID"].first()
     in_pubchem = comb["smiles"].map(cid).notna()
     in_chembl = comb["smiles"].isin(chembl._usable(chembl.load_raw())["smiles"])
@@ -77,7 +77,7 @@ def prompt_audit():
     """
     raw = tg2.load_raw()
     names = raw.groupby("smiles")["Compound_Name"].first().to_dict()
-    comb = tg2.combined("classification")
+    comb = tg2.combined("classification", blank_qualifier="drop")
     comb = comb.assign(name=comb["smiles"].map(names))
     named = comb[comb["name"].apply(lambda v: isinstance(v, str))]
     systematic = named["name"].str.contains(SYSTEMATIC)

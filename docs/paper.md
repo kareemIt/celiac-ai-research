@@ -1781,14 +1781,32 @@ was re-run on it in full: ten entrants × three protocols, 510 cells, 5.4 hours 
 results are untouched. Protocol and full tables in [`tg2v2_sweep_2026-11-11.md`](tg2v2_sweep_2026-11-11.md).
 
 **Two of the three protocols turn out not to be corrected at all, which has to be said before any
-number is read.** `paper_lopo` and `scaffold_pub` are byte-identical under the two policies — the
-same 444 molecules, the same labels, the same folds — because all 97 affected molecules come from
-the PubChem export and none carries a ChEMBL document, so none can enter a publication-grouped arm.
-Their v1-to-v2 differences therefore measure nondeterminism on identical input, and the random
-forest's `paper_lopo` mean moves **0.612 → 0.668 with no change whatever in its data**: fold 5, with
-eleven molecules, alone moves 0.600 → 0.900. That is a sharper statement of §5.4 than §5.4 made, and
-it bounds §5.11 from a second direction — the leave-one-publication-out arm cannot resolve 0.05 on
-this dataset because its own re-run does not.
+number is read.** `paper_lopo` and `scaffold_pub` carry the **same 444 molecules, the same labels
+and the same folds** under both policies, because all 97 affected molecules come from the PubChem
+export and none carries a ChEMBL document, so none can enter a publication-grouped arm. Their
+v1-to-v2 differences therefore say nothing about the label policy, and the random forest's
+`paper_lopo` mean nonetheless moves **0.612 → 0.668**: fold 5, with eleven molecules, alone moves
+0.600 → 0.900.
+
+**That movement is not noise, and an earlier draft of this section was wrong to call it
+nondeterminism.** The two split files are not byte-identical. Aligned on `(seed, fold, smiles)`
+their labels, folds and publication columns agree on all 4,884 rows, but 31 of the 444 molecules
+gain a usable PubChem IC50 under the corrected policy and therefore move from the ChEMBL block of
+`tg2.combined` into the PubChem block, which `export_splits.py` writes in table order — changing
+2,797 of 4,884 stored row positions. A random forest's bootstrap is a draw of row *positions*, so
+reordering the training rows builds a different forest from the same seed. Both runs are exactly
+reproducible: the committed pipeline returns 0.6122 on `splits_tg2.csv` and 0.6683 on
+`splits_tg2v2.csv`, every time. **The decisive evidence is that the two entrants whose algorithms
+cannot see row order — frozen ChemBERTa-2 and logistic regression — moved by exactly 0.000000,
+while all eight that sample or stream rows moved.** Thread nondeterminism predicts no such split.
+Diagnosis, the four-arm perturbation experiment and the list of statements it revises are in
+[`determinism_2026-11-11.md`](determinism_2026-11-11.md).
+
+So this is **not** a sharper statement of §5.4, whose nondeterminism finding concerns QLoRA
+training on the GPU and does not extend to the CPU baselines. What it does bound is §5.11, and on
+firmer ground than a re-run: a protocol whose fold scores move by several hundredths when the
+training rows are merely reordered, and further still under a change of seed, cannot resolve 0.05
+on this dataset. The per-entrant standard deviations of 0.17–0.31 over ten folds say the same.
 
 **On `scaffold`, the arm the correction reaches, every entrant falls and the leader changes without
 the ranking changing.** XGBoost 0.833 (v1 0.853), random forest 0.822 (0.864), logistic regression
@@ -1841,7 +1859,9 @@ admitted molecules, and a zero-shot readout 0.17 below the baselines.
 **§5.6 was re-run too, in five minutes of CPU, and one of its four claims does not survive.** The
 scaffold and random arms are the ones the correction reaches, so calibration, conformal prediction
 and selective prediction can all be re-measured; `paper_lopo` cannot, which is why §5.13 and §5.16
-are not re-run — their input is byte-identical, so a re-run would measure nondeterminism. The
+are not re-run — their `paper_lopo` input is the same experiment in a different row order
+(§5.22, [`determinism_2026-11-11.md`](determinism_2026-11-11.md)), so a re-run would measure order
+sensitivity rather than the correction. The
 applicability floor survives and its TabPFN exception does not. Post-hoc calibration still fails,
 and now fails for the fine-tuned language model too, so the claim loses its one exception. Conformal
 coverage holds at 0.912 against a 0.90 target with more decisive sets than before, 77.3% against
@@ -2197,12 +2217,13 @@ every committed result still describe the 631-molecule set, so the split export 
 superseded policy and a test fails if that pinning is ever quietly undone. The corrected dataset was
 given its own target name and its own split, metrics and prediction files, and the ten-model sweep
 was re-run on it (§5.22): **every entrant loses about 0.03 AUROC on the scaffold arm and the random
-forest ceases to lead**, but the publication arms are byte-identical under the two policies and so
-cannot be re-evaluated at all. §5.2, §5.12, the Qwen QLoRA fit of §5.10 and the whole of §5.6 were
+forest ceases to lead**, but the publication arms hold the same molecules, labels and folds under
+the two policies and so cannot be re-evaluated at all. §5.2, §5.12, the Qwen QLoRA fit of §5.10 and the whole of §5.6 were
 re-run too and are reported in §5.22 — the probes reproduce, the QLoRA AUPRC advantage does not,
 and §5.6 keeps three of its four claims while losing the calibration exception. What remains
-un-re-run is §5.13 and §5.16, and only because their `paper_lopo` input is byte-identical under the
-two policies, so a re-run would measure nondeterminism rather than the correction.
+un-re-run is §5.13 and §5.16, and only because their `paper_lopo` input is the same 444 molecules
+with the same labels and folds under either policy, so a re-run would measure sensitivity to the
+stored row order rather than the correction (§5.22).
 
 **Three further exposures follow from the correction being a default rather than a migration.**
 First, `BLANK_DEFAULT` is now `"exact"` while about thirty analysis scripts call `tg2.combined(...)`
@@ -2236,10 +2257,28 @@ property of the pipeline. Consequently
 no random-forest figure here should be read as stable beyond three decimal places, and any
 reproduction check that demands bit-exactness should be expected to fail occasionally for reasons
 that are not a defect. On the scaffold arms the effect is an order of magnitude below every reported
-difference it could affect. **On leave-one-publication-out it is not**, and §5.22 measures that
-directly: the corrected sweep re-ran `paper_lopo` on input the label correction leaves byte-identical,
-and the random forest's mean moved **0.612 → 0.668** on data that did not change, with one
-eleven-molecule fold moving 0.600 → 0.900. Folds that small admit few enough pairs that a single tie
+difference it could affect.
+
+**A separate and larger instability, which an earlier draft of this section conflated with the
+above.** Re-running the committed random-forest configuration changes nothing: the fit–tune–score
+pass is bit-exact across repeats, and the preprocessing, features and splits are bit-exact too. What
+moves it is the *order of the training rows*. The two TG2 split files hold the same 444 `paper_lopo`
+molecules with the same labels and folds but in a different stored order, and the random forest's
+mean moves **0.612 → 0.668** between them — reproducibly, every time, because a forest's bootstrap
+draws row positions. One eleven-molecule fold moves 0.600 → 0.900. Frozen ChemBERTa-2 and logistic
+regression, whose algorithms cannot see row order, moved by exactly 0.000000 across the same
+re-run.
+
+Quantified over 330 complete fit-tune-score passes — ten repeats of each of three arms on each of
+the eleven folds — repeating the pass changes nothing (**spread 0.0000 on every fold**), reordering
+the training rows moves the mean by **0.0744** and one eleven-molecule fold by **0.5000**, and
+changing only `random_state` moves the mean by **0.0970** and one ten-molecule fold by **0.5625**.
+The two committed means sit at the two ends of the row-order range (0.6122 against a minimum of
+0.6124; 0.6683 against a maximum of 0.6869). Tuning is the amplifier: the repeat arm selects one of
+the twelve grid configurations every time, the perturbed arms two to six. **So the figure a reader
+needs for `paper_lopo` is not a nondeterminism tolerance but a resolution floor, and it is ~0.07 on
+the mean** — two orders of magnitude above the bit-reproducibility figure quoted above. Full tables
+in [`determinism_2026-11-11.md`](determinism_2026-11-11.md). Folds that small admit few enough pairs that a single tie
 is worth tenths of an AUROC, so on that arm no random-forest figure should be read as stable in the
 second decimal place, and the arm cannot resolve differences of the size §5.11 and §5.14 discuss.
 Logistic regression and frozen ChemBERTa-2 were bit-stable across the same re-run; the GPU entrants
@@ -2536,9 +2575,10 @@ replication targets, so withdrawn as a recommendation (§5.13, §9).
 **Found by correcting our own labels, and the least expected result of the re-run:** **two of our
 three evaluation protocols cannot be corrected.** All 97 molecules the label fix touches come from
 the PubChem export with no ChEMBL document, so the publication-grouped arms hold the same 444
-molecules, labels and folds under either policy, and their v1-to-v2 differences are nondeterminism
-on identical input — the random forest's leave-one-publication-out mean moves 0.612 → 0.668 with no
-change in its data (§5.22). On the one arm the correction does reach, every entrant loses about 0.03
+molecules, labels and folds under either policy, and their v1-to-v2 differences say nothing about
+the label policy — the random forest's leave-one-publication-out mean moves 0.612 → 0.668 on the
+same experiment in a different stored row order, reproducibly rather than as noise (§5.22,
+[`determinism_2026-11-11.md`](determinism_2026-11-11.md)). On the one arm the correction does reach, every entrant loses about 0.03
 AUROC and **the eight molecules relabelled active are missed rather than over-called**: zero false
 positives on them across ten entrants, the random forest wrong on 0.786 of their appearances against
 0.208 on carried molecules (+0.563 [0.245, 0.850], unadjusted, eight molecules), corroborated by its
@@ -2654,8 +2694,16 @@ that as days of work, not weeks, and no further experiment is required for it.
 
 ## 11. Verified references
 
-Verification status recorded as of 2026-10-29. Items marked ✓ were checked against publisher,
-PubMed or arXiv records during preparation of this draft.
+53 references. Items marked ✓ were checked against publisher, PubMed or arXiv records on
+2026-10-29; the ✓ convention dates from that pass and was not extended to references added
+afterwards, so its absence does not mean unverified. The ten unmarked items are of two kinds:
+
+- **Eight canonical method references** (5 Guo, 6 Vovk, 7 Bemis–Murcko, 8 Butina, 13 LoRA,
+  15 RDKit, 18 Baell, 19 Brenk) — landmark papers and a software homepage, cited for a method
+  rather than for a result of ours.
+- **Two added in the 2026-11-10 literature pass** (44, 45), each carrying its DOI, its PMID and an
+  explicit inline note that the citation was verified while the full text was paywalled, so no
+  methodological claim rests on either.
 
 1. ✓ Wichka I, Lai P-K. Rapid discovery of Transglutaminase 2 inhibitors for celiac disease with
    boosting ensemble machine learning. *Computational and Structural Biotechnology Journal*
@@ -2913,10 +2961,20 @@ statistical logic, including unit conversion, censored-label rules and split-gro
 
 ## Appendix B — Figures
 
-| Figure | File | Shows |
-|---|---|---|
-| 1 | `results/figures/similarity_vs_auroc.png` | Model performance against maximum Tanimoto to training set; the 0.4 applicability floor |
-| 2 | `results/figures/model_comparison.png` | All models across ten scaffold splits |
-| 3 | `results/figures/conformal.png` | Conformal coverage and set size under random and scaffold splits |
-| 4 | `results/figures/risk_coverage.png` | Selective prediction: error against coverage for confidence- and similarity-based abstention |
-| 5 | `results/figures/forgetting.png` | Overall and novel-subset AUROC per epoch for λ = 0 and λ = 1, deterministic runs |
+**Every figure is drawn from the 631-molecule dataset (TG2v1).** `scripts/make_figures.py` reads the
+untagged result files throughout, and it was last run on 2026-11-03, before the label-policy
+correction of §3.3 and §5.22. Where a section reports both policies, the figure shows the v1 number
+and the text carries the v2 one, so the two must be read together rather than against each other.
+The "v2 available" column says what a regeneration would cost, and §10.3 carries it as an
+outstanding item.
+
+| Figure | File | Shows | Dataset | v2 available? |
+|---|---|---|---|---|
+| 1 | `results/figures/similarity_vs_auroc.png` | Model performance against maximum Tanimoto to training set; the 0.4 applicability floor | v1 (631) | partly — `sota_tg2v2_bands_scaffold.csv` holds the v2 bands in a different schema, so the figure needs new plotting code, not just a new input |
+| 2 | `results/figures/model_comparison.png` | All models across ten scaffold splits | v1 (631) | no — needs v2 counterparts of `baselines_tg2_combined.csv` and `tuned_baselines_tg2.csv`, which were not re-run |
+| 3 | `results/figures/conformal.png` | Conformal coverage and set size under random and scaffold splits | v1 (631) | **yes** — `uncertainty_conformal_tg2v2.csv` exists; a one-line input change |
+| 4 | `results/figures/risk_coverage.png` | Selective prediction: error against coverage for confidence- and similarity-based abstention | v1 (631) | **yes** — `uncertainty_selective_tg2v2.csv` exists; a one-line input change |
+| 5 | `results/figures/forgetting.png` | Overall and novel-subset AUROC per epoch for λ = 0 and λ = 1, deterministic runs | v1 (631) | n/a — §5.5 is a v1 result and the KL experiments are stopped, so v1 is the correct dataset for this figure |
+
+None of the five is at publication quality (§10.3), so the regeneration above is worth doing as part
+of redrawing them rather than on its own.

@@ -130,7 +130,7 @@ def verdict(r):
 
 
 def main(names):
-    t = tg2.combined("classification")
+    t = tg2.combined("classification", blank_qualifier="drop")
     tg2_fp, tg2_smiles = chem.morgan(list(t.smiles)), set(t.smiles)
     print(f"reference: TG2 set has {len(t)} molecules, {int(t.y.sum())} potent\n")
 

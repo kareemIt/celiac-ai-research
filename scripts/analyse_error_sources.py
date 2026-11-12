@@ -45,7 +45,7 @@ def preds_file(target):
 def potency(target):
     if target == "tg2":
         from src.data import tg2
-        return tg2.combined("regression").set_index("smiles").y
+        return tg2.combined("regression", blank_qualifier="drop").set_index("smiles").y
     from src.data import chembl
     raw = chembl.load_raw(f"data/raw/chembl/{target}_activities.csv")
     return chembl.regression(raw).set_index("smiles").y

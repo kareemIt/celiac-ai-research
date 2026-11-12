@@ -15,6 +15,36 @@ RAW = "data/raw/tg2/TG2_compound_smiles.csv"
 # See regression() for why the old behaviour was a defect rather than a conservative choice.
 BLANK_DEFAULT = "exact"
 
+# Which label policy a target name means. "tg2" is the superseded 631-molecule set that every
+# committed result in results/ was computed under; "tg2v2" is the corrected 720 of
+# docs/label_policy_fix_2026-11-11.md. Scripts take their policy from here rather than inheriting
+# BLANK_DEFAULT, so that a policy and the output files it may overwrite always move together.
+POLICY_FOR_TARGET = {"tg2": "drop", "tg2v2": "exact"}
+
+
+def policy_for(target):
+    """The blank-qualifier policy for a target name. Raises on an unknown target rather than
+    guessing, because guessing is how a 720-molecule result lands in a 631-molecule file."""
+    try:
+        return POLICY_FOR_TARGET[target]
+    except KeyError:
+        raise ValueError(
+            f"no label policy for target {target!r}; known: {sorted(POLICY_FOR_TARGET)}") from None
+
+
+def require_tag(policy, tag):
+    """Refuse a corrected-policy run that would write the untagged, committed v1 output paths.
+
+    For the scripts that derive their own split and separate outputs by `--tag` rather than by a
+    target name: the policy and the output path have to move together, and only the caller knows
+    the path. Returns the policy so it can be used inline.
+    """
+    if policy == "exact" and not tag:
+        raise SystemExit(
+            'policy "exact" is the corrected 720-molecule set (docs/label_policy_fix_2026-11-11.md)'
+            "; pass --tag so it writes its own files rather than the committed 631-molecule ones")
+    return policy
+
 
 def load_raw(path=RAW):
     df = pd.read_csv(path)

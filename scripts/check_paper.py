@@ -515,6 +515,23 @@ def claims():
         out.append((f"5.22 qwen vs xgb {metric}", row.delta, 3, "5.22"))
         out.append((f"5.22 qwen folds lost to xgb {metric}",
                     int(row.folds - row.a_wins_folds), 0, "5.22"))
+    # The resolution floor of docs/determinism_2026-11-11.md. Recomputed here because §5.22 and §8
+    # now quote it in place of the bit-reproducibility tolerance, and because the whole point of
+    # that document is that these are measurements rather than an account of noise.
+    if os.path.exists("results/rf_repeats_paper_lopo.csv"):
+        r = pd.read_csv("results/rf_repeats_paper_lopo.csv")
+        per_fold = r.groupby(["seed", "arm"]).auroc.agg(lambda s: s.max() - s.min()).unstack()
+        for arm in ("permute", "reseed"):
+            means = r[r.arm == arm].groupby("repeat").auroc.mean()
+            out.append((f"rf {arm} mean spread", means.max() - means.min(), 4, "8"))
+            out.append((f"rf {arm} worst fold spread", per_fold[arm].max(), 4, "8"))
+        out.append(("rf repeat mean", r[r.arm == "repeat"].groupby("repeat").auroc.mean().mean(),
+                    4, "8"))
+        assert float(per_fold["repeat"].max()) == 0.0, (
+            "the repeat arm is no longer bit-exact; determinism_2026-11-11.md's control is gone")
+        pm = r[r.arm == "permute"].groupby("repeat").auroc.mean()
+        out.append(("rf permute mean low", pm.min(), 4, "8"))
+        out.append(("rf permute mean high", pm.max(), 4, "8"))
     return out
 
 

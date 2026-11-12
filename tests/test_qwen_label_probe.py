@@ -75,8 +75,10 @@ def test_analysis_detects_leakage_when_it_is_there(tmp_path, monkeypatch, capsys
     from scripts import probe_qwen_labels as probe
     from src.data import tg2
 
-    truth = tg2.combined("regression").set_index("smiles")["y"]
-    smiles = tg2.combined("classification")["smiles"].tolist()
+    # probe.POLICY, not a literal: the control has to label exactly the molecule set analyse()
+    # looks up, or a policy change silently turns a positive control into a 0.99 near-miss.
+    truth = tg2.combined("regression", blank_qualifier=probe.POLICY).set_index("smiles")["y"]
+    smiles = tg2.combined("classification", blank_qualifier=probe.POLICY)["smiles"].tolist()
     rows = []
     for s in smiles:
         t = truth.get(s, np.nan)
@@ -117,7 +119,7 @@ def test_analysis_survives_an_arm_that_abstains_on_everything(tmp_path, monkeypa
     from scripts import probe_qwen_labels as probe
     from src.data import tg2
 
-    smiles = tg2.combined("classification")["smiles"].tolist()[:40]
+    smiles = tg2.combined("classification", blank_qualifier=probe.POLICY)["smiles"].tolist()[:40]
     monkeypatch.setattr(probe, "RAW", str(tmp_path / "raw.csv"))
     monkeypatch.setattr(probe, "OUT", str(tmp_path / "out.csv"))
     pd.DataFrame([{"arm": "smiles", "smiles": s, "shown": s, "answer": "UNKNOWN"}

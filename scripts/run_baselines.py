@@ -48,8 +48,8 @@ def run_tg2(seeds, data="pubchem"):
     }
     def table_for(task):
         if data == "combined":
-            return tg2.combined(task)
-        return tg2.classification(d) if task == "classification" else tg2.regression(d)
+            return tg2.combined(task, blank_qualifier="drop")
+        return tg2.classification(d, blank_qualifier="drop") if task == "classification" else tg2.regression(d, blank_qualifier="drop")
 
     rows = []
     for task, table, models in [("classification", table_for("classification"), cls_models),

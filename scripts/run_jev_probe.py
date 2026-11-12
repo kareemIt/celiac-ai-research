@@ -65,10 +65,12 @@ def sigmoid(x):
     return 1 / (1 + np.exp(-x))
 
 
-def main(seeds, rescore, data="pubchem", tag=None):
+def main(seeds, rescore, data="pubchem", tag=None, policy="drop"):
+    tg2.require_tag(policy, tag)
     scores_csv, probe_csv = paths(tag)
     d = tg2.load_raw()
-    table = tg2.combined("classification") if data == "combined" else tg2.classification(d)
+    table = (tg2.combined("classification", blank_qualifier=policy) if data == "combined"
+             else tg2.classification(d, blank_qualifier=policy))
     if rescore or not os.path.exists(scores_csv):
         score(table, d.groupby("smiles")["Compound_Name"].first().to_dict(), scores_csv)
     sc = pd.read_csv(scores_csv)
@@ -119,5 +121,8 @@ if __name__ == "__main__":
     ap.add_argument("--rescore", action="store_true")
     ap.add_argument("--data", default="pubchem", choices=["pubchem", "combined"])
     ap.add_argument("--tag", default=None, help="output suffix, for a run on another label policy")
+    ap.add_argument("--policy", default="drop", choices=["drop", "exact"],
+                    help="blank-qualifier label policy; 'exact' is the corrected "
+                         "720-molecule set and requires --tag")
     a = ap.parse_args()
-    main(a.seeds, a.rescore, a.data, a.tag)
+    main(a.seeds, a.rescore, a.data, a.tag, a.policy)

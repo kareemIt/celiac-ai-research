@@ -26,7 +26,7 @@ ap.add_argument("--batch", type=int, default=1, help="1 = deterministic (no padd
 BATCH = ap.parse_args().batch
 
 os.makedirs("data/processed", exist_ok=True)
-t = tg2.regression(tg2.load_raw())["smiles"].tolist()  # classification uses the same 305 molecules
+t = tg2.regression(tg2.load_raw(), blank_qualifier="drop")["smiles"].tolist()  # classification uses the same 305 molecules
 drugs = gdsc2.load().drop_duplicates("Drug_ID")
 names, smiles = drugs["Drug_ID"].tolist(), drugs["Drug"].tolist()
 

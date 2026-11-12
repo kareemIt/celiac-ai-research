@@ -65,7 +65,7 @@ def qlora_preds():
 
 
 def main(seeds, data):
-    table = tg2.combined("classification") if data == "combined" else tg2.classification(tg2.load_raw())
+    table = tg2.combined("classification", blank_qualifier="drop") if data == "combined" else tg2.classification(tg2.load_raw(), blank_qualifier="drop")
     smiles, y = table["smiles"].tolist(), table["y"].to_numpy()
     X = chem.morgan(smiles)
     zs = qwen_zeroshot(smiles)

@@ -92,7 +92,7 @@ def main(seeds, reps):
     rng = np.random.default_rng(0)
     rows = []
 
-    tg2_tab = tg2.combined("classification")
+    tg2_tab = tg2.combined("classification", blank_qualifier="drop")
     f13 = chembl.classification(chembl.load_raw(RAW.format(name="f13a1")))
 
     print("## A/B. Can each enzyme be predicted on its own?\n")

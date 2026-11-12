@@ -1,143 +1,164 @@
 # Research summary for supervisor review — one page
 
-Kareem Itani · written 2026-11-05, revised 2026-11-10 · full manuscript: [`paper.md`](paper.md) ·
+Kareem Itani · written 2026-11-05, revised 2026-11-11 · full manuscript: [`paper.md`](paper.md) ·
 corrections ledger: [`audit_2026-11-05.md`](audit_2026-11-05.md)
 
-*The 2026-11-10 revision adds finding 4 (the overfitting measurement), replaces the literature
-sentence in §6, and corrects the counts in the status line. No earlier finding changed.*
+*The 2026-11-11 revision rebuilds this around the corrected 720-molecule dataset, replaces the
+headline comparison in §1, and adds §4 (the reproducibility diagnosis) and §6 (measurement
+conflicts). Two findings are revised; none is withdrawn.*
 
-**We have not discovered a celiac disease treatment and make no such claim.** TG2 is the
-motivating application; the contribution is about how molecular AI is evaluated.
+**We have not discovered a celiac disease treatment and make no such claim.** TG2 is the motivating
+application; the contribution is about how molecular AI is evaluated.
 
-## 1. The original goal
+## 1. The original question, and where the answer now stands
 
-Can machine learning help find small-molecule inhibitors of **transglutaminase 2 (TG2)**, the
-enzyme that chemically modifies gluten peptides into the forms that trigger the immune response in
-celiac disease? We began by asking whether a locally fine-tuned ~9B language model could rank
-candidate molecules better than standard cheminformatics.
+Can a locally fine-tuned ~9B language model rank candidate inhibitors of **transglutaminase 2**
+(the enzyme that converts gluten peptides into the forms that trigger the celiac immune response)
+better than standard cheminformatics?
 
-**It cannot, at this data scale.** On 631 molecules with measured TG2 potency over ten identical
-splits, a tuned random forest on molecular fingerprints reached AUROC 0.898 ± 0.057 against
-0.850 ± 0.058 for the fine-tuned model (Δ −0.049, 95% CI [−0.076, −0.021], p = 0.007). That answer
-was quick; what followed is the actual research.
+**Still no — but a weaker "no" than I reported last week.** The original result, a tuned random
+forest at AUROC 0.898 ± 0.057 against 0.850 ± 0.058 for the fine-tuned model (Δ −0.049, p = 0.007),
+was computed on a dataset we have since found to be wrong (§2). On the corrected data, in the one
+protocol where both have been re-run on shared folds, the language model trails **all four** cheap
+baselines but is significantly behind **none** after multiplicity correction: it loses 9 of 10 folds
+to XGBoost (Δ −0.038, Holm p = 1.00) and sits within noise of the random forest (Δ −0.011,
+CI [−0.043, +0.021]). The direction survives; the clean significant result does not, and **the
+original comparison has not been repeated in its own protocol on the corrected labels** — the
+cheapest outstanding experiment we have (§8).
 
-## 2. Models and targets
+## 2. The dataset, and the defect we found in it
 
-**Models:** random forest and logistic regression on Morgan fingerprints, XGBoost, Chemprop v2,
-CheMeleon, ChemBERTa-2 (frozen and fine-tuned), MoLFormer-XL, a tabular foundation model, and
-Qwen3.5-9B under QLoRA. **Targets:** TG2 (631 molecules), and two chemically unrelated replication
-targets chosen in advance — **CDK2**, a kinase (2,646 molecules, 351 publications) and **MAO-B**, an
-oxidase (5,840 molecules, 414 publications).
+720 molecules with measured TG2 potency, from a published PubChem export plus ChEMBL. It was 631
+until 2026-11-11, when reproducing someone else's work exposed a defect in *our own* label policy:
+we discarded IC50 records whose activity qualifier was blank — 234 of 724 measurements — and then
+labelled 8 molecules *inactive* on the strength of a ">" bound in the very record whose exact value
+we had just thrown away. Correcting it added 89 molecules and flipped 8 labels
+([`label_policy_fix_2026-11-11.md`](label_policy_fix_2026-11-11.md)). Replication targets, chosen in
+advance and unaffected: **CDK2** (2,646 molecules, 351 publications) and **MAO-B** (5,840, 414).
 
-## 3. The strongest findings
+## 3. Strongest findings, with status after the correction
 
 1. **How you split the data decided the conclusion more often than which model you used.** Holding
-   out whole *source publications* — each contributing its own chemistry, measured in its own
-   laboratory — costs more accuracy than the community-standard scaffold split: −0.068 AUROC on
-   CDK2 and −0.076 on MAO-B, replicating on both.
-2. **Most of that apparent collapse is an accounting artifact, not a failure of generalisation.**
-   Publication-held-out results are conventionally averaged per publication, while random splits are
-   averaged per molecule. Re-averaging the same predictions on the same unit recovers about **92%**
-   of CDK2's 0.169 protocol gap to within 0.013 AUROC. The rest tracks the chemical novelty of the
-   molecules a publication split happens to isolate. Crucially, **no assay in either dataset spans
-   two publications**, so "new laboratory" and "new chemistry" cannot be separated with this data at
-   all — a structural limit, not a gap we can close.
-3. **Uncertainty estimates calibrated the usual way break under this shift.** Conformal prediction
-   promised 90% coverage and delivered 78.4% on TG2, 81.1% on CDK2, 81.9% on MAO-B. Calibrating on
-   held-out publications restores it (0.914 / 0.896 / 0.910). Worse, at a nominal 80% target the
-   standard method collapses into *empty* prediction sets for up to 44.7% of CDK2 molecules — it
-   reports confidence by refusing to answer.
-4. **The models are not overfitting, and the experiment that shows it also shows why the obvious
-   check is worthless.** This is your question, measured directly rather than argued. Every
-   committed configuration was refit on all 572 folds and scored on its own training fold, out of
-   fold inside the training fold, and on the test fold at both full and reduced training size — the
-   last as a control, because an out-of-fold estimate trains on less data and is pessimistic for
-   reasons that have nothing to do with the models. The in-sample-minus-out-of-fold gap is large
-   everywhere (0.085–0.332), and it is uninformative: median in-sample AUROC is 0.975 for logistic
-   regression, 0.993 for the random forest and 0.997 for XGBoost, because 2048 fingerprint bits
-   against a few hundred training molecules let all three simply separate the training labels. That
-   gap measures the ceiling on fitting training data, not whether anything we reported is inflated,
-   and **nothing in the decomposition shows a single committed test score to be optimistic.** A
-   distribution-shift term that survives the control appears only on publication-held-out CDK2 and
-   MAO-B (+0.154 against a control of +0.005); on TG2 it does not resolve at all, which the design
-   said in advance might happen; and even where it is readable it cannot be separated from the
-   aggregation effect of finding 2. Written up in
-   [`overfitting_2026-11-10.md`](overfitting_2026-11-10.md).
+   out whole *source publications* — each its own chemistry, measured in its own lab — costs more
+   than the standard scaffold split: −0.068 AUROC on CDK2, −0.076 on MAO-B. **Unaffected.**
+2. **Most of that collapse is an accounting artifact, not a generalisation failure.**
+   Publication-held-out results are averaged per publication, random splits per molecule.
+   Re-averaging the same predictions on the same unit recovers ~**92%** of CDK2's 0.169 protocol gap
+   to within 0.013 AUROC. And **no assay in either dataset spans two publications**, so "new lab"
+   and "new chemistry" are non-identifiable here — a structural limit, not a gap we can close.
+   **Unaffected.** In my judgement this is the paper.
+3. **No learned representation beats a fingerprint baseline, and the correction strengthened it.**
+   Ten entrants over 20 shared scaffold folds: XGBoost 0.833, random forest 0.822, logistic
+   regression 0.816, tabular foundation model 0.812, Chemprop last at 0.701. **Revised in one
+   respect:** the random forest no longer *leads* — it is one of three indistinguishable baselines
+   (0.011 gap, Holm p = 1.0) — and the LLM's one surviving advantage, best AUPRC in the study, is
+   gone. The claim got stronger; the ranking got less certain.
+4. **Calibration breaks under this shift; conformal prediction holds.** Standard conformal
+   promised 90% coverage and gave 78.4% before correction; on corrected data it holds **0.912**
+   with *more* informative sets (77.3% decisive, up from 65.9%). Post-hoc calibration moves error
+   the wrong way for every model and **now for the LLM too**, so that claim loses its one exception.
+   **Survived, strengthened.**
+5. **The models are not overfitting, and the obvious check for it is worthless.** Refitting every
+   configuration on all 572 folds, the in-sample-minus-out-of-fold gap is large everywhere
+   (0.085–0.332) and uninformative: median in-sample AUROC is 0.975–0.997, because 2048 fingerprint
+   bits against a few hundred molecules let any of these models separate the training labels
+   outright. **Nothing shows a single committed test score to be optimistic.** **Unaffected.**
 
-## 4. Hierarchical conformal prediction: why it matters, and its limits
+## 4. The reproducibility problem you flagged
 
-Our publication-grouped fix is empirical: it worked, but we could prove nothing. **Hierarchical
-conformal prediction** (Lee, Barber & Willett, arXiv:2306.06342) has a finite-sample guarantee for a
-molecule from an *unseen group*, which is exactly the drug-discovery question. We implemented
-Theorem 1's split construction, verified it against 15 synthetic tests before reading any result,
-and compared all three methods on identical held-out predictions.
+A random forest's publication-held-out AUROC moved 0.056 between two runs I had reported as having
+identical data, labels and splits. **It is not nondeterminism, and this project's earlier account
+of it was wrong.** Repeating the whole fit–tune–score pass in one process is bit-exact, as are the
+label table, the fingerprints and the splits (all hash-checked). What differs is the **stored row
+order** of the two split files: 31 of 444 molecules gain a PubChem measurement under the corrected
+policy and move between two blocks of the loader's output, changing 2,797 of 4,884 row positions. A
+forest's bootstrap draws row *positions*, so the same seed builds a different forest. Both runs
+reproduce exactly, every time.
 
-**HCP held its nominal floor in 54 of 54 runs; our method in 22 of 54** (5 of 18 in the
-theorem-faithful design). Paired per publication, HCP was ahead in all 54 comparisons.
+The decisive evidence is a prediction that held: across that same re-run the two entrants whose
+algorithms **cannot see row order** — frozen ChemBERTa-2 and logistic regression — moved by exactly
+**0.000000**, while all eight that sample or stream rows moved. Thread nondeterminism predicts no
+such split. Details in [`determinism_2026-11-11.md`](determinism_2026-11-11.md).
 
-Three practical limits, which matter as much as the result. **(a) It costs decisiveness:** confident
-single-label predictions fell from 61.5% to 30.8% at a small calibration budget — guaranteed
-coverage bought by saying "either" more often. The penalty nearly vanishes with a large budget
-(56.0% → 52.9%), but on TG2 itself — our smallest dataset — HCP commits to a single label on only
-7.7% of molecules, one in thirteen. The guarantee is affordable on a publication-rich dataset and
-close to useless on a small one. **(b) It needs publications to spend:** the theorem requires at least
-⌈1/α⌉−1 calibration groups, so a leave-one-publication-out protocol *cannot* support a guaranteed
-calibration at any error rate, and CDK2 cannot at 10%. **(c) The guarantee is conditional** on the
-fold's publication set and on our own randomisation of which publications calibrate — not on the
-corpus being exchangeable, which it is not. HCP does not solve chemical distribution shift.
+**Why this is more than a bug report.** The quantity worth publishing is not a noise tolerance but
+a **resolution floor**: how large a difference this protocol can distinguish at all. Measured over
+330 complete re-fits, repeating a run changes nothing (spread 0.0000 on every fold), reordering the
+training rows moves the mean by **0.074**, and changing only the random seed moves it by **0.097**
+— with single small folds moving by up to 0.56. The two published numbers turn out to sit at the two
+ends of the row-order range. So the floor on this protocol is ~0.07, two orders of magnitude above
+the bit-reproducibility tolerance the manuscript currently quotes in its place, and it bounds the
+publication-held-out protocol from a second direction: the same conclusion as before, for an honest
+reason.
 
-## 5. Contribution, and how it differs from existing work
+## 5. Dataset-versioning safety
 
-**The methodological novelty is nil, by our own assessment.** Group-aware conformal prediction
-exists; so does OOD evaluation of molecular models. The closest prior work (Rakhshaninejad et al.,
-arXiv:2505.18890, 2025) asks a very similar question on drug–target data with different groupings.
+The corrected policy became the loader's default while every file in `results/` still described the
+631-molecule set, so ~30 scripts would have computed on 720 molecules and written the answer into a
+file whose name says 631 — silently. **All 37 such call sites across 24 scripts are now pinned
+explicitly**, and `tests/test_label_policy_pinning.py` reads the source and fails on any unpinned
+call, so a new script cannot reintroduce the hazard. `check_paper.py` recomputes 325 headline
+numbers from `results/` and still passes, confirming nothing had drifted.
 
-What we add is empirical and specific: the **publication** as the grouping unit, with the finding
-that assay and publication are *non-identifiable* in ChEMBL; a decomposition showing how much of a
-reported publication-shift penalty is the aggregation unit rather than generalisation; and the design
-constraint in 4(b), which we have not seen stated and which rules out the most intuitive protocol.
+## 6. Measurement conflicts, traced as far as the records allow
 
-## 6. Limitations, and what validation would require
+15 molecules carry IC50 values spanning ≥ 1.5 log (widest 4.25), which a median treats as
+replicates ([`ic50_conflicts_2026-11-11.md`](ic50_conflicts_2026-11-11.md)):
 
-CDK2 and MAO-B **disagree in sign** on one secondary finding and we cannot resolve it with two
-targets. Only the split construction of the theorem is implemented, so our claim is "HCP holds its
-floor where ours does not", *not* "HCP is the best group-aware method". Chemical novelty is reported
-as an association, never a cause — the novelty bands lack common support. **The literature coverage
-is no longer thin but it is still not systematic:** the twenty papers you supplied have all been
-verified against a primary record and eight of their methods read in full
-([`literature_20papers_2026-11-10.md`](literature_20papers_2026-11-10.md)), taking the paper from 29
-verified references to 53, but the search strategy was your list plus targeted queries rather than a
-protocol. Four categories are still unsearched: handling of inactive and censored data, further
-activity-cliff literature, TG2 selectivity against Factor XIII-A, and intestinal delivery.
+- **5 are fully explained and are not errors**: each is a purified-recombinant-enzyme IC50 against a
+  **cell-based (HEK) IC50**, four from one paper — two different quantities, 30–100× apart in the
+  expected direction. Our loader pools them, because its filter separates binding from functional
+  assays but not recombinant from intracellular.
+- **10 cannot be traced at all**: the PubChem export carries no assay id and no reference. The four
+  widest spreads are among them; one shows a unit-confusion signature.
+- **The uncomfortable number: for 12 of the 15 the aggregation rule decides the class label** — 2.1%
+  of the dataset as irreducible label noise. **The median policy is unchanged**, deliberately, since
+  no alternative is better evidenced for the untraceable ten.
+- **Found while looking:** 13.3% of our usable ChEMBL TG2 rows (68 of 511) come from one assay that
+  ChEMBL annotates to human TG2 while its own description is a Factor XIII-A protocol.
 
-**Wet-lab validation** would need 16 untested compounds from the one chemical series whose
-selectivity model survives a cluster split, spanning the predicted range rather than its top, with
-predictions committed in writing beforehand (preregistered in `docs/experimental_plan.md`;
-success ≥ 0.5 Spearman, failure < 0.3), plus solubility and permeability measured in one laboratory
-under one protocol. No laboratory has been contacted and no compound ordered.
+## 7. Negative results
 
-## 7. Proposed venue, and the feedback we need
+A withdrawn novel-chemistry advantage (a pooling artefact, caught by our own audit); KL anchors
++0.038 AUROC at p = 0.127, and the forgetting they targeted did not reproduce; selectivity against
+Factor XIII-A predictable inside *one* 69-molecule series and nowhere else; base Qwen does not hold
+the labels (720 of 720 abstentions, including all 89 new molecules); ensembling does not beat its
+best member; abstaining on similarity to the training set is **worse than abstaining at random**.
+**No candidate shortlist has been produced and none is justified.**
 
-***Journal of Cheminformatics*** first — it publishes evaluation methodology at length and would not
-require cutting the failure catalogue. *JCIM* is the more selective alternative, needing the
-manuscript roughly halved. A workshop short paper on the calibration thread alone would be the
-fastest route to feedback.
+## 8. What remains before submission
 
-Four questions:
+| | what | cost |
+|---|---|---|
+| 1 | **Re-run §1's comparison on corrected labels** in its own protocol — the project's opening claim is currently unsupported on the current dataset. Needs the target separation the other runners already have. | ~15 min CPU |
+| 2 | **Publish each protocol's resolution floor** (§4) in place of the nondeterminism tolerance now quoted. | analysis only |
+| 3 | **Figures**: all five are from the superseded 631-molecule set and none is publication-quality. Two regenerate by changing an input path. | half a day |
+| 4 | **Length**: 33,800 words against a realistic 8,000–12,000; §8 Limitations alone is 3,800. My split: finding 3.2 is the paper, the six-failure catalogue is supplementary, the chemistry threads are a different paper. | — |
+| 5 | Decide the median-aggregation question or state it as a bounded limitation. | — |
 
-1. **Is the decomposition finding (3.2) the paper, or is it too deflationary?** It reinterprets a
-   result the field reports as a generalisation failure. That may read as a correction rather than a
-   contribution. Finding 4 has since reached it from a second direction, which strengthens it but
-   also makes the paper's centre of gravity a reinterpretation of other people's result.
-2. **Is "no methodological novelty, but a useful empirical constraint" a publishable framing**, or
-   should we build something new first?
-3. **Does the unresolved CDK2/MAO-B disagreement need a third replication target** before
-   submission, or is reporting it as a bound on the claim sufficient?
-4. **Venue and length** — is halving for *JCIM* worth it over *J Cheminformatics* at full length?
+**Wet-lab validation** would need 16 untested compounds from the one series whose selectivity model
+survives a cluster split, predictions committed beforehand (preregistered in
+[`experimental_plan.md`](experimental_plan.md); success ≥ 0.5 Spearman, failure < 0.3). No laboratory
+contacted, no compound ordered.
 
-**Status:** ready for your review; not submission-ready. ~30,400 words (too long for any venue, and
-4,000 words longer than at the last revision), no venue chosen, figures not at publication quality.
-597 automated tests pass, 246 headline numbers recomputed from source. 19 corrections are logged
-with evidence in [`audit_2026-11-05.md`](audit_2026-11-05.md); corrections made since then are
-recorded in the dated documents, most recently
-[`work_summary_2026-11-10.md`](work_summary_2026-11-10.md).
+## 9. Venue, and the questions I need answered
+
+***Journal of Cheminformatics*** first — it publishes evaluation methodology at length. *JCIM* is
+the more selective alternative, needing the manuscript roughly halved.
+
+1. **Is the decomposition (3.2) the paper, or too deflationary?** It reinterprets a result the field
+   reports as a generalisation failure, which may read as a correction rather than a contribution.
+2. **Is "no methodological novelty, but a useful empirical constraint" publishable**, or should we
+   build something new first? Our own assessment is that the novelty is nil — group-aware conformal
+   prediction exists, and Rakhshaninejad et al. (arXiv:2505.18890) ask a similar question with
+   different groupings. What we add is the *publication* as grouping unit, the non-identifiability
+   of assay and publication, and the aggregation decomposition.
+3. **Does §4 belong in the paper as a finding, or in an appendix as hygiene?** The general lesson —
+   a dataset change that alters no label still moved a tree ensemble by 0.056, and the models that
+   cannot see row order are the control proving it — may be worth more than our TG2 numbers. But it
+   is also a story about our own bug.
+4. **Does the unresolved CDK2/MAO-B sign disagreement need a third replication target**, or is
+   reporting it as a bound on the claim sufficient?
+
+**Status:** ready for your review; not submission-ready. ~33,800 words, no venue chosen, figures
+neither current nor publication-quality. **794 automated tests pass; 325 headline numbers recomputed
+from `results/` and all 325 match.**

@@ -39,15 +39,18 @@ ENS_OUT = "results/uncertainty_ensemble.csv"
 def target_paths(target):
     """Label policy and the three output files for one TG2 label policy.
 
-    "tg2" is the superseded 631-molecule policy that every committed uncertainty result was
-    computed under, so it is pinned to "drop" rather than following `tg2.BLANK_DEFAULT`, which is
-    now "exact". "tg2v2" is the corrected 720 of docs/label_policy_fix_2026-11-11.md and gets its
-    own three files, because all three of these describe a molecule set.
+    The policy comes from `tg2.policy_for`, the one place that mapping lives: "tg2" is the
+    superseded 631-molecule set that every committed uncertainty result was computed under, and
+    "tg2v2" the corrected 720 of docs/label_policy_fix_2026-11-11.md, which gets its own three
+    files because all three of these describe a molecule set. Neither follows `tg2.BLANK_DEFAULT`,
+    so changing that default cannot move an output file's meaning.
     """
+    from src.data import tg2
+    policy = tg2.policy_for(target)
     outs = (CONF_OUT, SEL_OUT, ENS_OUT)
     if target == "tg2":
-        return ("drop", *outs)
-    return ("exact", *(o.replace(".csv", f"_{target}.csv") for o in outs))
+        return (policy, *outs)
+    return (policy, *(o.replace(".csv", f"_{target}.csv") for o in outs))
 ALPHAS = (0.1, 0.2)
 COVERAGES = np.arange(0.1, 1.01, 0.1)
 

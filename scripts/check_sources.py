@@ -7,8 +7,8 @@ sys.path.insert(0, ".")
 from src.data import chembl, tg2
 
 c_raw, p_raw = chembl.load_raw(), tg2.load_raw()
-cr, pr = chembl.regression(c_raw), tg2.regression(p_raw)
-cc, pc = chembl.classification(c_raw), tg2.classification(p_raw)
+cr, pr = chembl.regression(c_raw), tg2.regression(p_raw, blank_qualifier="drop")
+cc, pc = chembl.classification(c_raw), tg2.classification(p_raw, blank_qualifier="drop")
 
 print(f"ChEMBL : {len(cr)} molecules with exact pIC50, {len(cc)} with a class label")
 print(f"PubChem: {len(pr)} molecules with exact pIC50, {len(pc)} with a class label")

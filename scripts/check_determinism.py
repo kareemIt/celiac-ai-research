@@ -58,7 +58,7 @@ def report(name, ref, others, unit=""):
 
 
 def main(steps, repeats, kl, data, seed, optim):
-    table = tg2.combined("classification") if data == "combined" else tg2.classification(tg2.load_raw())
+    table = tg2.combined("classification", blank_qualifier="drop") if data == "combined" else tg2.classification(tg2.load_raw(), blank_qualifier="drop")
     raw = tg2.load_raw()
     names = raw.groupby("smiles")["Compound_Name"].first().to_dict()
     smiles, y = table["smiles"].tolist(), table["y"].to_numpy()
