@@ -113,8 +113,15 @@ replicates ([`ic50_conflicts_2026-11-11.md`](ic50_conflicts_2026-11-11.md)):
 - **The uncomfortable number: for 12 of the 15 the aggregation rule decides the class label** — 2.1%
   of the dataset as irreducible label noise. **The median policy is unchanged**, deliberately, since
   no alternative is better evidenced for the untraceable ten.
-- **Found while looking:** 13.3% of our usable ChEMBL TG2 rows (68 of 511) come from one assay that
-  ChEMBL annotates to human TG2 while its own description is a Factor XIII-A protocol.
+- **Found while looking, and now resolved:** 13.3% of our usable ChEMBL TG2 rows (68 of 511) come
+  from one assay that ChEMBL annotates to human TG2 while its own description is a Factor XIII-A
+  protocol. Audited 2026-11-12: the **description** is wrong, not the target. The document reports
+  both enzymes and both method texts are attached under both targets; the two series disagree on
+  all 57 molecules they share (so neither is a copy of the other); and the one molecule with an
+  independent TG2 IC50 from another document is reported at exactly that value (45 nM) by the
+  suspect assay while its Factor XIII-A record is censored. No row deleted, no label changed. The
+  evidence is one molecule wide, so a leave-it-out sensitivity arm is still owed —
+  [`fxiiia_annotation_2026-11-12.md`](fxiiia_annotation_2026-11-12.md).
 
 ## 7. Negative results
 

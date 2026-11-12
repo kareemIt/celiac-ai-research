@@ -17,6 +17,24 @@ def canonical(smiles):
     return Chem.MolToSmiles(max(frags, key=lambda m: m.GetNumHeavyAtoms()))
 
 
+def canonical_order(df, by="smiles"):
+    """Sort a one-row-per-molecule frame by canonical SMILES and renumber it from zero.
+
+    The stored row order of a dataset is an input to every model that samples or streams rows: a
+    random forest's bootstrap draws row *positions*, so the same seed on the same molecules builds
+    a different forest once the table is concatenated differently. That is what moved the TG2
+    leave-one-publication-out mean 0.612 -> 0.668 between two label policies that share every
+    label and every fold (docs/determinism_2026-11-11.md). Sorting on the molecule's own identifier
+    makes the order a property of the molecules rather than of how the sources were concatenated.
+
+    The key is the canonical SMILES already produced by `canonical`, which is unique per row here,
+    so no tie-breaking is needed. It is an RDKit-version-dependent string -- but so are the Murcko
+    scaffolds the splits group on and the fingerprints the models see, so this adds no portability
+    constraint the pipeline did not already have.
+    """
+    return df.sort_values(by, kind="stable", ignore_index=True)
+
+
 def morgan(smiles_list, radius=2, n_bits=2048):
     gen = rdFingerprintGenerator.GetMorganGenerator(radius=radius, fpSize=n_bits)
     return np.stack([gen.GetFingerprintAsNumPy(Chem.MolFromSmiles(s)) for s in smiles_list]).astype(np.uint8)

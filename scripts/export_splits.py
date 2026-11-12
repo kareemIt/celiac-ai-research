@@ -13,8 +13,19 @@ Four protocols:
 Arms A and B cover exactly the same molecules, so the splitting strategy is the only variable
 between them.
 
-Reproduce: python scripts/export_splits.py   ->  results/splits_tg2.csv
-Verified by tests/test_sota_splits.py, which re-derives each fold and compares it row for row.
+Row order: `--order canonical` (the default) sorts the molecules by canonical SMILES before
+deriving anything and writes the rows in a fixed (protocol, seed, fold, smiles) order, so two
+equivalent datasets export byte-identically however their sources were concatenated. This matters
+because row order is an input to every model that samples rows -- see src.data.chem.canonical_order
+and docs/determinism_2026-11-11.md. `--order table` is the superseded behaviour that produced the
+committed results/splits_tg2.csv and splits_tg2v2.csv, and the two orders are a pure reordering of
+each other: no fold's membership changes, because `chem.group_split` assigns whole groups and is
+already independent of row order.
+
+Reproduce: python scripts/export_splits.py              ->  results/splits_tg2_canonical.csv
+           python scripts/export_splits.py --order table ->  results/splits_tg2.csv (as committed)
+Verified by tests/test_sota_splits.py, which re-derives each fold and compares it row for row, and
+by tests/test_split_row_order.py, which pins the invariance and the reordering claim.
 """
 import argparse
 import os
@@ -28,8 +39,10 @@ import pandas as pd
 from scripts.audit_replication_feasibility import deal_papers
 from src.data import chem, chembl, tg2
 
-OUT = "results/splits_{target}.csv"
+OUT = {"table": "results/splits_{target}.csv",
+       "canonical": "results/splits_{target}_canonical.csv"}
 FOLDS = ("train", "valid", "test")
+KINDS = ("scaffold", "random", "scaffold_pub", "paper_lopo", "paper_grouped")
 MIN_PER_PAPER = 10  # the criterion scripts/run_second_target.py used to call a paper fold usable
 GROUPED_K = 10      # folds for paper_grouped; docs/replication_feasibility.md sets the value
 RAW = "data/raw/chembl/{target}_activities.csv"
@@ -108,13 +121,38 @@ def grouped(sub, k, seed=0):
         yield f, (rest[inner[0]], rest[inner[1]], test)
 
 
-def splits(df, seeds, grouped_k=None):
+def ordered_rows(out):
+    """The exported rows in a fixed (protocol, seed, fold, smiles) order.
+
+    The protocol and fold keys are ordered categoricals rather than strings so the file keeps its
+    readable grouping instead of sorting "paper_lopo" above "scaffold" and "test" above "train".
+    A molecule appears once per (protocol, seed, fold), so the key is unique and nothing ties.
+    """
+    key = pd.DataFrame({
+        "kind": pd.Categorical(out["split_kind"], categories=KINDS, ordered=True),
+        "seed": out["seed"],
+        "fold": pd.Categorical(out["fold"], categories=FOLDS, ordered=True),
+        "smiles": out["smiles"],
+    })
+    return out.loc[key.sort_values(list(key.columns), kind="stable").index].reset_index(drop=True)
+
+
+def splits(df, seeds, grouped_k=None, order="canonical"):
     """One row per molecule per fold per protocol.
 
     `grouped_k` adds the paper_grouped protocol. It is off for TG2, whose 17 publications put 394
     of 460 molecules in the largest seven, so grouped folds there would be wildly uneven and
     leave-one-publication-out is both affordable and better.
+
+    `order` is "canonical" or "table"; see the module docstring. Canonical sorts the input as well
+    as the output, because `deal_papers` (paper_grouped) breaks ties in `value_counts` by order of
+    appearance, so the *membership* of a grouped fold -- not just the stored order -- would
+    otherwise depend on how the table was concatenated.
     """
+    if order not in OUT:
+        raise ValueError(f"order must be one of {sorted(OUT)}, not {order!r}")
+    if order == "canonical":
+        df = chem.canonical_order(df)
     sub = publication_subset(df)
     rows = []
     for kind, frame, split in (
@@ -137,17 +175,23 @@ def splits(df, seeds, grouped_k=None):
                 rows.append(sub.loc[part].assign(split_kind="paper_grouped", seed=i, fold=fold))
 
     cols = ["split_kind", "seed", "fold", "smiles", "y", "source", "paper", "held_out_paper"]
-    return pd.concat(rows, ignore_index=True).reindex(columns=cols)
+    out = pd.concat(rows, ignore_index=True).reindex(columns=cols)
+    return out if order == "table" else ordered_rows(out)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--target", default="tg2", choices=["tg2", "tg2v2", "cdk2", "maob"])
     ap.add_argument("--seeds", type=int, default=20)
+    ap.add_argument("--order", default="canonical", choices=sorted(OUT))
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
-    out_path = args.out or OUT.format(target=args.target)
+    # Each order writes its own path. The committed splits_tg2.csv and splits_tg2v2.csv are the
+    # table-order files every result in results/ was scored on, and a canonical export must never
+    # land on one of them: the rows would be the same rows, but a random forest fitted on the
+    # reordered table is a different forest. See docs/determinism_2026-11-11.md.
+    out_path = args.out or OUT[args.order].format(target=args.target)
     # tg2v2 is the same TG2 target under the corrected blank-qualifier policy, exported to
     # its own file so results/splits_tg2.csv -- which every committed result was scored on --
     # is never touched. See docs/label_policy_fix_2026-11-11.md.
@@ -158,7 +202,7 @@ def main():
     else:
         df = chembl_dataset(args.target)
     sub = publication_subset(df)
-    out = splits(df, range(args.seeds),
+    out = splits(df, range(args.seeds), order=args.order,
                  grouped_k=None if args.target.startswith("tg2") else GROUPED_K)
     out.to_csv(out_path, index=False)
 
@@ -166,7 +210,7 @@ def main():
           f"{df['paper'].notna().sum()} attributable to {df['paper'].nunique()} publications")
     print(f"publication subset (>= {MIN_PER_PAPER} molecules/paper): {len(sub)} molecules, "
           f"{sub['paper'].nunique()} papers, {sub.y.mean():.1%} potent")
-    print(f"{len(out)} rows -> {out_path}\n")
+    print(f"{len(out)} rows in {args.order} order -> {out_path}\n")
     print(f"{'protocol':<15}{'folds':>6}{'test n':>14}{'% potent':>12}{'1-class':>9}")
     for kind, g in out.groupby("split_kind", sort=False):
         t = g[g.fold == "test"].groupby("seed")

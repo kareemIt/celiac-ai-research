@@ -58,6 +58,17 @@ And the project's account of its own reproducibility changed:
 row order of the split file, exactly reproducible. The CPU pipeline is bit-exact; what is large is
 the protocol's resolution floor.
 
+Since 2026-11-12 that row order is fixed at the source: `scripts/export_splits.py` defaults to
+`--order canonical`, which sorts the molecules by canonical SMILES and writes
+`results/splits_tg2_canonical.csv` / `splits_tg2v2_canonical.csv`. The committed
+`splits_tg2.csv` / `splits_tg2v2.csv` are untouched table-order files and stay the reference for
+everything in `results/`; on the canonical pair the two label policies differ only in a provenance
+column no model reads
+([`docs/row_order_and_ranking_stability_2026-11-12.md`](docs/row_order_and_ranking_stability_2026-11-12.md)).
+Also settled that day: the ChEMBL assay carrying 13% of our TG2 rows under a Factor XIII-A
+description is a **metadata** defect, not wrong-protein data, and no row or label was changed
+([`docs/fxiiia_annotation_2026-11-12.md`](docs/fxiiia_annotation_2026-11-12.md)).
+
 ## The state of play, in one paragraph
 
 Cheap fingerprint baselines beat every learned representation, the fine-tuned LLM included; on the

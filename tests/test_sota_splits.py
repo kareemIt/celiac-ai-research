@@ -19,7 +19,10 @@ def df():
 
 @pytest.fixture(scope="module")
 def exported(df):
-    return splits(df, SEEDS)
+    # Table order on purpose: these cases pin that the export is the fold set every committed
+    # result was scored on, row for row, and results/splits_tg2.csv is a table-order file. The
+    # canonical order that `splits` now defaults to is pinned by tests/test_split_row_order.py.
+    return splits(df, SEEDS, order="table")
 
 
 def test_dataset_matches_the_published_combined_set(df):

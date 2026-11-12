@@ -1,0 +1,7 @@
+section,assay,usable_rows,molecules,share_of_usable,shared_molecules,identical_values,spearman,median_log_ratio,molecule,independent_nM,suspect_nM,f13_nM,f13_relation,suspect_matches_independent_tg2,target,policy,molecules_without,assay_only_molecules,assay_only_potent_rate,share_of_positives,label_flips,labels_differing,potent_rate,potent_rate_if_swapped
+record,CHEMBL5738621,70.0,67.0,0.12589928057553956,,,,,,,,,,,,,,,,,,,,
+duplication,,,,,57.0,0.0,0.4886796459497396,0.35775762011290835,,,,,,,,,,,,,,,,
+independent_check,,,,,,,,,CHEMBL4081588,45.0,45.0,10.0,>,True,,,,,,,,,,
+impact,,,631.0,,,,,,,,,,,,tg2,drop,566.0,65.0,0.8615384615384616,0.18543046357615894,0.0,,,
+impact,,,720.0,,,,,,,,,,,,tg2v2,exact,655.0,65.0,0.8615384615384616,0.15053763440860216,0.0,,,
+swap_sensitivity,,,,,63.0,,,,,,,,,,,,,,,,,11.0,0.873015873015873,0.7619047619047619
