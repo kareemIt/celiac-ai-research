@@ -85,10 +85,23 @@ a **resolution floor**: how large a difference this protocol can distinguish at 
 330 complete re-fits, repeating a run changes nothing (spread 0.0000 on every fold), reordering the
 training rows moves the mean by **0.074**, and changing only the random seed moves it by **0.097**
 — with single small folds moving by up to 0.56. The two published numbers turn out to sit at the two
-ends of the row-order range. So the floor on this protocol is ~0.07, two orders of magnitude above
-the bit-reproducibility tolerance the manuscript currently quotes in its place, and it bounds the
+ends of the row-order range. So the quantity to publish is a floor rather than the
+bit-reproducibility tolerance the manuscript currently quotes in its place, and it bounds the
 publication-held-out protocol from a second direction: the same conclusion as before, for an honest
 reason.
+
+**Measured properly, and the answer is worse than one number.** A 1,860-fit sweep (10 replicates ×
+2 perturbations × 3 models × 2 protocols, 9.2 CPU-hours) put a floor on each cell rather than
+quoting the 0.074 as a threshold. On `paper_lopo` the worst-case spread runs **0.035 to 0.108**
+depending on the model, and the larger perturbation is row order for the random forest but the
+estimator seed for XGBoost — so no single tolerance covers both. On `scaffold` the floors are 10×
+tighter (0.006–0.012). The consequence: **none of the six pairwise differences among random forest,
+XGBoost and logistic regression is resolvable on either protocol** — each one is smaller than its
+own floor, and each publication-clustered interval crosses zero. On `paper_lopo` that is the
+protocol being too imprecise; on `scaffold` it is the three models being genuinely equivalent, which
+is the stronger statement and the one that matters. In 3 of 10 row-order permutations, logistic
+regression is the best of the three. The paper's scaffold claims are untouched because they are
+directional and far larger — Chemprop's −0.132 against XGBoost is 11× the scaffold floor.
 
 ## 5. Dataset-versioning safety
 

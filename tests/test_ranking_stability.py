@@ -3,8 +3,13 @@
 `perturbed` defines what each arm actually varies, and `cluster_bootstrap` is what keeps the
 intervals honest about dependence between molecules in one publication. Both are cheap to check
 without any fitted result, so they are checked here rather than inferred from the sweep's output.
+The cases at the bottom are different: they pin the measured result the docs report, so a re-run that
+changes the conclusion fails here instead of silently disagreeing with the write-up.
 """
+from pathlib import Path
+
 import numpy as np
+import pandas as pd
 import pytest
 
 from scripts.analyse_ranking_stability import cluster_bootstrap
@@ -72,3 +77,64 @@ def test_the_cluster_bootstrap_is_seeded():
     a = cluster_bootstrap(diff, cl, 500, np.random.default_rng(0))
     b = cluster_bootstrap(diff, cl, 500, np.random.default_rng(0))
     assert a == b
+
+
+SUMMARY = Path(__file__).resolve().parents[1] / "results" / "ranking_stability_summary_tg2.csv"
+summary = pytest.mark.skipif(not SUMMARY.exists(), reason="the sweep has not been run here")
+
+
+@pytest.fixture(scope="module")
+def measured():
+    return pd.read_csv(SUMMARY)
+
+
+@summary
+def test_the_sweep_is_the_full_scope_it_was_costed_at():
+    """1,860 fits: 10 replicates x 2 arms x 3 models x (20 scaffold + 11 paper_lopo) folds."""
+    fits = pd.read_csv(SUMMARY.with_name("ranking_stability_tg2.csv"))
+    assert len(fits) == 1860
+    assert set(fits.arm) == {"seed", "order"} and set(fits.rep) == set(range(10))
+    assert len(fits.groupby(["arm", "rep", "model", "split"])) == 120
+
+
+@summary
+def test_logistic_regression_is_flat_in_every_cell(measured):
+    """The control. lbfgs on a fixed design matrix sees neither perturbation, so any movement here
+    would mean the harness itself is the thing being measured.
+    """
+    control = measured[(measured.section == "floor") & (measured.model == "logreg")]
+    assert len(control) == 4, "two protocols x two arms"
+    assert (control["sd"] == 0.0).all() and (control["range"] == 0.0).all()
+
+
+@summary
+def test_the_floors_are_not_one_number(measured):
+    """Pins §7.1: the 0.0744 is not a threshold, and no pooled tolerance covers both models."""
+    floors = measured[measured.section == "floor"].set_index(["split", "model", "arm"])["range"]
+    assert floors["paper_lopo", "rf", "order"] > floors["paper_lopo", "rf", "seed"]
+    assert floors["paper_lopo", "xgb", "seed"] > floors["paper_lopo", "xgb", "order"], (
+        "the arms disagree about which perturbation is worse, per model")
+    lopo = floors.loc["paper_lopo"].drop("logreg", level=0)
+    scaf = floors.loc["scaffold"].drop("logreg", level=0)
+    assert lopo.min() > scaf.max() * 2, "paper_lopo floors must be the looser family"
+
+
+@summary
+def test_nothing_is_resolvable_on_either_protocol(measured):
+    """Pins §7.3, the headline: all six pairs fail both criteria."""
+    pairs = measured[measured.section == "resolvable"]
+    assert len(pairs) == 6
+    assert not pairs.resolvable.any()
+    assert pairs.crosses_zero.all(), "every clustered interval must cross zero"
+    assert (pairs.mean_diff.abs() < pairs.floor).all(), "every gap must be under its own floor"
+
+
+@summary
+def test_the_top_model_changes_on_paper_lopo_but_not_scaffold(measured):
+    """Pins §7.2: a perturbation of no scientific content reorders the best of three baselines."""
+    rank = measured[measured.section == "ranking"].set_index(["split", "arm"])
+    assert rank.loc[("paper_lopo", "seed"), "top_model_changes"]
+    assert rank.loc[("paper_lopo", "order"), "top_model_changes"]
+    assert not rank.loc[("scaffold", "seed"), "top_model_changes"]
+    assert not rank.loc[("scaffold", "order"), "top_model_changes"]
+    assert rank.loc[("scaffold", "order"), "distinct_orders"] == 1

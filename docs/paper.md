@@ -2276,9 +2276,17 @@ changing only `random_state` moves the mean by **0.0970** and one ten-molecule f
 The two committed means sit at the two ends of the row-order range (0.6122 against a minimum of
 0.6124; 0.6683 against a maximum of 0.6869). Tuning is the amplifier: the repeat arm selects one of
 the twelve grid configurations every time, the perturbed arms two to six. **So the figure a reader
-needs for `paper_lopo` is not a nondeterminism tolerance but a resolution floor, and it is ~0.07 on
-the mean** — two orders of magnitude above the bit-reproducibility figure quoted above. Full tables
-in [`determinism_2026-11-11.md`](determinism_2026-11-11.md). Folds that small admit few enough pairs that a single tie
+needs for `paper_lopo` is not a nondeterminism tolerance but a resolution floor** — two orders of
+magnitude above the bit-reproducibility figure quoted above. Full tables
+in [`determinism_2026-11-11.md`](determinism_2026-11-11.md).
+
+That floor is **not one number**, and the 0.0744 above should not be read as a threshold. A
+subsequent 1,860-fit sweep over 10 replicates of each perturbation
+([`row_order_and_ranking_stability_2026-11-12.md`](row_order_and_ranking_stability_2026-11-12.md)
+§7) measured it per model, protocol and arm: the worst-case spread of the `paper_lopo` mean ranges
+from **0.0350 to 0.1084**, against **0.0063 to 0.0116** on `scaffold`, and which perturbation is the
+larger one differs by model — row order for the random forest, `random_state` for XGBoost. Logistic
+regression, which can see neither, moved by 0.0000 in all four of its cells. Folds that small admit few enough pairs that a single tie
 is worth tenths of an AUROC, so on that arm no random-forest figure should be read as stable in the
 second decimal place, and the arm cannot resolve differences of the size §5.11 and §5.14 discuss.
 Logistic regression and frozen ChemBERTa-2 were bit-stable across the same re-run; the GPU entrants

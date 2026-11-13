@@ -108,7 +108,21 @@ be reported:
   far more — 0.5000 and 0.5625 on the folds holding eleven and ten test molecules. The protocol's
   per-entrant standard deviations of 0.17–0.31 over ten folds say the same thing. **Any `paper_lopo`
   comparison below roughly 0.07 is not resolvable, whatever its p-value.**
-- **The scaffold arms are not affected at this scale**, which is why they carry the paper's claims.
+- **Superseded 2026-11-13, in the direction of being worse.** The "roughly 0.07" above was one
+  model's one arm, and a 1,860-fit sweep
+  ([`row_order_and_ranking_stability_2026-11-12.md`](row_order_and_ranking_stability_2026-11-12.md)
+  §7) measured the floor per model, protocol and arm instead: **0.0350–0.1084** worst case on
+  `paper_lopo`, **0.0063–0.0116** on `scaffold`, 0.0000 for logistic regression, which can see
+  neither perturbation. Row order is the larger perturbation for the random forest and the estimator
+  seed for XGBoost, so a single pooled tolerance would be wrong for one of them whichever value it
+  took. The 0.07 should not be cited as a threshold.
+- **The scaffold arms are not affected at this scale**, which is why they carry the paper's claims —
+  but their precision is not the same thing as power. The same sweep found that **none of the six
+  pairwise differences among the random forest, XGBoost and logistic regression is resolvable on
+  `scaffold` either**, because the differences (0.004–0.010) are smaller than even the tight scaffold
+  floor (0.012). That is a statement about the models being equivalent rather than the protocol being
+  noisy, and it is what the revised "random forest wins" entry in §1 asserts — now on a floor
+  argument rather than a p-value.
 - **The honest reporting change** is to publish that floor per protocol rather than the
   bit-reproducibility tolerance the manuscript currently offers, which measures a real but far
   smaller effect (~1e-3, from tie-flips in repeated scoring of one fitted forest).

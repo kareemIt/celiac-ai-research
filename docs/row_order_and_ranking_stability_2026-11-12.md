@@ -194,3 +194,93 @@ model rather than an anecdote.
 `perturbed` and `cluster_bootstrap` are pinned by `tests/test_ranking_stability.py` (7 cases),
 including that the molecule-level bootstrap is the one that understates the interval when two
 publications disagree about the sign.
+
+## 7. The result, measured 2026-11-13
+
+The sweep finished: **1,860 fits, 9.2 hours**, 10 replicates × 2 arms × 3 models × 2 protocols.
+`results/ranking_stability_tg2.csv` holds every fit, `..._preds_tg2.csv` every held-out prediction,
+`..._summary_tg2.csv` the four tables below. Logistic regression's spread is **0.0000 in all four of
+its cells**, so the harness measures the perturbation and not itself.
+
+### 7.1 The floors are not one number
+
+Standard deviation, and worst-case range, of the protocol mean AUROC over 10 replicates:
+
+| protocol | model | seed arm sd (range) | order arm sd (range) |
+| --- | --- | --- | --- |
+| `paper_lopo` | random forest | 0.0125 (0.0350) | **0.0317 (0.0848)** |
+| `paper_lopo` | XGBoost | **0.0322 (0.1084)** | 0.0140 (0.0395) |
+| `paper_lopo` | logistic regression | 0.0000 | 0.0000 |
+| `scaffold` | random forest | 0.0027 (0.0077) | 0.0034 (0.0116) |
+| `scaffold` | XGBoost | 0.0034 (0.0112) | 0.0022 (0.0063) |
+| `scaffold` | logistic regression | 0.0000 | 0.0000 |
+
+**The single 0.0744 figure was not a threshold and using it as one would have been wrong in both
+directions.** It came from one model on one protocol under one perturbation. The measured floors span
+**0.0000 to 0.1084** — a 30× range across cells — and which arm is worse is not even consistent:
+row order is the larger perturbation for the random forest (0.0848 against 0.0350), while the
+estimator seed is the larger one for XGBoost (0.1084 against 0.0395). Neither model dominates the
+other on sensitivity, so no single number covers them.
+
+The protocol gap is the clean part: `scaffold` floors are **0.006–0.012** wide against
+`paper_lopo`'s **0.035–0.108**, roughly 10× tighter, and the reason is arithmetic — 20 scaffold
+folds averaging ~63 test molecules each against 11 publication folds, 3 of which hold fewer than 20.
+
+### 7.2 The ranking does not survive on `paper_lopo`
+
+Modal rank vector over the 10 replicates of each arm:
+
+| protocol | arm | distinct orderings | modal | top model |
+| --- | --- | --- | --- | --- |
+| `paper_lopo` | seed | 2 | rf > logreg > xgb, 90% | **changes** (xgb tops 1 rep) |
+| `paper_lopo` | order | 2 | rf > logreg > xgb, 70% | **changes** (logreg tops 3 reps) |
+| `scaffold` | seed | 2 | rf > xgb > logreg, 80% | stable (2nd/3rd swap) |
+| `scaffold` | order | 1 | rf > xgb > logreg, 100% | stable |
+
+On `paper_lopo` the **identity of the best of three baselines changes under a perturbation with no
+scientific content at all** — in the order arm, 3 of 10 training-row permutations make logistic
+regression the best model. On `scaffold` the first place is stable across all 20 replicates, but
+second and third place swap in 2 of 10 seed replicates.
+
+### 7.3 Nothing is resolvable, on either protocol
+
+Paired per-fold ΔAUROC at the reference configuration, 95% CI from 2,000 bootstrap draws over whole
+clusters — publications for `paper_lopo`, seeds for `scaffold`:
+
+| protocol | pair | Δ | 95% CI | folds won | resolvable? |
+| --- | --- | --- | --- | --- | --- |
+| `paper_lopo` | logreg − rf | −0.033 | [−0.099, +0.037] | 3/10 | no |
+| `paper_lopo` | logreg − xgb | −0.033 | [−0.130, +0.044] | 6/10 | no |
+| `paper_lopo` | rf − xgb | −0.001 | [−0.075, +0.068] | 4/10 | no |
+| `scaffold` | logreg − rf | −0.010 | [−0.024, +0.004] | 6/20 | no |
+| `scaffold` | logreg − xgb | −0.004 | [−0.024, +0.017] | 8/20 | no |
+| `scaffold` | rf − xgb | +0.006 | [−0.012, +0.024] | 9/20 | no |
+
+**All six fail on both criteria**: every interval crosses zero, and every difference is smaller than
+the larger perturbation floor of the two models in the pair. These three models cannot be ordered on
+this dataset under either protocol. The `logreg − xgb` row also settles §5.11's inversion the same
+way: logistic regression and XGBoost do swap places between the two protocols, but the swap is
+−0.004 on one side and −0.033 on the other, both inside their intervals, so **the inversion is real
+as an observation and unresolvable as a claim**.
+
+Note the two failure modes are different, and conflating them would be a mistake. On `paper_lopo`
+the differences are moderate (0.033) and the floor is enormous (0.108) — *the protocol is too
+imprecise*. On `scaffold` the floor is small (0.012) but the differences are smaller still (0.004–
+0.010) — *the models are genuinely equivalent*. More replicates would not fix either: the first needs
+more publications, and the second has nothing to find.
+
+### 7.4 What this does and does not touch in the manuscript
+
+**It does not weaken the paper's scaffold claims**, because those are directional and an order of
+magnitude larger than the 0.012 scaffold floor — Chemprop −0.132 against XGBoost is 11× the floor.
+"No learned molecular representation beats the tuned fingerprint baselines" is a claim about a gap
+that clears its floor comfortably.
+
+**It does confirm, with measurement, the one claim already withdrawn**: `verification_2026-11-11.md`
+§1 revised "the random forest wins" to "one of three indistinguishable baselines" on the strength of
+a Holm p = 1.0. That revision was right, and the three models are now shown indistinguishable on
+*both* protocols, under *both* perturbations, by a floor argument that does not depend on a p-value.
+
+**It replaces the "~0.07" rule of thumb** that `verification_2026-11-11.md` §4, `paper.md` §7 and
+`professor_summary.md` each state, with the per-cell table in §7.1. The rule was the right shape and
+the wrong precision.
