@@ -123,10 +123,17 @@ A perfectly repeatable result is not a well-measured one. So the honest recommen
 run the sweep for longer — more replicates answer the smaller question. **It is to get more
 publications**, or to stop trying to order these three models at all.
 
-Two supporting observations. Tuning turns out to be a large part of the instability: across the
-sweep the random forest's grid search picks **all twelve** of its configurations at one point or
-another, with no single one chosen more than 20% of the time, because its validation scores are
-nearly tied and the winner is decided by noise. And the canonical row ordering we installed last
+Two supporting observations. **We tested the obvious remedy, and it does not work.** The suspicion
+was that hyperparameter retuning drove the instability — the random forest's grid search picks
+**all twelve** of its configurations at one point or another, none more than 20% of the time,
+because its validation scores are nearly tied and the winner is decided by noise. So we re-ran the
+entire sweep with each model pinned to a single configuration, same seeds, same row permutations,
+same folds. It did not help. On the publication-held-out arm it made things **worse**: all six
+model pairs then swap places across replicates, against three of six when retuning. On the scaffold
+arm it halved a spread that was never the problem. Zero of twelve comparisons become significant
+under either setting, so no conclusion moves. An earlier draft of this note said tuning was a large
+part of the instability; the experiment contradicted that, and this is the corrected version. And
+the canonical row ordering we installed last
 week does **not** make the random forest stable — it was never going to. It makes two equivalent
 datasets produce identical splits, which removes an accidental difference between files; the
 model's sensitivity to the order of its own training rows is a property of the model, and it is

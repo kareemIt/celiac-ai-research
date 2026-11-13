@@ -949,9 +949,14 @@ six (arm, pair) differences change *sign* across replicates, including rf − xg
 −0.001 to +0.121 over estimator seeds alone. The 0.612, 0.624 and 0.573 in the table above are one
 draw each from distributions that wide, and the table should be read accordingly.
 
-Two further points from that replication bear on how this arm is analysed. First, tuning is a
-second amplifier: the random forest's 12-configuration grid selects **all 12** configurations
-across the scaffold replicates, modal share 20%, because its validation scores are nearly tied.
+Two further points from that replication bear on how this arm is analysed. First, **the instability
+is not an artefact of per-fold hyperparameter selection**, which was the obvious candidate: the
+random forest's 12-configuration grid does select **all 12** configurations across the scaffold
+replicates at a 20% modal share, because its validation scores are nearly tied, but a second
+1,860-fit sweep pinning each model to its modal configuration does not reduce the instability. On
+`paper_lopo` it makes the ranking worse — all six pairs reverse sign across replicates, against
+three of six when retuning — and on `scaffold` it halves an AUROC spread that was never large
+enough to matter. Fixing the hyperparameters is not a remedy for this arm's resolution floor.
 Second, and more consequential for anyone re-analysing these predictions, **pooling the eleven folds
 and bootstrapping over molecules turns four of the six baseline comparisons significant, where a
 bootstrap over publications leaves none** — all four of them claiming logistic regression is worse

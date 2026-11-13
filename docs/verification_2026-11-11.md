@@ -126,8 +126,12 @@ be reported:
   claiming logistic regression is worse than the tree models, where the publication-clustered
   bootstrap finds none. Resampling molecules *within* folds changes the intervals by only 1.08×, so
   the dependence that matters is between publication means, not within a series. (iii) **Tuning is
-  a second amplifier**: the random forest's 12-configuration grid selects all 12 across the
-  scaffold replicates, modal share 20%. (iv) **Replication cannot fix any of it** — averaging each
+  not the culprit, though it looked like one**: the random forest's 12-configuration grid selects
+  all 12 across the scaffold replicates at a 20% modal share, but a second 1,860-fit sweep pinning
+  each model to its modal configuration (§9 there) does **not** reduce the instability — on
+  `paper_lopo` all six pairs then reverse sign, against three of six when retuning. Zero of twelve
+  publication-clustered intervals exclude zero under either condition, so the conclusion is
+  unchanged. (iv) **Replication cannot fix any of it** — averaging each
   molecule's prediction over all ten replicates gains at most 0.0084 AUROC, and the sampling error
   (SE 0.062 on `paper_lopo`) is six to seventy times the algorithmic error and does not fall with
   replicate count. At the measured spread, resolving a 0.05 paired difference would need **22 to 36

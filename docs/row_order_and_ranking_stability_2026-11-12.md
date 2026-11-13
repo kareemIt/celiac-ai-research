@@ -398,7 +398,7 @@ inside a publication; it is between the publication means. What the average is t
 what the resampling unit is inside a fold. The naive analysis only goes badly wrong when it also
 throws away the fold structure, which is precisely what pooling does.
 
-### 8.5 Tuning is a second amplifier
+### 8.5 Tuning's choice is nearly arbitrary — but see §9.1, which withdraws the inference
 
 The grid is 12 configurations. Across the sweep, tuning's choice is close to arbitrary for the
 random forest:
@@ -414,13 +414,13 @@ random forest:
 
 The random forest's validation score is nearly flat across its grid, so which configuration "wins"
 is decided by noise in a small validation fold, and that configuration is then carried into the test
-score. This is a second amplifier stacked on the first, and it matches `determinism_2026-11-11.md`'s
+score. This looked like a second amplifier stacked on the first, and §9 shows it is not one: pinning the configuration does not reduce the instability. The selection counts do match `determinism_2026-11-11.md`'s
 observation that the repeat arm selected one configuration every time while the perturbed arms
 selected two to six.
 
 `scripts/run_ranking_stability.py --fixed` pins each model to its modal configuration and re-runs
 both arms, at a twelfth of the tuned cost, to separate estimator instability from tuning
-instability. Result in §8.7.
+instability. **Result in §9: it does not, and the "amplifier" reading below is withdrawn there.**
 
 ### 8.6 What canonical ordering does, and what it does not
 
@@ -544,3 +544,85 @@ both arms re-fit with a maximum difference of exactly zero**: rf/paper_lopo (ord
 xgb/paper_lopo (order, rep 2), and logreg/scaffold (three blocks). The random forest was checked
 deliberately rather than by the sampler, since its bootstrap is the one place a reproducibility
 failure would be plausible.
+
+## 9. Retuned against pinned: the fixed-configuration sweep, 2026-11-13
+
+A second 1,860-fit sweep, 50 minutes, pinning each model to the configuration tuning chose most
+often and re-running **the same ten estimator seeds and the same ten row permutations over the same
+folds**. `scripts/compare_tuning_variation.py` aligns the two sweeps cell by cell on
+`(arm, rep, model, protocol, fold)` before comparing anything, so seeds, permutations, folds and
+metrics are held identical. The fixed sweep passes the same four verification checks, with the same
+single-class fold (`paper_lopo` 8) and max difference exactly 0 on the matched and reproducible
+checks.
+
+Pinned: rf `max_depth=8, min_samples_leaf=5, max_features=0.1` on `scaffold` and
+`max_depth=None, min_samples_leaf=1, max_features=sqrt` on `paper_lopo`; xgb
+`n_estimators=300, lr=0.05, max_depth=3` on both; logreg `C=0.1` / `C=0.01`.
+
+### 9.1 This corrects §8.5
+
+§8.5 called tuning "a second amplifier" on the strength of the selection counts alone. **The
+experiment does not support that, and the claim is withdrawn.** Removing tuning does not remove the
+instability; on the protocol that matters it makes the ranking *less* stable. What survives from
+§8.5 is only the descriptive fact: the forest's grid selection is close to arbitrary, 12 of 12
+configurations with a 20% modal share. That the selection is arbitrary turns out not to imply that
+it is what drives the spread.
+
+### 9.2 The answer differs by protocol, which is why they are reported apart
+
+| | `scaffold` | `paper_lopo` |
+| --- | --- | --- |
+| mean worst-case range, retuned | 0.0092 | 0.0669 |
+| mean worst-case range, pinned | **0.0049** | 0.0682 |
+| cells where pinning shrinks the range | **4 of 4** | 2 of 4 |
+| sign reversals, retuned | 1 of 6 | 3 of 6 |
+| sign reversals, pinned | 1 of 6 | **6 of 6** |
+| distinct rank orders, retuned (seed arm) | 2 | 2 |
+| distinct rank orders, pinned (seed arm) | 2 | **5** |
+| modal rank share, pinned (seed arm) | 90% | **60%** |
+
+**On `scaffold`, pinning halves the AUROC spread and changes nothing else.** Every non-degenerate
+cell shrinks, the random forest's order-arm range by 3× (0.0116 → 0.0038). The ranking was already
+stable and stays stable, and the reversal count is unchanged at 1 of 6.
+
+**On `paper_lopo`, pinning does not reduce the spread and makes the ranking worse.** The mean range
+is flat (0.0669 → 0.0682), the seed arm goes from 2 distinct orderings at 90% modal to **5 distinct
+orderings at 60% modal**, and **every one of the six pairs now reverses sign across replicates**,
+against three of six when retuning. The random forest's seed-arm range more than doubles,
+0.0350 → 0.0826.
+
+### 9.3 Why the two protocols differ, stated as a confound rather than a mechanism
+
+The obvious reading — "retuning each fold partly compensates for a bad seed, so removing it exposes
+the raw estimator variance" — is plausible and this design cannot establish it. A simpler
+explanation is available and is at least as likely: **the two protocols pinned configurations of
+very different variance**. `scaffold` pinned a heavily regularised forest (depth 8, leaf 5,
+`max_features=0.1`); `paper_lopo` pinned an unregularised one (unlimited depth, leaf 1,
+`max_features=sqrt`). A regularised forest is less sensitive to its bootstrap draw, so the scaffold
+arm would be expected to tighten and the publication arm to loosen **whatever tuning does**.
+
+The protocol asymmetry therefore tracks which configuration happened to be modal, and attributing
+it to tuning would be over-reading. This is the reason the comparison is reported as two conditions
+rather than a variance decomposition: the pinned configuration is itself selected using the tuned
+sweep's results, and the two arms differ in which configurations they fit as well as in whether
+they tune.
+
+### 9.4 What does not change: the conclusion
+
+| | retuned | pinned |
+| --- | --- | --- |
+| clustered 95% intervals excluding zero, of 12 | **0** | **0** |
+
+Every publication-clustered interval still crosses zero, under both conditions, on both protocols.
+The paired means move by at most 0.006. The sampling term is essentially untouched, as it must be —
+it is a property of which publications exist, not of how a model is configured (`paper_lopo` 0.2091
+→ 0.1904; `scaffold` 0.0856 → 0.0854).
+
+One ranking detail worth recording: on `scaffold` the modal order changes from
+`rf > xgb > logreg` to `rf > logreg > xgb` when the configuration is pinned. The first place is
+unaffected; second and third swap. Since that difference is 0.002–0.010 against a floor of 0.005
+and an interval spanning zero, it is another instance of the §7.3 verdict rather than a new finding.
+
+**So: fixing the hyperparameters does not meaningfully reduce ranking reversals, and reduces AUROC
+variation only on the protocol that was never the problem.** It is not a remedy for the
+`paper_lopo` resolution floor, and the manuscript's conclusions are unchanged by it.

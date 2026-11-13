@@ -29,6 +29,9 @@ import pandas as pd
 IN = "results/ranking_stability_{target}.csv"
 PREDS = "results/ranking_stability_preds_{target}.csv"
 OUT = "results/ranking_stability_summary_{target}.csv"
+FIXED_IN = "results/ranking_stability_fixed_{target}.csv"
+FIXED_PREDS = "results/ranking_stability_fixed_preds_{target}.csv"
+FIXED_OUT = "results/ranking_stability_summary_fixed_{target}.csv"
 REFERENCE = ("seed", 0)        # estimator seed 0, rows unpermuted: the configuration everything
                                # else in the project was fitted under
 
@@ -289,8 +292,12 @@ def main(boot):
     ap = argparse.ArgumentParser()
     ap.add_argument("--target", default="tg2", choices=["tg2", "tg2v2"])
     ap.add_argument("--reps", type=int, default=boot)
+    ap.add_argument("--fixed", action="store_true",
+                    help="analyse the fixed-configuration sweep instead of the tuned one")
     args = ap.parse_args()
-    path = IN.format(target=args.target)
+    src, preds_src, dst = ((FIXED_IN, FIXED_PREDS, FIXED_OUT) if args.fixed
+                           else (IN, PREDS, OUT))
+    path = src.format(target=args.target)
     if not os.path.exists(path):
         raise SystemExit(f"{path} not found; run scripts/run_ranking_stability.py first")
     d = pd.read_csv(path)
@@ -391,7 +398,7 @@ def main(boot):
     print("   publication  whole folds, the defensible unit -- a fold IS one congeneric series")
     print("   molecule     molecules within each fold, fold structure kept in the average")
     print("   pooled       every molecule independent, folds ignored: the naive analysis\n")
-    uc = unit_comparison(d, pd.read_csv(PREDS.format(target=args.target)), args.reps, rng)
+    uc = unit_comparison(d, pd.read_csv(preds_src.format(target=args.target)), args.reps, rng)
     print(f"   {'protocol':<12}{'pair':<16}{'publication':>18}{'molecule':>18}{'pooled':>18}"
           f"{'ratio':>8}")
     for _, r in uc.iterrows():
@@ -419,7 +426,7 @@ def main(boot):
 
     print("\n   9b. Averaging each molecule's prediction over the 10 replicates -- the free")
     print("       version of 'run it more times' -- and re-scoring:\n")
-    ra = replicate_average(pd.read_csv(PREDS.format(target=args.target)), d)
+    ra = replicate_average(pd.read_csv(preds_src.format(target=args.target)), d)
     print(f"   {'protocol':<12}{'arm':<7}{'model':<8}{'single':>9}{'averaged':>10}{'gain':>9}")
     for _, r in ra.sort_values(["split", "arm", "model"]).iterrows():
         print(f"   {r.split:<12}{r.arm:<7}{r.model:<8}{r.single_mean:>9.4f}{r.averaged:>10.4f}"
@@ -434,7 +441,7 @@ def main(boot):
               f"{int(r.folds_needed):>14}")
         rows.append({"section": "power", **r.to_dict()})
 
-    out = OUT.format(target=args.target)
+    out = dst.format(target=args.target)
     pd.DataFrame(rows).to_csv(out, index=False)
     print(f"\nwrote {out}")
 

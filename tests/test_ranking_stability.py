@@ -233,3 +233,57 @@ def test_paper_lopo_contributes_ten_usable_folds_not_eleven(measured):
     """The consequence of the above, which every per-fold count on that arm inherits."""
     power = measured[measured.section == "power"]
     assert (power.folds_now == 10).all(), "the power table must be computed on the usable folds"
+
+
+# ---------------------------------------------------------------- retuned against pinned
+
+COMPARE = Path(__file__).resolve().parents[1] / "results" / "tuning_variation_tg2.csv"
+compared = pytest.mark.skipif(not COMPARE.exists(), reason="the fixed sweep has not been run here")
+
+
+@pytest.fixture(scope="module")
+def tuning():
+    return pd.read_csv(COMPARE)
+
+
+@compared
+def test_the_fixed_sweep_is_the_same_shape_as_the_tuned_one():
+    """The comparison is only meaningful if both sweeps cover the same cells."""
+    f = pd.read_csv(COMPARE.with_name("ranking_stability_fixed_tg2.csv"))
+    t = pd.read_csv(COMPARE.with_name("ranking_stability_tg2.csv"))
+    assert len(f) == len(t) == 1860
+    key = ["arm", "rep", "model", "split", "seed"]
+    assert set(map(tuple, f[key].to_numpy())) == set(map(tuple, t[key].to_numpy()))
+
+
+@compared
+def test_pinning_the_configuration_does_not_rescue_any_comparison(tuning):
+    """Section 9.4, the conclusion: zero of twelve intervals exclude zero under either condition."""
+    p = tuning[tuning.section == "paired"]
+    assert len(p) == 12 and set(p.sweep) == {"tuned", "fixed"}
+    assert p.crosses_zero.all(), "no clustered interval may exclude zero in either sweep"
+
+
+@compared
+def test_pinning_helps_scaffold_and_hurts_publication_held_out(tuning):
+    """Section 9.2. The protocols answer differently, which is why they are reported apart."""
+    f = tuning[(tuning.section == "floor") & (tuning.range_tuned > 0)]
+    scaf = f[f.split == "scaffold"]
+    assert (scaf.range_fixed < scaf.range_tuned).all(), "every scaffold cell must tighten"
+    assert scaf.range_fixed.mean() < scaf.range_tuned.mean() / 1.5, "and roughly halve"
+
+    s = tuning[tuning.section == "sign"]
+    lopo, scaffold = s[s.split == "paper_lopo"], s[s.split == "scaffold"]
+    assert lopo.flips_fixed.sum() > lopo.flips_tuned.sum(), (
+        "pinning must increase reversals on paper_lopo, which is the finding")
+    assert lopo.flips_fixed.all(), "all six paper_lopo pairs reverse once pinned"
+    assert scaffold.flips_fixed.sum() == scaffold.flips_tuned.sum(), "scaffold is unchanged"
+
+
+@compared
+def test_the_sampling_term_is_not_moved_by_how_the_model_is_configured(tuning):
+    """It is a property of which publications exist. If pinning moved it, something is wrong."""
+    v = tuning[tuning.section == "variance"]
+    for split, g in v.groupby("split"):
+        a, b = g.sd_between_tuned.mean(), g.sd_between_fixed.mean()
+        assert abs(a - b) < 0.05, f"{split}: sampling sd moved {a:.4f} -> {b:.4f}"
