@@ -938,6 +938,27 @@ decline to rank the models on this arm. Reading it as "frozen chemical language 
 better across laboratories" is the interesting conclusion and is not supported by these data; it is
 testable on a target with hundreds of publications, which §5.9's CDK2 and MAO-B sets provide.
 
+**The ordering of the three baselines in that table is itself not stable, which strengthens the
+decision not to rank.** A 1,860-fit replication of the three CPU entrants
+([`row_order_and_ranking_stability_2026-11-12.md`](row_order_and_ranking_stability_2026-11-12.md)
+§§7–8) varies two things of no scientific content — the estimator's `random_state`, and a
+permutation of the training rows — ten times each, on identical data, labels and folds. On this arm
+the random forest is best in 90% of estimator-seed replicates but only 70% of row-order replicates,
+and **logistic regression is the best of the three in 3 of 10 row-order permutations**. Three of the
+six (arm, pair) differences change *sign* across replicates, including rf − xgb, which runs from
+−0.001 to +0.121 over estimator seeds alone. The 0.612, 0.624 and 0.573 in the table above are one
+draw each from distributions that wide, and the table should be read accordingly.
+
+Two further points from that replication bear on how this arm is analysed. First, tuning is a
+second amplifier: the random forest's 12-configuration grid selects **all 12** configurations
+across the scaffold replicates, modal share 20%, because its validation scores are nearly tied.
+Second, and more consequential for anyone re-analysing these predictions, **pooling the eleven folds
+and bootstrapping over molecules turns four of the six baseline comparisons significant, where a
+bootstrap over publications leaves none** — all four of them claiming logistic regression is worse
+than the tree models. The dependence that matters is between publication means, not between
+molecules within a publication; resampling molecules *within* folds changes the intervals by only
+1.08×. This is the quantitative form of the argument §7 makes for clustering on the publication.
+
 ### 5.12 Base Qwen does not hold the TG2 labels — *demonstrated*, with bounded scope
 
 §5.2's QLoRA result would mean something quite different if the base model had memorised these

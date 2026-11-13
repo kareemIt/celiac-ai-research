@@ -144,7 +144,108 @@ def fig_forgetting():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for f in (fig_similarity, fig_selective, fig_conformal, fig_models, fig_forgetting):
+    for f in (fig_similarity, fig_selective, fig_conformal, fig_models, fig_forgetting,
+              fig_rank_distribution, fig_paired_differences):
         f()
         print("wrote", f.__name__)
     print(f"figures in {OUT}/")
+
+
+def _rank_shares():
+    """Share of replicates each model lands at rank 1, 2, 3 -- per protocol and arm."""
+    from scripts.analyse_ranking_stability import per_rep_mean
+    m = per_rep_mean(pd.read_csv("results/ranking_stability_tg2.csv"))
+    m["rank"] = m.groupby(["split", "arm", "rep"]).auroc.rank(ascending=False).astype(int)
+    return (m.groupby(["split", "arm", "model", "rank"]).size()
+            .div(m.groupby(["split", "arm", "model"]).size()).rename("share").reset_index())
+
+
+def fig_rank_distribution():
+    """Where each model lands across replicates. On paper_lopo the first place is not one model's."""
+    s = _rank_shares()
+    shades = {1: "#2d6a9f", 2: "#8fb3cd", 3: "#dde5ec"}
+    fig, axes = plt.subplots(1, 2, figsize=(9.5, 3.6), sharex=True)
+    for ax, split in zip(axes, ["paper_lopo", "scaffold"]):
+        g = s[s.split == split]
+        rows = [(arm, model) for arm in ("seed", "order") for model in ("rf", "xgb", "logreg")]
+        y = np.arange(len(rows))
+        for rank in (1, 2, 3):
+            vals = [g[(g.arm == a) & (g.model == m) & (g["rank"] == rank)].share.sum()
+                    for a, m in rows]
+            left = [sum(g[(g.arm == a) & (g.model == m) & (g["rank"] < rank)].share)
+                    for a, m in rows]
+            ax.barh(y, vals, left=left, color=shades[rank], height=0.72,
+                    label=f"rank {rank}" if split == "paper_lopo" else None)
+            for i, (v, l) in enumerate(zip(vals, left)):
+                if v >= 0.18:
+                    ax.text(l + v / 2, i, f"{v:.0%}", ha="center", va="center", fontsize=8,
+                            color="white" if rank == 1 else "#33414d")
+        ax.set_yticks(y)
+        ax.set_yticklabels([f"{m}  ({a})" for a, m in rows], fontsize=9)
+        ax.axhline(2.5, color="#bbb", lw=0.8)
+        ax.set_xlim(0, 1)
+        ax.set_xticks([0, 0.5, 1.0])
+        ax.set_xticklabels(["0", "50%", "100%"])
+        ax.set_title("publication held-out, 11 folds" if split == "paper_lopo"
+                     else "scaffold, 20 folds", fontsize=10)
+        ax.invert_yaxis()
+    axes[0].set_xlabel("share of 10 replicates")
+    axes[1].set_xlabel("share of 10 replicates")
+    axes[0].legend(frameon=False, fontsize=8, ncol=3, loc="lower center",
+                   bbox_to_anchor=(0.5, -0.42))
+    fig.suptitle("Which model is best depends on the perturbation, not the data", fontsize=11)
+    fig.tight_layout()
+    fig.subplots_adjust(bottom=0.3)
+    fig.savefig(f"{OUT}/ranking_distribution.png", dpi=160, bbox_inches="tight")
+
+
+def fig_paired_differences():
+    """Statistical uncertainty (the bar) against algorithmic instability (the dots), one axis each.
+
+    The bar is the publication-clustered CI of the reference configuration -- what sampling error
+    alone allows. The dots are the per-replicate means. Where the dots straddle zero, the sign of
+    the difference is a property of the run rather than of the models.
+    """
+    from scripts.analyse_ranking_stability import pair_spread, per_rep_mean
+    d = pd.read_csv("results/ranking_stability_tg2.csv")
+    s = pd.read_csv("results/ranking_stability_summary_tg2.csv")
+    ci = s[s.section == "paired"]
+    sp = pair_spread(per_rep_mean(d))
+    pairs = ["rf - xgb", "logreg - rf", "logreg - xgb"]
+    marks = {"seed": ("o", "#c2693a"), "order": ("^", "#7a8b99")}
+    fig, axes = plt.subplots(1, 2, figsize=(9.5, 3.6))
+    for ax, split in zip(axes, ["paper_lopo", "scaffold"]):
+        for i, pair in enumerate(pairs):
+            c = ci[(ci.split == split) & (ci.pair == pair)]
+            if len(c):
+                r = c.iloc[0]
+                ax.plot([r.ci_lo, r.ci_hi], [i, i], color="#2d6a9f", lw=7, alpha=0.3,
+                        solid_capstyle="butt",
+                        label="95% CI, publications resampled" if i == 0 else None)
+                ax.plot(r.mean_diff, i, "|", color="#2d6a9f", ms=14, mew=2)
+            for arm, (mk, col) in marks.items():
+                g = sp[(sp.split == split) & (sp.arm == arm) & (sp.pair == pair)]
+                if not len(g):
+                    continue
+                w = d[(d.split == split) & (d.arm == arm)]
+                wide = per_rep_mean(w).pivot_table(index="rep", columns="model", values="auroc")
+                a, b = pair.split(" - ")
+                vals = (wide[a] - wide[b]).dropna()
+                off = 0.17 if arm == "seed" else -0.17
+                ax.plot(vals, np.full(len(vals), i + off), mk, color=col, ms=4.5, alpha=0.85,
+                        label=f"per replicate, {arm} arm" if i == 0 else None)
+        ax.axvline(0, color="#333", lw=1)
+        ax.set_yticks(range(len(pairs)))
+        ax.set_yticklabels(pairs, fontsize=9)
+        ax.set_ylim(-0.6, len(pairs) - 0.4)
+        ax.invert_yaxis()
+        ax.set_xlabel("paired difference in mean AUROC")
+        ax.set_title("publication held-out, 11 folds" if split == "paper_lopo"
+                     else "scaffold, 20 folds", fontsize=10)
+    axes[1].set_xlim(-0.03, 0.03)
+    axes[0].legend(frameon=False, fontsize=7.5, ncol=3, loc="lower center",
+                   bbox_to_anchor=(1.05, -0.45))
+    fig.suptitle("No pair clears zero, and on the left the dots cross it too", fontsize=11)
+    fig.tight_layout()
+    fig.subplots_adjust(bottom=0.3)
+    fig.savefig(f"{OUT}/paired_differences.png", dpi=160, bbox_inches="tight")

@@ -106,14 +106,19 @@ def sklearn_grids():
 
 # ---------------------------------------------------------------- entrants
 
-def fit_sklearn(name, fold, seed):
+def fit_sklearn(name, fold, seed, params=None):
     """Tune over the model's grid on valid, refit nothing, score test once.
 
     Ties go to the first configuration, so grids are ordered simplest-first and tuning cannot
     quietly prefer a more complex model for no gain.
+
+    `params` overrides the grid, which is only used to pin one configuration and so remove tuning
+    as a source of variation -- see scripts/run_fixed_config.py. Every result in `results/` was
+    produced with the grid, i.e. with `params=None`.
     """
     from sklearn.linear_model import LogisticRegression
-    cls, feat, params = sklearn_grids()[name]
+    cls, feat, grid = sklearn_grids()[name]
+    params = grid if params is None else params
     X = FEATURES[feat](fold["smiles"])
     tr, va, te = fold["idx"]
     y = fold["y"]

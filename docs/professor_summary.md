@@ -103,6 +103,36 @@ is the stronger statement and the one that matters. In 3 of 10 row-order permuta
 regression is the best of the three. The paper's scaffold claims are untouched because they are
 directional and far larger — Chemprop's −0.132 against XGBoost is 11× the scaffold floor.
 
+**The single most important finding, in plain terms.** We checked the same six model comparisons
+two ways. The defensible way treats each publication as one piece of evidence, because a
+publication is one laboratory testing one family of related molecules — eleven publications, so
+eleven pieces of evidence. The common way treats each individual molecule as its own evidence —
+4,884 of them. **The common way reports four significant findings. The defensible way reports
+none.** All four of the false ones say that logistic regression is worse than the tree models, and
+all four come from counting 4,884 correlated predictions as 4,884 independent ones. This is not a
+subtle statistical preference; it is the difference between a publishable claim and no claim, and
+it is the mistake most readers of a leaderboard would make by default.
+
+A second point follows from it, and it is the one that changes what we should do next. There are
+two reasons a number here can be uncertain, and they are not the same: **the model is unstable**
+(re-run it and it moves) and **the measurement is imprecise** (we only have eleven publications).
+Repetition fixes the first and does nothing for the second. In our data the second is six to
+seventy times larger. Logistic regression is the clearest case: it gives *exactly* the same answer
+every single time, to four decimals, and it has the **widest** uncertainty of any model we tested.
+A perfectly repeatable result is not a well-measured one. So the honest recommendation is not to
+run the sweep for longer — more replicates answer the smaller question. **It is to get more
+publications**, or to stop trying to order these three models at all.
+
+Two supporting observations. Tuning turns out to be a large part of the instability: across the
+sweep the random forest's grid search picks **all twelve** of its configurations at one point or
+another, with no single one chosen more than 20% of the time, because its validation scores are
+nearly tied and the winner is decided by noise. And the canonical row ordering we installed last
+week does **not** make the random forest stable — it was never going to. It makes two equivalent
+datasets produce identical splits, which removes an accidental difference between files; the
+model's sensitivity to the order of its own training rows is a property of the model, and it is
+still there, still worth 0.085 of AUROC. Sorting the file does not choose the right forest, it just
+chooses one.
+
 ## 5. Dataset-versioning safety
 
 The corrected policy became the loader's default while every file in `results/` still described the

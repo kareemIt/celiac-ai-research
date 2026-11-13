@@ -116,6 +116,22 @@ be reported:
   neither perturbation. Row order is the larger perturbation for the random forest and the estimator
   seed for XGBoost, so a single pooled tolerance would be wrong for one of them whichever value it
   took. The 0.07 should not be cited as a threshold.
+- **Extended 2026-11-13, and the strongest version of the point.** The follow-up analysis of the
+  same sweep ([`row_order_and_ranking_stability_2026-11-12.md`](row_order_and_ranking_stability_2026-11-12.md)
+  §8) adds four things the floor table alone does not say. (i) **The unresolvability is not an
+  AUROC artefact** — re-ranking the same 1,860 fits on AUPRC, MCC and Brier gives *different modal
+  orderings*, with the top model changing in 10 of 16 (metric, protocol, arm) cells; MCC and Brier
+  put XGBoost first on `scaffold` where AUROC puts the random forest. (ii) **Pooling the folds and
+  bootstrapping over molecules turns four of the six baseline comparisons significant**, all four
+  claiming logistic regression is worse than the tree models, where the publication-clustered
+  bootstrap finds none. Resampling molecules *within* folds changes the intervals by only 1.08×, so
+  the dependence that matters is between publication means, not within a series. (iii) **Tuning is
+  a second amplifier**: the random forest's 12-configuration grid selects all 12 across the
+  scaffold replicates, modal share 20%. (iv) **Replication cannot fix any of it** — averaging each
+  molecule's prediction over all ten replicates gains at most 0.0084 AUROC, and the sampling error
+  (SE 0.062 on `paper_lopo`) is six to seventy times the algorithmic error and does not fall with
+  replicate count. At the measured spread, resolving a 0.05 paired difference would need **22 to 36
+  publications** against the eleven TG2 has.
 - **The scaffold arms are not affected at this scale**, which is why they carry the paper's claims —
   but their precision is not the same thing as power. The same sweep found that **none of the six
   pairwise differences among the random forest, XGBoost and logistic regression is resolvable on

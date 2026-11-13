@@ -12,7 +12,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from scripts.analyse_ranking_stability import cluster_bootstrap
+from scripts.analyse_ranking_stability import (cluster_bootstrap, decompose, first_place,
+                                                pair_spread)
 from scripts.run_ranking_stability import perturbed
 
 
@@ -138,3 +139,97 @@ def test_the_top_model_changes_on_paper_lopo_but_not_scaffold(measured):
     assert not rank.loc[("scaffold", "seed"), "top_model_changes"]
     assert not rank.loc[("scaffold", "order"), "top_model_changes"]
     assert rank.loc[("scaffold", "order"), "distinct_orders"] == 1
+
+
+# ---------------------------------------------------------------- the follow-up analysis
+
+
+def _means(rows):
+    """A per-replicate mean frame of the shape per_rep_mean returns."""
+    return pd.DataFrame(rows, columns=["split", "arm", "rep", "model", "auroc"])
+
+
+def test_first_place_counts_the_winner_of_each_replicate():
+    m = _means([("s", "seed", r, "a", 0.9 if r < 7 else 0.1) for r in range(10)]
+               + [("s", "seed", r, "b", 0.5) for r in range(10)])
+    got = first_place(m).set_index("model").first_share
+    assert got["a"] == pytest.approx(0.7) and got["b"] == pytest.approx(0.3)
+
+
+def test_pair_spread_flags_a_sign_change_and_not_a_merely_wide_one():
+    flip = _means([("s", "seed", r, "a", 0.6) for r in range(4)]
+                  + [("s", "seed", r, "b", 0.5 if r < 2 else 0.7) for r in range(4)])
+    wide = _means([("s", "seed", r, "a", 0.9) for r in range(4)]
+                  + [("s", "seed", r, "b", 0.1 if r < 2 else 0.5) for r in range(4)])
+    assert pair_spread(flip).iloc[0].sign_flips, "a - b changes sign, so it must be flagged"
+    r = pair_spread(wide).iloc[0]
+    assert not r.sign_flips and r.spread == pytest.approx(0.4), "wide but one-signed is not a flip"
+
+
+def test_the_variance_decomposition_separates_the_two_sources():
+    """A fold that never moves but disagrees with the other folds is pure sampling error, and a
+    fold that moves while all folds share a mean is pure algorithmic instability."""
+    sampling = pd.DataFrame([{"split": "s", "model": "m", "arm": "seed", "seed": f, "rep": r,
+                              "auroc": 0.5 + 0.1 * f} for f in range(4) for r in range(5)])
+    algo = pd.DataFrame([{"split": "s", "model": "m", "arm": "seed", "seed": f, "rep": r,
+                          "auroc": 0.5 + 0.1 * r} for f in range(4) for r in range(5)])
+    a = decompose(sampling).iloc[0]
+    b = decompose(algo).iloc[0]
+    assert a.sd_within_fold == pytest.approx(0) and a.sd_between_folds > 0.1
+    assert b.sd_within_fold > 0.1 and b.sd_between_folds == pytest.approx(0)
+    assert a.share_algorithmic == pytest.approx(0) and b.share_algorithmic == pytest.approx(1)
+
+
+def test_the_sampling_error_does_not_shrink_with_more_replicates():
+    """The point of section 8.3: replication cannot buy precision the design does not have."""
+    def se(n_reps):
+        d = pd.DataFrame([{"split": "s", "model": "m", "arm": "seed", "seed": f, "rep": r,
+                           "auroc": 0.5 + 0.1 * f} for f in range(4) for r in range(n_reps)])
+        return decompose(d).iloc[0].se_sampling
+    assert se(2) == pytest.approx(se(50)), "se_sampling must not depend on the replicate count"
+
+
+@summary
+def test_pooling_the_folds_is_what_narrows_the_interval(measured):
+    """Pins section 8.4: the naive unit manufactures significance the clustered one does not find."""
+    u = measured[measured.section == "unit"]
+    assert len(u) == 6
+    assert (u.pooled_width < u.cluster_width).sum() >= 4, "pooling must narrow most intervals"
+    naive_sig = ((u.pooled_lo > 0) | (u.pooled_hi < 0)).sum()
+    clustered_sig = ((u.cluster_lo > 0) | (u.cluster_hi < 0)).sum()
+    assert clustered_sig == 0 and naive_sig >= 4, (
+        f"the defensible analysis finds {clustered_sig} significant and the naive one {naive_sig}")
+    within = (u.cluster_width / u.molecule_width)
+    assert 0.8 < within.mean() < 1.3, "resampling molecules within folds must barely matter"
+
+
+@summary
+def test_tuning_selects_nearly_the_whole_grid_for_the_random_forest(measured):
+    """Pins section 8.5, the second amplifier."""
+    fits = pd.read_csv(SUMMARY.with_name("ranking_stability_tg2.csv"))
+    rf = fits[(fits.model == "rf") & (fits.split == "scaffold")]
+    assert rf.config.nunique() == 12, "the forest's grid is 12 wide and tuning uses all of it"
+    assert rf.config.value_counts().iloc[0] / len(rf) < 0.3, "no configuration dominates"
+
+
+@summary
+def test_the_only_missing_aurocs_are_the_one_single_class_fold():
+    """Pins section 8.1. AUROC is undefined on a fold whose test set holds one label, and exactly
+    one fold is like that: paper_lopo fold 8 (CHEMBL4219231, 10 molecules). If a future run drops
+    an AUROC anywhere else, that is a defect rather than a property of the data.
+    """
+    from scripts.verify_ranking_stability import single_class_folds
+    d = pd.read_csv(SUMMARY.with_name("ranking_stability_tg2.csv"))
+    p = pd.read_csv(SUMMARY.with_name("ranking_stability_preds_tg2.csv"))
+    assert single_class_folds(p) == {("paper_lopo", 8)}
+    missing = d[d.auroc.isna()]
+    assert len(missing) == 60, "2 arms x 10 reps x 3 models on that one fold"
+    assert set(missing.held_out_paper) == {"CHEMBL4219231"}
+    assert set(zip(missing.split, missing.seed)) == {("paper_lopo", 8)}
+
+
+@summary
+def test_paper_lopo_contributes_ten_usable_folds_not_eleven(measured):
+    """The consequence of the above, which every per-fold count on that arm inherits."""
+    power = measured[measured.section == "power"]
+    assert (power.folds_now == 10).all(), "the power table must be computed on the usable folds"

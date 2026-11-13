@@ -284,3 +284,263 @@ a Holm p = 1.0. That revision was right, and the three models are now shown indi
 **It replaces the "~0.07" rule of thumb** that `verification_2026-11-11.md` §4, `paper.md` §7 and
 `professor_summary.md` each state, with the per-cell table in §7.1. The rule was the right shape and
 the wrong precision.
+
+## 8. Follow-up analysis, 2026-11-13
+
+Eight questions put to the finished sweep. Everything below reuses the 1,860 saved fits and 99,540
+saved predictions; the only new compute is the fixed-configuration arm in §8.5, which is a twelfth
+of the tuned cost. `scripts/verify_ranking_stability.py` and the extended
+`scripts/analyse_ranking_stability.py` produce all of it.
+
+### 8.1 The sweep is complete, internally consistent and reproducible
+
+Four checks, in increasing strength (`scripts/verify_ranking_stability.py`):
+
+| check | what it rules out | result |
+| --- | --- | --- |
+| complete | a dropped or duplicated block | 120 blocks, full fold set, 1,860 fits, no duplicates |
+| matched | the metrics and predictions describing different fits | AUROC recomputed from the predictions, max absolute difference **exactly 0** over all 1,860 folds |
+| paired | models scored on different molecules | one test set per fold across all 31 folds, every arm, rep and model |
+| reproducible | a result that cannot be obtained again | sampled blocks re-fit with max difference **exactly 0** |
+
+The `matched` check is the load-bearing one: the two files were written by the same loop but from
+different objects, so recomputing every AUROC from the saved predictions is an independent test that
+they describe the same fits. A mis-keyed append would show up here and nowhere else.
+
+**One check failed on the first run, and the data was right — the check was wrong.** 60 of the 1,860
+fits carry no AUROC. They are all the same fold: `paper_lopo` fold 8, publication CHEMBL4219231,
+whose 10 test molecules are **all of one class**, so AUROC is undefined there for every model
+equally (60 = 2 arms × 10 replicates × 3 models). The assertion now states the sharper fact — AUROC
+is missing *only* where the test fold is single-class, and nowhere else — which is a stronger check
+than the one it replaces.
+
+It also means **`paper_lopo` has 10 usable folds, not 11**, wherever an AUROC is involved. The
+analysis already handled this correctly (`mean` skips the missing values and the `folds` column
+records the count), and the §8.7 power table is computed on the 10. Any future per-fold analysis on
+this arm should expect 10.
+
+### 8.2 Rank-first frequency, and the distribution of the differences
+
+How often each model is the best of the three, over 10 replicates:
+
+| protocol | arm | rf | xgb | logreg |
+| --- | --- | --- | --- | --- |
+| `paper_lopo` | seed | 90% | 10% | 0% |
+| `paper_lopo` | order | 70% | 0% | **30%** |
+| `scaffold` | seed | 100% | 0% | 0% |
+| `scaffold` | order | 100% | 0% | 0% |
+
+And the per-replicate paired differences — **4 of 12 (protocol, arm, pair) cells change sign**:
+
+| protocol | arm | pair | mean | range over replicates | sign |
+| --- | --- | --- | --- | --- | --- |
+| `paper_lopo` | seed | rf − xgb | +0.073 | [−0.001, +0.121] | **flips** |
+| `paper_lopo` | seed | logreg − xgb | +0.038 | [−0.033, +0.075] | **flips** |
+| `paper_lopo` | order | logreg − rf | −0.023 | [−0.062, +0.022] | **flips** |
+| `scaffold` | seed | logreg − xgb | −0.003 | [−0.007, +0.004] | **flips** |
+| `paper_lopo` | order | rf − xgb | +0.056 | [+0.024, +0.104] | stable |
+| `scaffold` | both | rf − xgb | +0.006 / +0.009 | [+0.001, +0.017] | stable |
+
+A sign flip is the strongest available statement: two models swap places between runs that differ
+only in something with no scientific content. The `scaffold` flip is the quietest and the most
+awkward — it is a 0.003 difference, well inside the scaffold floor, so even the protocol that looks
+stable in §7.2 cannot separate logistic regression from XGBoost.
+
+### 8.3 Algorithmic instability is not statistical uncertainty
+
+These are different quantities and the sweep measures both. Decomposing the variance of a per-fold
+AUROC into how much one fold moves under the perturbation, and how much the folds disagree with each
+other:
+
+| protocol | model | arm | sd within fold (algorithmic) | sd between folds (sampling) | SE algorithmic | SE sampling |
+| --- | --- | --- | --- | --- | --- | --- |
+| `paper_lopo` | rf | order | 0.1040 | 0.1966 | 0.0104 | **0.0622** |
+| `paper_lopo` | xgb | seed | 0.0764 | 0.1960 | 0.0076 | **0.0620** |
+| `paper_lopo` | logreg | both | 0.0000 | 0.2255 | 0.0000 | **0.0713** |
+| `scaffold` | rf | seed | 0.0140 | 0.0836 | 0.0010 | **0.0187** |
+| `scaffold` | xgb | seed | 0.0155 | 0.0817 | 0.0011 | **0.0183** |
+
+**The sampling term is six to seventy times the algorithmic term, and replication does not touch
+it.** Ten replicates of the same eleven publications is not ten datasets: every replicate inherits
+the same eleven laboratories, the same eleven congeneric series and the same eleven assay protocols.
+Averaging them drives the algorithmic error towards zero while leaving the sampling error exactly
+where it was — 0.0622, and it would still be 0.0622 at a thousand replicates.
+
+Logistic regression makes this concrete. Its algorithmic error is *exactly* zero and its sampling
+error is the **largest** of any cell, 0.0713. A perfectly stable model is not a precisely measured
+one, and the two properties are routinely confused.
+
+This is why §7.3's verdict is not "run more replicates". More replicates answer the smaller
+question. Only more publications answer the larger one.
+
+### 8.4 The bootstrap unit, and the four findings a naive analysis would have published
+
+The same six differences under three resampling units:
+
+| protocol | pair | publications (defensible) | molecules within folds | pooled, folds ignored |
+| --- | --- | --- | --- | --- |
+| `paper_lopo` | logreg − rf | [−0.097, +0.033] | [−0.115, +0.040] | **[−0.104, −0.020]** |
+| `paper_lopo` | logreg − xgb | [−0.132, +0.043] | [−0.111, +0.033] | **[−0.109, −0.026]** |
+| `paper_lopo` | rf − xgb | [−0.070, +0.064] | [−0.078, +0.072] | [−0.046, +0.031] |
+| `scaffold` | logreg − rf | [−0.024, +0.004] | [−0.024, +0.004] | **[−0.030, −0.005]** |
+| `scaffold` | logreg − xgb | [−0.024, +0.018] | [−0.020, +0.011] | **[−0.035, −0.010]** |
+| `scaffold` | rf − xgb | [−0.011, +0.024] | [−0.009, +0.021] | [−0.018, +0.008] |
+
+**Pooling the folds and resampling molecules produces four significant findings out of six, where
+the defensible analysis produces none.** All four say the same thing — that logistic regression is
+worse than the tree models — and all four are artefacts of treating 4,884 predictions from eleven
+laboratories as 4,884 independent observations.
+
+One result here was not what I expected, and it is worth recording rather than smoothing over:
+resampling **molecules within folds** barely moves the interval at all — 1.08× the clustered width
+on average, and *narrower* in two of six cases. The dependence that matters is not between molecules
+inside a publication; it is between the publication means. What the average is taken over dominates
+what the resampling unit is inside a fold. The naive analysis only goes badly wrong when it also
+throws away the fold structure, which is precisely what pooling does.
+
+### 8.5 Tuning is a second amplifier
+
+The grid is 12 configurations. Across the sweep, tuning's choice is close to arbitrary for the
+random forest:
+
+| protocol | model | distinct configurations chosen | modal share |
+| --- | --- | --- | --- |
+| `scaffold` | rf | **12 of 12** | 20% |
+| `paper_lopo` | rf | 11 of 12 | 18% |
+| `scaffold` | xgb | 8 of 12 | 28% |
+| `paper_lopo` | xgb | 8 of 12 | 55% |
+| `scaffold` | logreg | 4 of 4 | 65% |
+| `paper_lopo` | logreg | 4 of 4 | 36% |
+
+The random forest's validation score is nearly flat across its grid, so which configuration "wins"
+is decided by noise in a small validation fold, and that configuration is then carried into the test
+score. This is a second amplifier stacked on the first, and it matches `determinism_2026-11-11.md`'s
+observation that the repeat arm selected one configuration every time while the perturbed arms
+selected two to six.
+
+`scripts/run_ranking_stability.py --fixed` pins each model to its modal configuration and re-runs
+both arms, at a twelfth of the tuned cost, to separate estimator instability from tuning
+instability. Result in §8.7.
+
+### 8.6 What canonical ordering does, and what it does not
+
+The brief asks whether canonical ordering removes the order-induced variation while preserving the
+seed-based variability. The answer is **no to the first half, and that is the correct behaviour**.
+
+What it removes is *accidental* variation between datasets that ought to be equivalent: two exports
+of the same molecules now produce byte-identical splits regardless of how the rows arrived, which is
+what §2 and §3 establish. What it cannot remove is the estimator's sensitivity to the order of its
+training rows. **Canonical ordering picks one point from the order-arm distribution; it does not
+shrink the distribution.** The order arm in §7.1 is measured *on the canonical splits* and still
+spans 0.0848 for the random forest. That is the proof: the canonical file is itself one permutation
+among many, and nothing about sorting by SMILES makes the forest grown from it the right one.
+
+Seed-based variability is untouched, as intended — the seed arm is measured on the same canonical
+splits and still spans 0.0350 to 0.1084.
+
+There is one piece of **fitted-result evidence that the canonical export preserves the folds**, and
+it is stronger than a file comparison. Logistic regression cannot see row order, so if the folds had
+changed, its score would move. Comparing the historical table-order run in `results/sota_tg2.csv`
+against the canonical sweep:
+
+| protocol | logreg, table order | logreg, canonical |
+| --- | --- | --- |
+| `scaffold`, 20 folds | 0.8485 | **0.8485** |
+| `paper_lopo`, 11 folds | 0.6245 | **0.6245** |
+
+Identical to four decimals on both protocols. The folds survived the reordering; only the row order
+changed.
+
+**What that comparison cannot do** is measure the order effect on the other two models, and it would
+be easy to misread it as doing so. `run_sota` passes `fold["seed"]` as the estimator seed, which
+varies per fold, while the sweep's reference configuration pins it to 0. So the random forest's
+0.6122 → 0.6571 and XGBoost's 0.5732 → 0.6576 across that same boundary mix the row-order
+perturbation with an estimator-seed change, and isolate neither. The order arm is the clean
+measurement and the only one quoted as such. Isolating it from the historical file would mean
+re-fitting the table-order splits at estimator seed 0 — about 30 minutes, and not run, because the
+order arm already answers the question by construction.
+
+### 8.7 What the saved fits still settle, at no cost
+
+The brief asks what remains resolvable from the saved predictions and metrics alone, before
+anything expensive is launched. Three things were, and they are now answered.
+
+**The unresolvability is not an AUROC artefact — it is worse on the other metrics.** The sweep
+recorded AUPRC, MCC, ECE, Brier and log loss for every one of the 1,860 fits, so the whole ranking
+analysis can be redone on each at no cost. Re-ranking on each:
+
+| metric | `scaffold`, modal order | `paper_lopo`, modal order |
+| --- | --- | --- |
+| AUROC | rf > xgb > logreg (80–100%) | rf > logreg > xgb (70–90%) |
+| AUPRC | xgb > rf > logreg (70%) | logreg > xgb > rf (30%) / rf > logreg > xgb (40%) |
+| MCC | **xgb** > rf > logreg (90–100%) | **xgb** > logreg > rf (50–60%) |
+| Brier | **xgb** > rf > logreg (90–100%) | rf > logreg > xgb (60–90%) |
+
+**The metric changes the winner as decisively as the perturbation does.** AUROC and Brier say the
+random forest leads on `paper_lopo`; MCC says XGBoost does. On `scaffold`, AUROC says random forest
+and both MCC and Brier say XGBoost. The top model changes across replicates in **10 of the 16
+(metric, protocol, arm) cells**, against 2 of 4 for AUROC alone. Nothing here rescues a ranking;
+choosing the metric after seeing the result would be the only way to produce one.
+
+**Replicate-averaging does not close the gap, and this is the cheap proof.** Averaging each
+molecule's predicted probability over all 10 replicates and re-scoring is the free version of "just
+run it more times" — it removes almost all of the algorithmic instability. The gain:
+
+| protocol | model | single replicate | averaged over 10 | gain |
+| --- | --- | --- | --- | --- |
+| `paper_lopo` | rf | 0.6594 | 0.6666 | **+0.0072** |
+| `paper_lopo` | xgb | 0.5862 | 0.5947 | **+0.0084** |
+| `scaffold` | rf | 0.8603 | 0.8635 | +0.0032 |
+| `scaffold` | xgb | 0.8517 | 0.8537 | +0.0020 |
+
+The largest gain anywhere is **0.0084**, against differences we are trying to resolve of 0.03–0.07
+and floors of 0.035–0.108. Ensembling the instability away moves the mean by less than a tenth of
+what would be needed. It is a real improvement and an irrelevant one.
+
+**How many publications would be enough.** From the measured spread of the paired per-fold
+differences, the folds a 0.05 difference would need:
+
+| pair | sd of the paired difference | folds now | folds needed |
+| --- | --- | --- | --- |
+| logreg − rf | 0.1188 | 10 usable of 11 | **22** |
+| rf − xgb | 0.1171 | 10 | **22** |
+| logreg − xgb | 0.1525 | 10 | **36** |
+
+So the design is short by roughly a factor of two to three — 22 to 36 publications against the
+eleven TG2 has. That is a scale rather than a promise (it assumes the per-fold differences stay as
+variable as they are), but it is the number that tells us this is a data-collection problem and not
+an analysis problem. CDK2 and MAO-B, with hundreds of publications each, are where this question
+can actually be settled.
+
+**What is left that the saved data cannot answer**, in increasing cost:
+
+| question | cost | status |
+| --- | --- | --- |
+| does pinning the configuration remove the instability? | ~45 min CPU | **running**, §8.5 |
+| isolating the row-order effect in the historical table-order file | ~30 min CPU | not run, §8.6 — the order arm answers it by construction |
+| the FXIIIa leave-it-out sensitivity arm | ~30 min CPU | not run, outstanding from the previous phase |
+| do the deep entrants rank stably? | ~81 GPU-hours | not recommended; arm A only, 5 replicates, `paper_lopo` only would be ~20 |
+| can these three models be ordered on TG2 at all? | unanswerable at n = 11 | needs 22–36 publications, i.e. a different target |
+
+### 8.8 Figures
+
+Two figures, written by `scripts/make_figures.py` from the saved CSVs only:
+
+- `results/figures/ranking_distribution.png` — the share of replicates each model spends at rank
+  1, 2 and 3, per protocol and arm. The publication arm's first place is split between two models;
+  the scaffold arm's is not, but its second and third places are.
+- `results/figures/paired_differences.png` — for each model pair, the publication-clustered 95%
+  interval of the reference configuration **and** the ten per-replicate differences on the same
+  axis. The interval is statistical uncertainty; the dot cloud is algorithmic instability; keeping
+  them on one axis is the point, because the paper has been conflating them.
+
+One thing the second figure makes visible that the tables do not: for `rf - xgb` on `paper_lopo`
+the reference replicate sits at -0.001 while the other nine run up to +0.121. **The configuration
+the rest of the project was fitted under is an outlier for that pair**, which is worth knowing
+before any single-seed number from it is quoted.
+
+Across two verification runs and a targeted third, **seven blocks spanning all three models and
+both arms re-fit with a maximum difference of exactly zero**: rf/paper_lopo (order, reps 0 and 5),
+xgb/paper_lopo (order, rep 2), and logreg/scaffold (three blocks). The random forest was checked
+deliberately rather than by the sampler, since its bootstrap is the one place a reproducibility
+failure would be plausible.

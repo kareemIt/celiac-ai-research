@@ -69,6 +69,15 @@ Also settled that day: the ChEMBL assay carrying 13% of our TG2 rows under a Fac
 description is a **metadata** defect, not wrong-protein data, and no row or label was changed
 ([`docs/fxiiia_annotation_2026-11-12.md`](docs/fxiiia_annotation_2026-11-12.md)).
 
+**On 2026-11-13 a 1,860-fit sweep settled what that floor costs us** (§§7–8 of the row-order
+document). The three cheap baselines cannot be ordered on either protocol: every pairwise
+difference is smaller than its own perturbation floor, every publication-clustered interval crosses
+zero, and the modal ranking changes if you change the metric. Two warnings follow for anyone
+re-analysing `results/`. **Do not pool the eleven publication folds and bootstrap over molecules** —
+that manufactures four significant findings out of six. And **do not read any single-seed number
+from `paper_lopo` as the model's score**; the configuration the rest of the project was fitted
+under happens to be an outlier for `rf − xgb`.
+
 ## The state of play, in one paragraph
 
 Cheap fingerprint baselines beat every learned representation, the fine-tuned LLM included; on the

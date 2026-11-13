@@ -43,12 +43,14 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import numpy as np
 import pandas as pd
 
-from scripts.run_sota import fit_sklearn, load_folds
+from scripts.run_sota import _fmt, expand, fit_sklearn, load_folds, sklearn_grids
 from src.evaluation import metrics
 
 SPLITS = "results/splits_{target}_canonical.csv"
 OUT = "results/ranking_stability_{target}.csv"
 PREDS = "results/ranking_stability_preds_{target}.csv"
+FIXED = "results/ranking_stability_fixed_{target}.csv"
+FIXED_PREDS = "results/ranking_stability_fixed_preds_{target}.csv"
 MODELS = ("rf", "xgb", "logreg")
 ARMS = ("seed", "order")
 PROTOCOLS = ("scaffold", "paper_lopo")
@@ -67,6 +69,24 @@ def perturbed(fold, arm, rep):
     tr, va, te = fold["idx"]
     rng = np.random.default_rng(1000 + rep)
     return {**fold, "idx": (rng.permutation(tr), va, te)}, 0
+
+
+def modal_params(model, protocol, path):
+    """The configuration tuning chose most often for this (model, protocol), as a one-point grid.
+
+    Matched back to the grid by `_fmt` rather than parsed out of the string, so the result is the
+    exact dict that produced those fits -- no type guessing about `None` or `sqrt`.
+    """
+    d = pd.read_csv(path)
+    d = d[(d.model == model) & (d.split == protocol)]
+    if d.empty:
+        raise SystemExit(f"no fits for {model}/{protocol} in {path}; run the tuned sweep first")
+    want = d.config.value_counts().index[0]
+    _, _, grid = sklearn_grids()[model]
+    for cfg in expand(grid):
+        if _fmt(cfg) == want:
+            return {k: [v] for k, v in cfg.items()}, want, len(d[d.config == want]) / len(d)
+    raise SystemExit(f"{want!r} is not in {model}'s current grid; the grid has changed since")
 
 
 def done_blocks(path):
@@ -93,10 +113,23 @@ def main():
     ap.add_argument("--models", default=",".join(MODELS))
     ap.add_argument("--seeds", type=int, default=None,
                     help="for the seeded protocols, use fold ids < N; default all exported")
+    ap.add_argument("--fixed", action="store_true",
+                    help="pin each model to the configuration tuning chose most often in the tuned "
+                         "sweep, so the arms measure the estimator alone. Writes its own files; "
+                         "about a twelfth of the tuned cost.")
     args = ap.parse_args()
 
     splits_path = SPLITS.format(target=args.target)
     out_path, preds_path = OUT.format(target=args.target), PREDS.format(target=args.target)
+    pinned = {}
+    if args.fixed:
+        tuned_path, out_path = out_path, FIXED.format(target=args.target)
+        preds_path = FIXED_PREDS.format(target=args.target)
+        for m in args.models.split(","):
+            for p in args.splits.split(","):
+                pinned[(m, p)] = modal_params(m, p, tuned_path)
+                print(f"pinned {m}/{p} ({pinned[(m, p)][2]:.0%} of tuned fits): "
+                      f"{pinned[(m, p)][1]}")
     if not os.path.exists(splits_path):
         raise SystemExit(f"{splits_path} not found; run scripts/export_splits.py first")
     arms = args.arms.split(",")
@@ -128,7 +161,8 @@ def main():
                         te = f["idx"][2]
                         y_te = f["y"][te]
                         t0 = time.perf_counter()
-                        p, info = fit_sklearn(model, f, est_seed)
+                        grid = pinned[(model, protocol)][0] if pinned else None
+                        p, info = fit_sklearn(model, f, est_seed, grid)
                         secs = time.perf_counter() - t0
                         p = np.clip(np.asarray(p, dtype=float), 0.0, 1.0)
                         rows.append({"arm": arm, "rep": rep, "model": model, "split": protocol,
