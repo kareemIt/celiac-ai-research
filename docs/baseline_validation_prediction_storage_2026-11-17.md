@@ -6,7 +6,10 @@ inference was not re-run. `results/sota_valid_preds_*.csv` **does not exist yet*
 an entrant is deliberately re-run. Nothing in this document recovers predictions that were never
 saved — they were computed and discarded, and they are gone.
 
-Changed: `scripts/run_sota.py`. Added: `tests/test_sota_valid_preds.py` (14 tests).
+Changed: `scripts/run_sota.py`. Added: `tests/test_sota_valid_preds.py` (14 tests),
+`tests/test_sota_collection_mode.py` (7 tests). The safe way to do the collection run when someone
+decides to is `--no-test-preds`, described in §6; **it makes a future run safe, it does not produce
+anything.**
 
 ## 1 Where the predictions were being discarded
 
@@ -169,26 +172,54 @@ not bit-reproducible across row orders and that tie flips of ~1e-3 are normal, s
 predictions would very likely differ from the committed ones in the last digits — enough to move a
 published number without any visible sign that it happened.
 
-Before any such run, one of these has to be chosen deliberately:
+### The safe collection procedure
+
+> **Added 2026-11-17, same day.** The guard described below as "option 3" is now implemented:
+> `run_sota.py --no-test-preds`. No run has been started and no predictions exist.
+
+`--no-test-preds` is **collection mode**. Fitting, configuration selection and validation-prediction
+generation all happen exactly as in an ordinary run; the only difference is that `merge()` is never
+called on the test-prediction path — not called with something harmless, not called at all — and the
+run prints `collection mode: N test predictions discarded, <path> untouched`. The test predictions
+are computed, as they must be for selection to mean anything, and then dropped on the floor.
+
+**The flag protects the test predictions and nothing else.** It is named for them. The metrics file
+(`results/sota_<target>.csv`) is merged on the same keys and would still be replaced, so the
+procedure pairs the flag with `--out`:
+
+```bash
+python scripts/run_sota.py --model logreg,rf,xgb --target tg2v2 --split scaffold \
+  --no-test-preds --out /tmp/sota_collect_scratch.csv
+```
+
+That writes `results/sota_valid_preds_tg2v2.csv` and touches nothing else under `results/`. A test
+asserts the metrics file is *still* written in collection mode, so this pairing is a documented
+requirement rather than an accident waiting to be discovered.
+
+Afterwards, confirm it: `git status --short results/` should show only
+`sota_valid_preds_tg2v2.csv` as new, and `git diff --stat results/` should be empty.
+
+The two alternatives considered, kept for the record:
 
 1. **Copy first.** Snapshot `results/sota_preds_tg2v2.csv` and `results/sota_tg2v2.csv`, run, then
-   diff the test predictions against the snapshot and decide what to do if they differ.
-2. **Write elsewhere.** Run with `--out` pointing at a scratch metrics file, and point
-   `paths()`/`valid_preds_path()` at a scratch target so nothing in the committed namespace is
-   touched. Collect only the validation file and discard the rest.
-3. **Make the test-prediction write refusable.** A `--no-test-preds` flag, so a validation-only
-   collection run physically cannot replace a committed row. This is the option I would pick if the
-   sweep is going to be re-run more than once; it is a small change and it is not in this one,
-   because the brief scoped this to storage.
+   diff against the snapshot and decide what to do if they differ. Works, but relies on remembering
+   to check, and on knowing what to do about a 1e-3 difference after the fact.
+2. **Write elsewhere.** Point `paths()`/`valid_preds_path()` at a scratch target so nothing in the
+   committed namespace is reachable. Equally safe, but it needs a code edit per run, which is its
+   own hazard.
 
-I have not made that choice, and no run has been started.
+Collection mode was preferred because it makes the unsafe write impossible from the command line
+rather than merely unlikely.
 
 ## 7 Status
 
 - **Implemented:** persistence of validation-fold predictions for `logreg`, `rf` and `xgb`, with a
   documented path and format, three mechanisms against mixing them with test rows, and 14 tests.
-- **Not implemented:** the same for the six GPU or subprocess entrants, and the refusable
-  test-prediction write of §6 option 3.
+- **Implemented:** `--no-test-preds` collection mode, so a validation-only re-run cannot replace a
+  committed test prediction from the command line (`tests/test_sota_collection_mode.py`, 7 tests,
+  including a byte-for-byte snapshot assertion on the test-prediction file).
+- **Not implemented:** the same validation storage for the six GPU or subprocess entrants, and any
+  protection for the metrics file beyond pairing the flag with `--out`.
 - **Not done, and not recoverable without a re-run:** the validation predictions themselves. Every
   comparison in `results/` that would need an off-test threshold for a baseline remains
   oracle-only, and will until a sweep is deliberately re-run under the conditions of §6.

@@ -9,6 +9,7 @@ Usage:
   python scripts/run_sota.py --model rf --split scaffold --seeds 10
   python scripts/run_sota.py --model all --split scaffold --seeds 20
   python scripts/run_sota.py --model rf --split paper_lopo          # all 11 folds
+  python scripts/run_sota.py --model rf,xgb --target tg2v2 --no-test-preds --out /tmp/scratch.csv
 
 Writes results/sota_tg2.csv (one row per model/split/seed) and results/sota_preds.csv (one row per
 test prediction, for the similarity-band and calibration analyses). Both are merged on
@@ -20,6 +21,11 @@ separate file with its own `fold` column, never mixed into sota_preds; it exists
 calibrator can be chosen off the test fold. See
 docs/baseline_validation_prediction_storage_2026-11-17.md. Nothing in results/ was produced with it:
 the file appears the first time an entrant is re-run, and no historical prediction file changed.
+
+`--no-test-preds` is collection mode: fit, select and write the validation predictions exactly as
+usual, but never call merge() on the test-prediction file. It is how that re-run can be done without
+replacing committed test predictions, which are not bit-reproducible across row orders. The metrics
+file is a separate hazard with a separate answer -- pass --out as well.
 
 Selection metric: validation AUROC, matching scripts/run_tuned_baselines.py. The protocol in
 docs/state_of_the_art_comparison.md proposed validation Brier; matching the incumbent baseline was
@@ -490,6 +496,11 @@ def main():
                     help="run this many folds, drawn at random with a fixed seed; for costing "
                          "down a leave-one-publication-out arm without biasing it to old papers")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--no-test-preds", action="store_true",
+                    help="collection mode: fit and select as usual and write only the validation "
+                         "predictions, never touching the committed test-prediction file. Use it "
+                         "together with --out so the metrics file is left alone too; see "
+                         "docs/baseline_validation_prediction_storage_2026-11-17.md")
     args = ap.parse_args()
 
     splits_path, out_default, preds_path = paths(args.target)
@@ -512,7 +523,15 @@ def main():
             failed[model] = str(e).splitlines()[0]
             continue
         merge(out_path, rows, ["model", "split", "seed"])
-        merge(preds_path, preds, ["model", "split", "seed"])
+        if args.no_test_preds:
+            # merge() is not called for preds_path at all, rather than called with something
+            # harmless: the committed test predictions are not bit-reproducible across row orders
+            # (docs/determinism_2026-11-11.md), so a replacement would move published numbers in
+            # their last digits with nothing to mark it.
+            print(f"  collection mode: {len(preds)} test predictions discarded, "
+                  f"{preds_path} untouched", flush=True)
+        else:
+            merge(preds_path, preds, ["model", "split", "seed"])
         if len(valid):
             merge(valid_path, valid, ["model", "split", "seed"])
             print(f"  -> {valid_path} ({len(valid)} validation rows)", flush=True)
