@@ -170,6 +170,9 @@ That discarded data was audited and tested ([`covalent.md`](covalent.md)):
 - [`proposal_publication_balance_2026-11-17.md`](proposal_publication_balance_2026-11-17.md) — the
   next experiment, designed and costed but **not run**: can publication-balanced sampling make Qwen
   less dependent on the source paper's class prior without costing accuracy?
+- [`weighted_baselines_2026-11-17.md`](weighted_baselines_2026-11-17.md) — that intervention tested
+  for free on the cheap baselines first. **It does not reduce their prior dependence at all**, and it
+  harms XGBoost; the one thing it does change is where the random forest's errors fall
 - [`setup.md`](setup.md), [`jev_research.md`](jev_research.md), [`jev_probe.md`](jev_probe.md),
   [`jev_qlora.md`](jev_qlora.md), [`qwen_probe.md`](qwen_probe.md), [`research_plan.md`](research_plan.md)
 

@@ -48,6 +48,10 @@ Then, by theme:
   control localises the null to the granularity itself
 - [`docs/proposal_publication_balance_2026-11-17.md`](docs/proposal_publication_balance_2026-11-17.md)
   — the next experiment: designed, costed, **not run and not approved**
+- [`docs/weighted_baselines_2026-11-17.md`](docs/weighted_baselines_2026-11-17.md) — the same
+  intervention pre-tested for free on random forest and XGBoost. It leaves their publication
+  class-prior dependence unchanged (ρ −0.92 → −0.91, −0.96 → −0.96) and harms XGBoost's
+  within-publication ranking
 
 **Where it was heading**
 - [`docs/experimental_plan.md`](docs/experimental_plan.md) — the preregistered 16-compound study

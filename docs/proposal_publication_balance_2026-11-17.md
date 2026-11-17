@@ -1,5 +1,13 @@
 # Proposal: can Qwen be made less dependent on publication class priors? (2026-11-17)
 
+> **Superseded in part, same day.** The §5 CPU pre-test was run:
+> [`weighted_baselines_2026-11-17.md`](weighted_baselines_2026-11-17.md). On random forest and
+> XGBoost the identical intervention **does not reduce the publication class-prior dependence at
+> all** (ρ −0.916 → −0.906 and −0.959 → −0.963) and credibly harms XGBoost's within-publication
+> AUROC. **I no longer recommend running §§3–7 as designed.** Read §7 of that document before acting
+> on anything below; the design, the frozen rule, the audit and the endpoint validation all stand,
+> but the hypothesis they were built to test now has evidence against it.
+
 **Status: designed and costed. Nothing has been trained. No GPU time has been used or requested
 beyond what is written here, and none will be without approval.** Everything in §§1–4 is measured;
 §§5–10 are the design.
