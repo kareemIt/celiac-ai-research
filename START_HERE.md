@@ -52,6 +52,10 @@ Then, by theme:
   intervention pre-tested for free on random forest and XGBoost. It leaves their publication
   class-prior dependence unchanged (ρ −0.92 → −0.91, −0.96 → −0.96) and harms XGBoost's
   within-publication ranking
+- [`docs/scaffold_conditioning_2026-11-17.md`](docs/scaffold_conditioning_2026-11-17.md) — is Qwen's
+  publication-prior dependence anything a fingerprint model does not already have? No evidence that
+  it is, and the probe that would decide it has one publication in the deciding stratum.
+  **Publication balancing is withdrawn as a Qwen direction; no GPU spending is justified**
 
 **Where it was heading**
 - [`docs/experimental_plan.md`](docs/experimental_plan.md) — the preregistered 16-compound study

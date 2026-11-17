@@ -7,6 +7,12 @@
 > AUROC. **I no longer recommend running §§3–7 as designed.** Read §7 of that document before acting
 > on anything below; the design, the frozen rule, the audit and the endpoint validation all stand,
 > but the hypothesis they were built to test now has evidence against it.
+>
+> **Withdrawn, same day.** The one remaining argument — that Qwen might depend on the *source
+> publication* rather than on the chemotype a fingerprint model can see — was then tested on the
+> existing predictions: [`scaffold_conditioning_2026-11-17.md`](scaffold_conditioning_2026-11-17.md).
+> No evidence of it, and the similarity stratum that would decide the question holds one publication.
+> **§§3–7 should not be run.** The GPU cost table in §7 is retained as a record only.
 
 **Status: designed and costed. Nothing has been trained. No GPU time has been used or requested
 beyond what is written here, and none will be without approval.** Everything in §§1–4 is measured;

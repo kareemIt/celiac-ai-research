@@ -173,6 +173,10 @@ That discarded data was audited and tested ([`covalent.md`](covalent.md)):
 - [`weighted_baselines_2026-11-17.md`](weighted_baselines_2026-11-17.md) — that intervention tested
   for free on the cheap baselines first. **It does not reduce their prior dependence at all**, and it
   harms XGBoost; the one thing it does change is where the random forest's errors fall
+- [`scaffold_conditioning_2026-11-17.md`](scaffold_conditioning_2026-11-17.md) — the last argument for
+  trying it on Qwen anyway was that an LLM might depend on the *source*, not just the chemotype a
+  fingerprint model sees. **No evidence it does**, and the stratum that would decide holds one
+  publication. Publication balancing is withdrawn; the proposal's GPU arms stay unrun
 - [`setup.md`](setup.md), [`jev_research.md`](jev_research.md), [`jev_probe.md`](jev_probe.md),
   [`jev_qlora.md`](jev_qlora.md), [`qwen_probe.md`](qwen_probe.md), [`research_plan.md`](research_plan.md)
 
