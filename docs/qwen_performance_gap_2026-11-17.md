@@ -281,9 +281,16 @@ unanswerable, and the +0.500 and −0.163 entries above are two- and four-seed n
 **Investigate the readout and selection layer, not the representation — and expect it to be small.**
 Concretely, in order:
 
-1. **Re-score the existing adapters at full precision** (one inference pass, no training). Retires
+1. ~~**Re-score the existing adapters at full precision** (one inference pass, no training). Retires
    the ±0.004 tie band and makes every future AUROC comparison a ranking claim rather than a
-   midpoint. Cheapest item on the list and it removes a known measurement defect.
+   midpoint. Cheapest item on the list and it removes a known measurement defect.~~
+   > **Withdrawn 2026-11-17, same day**, on two independent grounds
+   > ([`qwen_full_precision_readout_2026-11-17.md`](qwen_full_precision_readout_2026-11-17.md)). The
+   > adapter saved per seed is the *valid_brier* epoch, so the epoch the frozen rule requires does
+   > not exist for 4 of 10 seeds and cannot be had without retraining. And the bound makes it moot:
+   > the most favourable conceivable tie resolution moves Qwen by **+0.006 AUROC** and changes no
+   > ordering or per-seed win count. The real defect that audit found is that per-epoch adapters
+   > were never kept.
 2. **Stop there if the aim is a Qwen AUROC win.** Under the rule in force, Qwen already matches the
    random forest, and the sole remaining gap is 0.025 to XGBoost inside a 0.06 noise floor. There is
    no identified mechanism left that both explains it and is actionable: calibration and

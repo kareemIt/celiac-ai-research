@@ -60,6 +60,10 @@ Then, by theme:
   LLM's remaining deficit actually lives. A third of it was the superseded epoch rule; under the
   frozen rule Qwen **matches the random forest** and trails only XGBoost by 0.025. What is left is a
   resolution deficit no recalibration can reach, not a calibration or threshold problem
+- [`docs/qwen_full_precision_readout_2026-11-17.md`](docs/qwen_full_precision_readout_2026-11-17.md)
+  — the readout is quantised to exactly 1/32 in log-odds, in the bf16 forward pass and not in
+  storage. It changes nothing (bound: 0.006 AUROC), and the re-score is blocked anyway: only the
+  valid_brier epoch's adapter was saved, so 4 of 10 seeds have no recoverable checkpoint
 
 **Where it was heading**
 - [`docs/experimental_plan.md`](docs/experimental_plan.md) — the preregistered 16-compound study

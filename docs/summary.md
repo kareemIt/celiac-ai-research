@@ -181,6 +181,10 @@ That discarded data was audited and tested ([`covalent.md`](covalent.md)):
   behind? A third of the gap was the superseded epoch rule: under the rule now in force Qwen matches
   the random forest and trails only XGBoost by 0.025, inside a 0.06 noise floor. The remaining
   deficit is **resolution, not calibration** — no rescaling can reach it
+- [`qwen_full_precision_readout_2026-11-17.md`](qwen_full_precision_readout_2026-11-17.md) — the
+  readout really is quantised to 1/32 in log-odds, and it does not matter: the best conceivable tie
+  resolution is worth 0.006 AUROC. The re-score is also **blocked** — only the valid_brier epoch's
+  adapter was ever saved, so 4 of 10 seeds cannot be re-scored at all
 - [`setup.md`](setup.md), [`jev_research.md`](jev_research.md), [`jev_probe.md`](jev_probe.md),
   [`jev_qlora.md`](jev_qlora.md), [`qwen_probe.md`](qwen_probe.md), [`research_plan.md`](research_plan.md)
 
