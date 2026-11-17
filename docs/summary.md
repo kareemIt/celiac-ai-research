@@ -177,6 +177,10 @@ That discarded data was audited and tested ([`covalent.md`](covalent.md)):
   trying it on Qwen anyway was that an LLM might depend on the *source*, not just the chemotype a
   fingerprint model sees. **No evidence it does**, and the stratum that would decide holds one
   publication. Publication balancing is withdrawn; the proposal's GPU arms stay unrun
+- [`qwen_performance_gap_2026-11-17.md`](qwen_performance_gap_2026-11-17.md) — so why *is* the LLM
+  behind? A third of the gap was the superseded epoch rule: under the rule now in force Qwen matches
+  the random forest and trails only XGBoost by 0.025, inside a 0.06 noise floor. The remaining
+  deficit is **resolution, not calibration** — no rescaling can reach it
 - [`setup.md`](setup.md), [`jev_research.md`](jev_research.md), [`jev_probe.md`](jev_probe.md),
   [`jev_qlora.md`](jev_qlora.md), [`qwen_probe.md`](qwen_probe.md), [`research_plan.md`](research_plan.md)
 

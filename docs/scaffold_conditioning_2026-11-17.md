@@ -59,6 +59,15 @@ averaged so no band is pooled across folds (`scaffold_cond_errors.csv`):
 | (0.5, 0.7] | 172 | +0.133 | +0.127 | +0.126 |
 | (0.7, 1.0] | 238 | −0.101 | −0.145 | −0.139 |
 
+> **[corrected 2026-11-17, same day]** The sentence below that Qwen's error rate is "uniformly the
+> highest of the three" holds for these predictions but **not for the epoch rule now in force**.
+> These were written under the superseded `valid_brier` rule; re-selecting the epoch under the frozen
+> `valid_auroc` rule puts Qwen at 0.857 AUROC, **+0.003 ahead of the random forest** and ahead of it
+> in both measurable similarity bands. The only durable gap is to XGBoost. See
+> [`qwen_performance_gap_2026-11-17.md`](qwen_performance_gap_2026-11-17.md) §1. The §3–§5
+> conclusions of this document are unaffected: they compare the publication-prior *association*
+> across models, not their accuracy.
+
 **The same profile in all three models.** Far from the training fold every model calls almost
 everything inactive (FN rate 1.000 for all three in the lowest band); close to it the asymmetry
 reverses and false positives dominate. Qwen's error rate is uniformly the highest of the three — it

@@ -56,6 +56,10 @@ Then, by theme:
   publication-prior dependence anything a fingerprint model does not already have? No evidence that
   it is, and the probe that would decide it has one publication in the deciding stratum.
   **Publication balancing is withdrawn as a Qwen direction; no GPU spending is justified**
+- [`docs/qwen_performance_gap_2026-11-17.md`](docs/qwen_performance_gap_2026-11-17.md) — where the
+  LLM's remaining deficit actually lives. A third of it was the superseded epoch rule; under the
+  frozen rule Qwen **matches the random forest** and trails only XGBoost by 0.025. What is left is a
+  resolution deficit no recalibration can reach, not a calibration or threshold problem
 
 **Where it was heading**
 - [`docs/experimental_plan.md`](docs/experimental_plan.md) — the preregistered 16-compound study
