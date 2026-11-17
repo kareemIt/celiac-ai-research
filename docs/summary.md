@@ -189,6 +189,10 @@ That discarded data was audited and tested ([`covalent.md`](covalent.md)):
   asset, tested as an actual cascade. **It cannot change a single prediction**: on the molecules Qwen
   accepts at 20% coverage it and both baselines classify every one identically, on all ten seeds.
   Low selective error was not complementary information
+- [`baseline_validation_prediction_storage_2026-11-17.md`](baseline_validation_prediction_storage_2026-11-17.md)
+  — the recording gap that made the above oracle-only, now fixed in `run_sota.py` for logreg, rf and
+  xgb. **The predictions themselves do not exist yet**: collecting them means re-running the tuning
+  sweep (~11 min CPU for tg2v2 scaffold), which would overwrite committed test predictions
 - [`setup.md`](setup.md), [`jev_research.md`](jev_research.md), [`jev_probe.md`](jev_probe.md),
   [`jev_qlora.md`](jev_qlora.md), [`qwen_probe.md`](qwen_probe.md), [`research_plan.md`](research_plan.md)
 

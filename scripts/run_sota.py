@@ -14,6 +14,13 @@ Writes results/sota_tg2.csv (one row per model/split/seed) and results/sota_pred
 test prediction, for the similarity-band and calibration analyses). Both are merged on
 model+split+seed, so re-running one entrant replaces only its own rows.
 
+Also writes results/sota_valid_preds_<target>.csv: one row per VALIDATION-fold prediction of the
+selected configuration, for entrants that can supply it (today logreg, rf and xgb). This is a
+separate file with its own `fold` column, never mixed into sota_preds; it exists so a threshold or
+calibrator can be chosen off the test fold. See
+docs/baseline_validation_prediction_storage_2026-11-17.md. Nothing in results/ was produced with it:
+the file appears the first time an entrant is re-run, and no historical prediction file changed.
+
 Selection metric: validation AUROC, matching scripts/run_tuned_baselines.py. The protocol in
 docs/state_of_the_art_comparison.md proposed validation Brier; matching the incumbent baseline was
 judged more important than the original choice, since the baseline's published number is the thing
@@ -50,7 +57,20 @@ def paths(target):
     """
     return (f"results/splits_{target}.csv", f"results/sota_{target}.csv",
             PREDS if target == "tg2" else f"results/sota_preds_{target}.csv")
+
+
+def valid_preds_path(target):
+    """Where this target's validation-fold predictions go. Deliberately NOT a fourth element of
+    paths(): a dozen scripts unpack that into exactly three names, and widening it would break all
+    of them to save one function.
+
+    Unlike the test file, tg2 gets no special-cased legacy name -- no validation predictions have
+    ever been written for any target, so there is no historical filename to preserve.
+    """
+    return f"results/sota_valid_preds_{target}.csv"
 BUDGET = 12  # configurations per entrant per fold; the existing tuned RF grid is exactly 12
+THRESHOLD = 0.5          # the project-wide decision rule; recorded rather than assumed downstream
+SELECTION_METRIC = "valid_auroc"   # which validation statistic chose the stored configuration
 
 
 # ---------------------------------------------------------------- features
@@ -130,11 +150,15 @@ def fit_sklearn(name, fold, seed, params=None):
         pv = m.predict_proba(X[va])[:, 1]
         score = _valid_score(y[va], pv)
         if best is None or score[0] > best[0][0]:
-            best = (score, cfg, m)
-    (va_auc, va_brier), cfg, m = best
+            best = (score, cfg, m, pv)
+    (va_auc, va_brier), cfg, m, pv = best
+    # p_valid is the SELECTED configuration's validation probabilities. They were computed here all
+    # along and only their two summary statistics survived, which is what
+    # docs/baseline_validation_prediction_storage_2026-11-17.md exists to fix: without them no
+    # threshold can be chosen off-test for these models.
     return m.predict_proba(X[te])[:, 1], {"valid_auroc": va_auc, "valid_brier": va_brier,
                                           "config": _fmt(cfg), "n_configs": len(expand(params)),
-                                          "features": feat, "n_params": np.nan}
+                                          "features": feat, "n_params": np.nan, "p_valid": pv}
 
 
 CHECKPOINTS = {"chemberta_ft": "DeepChem/ChemBERTa-77M-MTR",
@@ -391,9 +415,17 @@ def peak_vram():
 
 
 def run(model, split, seeds, splits_path=SPLITS, only=None, sample=None):
-    rows, preds = [], []
+    """Fit each fold and return (metrics, test predictions, validation predictions).
+
+    The third frame is new and is empty for entrants that do not hand back `p_valid` -- today only
+    the sklearn ones (logreg, rf, xgb) do. It is kept a separate frame, written to a separate file,
+    and carries an explicit `fold` column, because the one thing that must never happen is a
+    validation row being read as a test row: the test file deliberately has no `fold` column, so
+    concatenating the two leaves visible NaNs rather than a silent mixture.
+    """
+    rows, preds, valid = [], [], []
     for fold in load_folds(split, seeds, splits_path, only, sample):
-        te = fold["idx"][2]
+        va, te = fold["idx"][1], fold["idx"][2]
         y_te = fold["y"][te]
         try:
             import torch
@@ -415,10 +447,23 @@ def run(model, split, seeds, splits_path=SPLITS, only=None, sample=None):
                      "held_out_paper": fold["paper"], "n_test": len(te), "n_train": len(fold["idx"][0])})
         preds.append(pd.DataFrame({"model": model, "split": split, "seed": fold["seed"],
                                    "smiles": [fold["smiles"][i] for i in te], "y": y_te, "p": p}))
+        pv = info.get("p_valid")
+        if pv is not None:
+            pv = np.clip(np.asarray(pv, dtype=float), 0.0, 1.0)   # same treatment as test
+            if len(pv) != len(va):
+                raise RuntimeError(f"{model} returned {len(pv)} validation probabilities for a "
+                                   f"{len(va)}-molecule validation fold")
+            valid.append(pd.DataFrame({
+                "model": model, "split": split, "seed": fold["seed"], "fold": "valid",
+                "smiles": [fold["smiles"][i] for i in va], "y": fold["y"][va], "p": pv,
+                "threshold": THRESHOLD, "selection_metric": SELECTION_METRIC,
+                "config": info.get("config"), "n_configs": info.get("n_configs"),
+                "features": info.get("features")}))
         print(f"  {model:<17} {split:<13} seed {fold['seed']:>2}: "
               f"AUROC {rows[-1]['auroc']:.3f}  Brier {rows[-1]['brier']:.3f}  {secs:.1f}s",
               flush=True)
-    return pd.DataFrame(rows), pd.concat(preds, ignore_index=True)
+    return (pd.DataFrame(rows), pd.concat(preds, ignore_index=True),
+            pd.concat(valid, ignore_index=True) if valid else pd.DataFrame())
 
 
 def merge(path, new, keys):
@@ -448,6 +493,7 @@ def main():
     args = ap.parse_args()
 
     splits_path, out_default, preds_path = paths(args.target)
+    valid_path = valid_preds_path(args.target)
     out_path = args.out or out_default
     only = [int(s) for s in args.only_seeds.split(",")] if args.only_seeds else None
 
@@ -459,14 +505,22 @@ def main():
     failed = {}
     for model in models:
         try:
-            rows, preds = run(model, args.split, args.seeds, splits_path, only,
-                              args.sample_folds)
+            rows, preds, valid = run(model, args.split, args.seeds, splits_path, only,
+                                     args.sample_folds)
         except Exception as e:  # one entrant's environment must not take the others down
             print(f"  {model}: FAILED -- {e}", file=sys.stderr, flush=True)
             failed[model] = str(e).splitlines()[0]
             continue
         merge(out_path, rows, ["model", "split", "seed"])
         merge(preds_path, preds, ["model", "split", "seed"])
+        if len(valid):
+            merge(valid_path, valid, ["model", "split", "seed"])
+            print(f"  -> {valid_path} ({len(valid)} validation rows)", flush=True)
+        else:
+            # said out loud rather than passed over: an analysis that needs an off-test threshold
+            # for this entrant still cannot have one
+            print(f"  note: {model} returned no validation predictions; none were written",
+                  flush=True)
         print(f"{model}: AUROC {rows.auroc.mean():.3f} +- {rows.auroc.std():.3f} "
               f"over {len(rows)} folds\n", flush=True)
 
