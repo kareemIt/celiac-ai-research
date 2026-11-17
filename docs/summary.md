@@ -185,6 +185,10 @@ That discarded data was audited and tested ([`covalent.md`](covalent.md)):
   readout really is quantised to 1/32 in log-odds, and it does not matter: the best conceivable tie
   resolution is worth 0.006 AUROC. The re-score is also **blocked** — only the valid_brier epoch's
   adapter was ever saved, so 4 of 10 seeds cannot be re-scored at all
+- [`qwen_selective_cascade_2026-11-17.md`](qwen_selective_cascade_2026-11-17.md) — the last LLM-side
+  asset, tested as an actual cascade. **It cannot change a single prediction**: on the molecules Qwen
+  accepts at 20% coverage it and both baselines classify every one identically, on all ten seeds.
+  Low selective error was not complementary information
 - [`setup.md`](setup.md), [`jev_research.md`](jev_research.md), [`jev_probe.md`](jev_probe.md),
   [`jev_qlora.md`](jev_qlora.md), [`qwen_probe.md`](qwen_probe.md), [`research_plan.md`](research_plan.md)
 

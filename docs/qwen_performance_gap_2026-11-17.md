@@ -296,11 +296,19 @@ Concretely, in order:
    no identified mechanism left that both explains it and is actionable: calibration and
    thresholding are ruled out, the potency objective returned a null, and the representation story
    has evidence against it from error concordance and error dispersion.
-3. **If the aim is a useful model, change the endpoint, not the model.** The one asset the diagnostic
-   found remains unexploited: Qwen's selective-prediction error at 20% coverage is the lowest of
-   eleven models (2.1% against 6.0%) while its Brier is the worst — its confidence ordering is
-   informative even though its probabilities are not. A screening cascade that uses Qwen to abstain
-   rather than to rank is the direction with a demonstrated edge, and it needs no new training.
+3. ~~**If the aim is a useful model, change the endpoint, not the model.** The one asset the
+   diagnostic found remains unexploited: Qwen's selective-prediction error at 20% coverage is the
+   lowest of eleven models (2.1% against 6.0%) while its Brier is the worst — its confidence
+   ordering is informative even though its probabilities are not. A screening cascade that uses
+   Qwen to abstain rather than to rank is the direction with a demonstrated edge, and it needs no
+   new training.~~
+   > **Withdrawn 2026-11-17, same day**
+   > ([`qwen_selective_cascade_2026-11-17.md`](qwen_selective_cascade_2026-11-17.md)). On the
+   > molecules Qwen accepts at 20% coverage, Qwen and both baselines classify **every molecule
+   > identically** — zero decision disagreements across all ten seeds — so the cascade error equals
+   > the fallback's identically, and the cascade cannot change a prediction. XGBoost is also the
+   > better selective predictor over the whole curve (AURC 0.091 vs 0.107); the 20% point is an
+   > isolated crossing on 4 of 10 seeds. Low selective error was not complementary information.
 
 **The current dataset is insufficient to distinguish the remaining explanations**, and I want to be
 explicit that this is the honest reading of §5: the residual gap is smaller than the protocol's
