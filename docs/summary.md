@@ -161,6 +161,15 @@ That discarded data was audited and tested ([`covalent.md`](covalent.md)):
 - [`reproducibility.md`](reproducibility.md) — why two identical runs disagreed, and what fixed it
 - [`uncertainty.md`](uncertainty.md) — ensembles, conformal, selective prediction
 - [`candidates.md`](candidates.md) — screening methodology and the shortlist
+- [`qwen_diagnostic_2026-11-16.md`](qwen_diagnostic_2026-11-16.md) — why the fine-tuned LLM fails,
+  eleven diagnostics on the corrected 720. One finding survives multiplicity adjustment: every
+  model, the LLM included, reproduces each source publication's own class prior
+- [`qwen_pilot_2026-11-16.md`](qwen_pilot_2026-11-16.md) — does training on ordered potency levels
+  instead of the binary label help? **No**, over ten matched seeds, and the coarse control says the
+  granularity specifically adds nothing
+- [`proposal_publication_balance_2026-11-17.md`](proposal_publication_balance_2026-11-17.md) — the
+  next experiment, designed and costed but **not run**: can publication-balanced sampling make Qwen
+  less dependent on the source paper's class prior without costing accuracy?
 - [`setup.md`](setup.md), [`jev_research.md`](jev_research.md), [`jev_probe.md`](jev_probe.md),
   [`jev_qlora.md`](jev_qlora.md), [`qwen_probe.md`](qwen_probe.md), [`research_plan.md`](research_plan.md)
 

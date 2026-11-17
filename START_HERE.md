@@ -39,6 +39,16 @@ Then, by theme:
 - [`docs/zed1227_analysis.md`](docs/zed1227_analysis.md) — the clinical compound as a reference
 - [`docs/adme_analysis.md`](docs/adme_analysis.md) — intestinal exposure and ADME, and one withdrawn claim
 
+**The language model itself (2026-11-16/17)**
+- [`docs/qwen_diagnostic_2026-11-16.md`](docs/qwen_diagnostic_2026-11-16.md) — eleven diagnostics on
+  why the fine-tune fails. One finding survives multiplicity adjustment: every model reproduces each
+  source publication's class prior rather than reading the molecule
+- [`docs/qwen_pilot_2026-11-16.md`](docs/qwen_pilot_2026-11-16.md) — training on ordered potency
+  levels instead of the binary label. **It does not help**, over ten matched seeds, and a coarse
+  control localises the null to the granularity itself
+- [`docs/proposal_publication_balance_2026-11-17.md`](docs/proposal_publication_balance_2026-11-17.md)
+  — the next experiment: designed, costed, **not run and not approved**
+
 **Where it was heading**
 - [`docs/experimental_plan.md`](docs/experimental_plan.md) — the preregistered 16-compound study
 - [`docs/collaboration/`](docs/collaboration/) — summary, proposal, and **unsent** outreach drafts

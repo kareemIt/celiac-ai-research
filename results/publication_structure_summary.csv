@@ -1,0 +1,15 @@
+fact,value
+publications_total,17.0
+publications_ge_5,12.0
+attributable_molecules,460.0
+unattributable_molecules,260.0
+effective_publications_kish,7.732
+active_fraction_min,0.1053
+active_fraction_max,1.0
+widest_wilson_width,0.4532
+max_shared_scaffold_molecule_share,0.8
+mean_largest_series_share,0.4084
+assays_spanning_multiple_papers,0.0
+assays_nested_in_publications,1.0
+train_effective_publications_mean,7.38
+train_largest_publication_share_mean,0.2421
