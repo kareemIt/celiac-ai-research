@@ -359,7 +359,8 @@ without a GPU. Concretely:
 | selected-epoch predictions | `results/jev_qlora_preds_tg2v2_det20.csv` | derived |
 | metrics | `results/jev_qlora_tg2_tg2v2_det20.csv` | add columns: selected epoch, rule name, `kl`, policy, deterministic flag |
 | adapters | `checkpoints/jev_qlora_tg2v2_det20/seed0…seed19` | ~3.4 GB |
-| **log** | `results/jev_qlora_tg2v2_det20.log` | **mandatory**, must contain the `determinism:` line |
+| **log** | `results/tg2v2_det20.log` (this protocol first wrote `results/jev_qlora_tg2v2_det20.log`; the run used the shorter name and this row is corrected to match the file that exists) | **mandatory**, must contain the `determinism:` line |
+| provenance | `results/jev_qlora_provenance_tg2v2_det20.json` | added during the run: a durable record of the resolved arguments and environment, independent of whether stdout was captured |
 
 A **new tag (`tg2v2_det20`) is the whole safety mechanism**: it routes every output to a new path, so
 the original artifacts in §3.1 cannot be touched by the run. Verify afterwards with

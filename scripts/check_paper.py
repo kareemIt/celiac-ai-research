@@ -534,9 +534,37 @@ def claims():
                     int((q.best_epoch == q.epochs_budget).sum()), 0, "5.23"))
     if os.path.exists("results/det20_standing.csv"):
         s = pd.read_csv("results/det20_standing.csv")
-        s = s[s.fold == "test"].set_index("model")
+        t = s[s.fold == "test"].set_index("model")
+        # The whole §5.23 table, not just the AUROC column: a table is a set of claims, and the
+        # ones left unchecked are the ones that drift.
+        for model in ("xgb", "rf", "logreg", "qwen_det20"):
+            r = t.loc[model]
+            out.append((f"5.23 det20 {model} auroc", r.auroc_mean, 3, "5.23"))
+            out.append((f"5.23 det20 {model} auroc sd", r.auroc_sd, 3, "5.23"))
+            for col, name in (("auprc_mean", "auprc"), ("brier_mean", "brier"),
+                              ("ece_mean", "ece")):
+                out.append((f"5.23 det20 {model} {name}", r[col], 3, "5.23"))
+        # The paired deltas the section quotes, and the seed counts behind them.
         for model in ("xgb", "rf", "logreg"):
-            out.append((f"5.23 det20 {model} auroc", s.loc[model].auroc_mean, 3, "5.23"))
+            r = t.loc[model]
+            out.append((f"5.23 det20 d auroc vs {model}", r.d_auroc, 3, "5.23"))
+            out.append((f"5.23 det20 qwen better seeds auroc vs {model}",
+                        int(r.qwen_better_seeds_auroc), 0, "5.23"))
+        # The Brier deficit is quoted as a range across the three baselines, so the range is what
+        # gets checked -- checking each value would demand digits the paper does not print.
+        d_brier = t.loc[["xgb", "rf", "logreg"], "d_brier"]
+        out.append(("5.23 det20 d brier smallest", d_brier.max(), 3, "5.23"))
+        out.append(("5.23 det20 d brier largest", d_brier.min(), 3, "5.23"))
+    if os.path.exists("results/det20_aurc.csv"):
+        a = pd.read_csv("results/det20_aurc.csv")
+        a = a[a.fold == "test"].groupby("model").aurc.mean()
+        for model in ("xgb", "rf", "logreg", "qwen_det20"):
+            out.append((f"5.23 det20 {model} aurc", a.loc[model], 3, "5.23"))
+    if os.path.exists("results/det20_overlap.csv"):
+        o = pd.read_csv("results/det20_overlap.csv")
+        # §5.23 and §7.1 quote this as a range; both ends are checked.
+        out.append(("5.23 det20 phi errors min", o.phi_errors_mean.min(), 2, "5.23"))
+        out.append(("5.23 det20 phi errors max", o.phi_errors_mean.max(), 2, "5.23"))
     if os.path.exists("results/det20_draw_delta.csv"):
         d = pd.read_csv("results/det20_draw_delta.csv").set_index("metric")
         # The headline of 5.23: nondeterminism does not bias the mean but moves single seeds by
@@ -545,6 +573,41 @@ def claims():
         # 4 dp: at 3 this value sits on a rounding boundary (0.0315), and the paper should quote a
         # figure that recomputes exactly rather than one that depends on the rounding mode.
         out.append(("5.23 draw delta auroc mean abs", d.loc["auroc"].d_abs_mean, 4, "5.23"))
+    # --- 5.24: post-hoc calibration of the deterministic arm --------------------------------
+    if os.path.exists("results/calibration_det20/per_seed.csv"):
+        c = pd.read_csv("results/calibration_det20/per_seed.csv")
+        t = c[c.fold == "test"]
+        assert t.seed.nunique() == 20, f"calibration covers {t.seed.nunique()} seeds, not 20"
+        for kind in ("none", "temperature", "platt", "isotonic", "selected"):
+            g = t[t.calibration == kind]
+            for metric in ("brier", "ece", "logloss"):
+                out.append((f"5.24 {kind} {metric}", g[metric].mean(), 4, "5.24"))
+            out.append((f"5.24 {kind} auroc", g.auroc.mean(), 4, "5.24"))
+        # The construction check the section leans on: a monotone calibrator cannot move AUROC.
+        base = t[t.calibration == "none"].set_index("seed").auroc
+        for kind in ("temperature", "platt"):
+            moved = (t[t.calibration == kind].set_index("seed").auroc - base).abs().max()
+            assert moved == 0, f"{kind} moved AUROC by {moved}; §5.24 claims exactly zero"
+    if os.path.exists("results/calibration_det20/summary.csv"):
+        s = pd.read_csv("results/calibration_det20/summary.csv")
+        s = s[s.fold == "test"].set_index(["calibration", "metric"])
+        for kind, metric in (("selected", "brier"), ("selected", "logloss"), ("selected", "ece"),
+                             ("temperature", "brier"), ("isotonic", "logloss")):
+            r = s.loc[(kind, metric)]
+            out.append((f"5.24 d {kind} {metric}", r.d_mean, 4, "5.24"))
+            out.append((f"5.24 improved seeds {kind} {metric}", int(r.improved_seeds), 0, "5.24"))
+        # Stated in §5.24 as the honest qualification; if it ever becomes significant the section
+        # is wrong, so the assertion is here rather than left to a reader.
+        assert s.loc[("selected", "ece")].p_holm > 0.05, \
+            "§5.24 says the ECE improvement is not significant, but it now is"
+        assert s.loc[("selected", "brier")].p_holm < 0.05, \
+            "§5.24 says the Brier improvement survives Holm, but it no longer does"
+    if os.path.exists("results/calibration_det20/selection.csv"):
+        ch = pd.read_csv("results/calibration_det20/selection.csv")
+        out.append(("5.24 fitted temperature mean", ch.temperature.mean(), 2, "5.24"))
+        out.append(("5.24 fitted temperature sd", ch.temperature.std(), 2, "5.24"))
+        out.append(("5.24 seeds choosing no calibration",
+                    int((ch.chosen == "none").sum()), 0, "5.24"))
     # The resolution floor of docs/determinism_2026-11-11.md. Recomputed here because §5.22 and §8
     # now quote it in place of the bit-reproducibility tolerance, and because the whole point of
     # that document is that these are measurements rather than an account of noise.

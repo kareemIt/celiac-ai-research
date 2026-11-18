@@ -475,7 +475,7 @@ per fold (3.5%–19.6% of molecules) and mean |Δp| of 0.05–0.20. Seed 7 moved
 
 Put beside §6.1: **a single draw moves an individual seed's AUROC by up to 0.095, while the entire
 Qwen-versus-XGBoost gap is 0.0265.** Any claim resting on one nondeterministic draw of a handful of
-seeds was reporting draw noise at roughly four times the size of the effect being claimed. That is
+seeds was reporting draw noise at about three and a half times the size of the effect being claimed. That is
 the quantitative justification for the whole exercise, and it is why the archived arm cannot be
 patched up — only replaced or declared a draw.
 

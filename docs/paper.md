@@ -31,16 +31,19 @@ of 631 molecules, against 0.850 ± 0.058 for a QLoRA-fine-tuned Qwen3.5-9B (ΔAU
 [−0.076, −0.021], p = 0.007).
 
 That QLoRA comparison rested on a single training draw made without determinism enabled, so we
-replaced it with a reproducible 20-seed arm on corrected labels (§5.23), and the replacement changes
-the claim's shape rather than its direction. The fine-tuned model reaches 0.807 ± 0.103 AUROC
-against XGBoost's 0.833, but **no AUROC comparison survives multiple-comparison correction** — it
-is ahead on 9 of 20 seeds and the −0.027 interval touches zero — so we report no established
-difference in ranking ability. What is established is reliability: the language model is worse
-calibrated than all three cheap baselines (ΔBrier −0.036 to −0.046, Holm p ≤ 0.0083), has the worst
-selective-prediction AURC, and supports no cascade that improves on a baseline alone, its errors
-coinciding with theirs at φ = 0.58–0.65. The same arm shows why one draw could never have settled
-this: nondeterminism leaves the mean unmoved but moves individual seeds by up to 0.095 AUROC, about
-four times the gap in question.
+replaced it with a reproducible 20-seed arm on corrected labels (§5.23). The replacement changes the
+claim's shape, not its direction. The fine-tuned model reaches 0.807 ± 0.103 AUROC against
+XGBoost's 0.833, but **no AUROC comparison survives multiple-comparison correction** — it is ahead
+on 9 of 20 seeds and the −0.026 interval touches zero — so we report **no established difference in
+ranking ability**. What is established is reliability: it is worse calibrated than all three cheap
+baselines (ΔBrier −0.036 to −0.046, Holm p ≤ 0.0083), has the worst selective-prediction AURC, and
+supports no cascade that improves on a baseline alone, its errors coinciding with theirs at
+φ = 0.58–0.65. Post-hoc calibration repairs much of that defect without altering the standing: a
+method selected on validation data alone improves Brier by −0.026 and log loss by −0.189 (Holm
+p ≤ 0.044) while leaving AUROC unchanged by construction, yet calibrated Qwen still trails the
+*uncalibrated* baselines on Brier, and ECE does not improve significantly (§5.24). One training draw
+could never have settled any of this: nondeterminism leaves the mean unmoved while moving individual
+seeds by up to 0.095 AUROC, about three and a half times the gap in question.
 
 The more durable finding is methodological. Across eight experimental campaigns on this single
 target we encountered six distinct ways in which an evaluation protocol, or our own reading of it,
@@ -476,9 +479,21 @@ and backward pass has a deterministic kernel available and nothing required exem
 > Both artifacts are preserved and every number computed from them is correct as a description of
 > them. What is not available is regeneration. The consequence for the headline claim is in §8 and
 > the replacement protocol is in
-> [`qwen_20_seed_feasibility_2026-11-17.md`](qwen_20_seed_feasibility_2026-11-17.md) §6; until that
-> run exists, §4.6 should be read as applying to the KL-anchor experiment of §5.5 and not to the
-> fine-tuned-versus-baseline comparison.
+> [`qwen_20_seed_feasibility_2026-11-17.md`](qwen_20_seed_feasibility_2026-11-17.md) §6.
+>
+> **Resolved, 2026-11-18.** That replacement run exists and is §5.23: 20 seeds trained in strict
+> deterministic mode, with the settings recorded in each run's own provenance sidecar, and verified
+> by five checks before the experiment — among them two full repeats whose per-epoch and selected
+> predictions are byte-identical, and a preserved probe that reproduces at max \|Δ log-odds\| = 0
+> across a process restart. So the claim above now holds for the paper's **primary** Qwen result.
+> It remains inaccurate for the two older arms, which are retained as superseded draws:
+>
+> | arm | file | determinism |
+> |---|---|---|
+> | §5.23, the primary result (720 molecules, 20 seeds) | `results/jev_qlora_tg2_tg2v2_det20.csv` | **yes** — `deterministic=True` on every seed, asserted by `scripts/check_paper.py` |
+>
+> Read §4.6 as applying to the KL-anchor experiment of §5.5 and to §5.23, and **not** to the two
+> superseded arms in the table above.
 
 ---
 
@@ -652,6 +667,15 @@ contradicted** (§5.22): ΔECE becomes **+0.007 (p = 0.759)** and the fitted tem
 1.57 ± 0.77 to **2.06 ± 1.38**, range 0.23 to 5.09 — the same unidentifiability as the fingerprint
 models, whose own range widens to 0.52–9.17 on the corrected set. Read the claim without the
 exception: post-hoc calibration fails under scaffold shift for every model here.
+
+**§5.24 confirms this on ECE at 20 deterministic seeds and qualifies it on the proper scoring
+rules, which is a distinction this claim should carry.** On the replacement arm the fitted
+temperature is 2.19 ± 1.19 — the same unidentifiability — and the ECE improvement is again not
+significant (−0.031, Holm p = 0.192). So "post-hoc calibration does not reliably improve ECE under
+scaffold shift" holds for every model in the study, the language model included. But Brier
+(−0.026, Holm p = 0.044) and log loss (−0.189, Holm p = 0.025) *do* improve for the fine-tuned
+model, so the unqualified sentence "post-hoc calibration fails" is true only of ECE. Both claims
+are kept because they are not the same claim, and §5.24 states which metric each rests on.
 
 **Conformal prediction holds its coverage** under the same shift: 0.922 against a 0.90 target, with
 mean set size 1.32 and 66% of predictions decisive. It absorbs the shift by widening its sets rather
@@ -1919,7 +1943,7 @@ fingerprint-and-table baselines on both AUROC and AUPRC, losing **9 of 10 folds 
 message-passing and frozen-transformer entrants. Nothing survives Holm correction over the 55 pairs
 — ten folds is too few — so this is a direction, not an effect size. **§5.23 removes that excuse
 for the Qwen comparison specifically**: at 20 deterministic seeds the Wilcoxon floor is no longer
-binding, and the AUROC gap against XGBoost still does not survive correction (−0.027, CI touching
+binding, and the AUROC gap against XGBoost still does not survive correction (−0.026, CI touching
 zero, Qwen ahead on 9 of 20 seeds) — which makes it a small-and-unestablished effect rather than an
 underpowered one. The calibration gap, by contrast, does survive there. But §5.10's qualification that
 "Qwen QLoRA has the best AUPRC in the study" does not hold on the corrected labels, and **"no
@@ -1980,7 +2004,7 @@ library version is recorded in `results/jev_qlora_provenance_tg2v2_det20.json`.
 | Qwen3.5-9B, QLoRA, deterministic | 0.807 ± 0.103 | 0.811 | 0.199 | 0.206 | 0.164 |
 
 Paired per-seed, bootstrapped over seeds and Holm-corrected, the fine-tuned model is behind all
-three baselines on AUROC — −0.027 against XGBoost (95% CI [−0.057, +0.001]), −0.015 against the
+three baselines on AUROC — −0.026 against XGBoost (95% CI [−0.057, +0.001]), −0.015 against the
 forest, −0.009 against logistic regression — but **none of these survives correction** (Holm
 p ≥ 0.46), and Qwen is ahead on 9 of 20 seeds against XGBoost. What does survive is calibration:
 **ΔBrier −0.036 to −0.046, Holm p ≤ 0.0083, better on only 3–5 of 20 seeds.** It also has the worst
@@ -2002,7 +2026,7 @@ the archived draw on identical folds and labels: the mean is unmoved (ΔAUROC +0
 [−0.029, +0.028], 5 of 10 seeds each way, p = 0.92), so there is **no systematic bias**. But
 individual seeds move by mean |Δ| 0.0315 and **max 0.095 AUROC**, with 3.5%–19.6% of test decisions
 flipping and mean |Δp| of 0.05–0.20. A single draw therefore moves one seed's AUROC by up to
-0.095 while the entire Qwen-versus-XGBoost gap is 0.027 — the draw noise is roughly four times the
+0.095 while the entire Qwen-versus-XGBoost gap is 0.026 — the draw noise is about three and a half times the
 effect. This is the quantitative reason the archived arms are reported as draws. The `valid_brier`
 → `valid_auroc` rule change is confounded with determinism in this comparison and is not
 decomposed.
@@ -2014,6 +2038,118 @@ from the same 720 molecules and the same source-paper population, so this buys p
 dataset, not generalization. A Windows maintenance reboot interrupted the run at seed 13; it was
 resumed, which the seed-independence check above licenses, and the 14 completed seeds are
 byte-identical across the resume.
+
+### 5.24 Post-hoc calibration repairs the fine-tuned model's probabilities without making it competitive — *demonstrated on proper scoring rules, null on ECE*
+
+§5.23 leaves the fine-tuned model in a specific position: **no established deficit in
+discrimination, but a firm one in reliability** (ΔBrier −0.036 to −0.046 against the three
+baselines, Holm p ≤ 0.0083, worst ECE of the four). Those are different failures with different
+remedies. Discrimination is a property of the ordering the model induces and can only be improved by
+a better model. Calibration is a property of the numbers attached to that ordering, and a monotone
+post-hoc transform can fix it for the cost of a few seconds of CPU. So the natural question is
+whether the reliability deficit is intrinsic or merely uncorrected. Full protocol and tables:
+[`qwen_calibration_det20_2026-11-18.md`](qwen_calibration_det20_2026-11-18.md).
+
+**Method.** Three standard calibrators are fit on each seed's validation fold and applied unchanged
+to its test fold: **temperature scaling** (one scalar dividing the logits, chosen by validation
+NLL), **Platt scaling** (a two-parameter logistic fit, which can also shift the base rate), and
+**isotonic regression** (non-parametric monotone). No model is retrained; the experiment reads the
+log-odds the 20 deterministic seeds already saved for both folds.
+
+**Why the method must also be chosen on validation data.** Reporting all three calibrators scored on
+test and quoting the best is a leak, even though each individual calibrator was fit honestly: the
+*choice among them* is then made with test labels, and the resulting figure is unobtainable in
+deployment. Our own earlier calibration analysis presents exactly such a table. The deployable arm
+here therefore selects per seed **inside the validation fold**: stratified 5-fold cross-validation
+within that fold estimates each method's out-of-sample NLL, the winner is refit on the whole
+validation fold, and only then is test touched. Ties resolve toward the simpler method, so a
+calibrator is adopted only when it beats leaving the probabilities alone. The cross-validation is
+load-bearing rather than decorative — scored in-sample, isotonic regression wins on essentially
+every seed, because it can drive in-sample NLL near zero on a fold of 49–97 molecules.
+
+**What validation chose.** Platt on 7 seeds, temperature on 6, isotonic on 1, and **no calibration
+at all on 6 of 20**. Fitted temperature across seeds is **2.19 ± 1.19** (range 0.96–5.34): above
+one, confirming overconfidence as the mechanism behind §5.23's ECE. No single recipe dominates, so a
+blanket "apply temperature scaling" would have calibrated six seeds that validation declined to
+touch.
+
+| method (test fold, 20 seeds) | AUROC | AUPRC | Brier | ECE | log loss |
+|---|---|---|---|---|---|
+| raw Qwen (no calibration) | 0.8067 | 0.8114 | 0.1989 | 0.2058 | 0.7122 |
+| temperature | 0.8067 | 0.8114 | 0.1760 | 0.1780 | 0.5299 |
+| Platt | 0.8067 | 0.8114 | 0.1748 | 0.1780 | 0.5351 |
+| isotonic | 0.7877 | 0.7623 | 0.1838 | **0.1606** | 0.9583 |
+| **validation-selected (deployable)** | 0.8075 | 0.8090 | **0.1731** | 0.1754 | **0.5236** |
+
+Paired per seed, bootstrap CIs over seeds, Wilcoxon, Holm-corrected within each metric:
+
+| arm | metric | Δ vs raw | 95% CI | improved | p (Holm) |
+|---|---|---|---|---|---|
+| **selected** | **Brier** | **−0.0258** | [−0.0455, −0.0095] | 11/20 | **0.044** |
+| **selected** | **log loss** | **−0.1886** | [−0.3622, −0.0536] | 11/20 | **0.025** |
+| selected | ECE | −0.0305 | [−0.0612, −0.0031] | 10/20 | 0.192 |
+| temperature | Brier | −0.0230 | [−0.0413, −0.0073] | 15/20 | **0.044** |
+| isotonic | log loss | **+0.2461** | [+0.0321, +0.4959] | 6/20 | 0.066 |
+
+**Three results, and they do not all point the same way.**
+
+*The proper scoring rules improve, and the improvement survives correction.* Brier −0.026 and log
+loss −0.189, both Holm-significant. This is a real repair of a real defect.
+
+*ECE does not improve significantly* (−0.031, Holm p = 0.192). The metric on which §5.23 indicted
+the model is the one calibration fails to move reliably, so the reliability claim must be stated on
+Brier and log loss or not at all.
+
+*Isotonic regression is a cautionary case.* It posts the **best ECE in the table and the worst log
+loss of any arm including no calibration** (0.958 against 0.712) — the signature of a non-parametric
+fit reproducing its own small training fold's bin frequencies while making confident out-of-sample
+errors. It is also the only arm that damages discrimination, by creating ties: ΔAUROC −0.019 (Holm
+p = 0.027) and ΔAUPRC −0.049 (Holm p < 0.0001), both significant. **A reader ranking this table by
+ECE would deploy the worst method in it**, which is the argument for selecting on a proper scoring
+rule. Validation-only selection picked isotonic on one seed of twenty; a test-label selection on
+ECE would have picked it for all.
+
+**Calibration cannot and did not improve discrimination.** Temperature and Platt scaling are
+strictly monotone maps of the score, so AUROC and AUPRC are unchanged **exactly, to the printed
+digit** (Δ = 0.000000) — a construction check, not a finding, and pinned by a unit test. The
+selected arm moves by +0.0008 AUROC only because one seed chose isotonic. **An improved Brier or log
+loss here means better-calibrated probabilities over the same ranking, and nothing else**; no
+conclusion of §5.22 or §5.23 about which model discriminates better is affected.
+
+**The gain is concentrated, and reported as such.** Of 20 seeds, 11 improve, 3 get worse, and 6 are
+unchanged because validation declined to calibrate — so of the 14 seeds that actually applied a
+calibrator, 11 improved and 3 were made worse. The median ΔBrier is −0.0126, so this is not an
+artifact of a few runs; but **the three largest gains total −0.311 of a −0.517 total, about 60%**,
+and all three are among the hardest folds (seed 19, the arm's worst at 0.561 AUROC, alone
+contributes −0.146). The mechanism is coherent — calibration helps most where the model was most
+overconfident, which is where it performs worst — but a reader should expect the benefit to be
+uneven across chemistry rather than uniform.
+
+**It does not close the gap to the baselines.** Paired on the ten seeds the baselines' calibration
+sweep shares with this arm (fold identity asserted, not assumed: per-seed test sizes match exactly),
+calibrated Qwen remains worse than the **uncalibrated** baselines on Brier — +0.027 against XGBoost
+(95% CI [+0.002, +0.053]), +0.026 against random forest ([+0.005, +0.049]), better on only 2 of 10
+seeds. On log loss it reaches parity with uncalibrated XGBoost (−0.0008) and beats logistic
+regression (−0.028). And calibration makes the **baselines** worse on Brier (random forest 0.128 →
+0.142 under temperature), because they were already well calibrated and post-hoc fitting on 49–97
+points only adds variance — so the gap narrows because Qwen improves, not because they degrade
+toward it.
+
+**The defensible claim is therefore narrow: post-hoc calibration repairs a specific, measurable
+defect in the fine-tuned model's probabilities — overconfidence by a factor of about 2.2 — and
+leaves its standing against cheap baselines unchanged.** It is still behind on AUROC (§5.23), behind
+on Brier after calibration, and matches a baseline on exactly one metric. Calibration is worth
+applying; it is not a reason to prefer the model.
+
+**Limitations.** The validation fold that fits the calibrators is also the fold that selected each
+seed's training epoch. It never contributed a gradient, but one discrete choice among three epochs
+was made on it, so **the reported gains are optimistic by a small, unmeasured amount**; a fourth
+fold would have cost roughly 60 molecules from an already small set. Isotonic regression is not
+supported at 49–97 validation points and is reported as a negative result rather than tuned.
+Section §6 of the companion report covers ten seeds rather than twenty, because the baselines'
+calibration sweep covers ten. And as in §5.23, all 20 seeds draw from the same 720 molecules and the
+same source-paper population, varying only the scaffold split: these intervals describe this dataset
+more precisely and say nothing about new chemical populations.
 
 ---
 
@@ -2115,7 +2251,7 @@ survive correct scoring.
 **The deterministic 20-seed arm of §5.23 sharpens this into two claims of different strengths, and
 they should not be conflated.** On *discrimination*, the fine-tuned model is behind all three cheap
 baselines, but no AUROC gap survives multiple-comparison correction — it is ahead of XGBoost on 9 of
-20 seeds, and the −0.027 interval touches zero. The correct statement is that we found **no
+20 seeds, and the −0.026 interval touches zero. The correct statement is that we found **no
 established difference in ranking ability**, not that the language model is measurably worse at it.
 On *calibration*, the result is firm: worse than all three baselines at Holm p ≤ 0.0083, better on
 only 3–5 of 20 seeds, with the worst selective-prediction AURC of the four. So the case against the
@@ -2123,9 +2259,23 @@ language model here rests on reliability and cost, not on discrimination — and
 that no cascade recovers value from it, since its errors coincide with the baselines' at
 φ = 0.58–0.65 and the baselines correct it more often than it corrects them.
 
+**Calibration repairs part of the reliability case and none of the discrimination one, and the two
+must not be run together.** §5.24 shows a validation-selected post-hoc calibrator improving the
+fine-tuned model's Brier and log loss at Holm p ≤ 0.044. It would be a mistake to read that as the
+model having become a better predictor of activity: temperature and Platt scaling are strictly
+monotone maps of the score, so **AUROC and AUPRC are unchanged exactly**, and every molecule is
+ranked where it was before. The improvement means the probabilities attached to that unchanged
+ranking are less overconfident — worth having for triage thresholds and for selective prediction,
+and irrelevant to which model orders compounds better. Two qualifications travel with it: ECE does
+not improve significantly, and roughly 60% of the Brier gain comes from three of twenty seeds, all
+of them folds where the model performs worst and was therefore most overconfident, so the benefit
+should be expected to be uneven across chemistry rather than uniform. After calibration the
+fine-tuned model still trails the uncalibrated baselines on Brier, so nothing here changes which
+model we would use.
+
 That arm carries a second lesson that applies to any comparison of this size. Training
 nondeterminism moves a single seed's AUROC by up to 0.095 while leaving the mean unchanged — about
-four times the Qwen-versus-XGBoost gap. **A difference of this magnitude cannot be established from
+three and a half times the Qwen-versus-XGBoost gap. **A difference of this magnitude cannot be established from
 one training draw at all**, whichever direction it points, which is why our own earlier
 single-draw framing of this comparison is reported as superseded rather than refined.
 
@@ -2228,7 +2378,7 @@ the corrected 720-molecule set, one of which finds the Brier deficit on 10 of 10
 and is reported in §5.23; it is the paper's primary Qwen result, and the arms described in this
 paragraph are retained as superseded single draws. That arm also measured what the old draws were
 worth: nondeterminism leaves the mean unmoved (ΔAUROC +0.0005, CI spanning zero, 5 of 10 seeds each
-way) but moves individual seeds by up to **0.095 AUROC**, roughly four times the
+way) but moves individual seeds by up to **0.095 AUROC**, about three and a half times the
 Qwen-versus-XGBoost gap it was used to establish. The honest consequence is that the *direction*
 survives and the *AUROC effect size does not*: on 20 reproducible seeds no AUROC comparison
 survives Holm correction, while the calibration deficit does (Holm p ≤ 0.0083). Readers should take
@@ -2253,6 +2403,19 @@ deterministic 20-seed arm of §5.23 it selected the final epoch on **9 of 20 see
 0.807 ± 0.103 is a lower bound for the same reason. The budget was deliberately left frozen rather
 than extended after the results were seen, since retuning a hyperparameter in response to an
 observed outcome is the failure mode this paper is about.
+
+**The calibration gains of §5.24 are optimistic, concentrated, and measured on one metric family.**
+Three qualifications, none of which we can remove with the data available. First, the validation
+fold that fits each seed's calibrator is the same fold that selected that seed's training epoch; it
+contributed no gradient, but one discrete choice among three epochs was made on it, so the reported
+improvements are **optimistic by a small, unmeasured amount**. Carving a fourth fold would have cost
+roughly 60 molecules from a 720-molecule set, which we judged the worse trade. Second, about **60%
+of the Brier gain comes from three of twenty seeds**, all folds where the model performs worst and
+is therefore most overconfident; the median seed does improve, so this is not an artifact of a few
+runs, but the benefit should be expected to be uneven across chemistry. Of the 14 seeds where
+validation chose to calibrate at all, 11 improved and 3 were made worse. Third, the improvement is
+significant on Brier and log loss and **not** on ECE, so it should never be quoted as calibration
+having been "fixed" without naming the metric.
 
 **Twenty seeds buy precision on 720 molecules, not generalization.** The seeds of §5.23 vary only
 the Bemis–Murcko scaffold split; every one draws from the same 720 molecules and the same
@@ -2677,10 +2840,14 @@ a collaborator as a test of the model, not as a set of candidate compounds.
 ### 10.1 Findings by status
 
 **Statistically supported:** random splits leak on this dataset (38.6% identical fingerprints);
-censored measurements are informative negatives (305 → 367 molecules); a tuned random forest beats
-the QLoRA-fine-tuned 9B language model (−0.049 AUROC, 95% CI [−0.076, −0.021]); fine-tuning
+censored measurements are informative negatives (305 → 367 molecules); **the cheap baselines are
+better calibrated than the QLoRA-fine-tuned 9B language model** (ΔBrier −0.036 to −0.046 against
+all three, Holm p ≤ 0.0083, on 20 deterministic seeds, §5.23) — note that the *discrimination*
+claim this list previously carried in this slot (−0.049 AUROC, 95% CI [−0.076, −0.021]) came from a
+single non-deterministic draw and is **not** statistically supported on the replacement arm, where
+no AUROC comparison survives correction (§5.23, §8); fine-tuning
 substantially improves on zero-shot (+0.199, 10/10 seeds); below 0.4 Tanimoto all models rank at chance *on TG2*, while CDK2 retains
-0.739 in the same regime, so the floor is dataset-specific; temperature scaling fails under scaffold shift while conformal prediction holds coverage
+0.739 in the same regime, so the floor is dataset-specific; temperature scaling does not reliably improve ECE under scaffold shift for any model, the fine-tuned one included (§5.6, §5.24), while conformal prediction holds coverage
 (0.922 against 0.90); confidence-based abstention cuts error 15.5% → 6.5%; 103 of 132 TG2-potent
 molecules with paired data also inhibit FXIII-A; between-publication offset in kinact/Ki (0.50 log)
 rivals within-publication spread (0.57 log); QLoRA training can be made bit-exact, and the cause of
@@ -3160,6 +3327,7 @@ cuDNN 9.24), transformers 5.21.0, peft 0.21.2, bitsandbytes 0.50.2, NumPy 2.5.4.
 | QLoRA fine-tune | `python scripts/run_jev_qlora.py --seeds 10 --epochs 3 --data combined --kl {0,1} --deterministic --tag det_kl{0,1}` | GPU, ~6 h |
 | **QLoRA, primary arm (§5.23)** | `python scripts/run_jev_qlora.py --seeds 20 --epochs 3 --data combined --kl 0 --policy exact --deterministic --select valid_auroc --tag tg2v2_det20` | GPU, ~6.8 h |
 | Qwen vs baselines, 20 seeds | `python scripts/analyse_det20_comparison.py` | CPU, ~1 min |
+| Qwen post-hoc calibration (§5.24) | `python scripts/analyse_det20_calibration.py` | CPU, seconds |
 | Determinism probe | `python scripts/check_determinism.py --steps 64 --repeats 3` | GPU, minutes |
 | End-to-end reproducibility | `python scripts/compare_repro.py` | CPU, seconds |
 | Novelty statistics | `python scripts/run_novelty_stats.py` | CPU, seconds |

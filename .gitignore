@@ -15,6 +15,14 @@ results/*
 # tables in its own directory needs the directory un-ignored before its files can be.
 !results/calibration_det20/
 !results/calibration_det20/*.csv
+# Provenance sidecars are a result, not a log: they hold the resolved arguments, determinism
+# settings and library versions that section 5.23 cites as the record of how the arm was trained.
+# A fresh checkout without them cannot check the paper's reproducibility claims. ~1 KB each.
+!results/jev_qlora_provenance_*.json
+# A narrow exception to "not logs": these four are the evidence for the determinism self-checks of
+# section 5.23, which the reports cite by name. 66 KB in total. Other logs stay untracked.
+!results/tg2v2_det20.log
+!results/selfcheck_*.log
 # 118 MB of exported MAO-B folds, over GitHub's 100 MB file limit.
 # scripts/export_splits.py regenerates it byte-for-byte.
 results/splits_maob.csv

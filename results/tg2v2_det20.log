@@ -1,0 +1,153 @@
+determinism: {'seed': 0, 'strict': True, 'CUBLAS_WORKSPACE_CONFIG': ':4096:8', 'deterministic_algorithms': True, 'cudnn_deterministic': True, 'tf32': False}
+provenance: {'argv': '--seeds 20 --epochs 3 --data combined --kl 0 --policy exact --deterministic --select valid_auroc --tag tg2v2_det20', 'args': {'seeds': 20, 'epochs': 3, 'data': 'combined', 'kl': 0.0, 'deterministic': True, 'loose': False, 'tag': 'tg2v2_det20', 'optim': 'paged8bit', 'policy': 'exact', 'select': 'valid_auroc', 'no_compare': False}, 'deterministic': True, 'determinism': {'seed': 0, 'strict': True, 'CUBLAS_WORKSPACE_CONFIG': ':4096:8', 'deterministic_algorithms': True, 'cudnn_deterministic': True, 'tf32': False}, 'env': {'python': '3.12.16', 'torch': '2.14.1+cu130', 'cuda': '13.0', 'transformers': '5.21.0', 'bitsandbytes': '0.50.2', 'numpy': '2.5.4', 'gpu': 'NVIDIA GeForce RTX 5070 Ti'}}
+Loading weights:   0%|          | 0/427 [00:00<?, ?it/s]Loading weights:   0%|          | 1/427 [00:05<42:26,  5.98s/it]Loading weights:   0%|          | 2/427 [00:10<35:18,  4.98s/it]Loading weights:   2%|▏         | 7/427 [00:10<07:08,  1.02s/it]Loading weights:   2%|▏         | 9/427 [00:10<05:06,  1.36it/s]Loading weights:   2%|▏         | 10/427 [00:11<04:19,  1.61it/s]Loading weights:   3%|▎         | 12/427 [00:11<02:56,  2.35it/s]Loading weights:   3%|▎         | 14/427 [00:11<02:44,  2.52it/s]Loading weights:   4%|▎         | 15/427 [00:12<02:37,  2.61it/s]Loading weights:   5%|▌         | 23/427 [00:12<00:57,  6.97it/s]Loading weights:   6%|▌         | 25/427 [00:12<00:50,  7.92it/s]Loading weights:   6%|▋         | 27/427 [00:12<00:57,  6.93it/s]Loading weights:   7%|▋         | 29/427 [00:13<01:07,  5.92it/s]Loading weights:   9%|▊         | 37/427 [00:13<00:32, 12.03it/s]Loading weights:   9%|▉         | 40/427 [00:13<00:30, 12.86it/s]Loading weights:  10%|█         | 43/427 [00:14<00:48,  7.85it/s]Loading weights:  11%|█         | 46/427 [00:14<00:45,  8.37it/s]Loading weights:  11%|█         | 48/427 [00:15<00:53,  7.08it/s]Loading weights:  13%|█▎        | 54/427 [00:15<00:34, 10.82it/s]Loading weights:  15%|█▍        | 62/427 [00:15<00:21, 17.18it/s]Loading weights:  15%|█▌        | 65/427 [00:15<00:19, 18.20it/s]Loading weights:  16%|█▌        | 68/427 [00:16<00:31, 11.25it/s]Loading weights:  18%|█▊        | 76/427 [00:16<00:19, 17.75it/s]Loading weights:  19%|█▊        | 80/427 [00:16<00:22, 15.68it/s]Loading weights:  19%|█▉        | 83/427 [00:17<00:26, 12.78it/s]Loading weights:  21%|██        | 90/427 [00:17<00:18, 18.22it/s]Loading weights:  22%|██▏       | 93/427 [00:17<00:18, 17.77it/s]Loading weights:  22%|██▏       | 96/427 [00:18<00:32, 10.16it/s]Loading weights:  23%|██▎       | 99/427 [00:18<00:30, 10.78it/s]Loading weights:  24%|██▎       | 101/427 [00:19<00:38,  8.51it/s]Loading weights:  25%|██▍       | 105/427 [00:19<00:27, 11.55it/s]Loading weights:  25%|██▌       | 107/427 [00:19<00:28, 11.30it/s]Loading weights:  27%|██▋       | 115/427 [00:19<00:17, 17.85it/s]Loading weights:  28%|██▊       | 118/427 [00:19<00:18, 16.47it/s]Loading weights:  28%|██▊       | 120/427 [00:20<00:31,  9.90it/s]Loading weights:  29%|██▊       | 122/427 [00:20<00:34,  8.85it/s]Loading weights:  30%|███       | 129/427 [00:20<00:20, 14.37it/s]Loading weights:  31%|███       | 132/427 [00:21<00:20, 14.57it/s]Loading weights:  31%|███▏      | 134/427 [00:21<00:31,  9.33it/s]Loading weights:  32%|███▏      | 136/427 [00:22<00:37,  7.81it/s]Loading weights:  33%|███▎      | 143/427 [00:22<00:22, 12.49it/s]Loading weights:  34%|███▍      | 146/427 [00:22<00:21, 13.05it/s]Loading weights:  35%|███▍      | 148/427 [00:22<00:29,  9.54it/s]Loading weights:  35%|███▌      | 150/427 [00:23<00:29,  9.29it/s]Loading weights:  36%|███▌      | 152/427 [00:23<00:31,  8.75it/s]Loading weights:  36%|███▌      | 154/427 [00:24<00:43,  6.23it/s]Loading weights:  37%|███▋      | 158/427 [00:24<00:28,  9.52it/s]Loading weights:  37%|███▋      | 160/427 [00:24<00:27,  9.83it/s]Loading weights:  39%|███▉      | 168/427 [00:24<00:15, 16.78it/s]Loading weights:  40%|████      | 171/427 [00:24<00:15, 16.89it/s]Loading weights:  41%|████      | 174/427 [00:25<00:28,  9.03it/s]Loading weights:  43%|████▎     | 182/427 [00:25<00:16, 15.31it/s]Loading weights:  43%|████▎     | 185/427 [00:25<00:14, 16.29it/s]Loading weights:  44%|████▍     | 188/427 [00:26<00:25,  9.47it/s]Loading weights:  46%|████▌     | 196/427 [00:26<00:14, 15.43it/s]Loading weights:  47%|████▋     | 200/427 [00:27<00:16, 14.08it/s]Loading weights:  48%|████▊     | 203/427 [00:27<00:19, 11.59it/s]Loading weights:  48%|████▊     | 205/427 [00:27<00:19, 11.13it/s]Loading weights:  48%|████▊     | 207/427 [00:28<00:24,  8.87it/s]Loading weights:  50%|████▉     | 213/427 [00:28<00:19, 10.77it/s]Loading weights:  52%|█████▏    | 221/427 [00:28<00:12, 16.40it/s]Loading weights:  52%|█████▏    | 224/427 [00:28<00:12, 16.17it/s]Loading weights:  53%|█████▎    | 226/427 [00:29<00:17, 11.65it/s]Loading weights:  53%|█████▎    | 228/427 [00:29<00:17, 11.20it/s]Loading weights:  55%|█████▌    | 235/427 [00:29<00:10, 17.63it/s]Loading weights:  56%|█████▌    | 238/427 [00:29<00:10, 18.31it/s]Loading weights:  56%|█████▋    | 241/427 [00:30<00:20,  9.23it/s]Loading weights:  58%|█████▊    | 249/427 [00:30<00:11, 15.28it/s]Loading weights:  59%|█████▉    | 252/427 [00:31<00:10, 16.18it/s]Loading weights:  60%|█████▉    | 255/427 [00:31<00:16, 10.20it/s]Loading weights:  60%|██████    | 258/427 [00:31<00:15, 11.07it/s]Loading weights:  61%|██████    | 260/427 [00:32<00:18,  9.05it/s]Loading weights:  62%|██████▏   | 266/427 [00:32<00:12, 13.02it/s]Loading weights:  64%|██████▍   | 274/427 [00:32<00:07, 19.68it/s]Loading weights:  65%|██████▍   | 277/427 [00:32<00:07, 18.97it/s]Loading weights:  66%|██████▌   | 280/427 [00:33<00:13, 11.01it/s]Loading weights:  67%|██████▋   | 288/427 [00:33<00:07, 17.38it/s]Loading weights:  68%|██████▊   | 291/427 [00:33<00:07, 18.13it/s]Loading weights:  69%|██████▉   | 294/427 [00:34<00:15,  8.74it/s]Loading weights:  71%|███████   | 302/427 [00:34<00:08, 14.22it/s]Loading weights:  72%|███████▏  | 306/427 [00:35<00:09, 13.08it/s]Loading weights:  72%|███████▏  | 309/427 [00:35<00:10, 10.91it/s]Loading weights:  73%|███████▎  | 311/427 [00:35<00:11, 10.41it/s]Loading weights:  73%|███████▎  | 313/427 [00:36<00:13,  8.55it/s]Loading weights:  75%|███████▍  | 319/427 [00:36<00:08, 12.31it/s]Loading weights:  77%|███████▋  | 327/427 [00:36<00:05, 18.85it/s]Loading weights:  77%|███████▋  | 330/427 [00:36<00:05, 19.22it/s]Loading weights:  78%|███████▊  | 333/427 [00:37<00:08, 11.36it/s]Loading weights:  80%|███████▉  | 341/427 [00:37<00:04, 17.82it/s]Loading weights:  81%|████████  | 344/427 [00:37<00:04, 17.25it/s]Loading weights:  81%|████████▏ | 347/427 [00:38<00:07, 10.76it/s]Loading weights:  83%|████████▎ | 355/427 [00:38<00:04, 16.91it/s]Loading weights:  84%|████████▍ | 358/427 [00:38<00:03, 17.42it/s]Loading weights:  90%|████████▉ | 384/427 [00:39<00:01, 36.12it/s]Loading weights:  91%|█████████ | 388/427 [00:39<00:01, 24.61it/s]Loading weights:  92%|█████████▏| 394/427 [00:39<00:01, 26.65it/s]Loading weights:  93%|█████████▎| 398/427 [00:40<00:01, 21.26it/s]Loading weights:  94%|█████████▍| 401/427 [00:40<00:01, 15.87it/s]Loading weights:  96%|█████████▌| 408/427 [00:40<00:00, 20.94it/s]Loading weights:  96%|█████████▋| 411/427 [00:40<00:00, 21.18it/s]Loading weights:  97%|█████████▋| 414/427 [00:41<00:01, 12.39it/s]Loading weights:  98%|█████████▊| 417/427 [00:41<00:00, 12.71it/s]Loading weights:  98%|█████████▊| 419/427 [00:42<00:00,  9.88it/s]Loading weights: 100%|█████████▉| 425/427 [00:42<00:00, 13.17it/s]Loading weights: 100%|██████████| 427/427 [00:42<00:00, 10.04it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+  seed 0 epoch 1: valid valid_auroc 0.736 (361s)
+  seed 0 epoch 2: valid valid_auroc 0.853 (678s)
+  seed 0 epoch 3: valid valid_auroc 0.858 (991s)
+  seed 0: valid_auroc rule selects epoch 3
+/home/kareem/projects/celiac-ai-research/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in Qwen/Qwen3.5-9B - will assume that the vocabulary was not modified.
+  warnings.warn(
+  seed 0: test AUROC 0.924, best epoch 3
+  seed 1 epoch 1: valid valid_auroc 0.858 (341s)
+  seed 1 epoch 2: valid valid_auroc 0.891 (642s)
+  seed 1 epoch 3: valid valid_auroc 0.910 (947s)
+  seed 1: valid_auroc rule selects epoch 3
+/home/kareem/projects/celiac-ai-research/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in Qwen/Qwen3.5-9B - will assume that the vocabulary was not modified.
+  warnings.warn(
+  seed 1: test AUROC 0.835, best epoch 3
+  seed 2 epoch 1: valid valid_auroc 0.812 (344s)
+  seed 2 epoch 2: valid valid_auroc 0.877 (654s)
+  seed 2 epoch 3: valid valid_auroc 0.862 (964s)
+  seed 2: valid_auroc rule selects epoch 2
+/home/kareem/projects/celiac-ai-research/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in Qwen/Qwen3.5-9B - will assume that the vocabulary was not modified.
+  warnings.warn(
+  seed 2: test AUROC 0.891, best epoch 2
+  seed 3 epoch 1: valid valid_auroc 0.740 (346s)
+  seed 3 epoch 2: valid valid_auroc 0.692 (657s)
+  seed 3 epoch 3: valid valid_auroc 0.675 (969s)
+  seed 3: valid_auroc rule selects epoch 1
+/home/kareem/projects/celiac-ai-research/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in Qwen/Qwen3.5-9B - will assume that the vocabulary was not modified.
+  warnings.warn(
+  seed 3: test AUROC 0.955, best epoch 1
+  seed 4 epoch 1: valid valid_auroc 0.635 (349s)
+  seed 4 epoch 2: valid valid_auroc 0.819 (661s)
+  seed 4 epoch 3: valid valid_auroc 0.779 (972s)
+  seed 4: valid_auroc rule selects epoch 2
+/home/kareem/projects/celiac-ai-research/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in Qwen/Qwen3.5-9B - will assume that the vocabulary was not modified.
+  warnings.warn(
+  seed 4: test AUROC 0.935, best epoch 2
+  seed 5 epoch 1: valid valid_auroc 0.891 (347s)
+  seed 5 epoch 2: valid valid_auroc 0.898 (658s)
+  seed 5 epoch 3: valid valid_auroc 0.855 (971s)
+  seed 5: valid_auroc rule selects epoch 2
+/home/kareem/projects/celiac-ai-research/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in Qwen/Qwen3.5-9B - will assume that the vocabulary was not modified.
+  warnings.warn(
+  seed 5: test AUROC 0.847, best epoch 2
+  seed 6 epoch 1: valid valid_auroc 0.735 (350s)
+  seed 6 epoch 2: valid valid_auroc 0.779 (663s)
+  seed 6 epoch 3: valid valid_auroc 0.764 (977s)
+  seed 6: valid_auroc rule selects epoch 2
+/home/kareem/projects/celiac-ai-research/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in Qwen/Qwen3.5-9B - will assume that the vocabulary was not modified.
+  warnings.warn(
+  seed 6: test AUROC 0.766, best epoch 2
+  seed 7 epoch 1: valid valid_auroc 0.758 (350s)
+  seed 7 epoch 2: valid valid_auroc 0.740 (666s)
+  seed 7 epoch 3: valid valid_auroc 0.743 (982s)
+  seed 7: valid_auroc rule selects epoch 1
+/home/kareem/projects/celiac-ai-research/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in Qwen/Qwen3.5-9B - will assume that the vocabulary was not modified.
+  warnings.warn(
+  seed 7: test AUROC 0.669, best epoch 1
+  seed 8 epoch 1: valid valid_auroc 0.699 (353s)
+  seed 8 epoch 2: valid valid_auroc 0.798 (669s)
+  seed 8 epoch 3: valid valid_auroc 0.751 (984s)
+  seed 8: valid_auroc rule selects epoch 2
+/home/kareem/projects/celiac-ai-research/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in Qwen/Qwen3.5-9B - will assume that the vocabulary was not modified.
+  warnings.warn(
+  seed 8: test AUROC 0.842, best epoch 2
+  seed 9 epoch 1: valid valid_auroc 0.739 (352s)
+  seed 9 epoch 2: valid valid_auroc 0.788 (670s)
+  seed 9 epoch 3: valid valid_auroc 0.811 (987s)
+  seed 9: valid_auroc rule selects epoch 3
+/home/kareem/projects/celiac-ai-research/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in Qwen/Qwen3.5-9B - will assume that the vocabulary was not modified.
+  warnings.warn(
+  seed 9: test AUROC 0.778, best epoch 3
+  seed 10 epoch 1: valid valid_auroc 0.789 (350s)
+  seed 10 epoch 2: valid valid_auroc 0.827 (664s)
+  seed 10 epoch 3: valid valid_auroc 0.818 (979s)
+  seed 10: valid_auroc rule selects epoch 2
+/home/kareem/projects/celiac-ai-research/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in Qwen/Qwen3.5-9B - will assume that the vocabulary was not modified.
+  warnings.warn(
+  seed 10: test AUROC 0.822, best epoch 2
+  seed 11 epoch 1: valid valid_auroc 0.684 (351s)
+  seed 11 epoch 2: valid valid_auroc 0.670 (665s)
+  seed 11 epoch 3: valid valid_auroc 0.724 (980s)
+  seed 11: valid_auroc rule selects epoch 3
+/home/kareem/projects/celiac-ai-research/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in Qwen/Qwen3.5-9B - will assume that the vocabulary was not modified.
+  warnings.warn(
+  seed 11: test AUROC 0.674, best epoch 3
+  seed 12 epoch 1: valid valid_auroc 0.893 (353s)
+  seed 12 epoch 2: valid valid_auroc 0.881 (668s)
+  seed 12 epoch 3: valid valid_auroc 0.853 (983s)
+  seed 12: valid_auroc rule selects epoch 1
+/home/kareem/projects/celiac-ai-research/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in Qwen/Qwen3.5-9B - will assume that the vocabulary was not modified.
+  warnings.warn(
+  seed 12: test AUROC 0.877, best epoch 1
+  seed 13 epoch 1: valid valid_auroc 0.889 (352s)
+  seed 13 epoch 2: valid valid_auroc 0.890 (669s)
+  seed 13 epoch 3: valid valid_auroc 0.894 (984s)
+  seed 13: valid_auroc rule selects epoch 3
+/home/kareem/projects/celiac-ai-research/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in Qwen/Qwen3.5-9B - will assume that the vocabulary was not modified.
+  warnings.warn(
+  seed 13: test AUROC 0.743, best epoch 3
+determinism: {'seed': 0, 'strict': True, 'CUBLAS_WORKSPACE_CONFIG': ':4096:8', 'deterministic_algorithms': True, 'cudnn_deterministic': True, 'tf32': False}
+provenance: {'argv': '--seeds 20 --epochs 3 --data combined --kl 0 --policy exact --deterministic --select valid_auroc --tag tg2v2_det20 --resume', 'args': {'seeds': 20, 'epochs': 3, 'data': 'combined', 'kl': 0.0, 'deterministic': True, 'loose': False, 'tag': 'tg2v2_det20', 'optim': 'paged8bit', 'policy': 'exact', 'select': 'valid_auroc', 'resume': True, 'no_compare': False}, 'deterministic': True, 'determinism': {'seed': 0, 'strict': True, 'CUBLAS_WORKSPACE_CONFIG': ':4096:8', 'deterministic_algorithms': True, 'cudnn_deterministic': True, 'tf32': False}, 'env': {'python': '3.12.16', 'torch': '2.14.1+cu130', 'cuda': '13.0', 'transformers': '5.21.0', 'bitsandbytes': '0.50.2', 'numpy': '2.5.4', 'gpu': 'NVIDIA GeForce RTX 5070 Ti'}}
+Loading weights:   0%|          | 0/427 [00:00<?, ?it/s]Loading weights:   0%|          | 1/427 [00:04<31:31,  4.44s/it]Loading weights:   0%|          | 2/427 [00:08<31:40,  4.47s/it]Loading weights:   2%|▏         | 7/427 [00:09<06:21,  1.10it/s]Loading weights:   2%|▏         | 9/427 [00:09<04:32,  1.54it/s]Loading weights:   3%|▎         | 12/427 [00:09<02:51,  2.42it/s]Loading weights:   3%|▎         | 14/427 [00:10<02:34,  2.68it/s]Loading weights:   4%|▎         | 15/427 [00:10<02:25,  2.83it/s]Loading weights:   5%|▌         | 23/427 [00:10<00:55,  7.32it/s]Loading weights:   6%|▌         | 26/427 [00:10<00:46,  8.58it/s]Loading weights:   7%|▋         | 28/427 [00:11<00:54,  7.36it/s]Loading weights:   7%|▋         | 30/427 [00:11<00:50,  7.82it/s]Loading weights:   9%|▊         | 37/427 [00:11<00:28, 13.90it/s]Loading weights:   9%|▉         | 40/427 [00:11<00:32, 12.01it/s]Loading weights:  10%|▉         | 42/427 [00:12<00:42,  9.08it/s]Loading weights:  10%|█         | 44/427 [00:12<00:42,  9.06it/s]Loading weights:  11%|█         | 46/427 [00:12<00:42,  9.03it/s]Loading weights:  11%|█         | 48/427 [00:13<00:51,  7.30it/s]Loading weights:  13%|█▎        | 54/427 [00:13<00:32, 11.58it/s]Loading weights:  15%|█▍        | 62/427 [00:13<00:20, 18.17it/s]Loading weights:  15%|█▌        | 65/427 [00:13<00:19, 18.61it/s]Loading weights:  16%|█▌        | 68/427 [00:14<00:33, 10.81it/s]Loading weights:  18%|█▊        | 76/427 [00:14<00:20, 17.24it/s]Loading weights:  19%|█▊        | 79/427 [00:14<00:19, 17.59it/s]Loading weights:  19%|█▉        | 82/427 [00:15<00:34, 10.05it/s]Loading weights:  21%|██        | 90/427 [00:15<00:21, 15.79it/s]Loading weights:  22%|██▏       | 93/427 [00:15<00:20, 16.07it/s]Loading weights:  22%|██▏       | 96/427 [00:16<00:32, 10.13it/s]Loading weights:  23%|██▎       | 99/427 [00:16<00:30, 10.77it/s]Loading weights:  24%|██▎       | 101/427 [00:17<00:39,  8.28it/s]Loading weights:  25%|██▍       | 105/427 [00:17<00:28, 11.33it/s]Loading weights:  25%|██▌       | 108/427 [00:17<00:25, 12.37it/s]Loading weights:  27%|██▋       | 115/427 [00:17<00:16, 18.85it/s]Loading weights:  28%|██▊       | 118/427 [00:17<00:16, 18.63it/s]Loading weights:  28%|██▊       | 121/427 [00:18<00:30, 10.09it/s]Loading weights:  30%|███       | 129/427 [00:18<00:18, 16.45it/s]Loading weights:  31%|███       | 132/427 [00:18<00:17, 16.60it/s]Loading weights:  32%|███▏      | 135/427 [00:19<00:31,  9.32it/s]Loading weights:  33%|███▎      | 143/427 [00:19<00:19, 14.31it/s]Loading weights:  34%|███▍      | 146/427 [00:20<00:19, 14.40it/s]Loading weights:  35%|███▍      | 149/427 [00:20<00:29,  9.35it/s]Loading weights:  36%|███▌      | 152/427 [00:21<00:27,  9.92it/s]Loading weights:  36%|███▌      | 154/427 [00:21<00:38,  7.09it/s]Loading weights:  37%|███▋      | 158/427 [00:21<00:27,  9.65it/s]Loading weights:  37%|███▋      | 160/427 [00:22<00:27,  9.60it/s]Loading weights:  39%|███▉      | 168/427 [00:22<00:16, 15.79it/s]Loading weights:  40%|████      | 171/427 [00:22<00:16, 15.48it/s]Loading weights:  41%|████      | 173/427 [00:23<00:27,  9.32it/s]Loading weights:  41%|████      | 175/427 [00:23<00:27,  9.13it/s]Loading weights:  43%|████▎     | 182/427 [00:23<00:15, 15.40it/s]Loading weights:  43%|████▎     | 185/427 [00:23<00:14, 16.16it/s]Loading weights:  44%|████▍     | 188/427 [00:24<00:23,  9.99it/s]Loading weights:  46%|████▌     | 196/427 [00:24<00:13, 16.54it/s]Loading weights:  53%|█████▎    | 227/427 [00:24<00:04, 46.89it/s]Loading weights:  55%|█████▌    | 235/427 [00:24<00:03, 48.40it/s]Loading weights:  57%|█████▋    | 242/427 [00:25<00:07, 24.79it/s]Loading weights:  58%|█████▊    | 249/427 [00:25<00:06, 27.66it/s]Loading weights:  59%|█████▉    | 254/427 [00:26<00:09, 18.94it/s]Loading weights:  60%|██████    | 258/427 [00:26<00:10, 15.74it/s]Loading weights:  61%|██████    | 261/427 [00:27<00:12, 13.08it/s]Loading weights:  62%|██████▏   | 266/427 [00:27<00:10, 14.75it/s]Loading weights:  64%|██████▍   | 274/427 [00:27<00:07, 20.10it/s]Loading weights:  65%|██████▍   | 277/427 [00:27<00:07, 19.34it/s]Loading weights:  66%|██████▌   | 280/427 [00:28<00:13, 10.87it/s]Loading weights:  67%|██████▋   | 288/427 [00:28<00:08, 16.51it/s]Loading weights:  68%|██████▊   | 291/427 [00:28<00:08, 16.92it/s]Loading weights:  69%|██████▉   | 294/427 [00:29<00:15,  8.54it/s]Loading weights:  71%|███████   | 302/427 [00:30<00:09, 13.79it/s]Loading weights:  72%|███████▏  | 306/427 [00:30<00:09, 12.88it/s]Loading weights:  72%|███████▏  | 309/427 [00:30<00:11, 10.14it/s]Loading weights:  73%|███████▎  | 311/427 [00:31<00:11,  9.96it/s]Loading weights:  73%|███████▎  | 313/427 [00:31<00:13,  8.53it/s]Loading weights:  75%|███████▍  | 319/427 [00:31<00:08, 12.38it/s]Loading weights:  77%|███████▋  | 327/427 [00:31<00:05, 19.22it/s]Loading weights:  77%|███████▋  | 330/427 [00:32<00:04, 19.58it/s]Loading weights:  78%|███████▊  | 333/427 [00:32<00:07, 11.98it/s]Loading weights:  80%|███████▉  | 341/427 [00:32<00:04, 18.28it/s]Loading weights:  81%|████████  | 344/427 [00:32<00:04, 18.52it/s]Loading weights:  81%|████████▏ | 347/427 [00:33<00:06, 11.66it/s]Loading weights:  83%|████████▎ | 355/427 [00:33<00:03, 18.40it/s]Loading weights:  84%|████████▍ | 359/427 [00:34<00:04, 16.10it/s]Loading weights:  85%|████████▍ | 362/427 [00:34<00:04, 13.23it/s]Loading weights:  85%|████████▌ | 365/427 [00:34<00:05, 10.97it/s]Loading weights:  86%|████████▌ | 367/427 [00:35<00:05, 10.15it/s]Loading weights:  87%|████████▋ | 372/427 [00:35<00:04, 12.97it/s]Loading weights:  89%|████████▉ | 380/427 [00:35<00:02, 19.39it/s]Loading weights:  90%|████████▉ | 383/427 [00:35<00:02, 19.82it/s]Loading weights:  90%|█████████ | 386/427 [00:36<00:03, 11.17it/s]Loading weights:  92%|█████████▏| 394/427 [00:36<00:01, 17.73it/s]Loading weights:  93%|█████████▎| 397/427 [00:36<00:01, 18.41it/s]Loading weights:  94%|█████████▎| 400/427 [00:37<00:02, 11.79it/s]Loading weights:  96%|█████████▌| 408/427 [00:37<00:01, 18.58it/s]Loading weights:  96%|█████████▋| 412/427 [00:37<00:00, 16.06it/s]Loading weights:  97%|█████████▋| 415/427 [00:38<00:00, 12.57it/s]Loading weights:  98%|█████████▊| 418/427 [00:38<00:00, 10.47it/s]Loading weights:  98%|█████████▊| 420/427 [00:38<00:00, 10.25it/s]Loading weights:  99%|█████████▉| 423/427 [00:38<00:00, 12.53it/s]Loading weights: 100%|█████████▉| 425/427 [00:39<00:00, 12.27it/s]Loading weights: 100%|██████████| 427/427 [00:39<00:00, 10.93it/s]
+resuming: 14 seeds already complete, skipping [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+  seed 14 epoch 1: valid valid_auroc 0.839 (378s)
+  seed 14 epoch 2: valid valid_auroc 0.863 (702s)
+  seed 14 epoch 3: valid valid_auroc 0.858 (1024s)
+  seed 14: valid_auroc rule selects epoch 2
+/home/kareem/projects/celiac-ai-research/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in Qwen/Qwen3.5-9B - will assume that the vocabulary was not modified.
+  warnings.warn(
+  seed 14: test AUROC 0.770, best epoch 2
+  seed 15 epoch 1: valid valid_auroc 0.820 (355s)
+  seed 15 epoch 2: valid valid_auroc 0.825 (680s)
+  seed 15 epoch 3: valid valid_auroc 0.797 (1005s)
+  seed 15: valid_auroc rule selects epoch 2
+/home/kareem/projects/celiac-ai-research/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in Qwen/Qwen3.5-9B - will assume that the vocabulary was not modified.
+  warnings.warn(
+  seed 15: test AUROC 0.929, best epoch 2
+  seed 16 epoch 1: valid valid_auroc 0.757 (348s)
+  seed 16 epoch 2: valid valid_auroc 0.798 (656s)
+  seed 16 epoch 3: valid valid_auroc 0.854 (965s)
+  seed 16: valid_auroc rule selects epoch 3
+/home/kareem/projects/celiac-ai-research/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in Qwen/Qwen3.5-9B - will assume that the vocabulary was not modified.
+  warnings.warn(
+  seed 16: test AUROC 0.794, best epoch 3
+  seed 17 epoch 1: valid valid_auroc 0.876 (349s)
+  seed 17 epoch 2: valid valid_auroc 0.893 (668s)
+  seed 17 epoch 3: valid valid_auroc 0.913 (982s)
+  seed 17: valid_auroc rule selects epoch 3
+/home/kareem/projects/celiac-ai-research/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in Qwen/Qwen3.5-9B - will assume that the vocabulary was not modified.
+  warnings.warn(
+  seed 17: test AUROC 0.824, best epoch 3
+  seed 18 epoch 1: valid valid_auroc 0.858 (341s)
+  seed 18 epoch 2: valid valid_auroc 0.861 (644s)
+  seed 18 epoch 3: valid valid_auroc 0.866 (950s)
+  seed 18: valid_auroc rule selects epoch 3
+/home/kareem/projects/celiac-ai-research/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in Qwen/Qwen3.5-9B - will assume that the vocabulary was not modified.
+  warnings.warn(
+  seed 18: test AUROC 0.701, best epoch 3
+  seed 19 epoch 1: valid valid_auroc 0.849 (348s)
+  seed 19 epoch 2: valid valid_auroc 0.869 (700s)
+  seed 19 epoch 3: valid valid_auroc 0.872 (1064s)
+  seed 19: valid_auroc rule selects epoch 3
+/home/kareem/projects/celiac-ai-research/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in Qwen/Qwen3.5-9B - will assume that the vocabulary was not modified.
+  warnings.warn(
+  seed 19: test AUROC 0.561, best epoch 3
+best epochs {3: 9, 2: 8, 1: 3}, train 1021s/seed, peak VRAM 7.89 GiB
+epoch-budget check: the final epoch (3) was selected on 9/20 seeds
+skipping the baseline comparison: it reads 631-molecule files and this run is policy 'exact'
+-> results/jev_qlora_tg2_tg2v2_det20.csv
