@@ -515,6 +515,36 @@ def claims():
         out.append((f"5.22 qwen vs xgb {metric}", row.delta, 3, "5.22"))
         out.append((f"5.22 qwen folds lost to xgb {metric}",
                     int(row.folds - row.a_wins_folds), 0, "5.22"))
+    # --- 5.23: the deterministic 20-seed arm -----------------------------------------------
+    # The paper's previous headline QLoRA value had no entry here at all (§10.3), so it was quoted
+    # for weeks without ever being recomputed. The arm that replaces it as the primary Qwen result
+    # is checked from the start, including the determinism flag that the old arms lacked.
+    if os.path.exists("results/jev_qlora_tg2_tg2v2_det20.csv"):
+        q = pd.read_csv("results/jev_qlora_tg2_tg2v2_det20.csv")
+        assert len(q) == 20, f"the det20 arm has {len(q)} seeds, not 20"
+        assert q.deterministic.all(), "a det20 seed was not trained in deterministic mode"
+        assert (q.select_rule == "valid_auroc").all(), "a det20 seed used another selection rule"
+        out.append(("5.23 det20 qwen auroc", q.auroc.mean(), 3, "5.23"))
+        out.append(("5.23 det20 qwen auroc sd", q.auroc.std(), 3, "5.23"))
+        out.append(("5.23 det20 qwen auprc", q.auprc.mean(), 3, "5.23"))
+        out.append(("5.23 det20 qwen brier", q.brier.mean(), 3, "5.23"))
+        out.append(("5.23 det20 qwen ece", q.ece.mean(), 3, "5.23"))
+        # Reported as a limitation rather than retuned, so it must stay honest in the paper.
+        out.append(("5.23 det20 seeds at the epoch budget",
+                    int((q.best_epoch == q.epochs_budget).sum()), 0, "5.23"))
+    if os.path.exists("results/det20_standing.csv"):
+        s = pd.read_csv("results/det20_standing.csv")
+        s = s[s.fold == "test"].set_index("model")
+        for model in ("xgb", "rf", "logreg"):
+            out.append((f"5.23 det20 {model} auroc", s.loc[model].auroc_mean, 3, "5.23"))
+    if os.path.exists("results/det20_draw_delta.csv"):
+        d = pd.read_csv("results/det20_draw_delta.csv").set_index("metric")
+        # The headline of 5.23: nondeterminism does not bias the mean but moves single seeds by
+        # several times the effect the paper compares.
+        out.append(("5.23 draw delta auroc max", d.loc["auroc"].d_abs_max, 3, "5.23"))
+        # 4 dp: at 3 this value sits on a rounding boundary (0.0315), and the paper should quote a
+        # figure that recomputes exactly rather than one that depends on the rounding mode.
+        out.append(("5.23 draw delta auroc mean abs", d.loc["auroc"].d_abs_mean, 4, "5.23"))
     # The resolution floor of docs/determinism_2026-11-11.md. Recomputed here because §5.22 and §8
     # now quote it in place of the bit-reproducibility tolerance, and because the whole point of
     # that document is that these are measurements rather than an account of noise.

@@ -179,9 +179,14 @@ def artifacts(valid, test):
     # pairing: which seeds can carry a paired comparison at all
     paired = sorted(set(test[test.model == QWEN].seed) & set(raw[raw.split == SPLIT].seed)
                     & set(valid[valid.model == "rf"].seed))
-    check("seeds pairable between Qwen and the baselines", len(paired), 10, str(paired))
+    # Derived, not hardcoded: the requirement is that every seed under study pairs, and that the
+    # unpaired remainder is exactly the baseline seeds this study does not cover. Writing 10 here
+    # made the check silently wrong for any other seed count.
+    want = len(list(SEEDS))
+    check("seeds pairable between Qwen and the baselines", len(paired), want, str(paired))
     check("baseline seeds with no Qwen counterpart",
-          len(set(raw.seed) - set(paired)), 10, str(sorted(set(raw.seed) - set(paired))))
+          len(set(raw.seed) - set(paired)), len(set(raw.seed)) - want,
+          str(sorted(set(raw.seed) - set(paired))))
 
     out = pd.DataFrame(rows)
     assert out.ok.all(), f"phase-1 checks failed:\n{out[~out.ok].to_string(index=False)}"

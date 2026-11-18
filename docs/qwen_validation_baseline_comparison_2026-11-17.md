@@ -8,6 +8,23 @@ file under `results/` was modified.** Everything comes from
 `scripts/analyse_valid_baseline_comparison.py` (outputs: `results/qvb_*.csv`, fourteen new files,
 nothing overwritten). Tests: `tests/test_valid_baseline_comparison.py`, 15 tests.
 
+> **Reproducibility of the Qwen arm — added 2026-11-18.** The Qwen predictions this document reads
+> come from a run made **without `--deterministic`**, so they are not bit-reproducible: a
+> deterministic re-run of seed 0 matches the base model exactly and then diverges, selecting a
+> different epoch and moving test AUROC by 0.028
+> ([`qwen_20_seed_feasibility_2026-11-17.md`](qwen_20_seed_feasibility_2026-11-17.md) §1). The
+> baseline arms are unaffected and are reproducible. Every number here correctly describes the
+> artifacts it was computed from, and they are preserved.
+>
+> **One conclusion needs restating because of this, and it is in §2.3 and §6.** Qwen's mean AUROC
+> deficit against XGBoost is **0.0246**, and the Qwen arm's own documented run-to-run spread is
+> **0.028** — so on AUROC those two models are **not separable against the training
+> nondeterminism**, independently of seed count. §2.3 and §6 question 1 already decline to claim
+> that comparison, citing the seed count and Holm p = 0.32; that conclusion stands, but its stated
+> reason was incomplete. The Brier comparison is better placed (gap 0.0353, 10/10 seeds, Holm
+> p = 0.006) and is robust to *seed sampling*; its robustness to a re-draw of the training noise is
+> untested. See §7 item 9.
+
 ## Verdict first
 
 **No. On the ten seeds where a paired comparison is possible, Qwen adds no measurable value over
@@ -576,6 +593,15 @@ and a redundant one for XGBoost.
    ~1e-3 in its numbers are expected and nothing here turns on a difference that small.
 8. **The validation predictions belong to the selected configuration only.** They support reusing
    the tuning decision, not re-deriving or re-tuning it.
+9. **The Qwen arm is one draw from a non-reproducible training process** (added 2026-11-18;
+   [`qwen_20_seed_feasibility_2026-11-17.md`](qwen_20_seed_feasibility_2026-11-17.md)). Its
+   run-to-run spread is ~0.028 mean AUROC and up to 0.18 per seed, which is **larger than the
+   0.0246 AUROC deficit against XGBoost reported in §2.3** and comparable to the 0.0353 Brier
+   deficit. So: the AUROC ordering of Qwen and XGBoost is unidentified; the Brier ordering is
+   supported on this draw by 10/10 seeds but untested across draws; and §4.4's zero-disagreement
+   result is an identity on these predictions whose generality to another draw is unknown. The
+   baseline arms carry no such uncertainty — `docs/determinism_2026-11-11.md` §2 measures their
+   full fit–tune–score pass at spread 0.0000.
 
 ---
 

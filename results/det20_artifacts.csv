@@ -1,0 +1,17 @@
+check,value,expected,ok,detail
+validation rows in file,4374,4374,True,3 models x 20 seeds
+models in file,3,3,True,"logreg,rf,xgb"
+seeds in file,20,20,True,baselines cover 0-19
+splits in file,1,1,True,scaffold
+fold column values,1,1,True,valid
+"duplicate (model,split,seed,smiles) rows",0,0,True,
+"probabilities outside [0,1] or nan",0,0,True,
+recorded decision thresholds,1,1,True,[0.5]
+recorded selection metrics,1,1,True,valid_auroc
+"(model,seed) cells whose molecules differ from the split",0,0,True,
+"(model,seed) cells whose row order differs from the split",0,0,True,
+label disagreements with the split file,0,0,True,
+validation/test molecule overlap within a fold,0,0,True,
+"(model,fold,seed) cells incompatible with Qwen's molecules/labels",0,0,True,
+seeds pairable between Qwen and the baselines,20,20,True,"[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]"
+baseline seeds with no Qwen counterpart,0,0,True,[]

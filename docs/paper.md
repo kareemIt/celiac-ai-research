@@ -28,7 +28,11 @@ to ask whether a locally-run 9-billion-parameter language model, used as a const
 model, could predict TG2 inhibitory potency better than standard cheminformatics. It could not: a
 tuned fingerprint random forest reaches AUROC 0.898 ± 0.057 across ten Bemis–Murcko scaffold splits
 of 631 molecules, against 0.850 ± 0.058 for a QLoRA-fine-tuned Qwen3.5-9B (ΔAUROC −0.049, 95% CI
-[−0.076, −0.021], p = 0.007).
+[−0.076, −0.021], p = 0.007). That QLoRA figure is an archived single draw trained without
+determinism enabled; the conclusion is reaffirmed, on a stricter protocol, by the deterministic
+20-seed arm of §5.23 — 0.807 ± 0.103 against XGBoost's 0.833 on the corrected 720-molecule set,
+where the language model is additionally the worst calibrated of four models (Holm p ≤ 0.0083) and
+supports no useful cascade.
 
 The more durable finding is methodological. Across eight experimental campaigns on this single
 target we encountered six distinct ways in which an evaluation protocol, or our own reading of it,
@@ -451,6 +455,23 @@ warn_only=False)`, a fixed cuBLAS workspace (`:4096:8`), cuDNN determinism, disa
 Python/NumPy/Torch RNGs. Strict mode never raised, meaning every operation in this model's forward
 and backward pass has a deterministic kernel available and nothing required exemption.
 
+> **Correction, 2026-11-18 — this claim does not hold for the two QLoRA arms this paper reports.**
+> The sentence above describes the `det_kl*` runs and is accurate for them. It is **not** accurate
+> for either fine-tuned Qwen result the paper actually quotes, and the inconsistency is a reporting
+> error rather than a change of result:
+>
+> | arm | file | determinism | note |
+> |---|---|---|---|
+> | §1 abstract and the §5.2 table (`0.850 ± 0.058`, 631 molecules) | `results/jev_qlora_tg2_combined.csv` | **no** — dated 2026-10-27, one day *before* §5.4's fix; its log holds no `determinism:` line | its metrics row is labelled `jev_qlora` with no `kl` suffix, so **the KL setting is not recorded in the artifact** |
+> | §5.22 and the corrected-set comparisons (720 molecules) | `results/jev_qlora_tg2_tg2v2.csv` | **no** — dated 2026-11-11, two weeks *after* the fix, so the flag was available and was not used | diagnosed 2026-11-18: a deterministic re-run of seed 0 matches the base model bit-exactly, then diverges and selects a different epoch, moving test AUROC by 0.028 |
+>
+> Both artifacts are preserved and every number computed from them is correct as a description of
+> them. What is not available is regeneration. The consequence for the headline claim is in §8 and
+> the replacement protocol is in
+> [`qwen_20_seed_feasibility_2026-11-17.md`](qwen_20_seed_feasibility_2026-11-17.md) §6; until that
+> run exists, §4.6 should be read as applying to the KL-anchor experiment of §5.5 and not to the
+> fine-tuned-versus-baseline comparison.
+
 ---
 
 ## 5. Experimental results
@@ -488,6 +509,13 @@ Ten identical scaffold splits, 631 molecules.
 | Random forest, default | 0.872 ± 0.066 | 0.158 | 0.131 |
 | Qwen3.5-9B, QLoRA fine-tuned | 0.850 ± 0.058 | 0.206 | 0.182 |
 | Qwen3.5-9B, zero-shot readout | 0.651 ± 0.144 | 0.158 | 0.229 |
+
+> **The QLoRA row is an archived single draw, superseded by §5.23.** It was trained without
+> determinism enabled (§4.6), and a re-run selects a different epoch. §5.23 reports a deterministic
+> 20-seed replacement on the corrected 720-molecule set, which is the paper's primary Qwen result;
+> that arm's 0.807 ± 0.103 is **not** a like-for-like substitute for 0.850 ± 0.058, because the
+> molecule set, the seed count and the training protocol all differ. The row is retained because it
+> is what this table's 631-molecule, 10-seed protocol produced.
 
 The fine-tuned model is significantly worse than the tuned forest: **ΔAUROC −0.049, 95% CI [−0.076,
 −0.021], p = 0.007**, better on only 2 of 10 seeds. Fine-tuning itself works emphatically — **+0.199
@@ -1898,6 +1926,68 @@ still does not beat its best single member (+0.019 AUROC against the random fore
 v1-to-v2 figures there are descriptive, since the molecule sets and folds differ, and every p-value
 quoted is computed within one policy.
 
+### 5.23 A deterministic 20-seed replacement for the fine-tuned Qwen arm — *demonstrated; it is now the primary Qwen result*
+
+§4.6's correction records that neither QLoRA arm this paper quotes was trained with determinism
+enabled, and that a re-run of one seed diverges after the first optimizer step and selects a
+different epoch. That makes the arms behind `0.850 ± 0.058` and the §5.22 figures **archived single
+draws**, not reproducible results. A new arm was trained to replace them, and it is the primary
+Qwen result from here on. Full protocol, self-checks and tables:
+[`qwen_20_seed_comparison_2026-11-17.md`](qwen_20_seed_comparison_2026-11-17.md).
+
+**The arm.** Twenty Bemis–Murcko scaffold seeds on the corrected 720-molecule set
+(`--policy exact`), Qwen3.5-9B in 4-bit NF4 with the same LoRA configuration as §4.4, three epochs,
+checkpoint chosen by the frozen `valid_auroc` rule, strict deterministic mode
+(`torch.use_deterministic_algorithms(True)`, `CUBLAS_WORKSPACE_CONFIG=:4096:8`, TF32 off). Five
+reproducibility checks passed before the run: two full repeats are byte-identical in their
+per-epoch and selected predictions, a seed trains identically alone or beside others, and the
+preserved deterministic probe from 2026-11-18 reproduces at max |Δ log-odds| = 0 across a process
+restart and an intervening change to the training harness. Every invocation, resolved argument and
+library version is recorded in `results/jev_qlora_provenance_tg2v2_det20.json`.
+
+| Model | test AUROC | AUPRC | Brier | ECE | AURC |
+|---|---|---|---|---|---|
+| **XGBoost, tuned** | **0.833 ± 0.106** | **0.857** | 0.154 | 0.166 | **0.126** |
+| Random forest, tuned | 0.822 ± 0.115 | 0.845 | **0.153** | 0.173 | 0.136 |
+| Logistic regression, tuned | 0.816 ± 0.115 | 0.846 | 0.163 | 0.190 | 0.142 |
+| Qwen3.5-9B, QLoRA, deterministic | 0.807 ± 0.103 | 0.811 | 0.199 | 0.206 | 0.164 |
+
+Paired per-seed, bootstrapped over seeds and Holm-corrected, the fine-tuned model is behind all
+three baselines on AUROC — −0.027 against XGBoost (95% CI [−0.057, +0.001]), −0.015 against the
+forest, −0.009 against logistic regression — but **none of these survives correction** (Holm
+p ≥ 0.46), and Qwen is ahead on 9 of 20 seeds against XGBoost. What does survive is calibration:
+**ΔBrier −0.036 to −0.046, Holm p ≤ 0.0083, better on only 3–5 of 20 seeds.** It also has the worst
+test AURC of the four, no cascade built on it beats the cheap model alone at any coverage, and its
+errors correlate with theirs at φ = 0.58–0.65, the baselines correcting it more often than the
+reverse.
+
+**Why the headline number must not simply be overwritten.** `0.850 ± 0.058` and `0.807 ± 0.103`
+differ on three axes at once: 631 → 720 molecules, 10 → 20 seeds, and nondeterministic → deterministic
+with a changed checkpoint rule. The drop is not a measurement of any one of them. Seeds 10–19 are
+substantially harder than 0–9 (test AUROC 0.561–0.928, two seeds with positive rates near 0.18),
+and the seed-set change alone accounts for most of the difference: on seeds 0–9 the new arm scores
+0.844, against the archived draw's 0.844. The abstract's figure stands as a correctly computed
+result **on its own 631-molecule, 10-seed, single-draw protocol**, and is superseded as the paper's
+primary Qwen result by this section rather than contradicted by it.
+
+**How much nondeterminism actually mattered.** Comparing the new deterministic seeds 0–9 against
+the archived draw on identical folds and labels: the mean is unmoved (ΔAUROC +0.0005, 95% CI
+[−0.029, +0.028], 5 of 10 seeds each way, p = 0.92), so there is **no systematic bias**. But
+individual seeds move by mean |Δ| 0.0315 and **max 0.095 AUROC**, with 3.5%–19.6% of test decisions
+flipping and mean |Δp| of 0.05–0.20. A single draw therefore moves one seed's AUROC by up to
+0.095 while the entire Qwen-versus-XGBoost gap is 0.027 — the draw noise is roughly four times the
+effect. This is the quantitative reason the archived arms are reported as draws. The `valid_brier`
+→ `valid_auroc` rule change is confounded with determinism in this comparison and is not
+decomposed.
+
+**Limitations.** The final epoch was selected on 9 of 20 seeds (45%), so for nearly half the seeds
+the validation curve had not turned over within the three-epoch budget and those figures are a
+lower bound; the budget was left frozen rather than retuned after seeing results. All 20 seeds draw
+from the same 720 molecules and the same source-paper population, so this buys precision on this
+dataset, not generalization. A Windows maintenance reboot interrupted the run at seed 13; it was
+resumed, which the seed-independence check above licenses, and the 14 completed seeds are
+byte-identical across the resume.
+
 ---
 
 ## 6. Discussion I: six failures, six different controls
@@ -2073,6 +2163,23 @@ drawn from ChEMBL through one curation pipeline. The magnitudes differ substanti
 them — 38.6% against 7.3% identical fingerprints, chance against AUROC 0.739 below 0.4 Tanimoto —
 so the mechanisms appear transferable while the numbers plainly are not. Nondeterminism remains a
 single-target observation, as the CDK2 phase ran no GPU training.
+
+**The headline fine-tuning comparison rests on a run that cannot be regenerated** (added
+2026-11-18; see the correction in §4.6). The QLoRA arm behind `0.850 ± 0.058` and
+**ΔAUROC −0.049, 95% CI [−0.076, −0.021], p = 0.007** was trained before the determinism fix of
+§5.4, and the arm behind the corrected-set comparisons was trained after it without the flag. By
+§5.4's own measurement the run-to-run spread of this configuration is **0.028 mean AUROC** — more
+than half the claimed effect, with the near edge of the confidence interval (−0.021) inside it —
+and a 2026-11-18 probe reproduced that magnitude on seed 0 (0.0276). Two further gaps compound it:
+the abstract's value is **not** among the numbers `scripts/check_paper.py` recomputes, because that
+script reads only the corrected-set file (§10.3 is amended accordingly), and the arm's KL setting is
+absent from its own artifact. The direction of the result is corroborated by three later analyses on
+the corrected 720-molecule set, one of which finds the Brier deficit on 10 of 10 seeds
+([`qwen_validation_baseline_comparison_2026-11-17.md`](qwen_validation_baseline_comparison_2026-11-17.md)
+§2.3), so this is a weakness of evidence rather than a reason to doubt the conclusion. It should be
+closed before submission by the ~9 h deterministic 20-seed run specified in
+[`qwen_20_seed_feasibility_2026-11-17.md`](qwen_20_seed_feasibility_2026-11-17.md) §6, which that
+document recommends should become the paper's primary result.
 
 **Small subsets behind the strongest claims.** The novel-chemistry stratum has 42 molecules, 23
 Butina clusters and 6 positives. The selectivity publication-held-out folds average 15 molecules.
@@ -2671,7 +2778,12 @@ submission.** The correction ledger is [`audit_2026-11-05.md`](audit_2026-11-05.
 summarised here.
 
 *Verified.* Every headline number is recomputed from a committed result table by
-`scripts/check_paper.py` (113 values, all passing); for sections written after the replication
+`scripts/check_paper.py` (113 values, all passing) — **with one exception found on 2026-11-18: the
+abstract's and §5.2's fine-tuned Qwen AUROC (`0.850 ± 0.058`) has no entry in that script, which
+reads `results/jev_qlora_tg2_tg2v2.csv` and `results/tuned_baselines_tg2.csv` and never reads the
+file the value comes from (`results/jev_qlora_tg2_combined.csv`). It is a committed table, so the
+value is traceable, but it is unchecked, and the run behind it is not reproducible (§4.6, §8).**
+Adding a checker entry for it is a blocking item below; for sections written after the replication
 campaign the check is anchored to the section that must carry the number, because a document-wide
 substring test had already passed six values the paper did not contain. The statistical unit is
 stated per regime in §4.5 and publication-clustered intervals are used wherever the molecule is not

@@ -87,10 +87,19 @@ So the direction holds and the significance does not.
 
 Closing it needs the target separation the other runners already have — `run_tuned_baselines.py` is
 currently pinned to `"drop"` with no `--policy` — plus about 15 minutes of CPU. Qwen's corrected fit
-already exists (`results/jev_qlora_tg2_tg2v2.csv`, 10 seeds), and §7 of the sweep established that
+already exists (`results/jev_qlora_tg2_tg2v2.csv`, 10 seeds — but see the note below), and §7 of the sweep established that
 the QLoRA runner's own split derivation reproduces the sweep's scaffold folds on 20 of 20 seeds, so
 the comparison would be paired on identical folds. **It is the highest-value outstanding experiment
 in the project and the cheapest.**
+
+> **Added 2026-11-18: "already exists" is not "can be regenerated."** The Qwen fit cited above was
+> made **without `--deterministic`** and is not reproducible
+> ([`qwen_20_seed_feasibility_2026-11-17.md`](qwen_20_seed_feasibility_2026-11-17.md)), so it is an
+> archived artifact rather than a regenerable one. This does not change the argument — the
+> comparison really would be paired on identical folds, and the split-derivation agreement on 20 of
+> 20 seeds is independently verified and unaffected — but it does change the cost of *losing* the
+> file, which cannot be recovered by re-running, and it means the Qwen side of that comparison
+> would inherit the arm's ~0.028 AUROC run-to-run uncertainty.
 
 ## 4. What nondeterminism does and does not excuse
 

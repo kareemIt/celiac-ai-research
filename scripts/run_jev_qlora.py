@@ -36,7 +36,7 @@ from peft.tuners.lora import LoraLayer
 from scripts.run_baselines import summarize
 from scripts.run_jev_probe import POTENT, QUESTION, WEAK, sigmoid
 from src.data import chem, tg2
-from src.evaluation import metrics
+from src.evaluation import epoch_rule, metrics
 from src.models.jev_anchors import anchor_loss
 from src.models.jev_readout import PREFILL, build_prompt
 from src.models.qwen import chat_prompt, load_qwen_4bit
@@ -155,10 +155,19 @@ def reset_adapter(model):
 
 
 def main(seeds, epochs, data="pubchem", kl=0.0, tag=None, optim="paged8bit", compare=True,
-         policy="drop"):
+         policy="drop", select="brier", provenance=None, resume=False):
     tg2.require_tag(policy, tag)   # before the default below: "combined_kl0" is a v1 path
     tag = tag or f"{data}_kl{kl:g}"
     out_csv = f"results/jev_qlora_tg2_{tag}.csv"
+    if provenance is not None:   # durable, independent of whether stdout was captured to a log
+        import json
+        prov_path = f"results/jev_qlora_provenance_{tag}.json"
+        # A list, appended to: a resumed run must not erase the invocation that produced the seeds
+        # it keeps, so the sidecar ends up holding every invocation that contributed to the tag.
+        prior = json.load(open(prov_path)) if os.path.exists(prov_path) else []
+        with open(prov_path, "w") as fh:
+            json.dump(([prior] if isinstance(prior, dict) else prior) + [provenance],
+                      fh, indent=2, sort_keys=True, default=str)
     preds_csv = f"results/jev_qlora_preds_{tag}.csv"
     epochs_csv = f"results/jev_qlora_epochs_{tag}.csv"
 
@@ -175,7 +184,25 @@ def main(seeds, epochs, data="pubchem", kl=0.0, tag=None, optim="paged8bit", com
     ckpt_dir = f"checkpoints/jev_qlora_{tag}"
     os.makedirs(ckpt_dir, exist_ok=True)
     rows, preds, curve = [], [], []
+    done = set()
+    if resume:
+        # A multi-hour run on a machine that reboots for updates loses everything without this; the
+        # seed-independence check of docs/qwen_20_seed_comparison_2026-11-17.md section 4 is what
+        # makes it sound, since a resumed seed trains identically to one run in the original process.
+        have = [pd.read_csv(p) if os.path.exists(p) else None
+                for p in (out_csv, preds_csv, epochs_csv)]
+        if all(h is not None for h in have):
+            # A seed counts as done only where every artifact exists, so a seed interrupted midway
+            # through writing is re-run rather than half-trusted.
+            done = {int(s) for s in set.intersection(*(set(h["seed"].unique()) for h in have))
+                    if os.path.isdir(f"{ckpt_dir}/seed{s}")}
+            rows.extend(have[0][have[0].seed.isin(done)].to_dict("records"))
+            preds.append(have[1][have[1].seed.isin(done)])
+            curve.append(have[2][have[2].seed.isin(done)])
+        print(f"resuming: {len(done)} seeds already complete, skipping {sorted(done)}", flush=True)
     for seed in range(seeds):
+        if seed in done:
+            continue
         tr, va, te = chem.scaffold_split(smiles, seed=seed)
         torch.manual_seed(seed)
         rng = np.random.default_rng(seed)
@@ -196,19 +223,36 @@ def main(seeds, epochs, data="pubchem", kl=0.0, tag=None, optim="paged8bit", com
 
         model.train()
         snapshot(0)
+        # Selecting by the frozen rule needs every epoch's score at once, so each candidate's
+        # adapter is parked on the CPU until the rule has seen them all. Snapshots are LoRA
+        # parameters only (~170 MiB), so three of them cost host RAM rather than VRAM.
+        cand = []
         for epoch in range(epochs):
             train_epoch(model, opt, params, tr, rng, ctx, y, kl)
             z_va = snapshot(epoch + 1)
-            if len(va) >= 5:
+            if select == epoch_rule.NAME:
+                p_va = sigmoid(z_va)
+                cand.append((epoch + 1, y[va], p_va,
+                             {n: p.detach().to("cpu", copy=True)
+                              for n, p in model.named_parameters() if p.requires_grad}))
+                print(f"  seed {seed} epoch {epoch + 1}: valid {epoch_rule.NAME} "
+                      f"{epoch_rule.score(y[va], p_va):.3f} ({time.perf_counter() - t0:.0f}s)",
+                      flush=True)
+            elif len(va) >= 5:
                 vb = np.mean((y[va] - sigmoid(z_va)) ** 2)
                 if vb < best[0]:
                     best = (vb, epoch, {n: p.detach().clone() for n, p in model.named_parameters() if p.requires_grad})
                 print(f"  seed {seed} epoch {epoch + 1}: valid Brier {vb:.3f} ({time.perf_counter() - t0:.0f}s)", flush=True)
-        if best[2] is not None:  # restore best epoch's adapter
+        if cand:
+            pick = epoch_rule.select([c[0] for c in cand], [c[1] for c in cand], [c[2] for c in cand])
+            best = (np.nan, pick - 1, next(c[3] for c in cand if c[0] == pick))
+            print(f"  seed {seed}: {epoch_rule.NAME} rule selects epoch {pick}", flush=True)
+        if best[2] is not None:  # restore selected epoch's adapter
             with torch.no_grad():
                 for n, p in model.named_parameters():
                     if n in best[2]:
-                        p.copy_(best[2][n])
+                        p.copy_(best[2][n].to(p.device))
+        cand.clear()
         z_va, z_te = (log_odds(model, [P[k] for k in idx], digit_ids) for idx in (va, te))
         p_te = sigmoid(z_te)
         model.save_pretrained(f"{ckpt_dir}/seed{seed}")  # LoRA weights only, ~170 MB per seed
@@ -218,6 +262,10 @@ def main(seeds, epochs, data="pubchem", kl=0.0, tag=None, optim="paged8bit", com
         pd.concat(preds).to_csv(preds_csv, index=False)
         pd.concat(curve).to_csv(epochs_csv, index=False)
         rows.append({"model": f"jev_qlora_kl{kl:g}", "seed": seed, "best_epoch": best[1] + 1,
+                     # provenance travels with the data: docs/qwen_20_seed_feasibility_2026-11-17.md
+                     # section 4.6 cost a GPU probe because a committed run recorded none of this.
+                     "select_rule": select, "epochs_budget": epochs, "kl": kl, "policy": policy,
+                     "optim": optim, "deterministic": bool((provenance or {}).get("deterministic")),
                      "train_s": round(time.perf_counter() - t0), "peak_gib": torch.cuda.max_memory_allocated() / 2**30,
                      **metrics.classification(y[te], p_te)})
         print(f"  seed {seed}: test AUROC {rows[-1]['auroc']:.3f}, best epoch {best[1] + 1}", flush=True)
@@ -227,6 +275,11 @@ def main(seeds, epochs, data="pubchem", kl=0.0, tag=None, optim="paged8bit", com
     out = pd.DataFrame(rows)
     print(f"best epochs {out.best_epoch.value_counts().to_dict()}, train {out.train_s.mean():.0f}s/seed, "
           f"peak VRAM {out.peak_gib.max():.2f} GiB")
+    # An epoch budget that is routinely exhausted means the rule was truncated rather than
+    # satisfied, which is a limitation to report and not a reason to retune after seeing results.
+    final = int((out.best_epoch == epochs).sum())
+    print(f"epoch-budget check: the final epoch ({epochs}) was selected on {final}/{len(out)} seeds"
+          + ("  <-- report as an epoch-budget limitation" if final > len(out) / 2 else ""))
     # The baseline and zero-shot files below hold the 631-molecule policy. Comparing a run on a
     # different molecule set against them would print a table whose rows are scored on different
     # molecules, so a corrected-policy run skips it rather than relying on the operator to pass
@@ -268,12 +321,32 @@ if __name__ == "__main__":
     ap.add_argument("--policy", default="drop", choices=["drop", "exact"],
                     help="blank-qualifier label policy; 'exact' is the corrected "
                          "720-molecule set and requires --tag")
+    ap.add_argument("--select", default="brier", choices=["brier", epoch_rule.NAME],
+                    help=f"checkpoint selection; 'brier' is the historical behaviour and the "
+                         f"default so committed runs stay reproducible, '{epoch_rule.NAME}' is the "
+                         f"rule frozen in src/evaluation/epoch_rule.py on {epoch_rule.FROZEN_ON}")
+    ap.add_argument("--resume", action="store_true",
+                    help="skip seeds whose metrics, predictions, per-epoch rows and adapter are all "
+                         "already present under --tag, and keep them in the rewritten outputs; for "
+                         "continuing a long run after an interruption, not for changing a run")
     ap.add_argument("--no-compare", action="store_true",
                     help="skip the closing table against results/baselines_tg2*.csv and "
                          "results/jev_probe_tg2.csv, which describe the 631-molecule label policy")
     a = ap.parse_args()
+    prov = {"argv": " ".join(sys.argv[1:]), "args": vars(a).copy(), "deterministic": a.deterministic}
     if a.deterministic:
         from src.models import determinism
-        print("determinism:", determinism.enable(seed=0, strict=not a.loose), flush=True)
+        prov["determinism"] = determinism.enable(seed=0, strict=not a.loose)
+        print("determinism:", prov["determinism"], flush=True)
+    # The environment, recorded in the run's own output rather than in a sibling document: the two
+    # committed QLoRA arms could not be audited without a GPU probe because neither recorded it.
+    import platform
+
+    import transformers
+    prov["env"] = {"python": platform.python_version(), "torch": torch.__version__,
+                   "cuda": torch.version.cuda, "transformers": transformers.__version__,
+                   "bitsandbytes": bnb.__version__, "numpy": np.__version__,
+                   "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None}
+    print("provenance:", prov, flush=True)
     main(a.seeds, a.epochs, a.data, a.kl, a.tag, a.optim, compare=not a.no_compare,
-         policy=a.policy)
+         policy=a.policy, select=a.select, provenance=prov, resume=a.resume)

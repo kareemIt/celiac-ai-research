@@ -43,6 +43,23 @@ the original run stored, so the reload must reproduce `results/jev_qlora_preds_t
 to **max |diff| 0.0000 on all 20 (seed, fold) pairs**. The script asserts this and refuses to write
 output otherwise, because a rescore that describes a different model is worse than no rescore.
 
+> **What this check does and does not establish — added 2026-11-18.** It is valid, and it is *not*
+> evidence that the Qwen run is reproducible. The two are different operations and only one of them
+> is deterministic:
+>
+> - **Reloading a saved adapter and re-scoring** is inference, which
+>   [`reproducibility.md`](reproducibility.md) Stage 1 showed is bit-exact with no flags set at all.
+>   That is why this check returns 0.0000, and it would return 0.0000 however the adapter was
+>   trained.
+> - **Re-training** is not. The run that produced those adapters was made without
+>   `--deterministic`, so it cannot be reproduced: a deterministic re-run of seed 0 matches the base
+>   model exactly and then diverges, selecting a different epoch and moving test AUROC by 0.028
+>   ([`qwen_20_seed_feasibility_2026-11-17.md`](qwen_20_seed_feasibility_2026-11-17.md) §1).
+>
+> So the adapters in `checkpoints/jev_qlora_tg2v2/` are the *only* copy of this model — they are
+> preserved, and they could not be regenerated if lost. Every rescore built on them, including this
+> document's, describes that one draw.
+
 Test folds, 638 molecules over 10 seeds (`results/qwen_diag_order_asymmetry.csv`):
 
 | quantity | value |

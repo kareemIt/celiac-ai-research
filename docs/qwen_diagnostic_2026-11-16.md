@@ -6,6 +6,23 @@ Runs on committed predictions. **No model was retrained, no GPU was used, no lab
 baseline was changed, and nothing in `results/` was overwritten** — every output is a new
 `results/qwen_diag_*.csv`. `scripts/check_paper.py` still recomputes all 325 paper values.
 
+> **Reproducibility of the Qwen arm — added 2026-11-18.** The Qwen predictions this document reads
+> come from a run made **without `--deterministic`**, so they are not bit-reproducible: a
+> deterministic re-run of seed 0 matches the base model exactly and then diverges, selecting a
+> different epoch and moving test AUROC by 0.028
+> ([`qwen_20_seed_feasibility_2026-11-17.md`](qwen_20_seed_feasibility_2026-11-17.md) §1). Every
+> number here correctly describes that artifact, and the artifact is preserved.
+>
+> **Specific to this document, which is the most exposed in the series.** Its per-seed standing,
+> per-publication error rates, Tanimoto-band AUROCs and cliff-pair accuracies are the smallest
+> cells anywhere in the project — some are a handful of molecules — and all of them come from one
+> draw. A per-seed AUROC here can move by up to 0.18 under a re-run
+> ([`forgetting.md`](forgetting.md)), which is larger than most of the between-band and
+> between-publication differences the sections discuss. Read the *patterns* (error rises as
+> similarity falls; error varies by source paper) rather than the individual cell values: the
+> patterns are corroborated by the baselines on the same folds, which are reproducible, while the
+> Qwen cell values are not.
+
 This is the Phase 1 diagnostic requested on 2026-11-16, plus the Phase 2 and Phase 3 proposals it
 licenses. **No new GPU training has been started and none should be until the Phase 3 design below
 is approved.**

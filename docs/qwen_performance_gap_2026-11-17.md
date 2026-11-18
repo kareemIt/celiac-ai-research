@@ -6,6 +6,22 @@
 `scripts/analyse_qwen_gap.py` (outputs: `results/qwen_gap_*.csv`, six new files, nothing
 overwritten). Tests: `tests/test_qwen_gap.py`.
 
+> **Reproducibility of the Qwen arm — added 2026-11-18.** The Qwen predictions this document reads
+> come from a run made **without `--deterministic`**, so they are not bit-reproducible: a
+> deterministic re-run of seed 0 matches the base model exactly and then diverges, selecting a
+> different epoch and moving test AUROC by 0.028
+> ([`qwen_20_seed_feasibility_2026-11-17.md`](qwen_20_seed_feasibility_2026-11-17.md) §1). Every
+> number here correctly describes that artifact, and the artifact is preserved. Read quantities of
+> the order of 0.03 AUROC or Brier as within the arm's run-to-run variability unless stated
+> otherwise.
+>
+> **Specific to this document:** the gap decomposition and the epoch-rule finding are both
+> re-derived from the per-epoch file of that single draw. The *relative* shares of the
+> decomposition — which component dominates — are more robust than the absolute gap it decomposes,
+> because the components move together across draws. The epoch-rule result is the more exposed of
+> the two: the probe's seed 0 changed which epoch the superseded `valid_brier` rule selects, which
+> is the quantity that finding is about.
+
 ## Summary
 
 [`scaffold_conditioning_2026-11-17.md`](scaffold_conditioning_2026-11-17.md) §2 reported that Qwen's

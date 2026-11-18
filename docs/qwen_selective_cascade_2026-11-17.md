@@ -7,6 +7,21 @@ was modified.** Everything comes from `results/jev_qlora_preds_tg2v2.csv`,
 `scripts/analyse_selective_cascade.py` (outputs: `results/cascade_*.csv`, nine new files, nothing
 overwritten). Tests: `tests/test_selective_cascade.py`.
 
+> **Reproducibility of the Qwen arm — added 2026-11-18.** The Qwen predictions this document reads
+> come from a run made **without `--deterministic`**, so they are not bit-reproducible: a
+> deterministic re-run of seed 0 matches the base model exactly and then diverges, selecting a
+> different epoch and moving test AUROC by 0.028
+> ([`qwen_20_seed_feasibility_2026-11-17.md`](qwen_20_seed_feasibility_2026-11-17.md) §1). Every
+> number here correctly describes that artifact, and the artifact is preserved.
+>
+> **Specific to this document:** this matters less here than anywhere else in the Qwen series, and
+> for a structural reason. The central result — zero decision disagreements on the molecules Qwen
+> accepts — is an **identity on the committed predictions**, not a margin that noise could erase:
+> it is checkable from the files and it either holds or it does not. What is untested is its
+> *generality*, since another draw of the same configuration might place Qwen's confident set
+> differently. The risk-coverage curves and AURC values in §2 are ordinary numeric quantities and
+> do carry the noise.
+
 ## Verdict first
 
 **No. The cascade is not merely unhelpful — at the coverage where the asset was reported it cannot

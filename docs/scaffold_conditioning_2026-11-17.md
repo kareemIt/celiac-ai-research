@@ -5,6 +5,19 @@ from `results/jev_qlora_preds_tg2v2.csv` and `results/sota_preds_tg2v2.csv`, bot
 via `scripts/analyse_scaffold_conditioning.py` (outputs: `results/scaffold_cond_*.csv`, five new
 files, nothing overwritten). Tests: `tests/test_scaffold_cond.py`.
 
+> **Reproducibility of the Qwen arm — added 2026-11-18.** The Qwen predictions this document reads
+> come from a run made **without `--deterministic`**, so they are not bit-reproducible: a
+> deterministic re-run of seed 0 matches the base model exactly and then diverges, selecting a
+> different epoch and moving test AUROC by 0.028
+> ([`qwen_20_seed_feasibility_2026-11-17.md`](qwen_20_seed_feasibility_2026-11-17.md) §1). Every
+> number here correctly describes that artifact, and the artifact is preserved.
+>
+> **Specific to this document:** the per-seed conditioning correlations for `qwen_qlora` are
+> computed over ten seeds from that one draw. Their sign and magnitude (−0.876 to −0.977) are far
+> enough from zero that a 0.03-scale shift in per-seed AUROC is unlikely to overturn the
+> direction, but the interval widths are not an estimate of training-noise uncertainty — they
+> describe seed sampling within one draw only.
+
 ## The question
 
 [`docs/qwen_diagnostic_2026-11-16.md`](qwen_diagnostic_2026-11-16.md) §3 found that every model's
