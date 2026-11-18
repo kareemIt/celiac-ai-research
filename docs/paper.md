@@ -28,11 +28,19 @@ to ask whether a locally-run 9-billion-parameter language model, used as a const
 model, could predict TG2 inhibitory potency better than standard cheminformatics. It could not: a
 tuned fingerprint random forest reaches AUROC 0.898 ± 0.057 across ten Bemis–Murcko scaffold splits
 of 631 molecules, against 0.850 ± 0.058 for a QLoRA-fine-tuned Qwen3.5-9B (ΔAUROC −0.049, 95% CI
-[−0.076, −0.021], p = 0.007). That QLoRA figure is an archived single draw trained without
-determinism enabled; the conclusion is reaffirmed, on a stricter protocol, by the deterministic
-20-seed arm of §5.23 — 0.807 ± 0.103 against XGBoost's 0.833 on the corrected 720-molecule set,
-where the language model is additionally the worst calibrated of four models (Holm p ≤ 0.0083) and
-supports no useful cascade.
+[−0.076, −0.021], p = 0.007).
+
+That QLoRA comparison rested on a single training draw made without determinism enabled, so we
+replaced it with a reproducible 20-seed arm on corrected labels (§5.23), and the replacement changes
+the claim's shape rather than its direction. The fine-tuned model reaches 0.807 ± 0.103 AUROC
+against XGBoost's 0.833, but **no AUROC comparison survives multiple-comparison correction** — it
+is ahead on 9 of 20 seeds and the −0.027 interval touches zero — so we report no established
+difference in ranking ability. What is established is reliability: the language model is worse
+calibrated than all three cheap baselines (ΔBrier −0.036 to −0.046, Holm p ≤ 0.0083), has the worst
+selective-prediction AURC, and supports no cascade that improves on a baseline alone, its errors
+coinciding with theirs at φ = 0.58–0.65. The same arm shows why one draw could never have settled
+this: nondeterminism leaves the mean unmoved but moves individual seeds by up to 0.095 AUROC, about
+four times the gap in question.
 
 The more durable finding is methodological. Across eight experimental campaigns on this single
 target we encountered six distinct ways in which an evaluation protocol, or our own reading of it,
@@ -930,6 +938,12 @@ qualification on "the random forest wins", not a footnote. **It does not survive
 correction: re-fit on the corrected 720-molecule set, Qwen QLoRA is behind every cheap baseline on
 AUPRC as well, losing 9 of 10 paired folds to XGBoost (§5.22).** Read this paragraph as a result on
 the superseded 631-molecule labels.
+
+The deterministic replacement arm settles it. On 20 reproducible seeds the fine-tuned model's AUPRC
+is **0.811, last of the four models** (XGBoost 0.857, logistic regression 0.846, random forest
+0.845; §5.23). So the one metric on which a learned representation led this study does not survive
+either the label correction or the move to a reproducible training protocol, and the qualification
+this paragraph records no longer stands on any current result.
 
 ### 5.11 The ranking inverts under publication held-out evaluation, inconclusively — *not established*
 
@@ -1903,7 +1917,11 @@ puts Qwen top, is ranking it on an easier subset. Paired, Qwen is behind all fou
 fingerprint-and-table baselines on both AUROC and AUPRC, losing **9 of 10 folds to XGBoost on each**
 (ΔAUROC −0.038 [−0.073, −0.008]; ΔAUPRC −0.033 [−0.069, −0.010]), and ahead only of the
 message-passing and frozen-transformer entrants. Nothing survives Holm correction over the 55 pairs
-— ten folds is too few — so this is a direction, not an effect size. But §5.10's qualification that
+— ten folds is too few — so this is a direction, not an effect size. **§5.23 removes that excuse
+for the Qwen comparison specifically**: at 20 deterministic seeds the Wilcoxon floor is no longer
+binding, and the AUROC gap against XGBoost still does not survive correction (−0.027, CI touching
+zero, Qwen ahead on 9 of 20 seeds) — which makes it a small-and-unestablished effect rather than an
+underpowered one. The calibration gap, by contrast, does survive there. But §5.10's qualification that
 "Qwen QLoRA has the best AUPRC in the study" does not hold on the corrected labels, and **"no
 learned representation beats the fingerprint baselines" now holds including a fine-tuned 9B LLM, on
 the metric that previously excepted it.** The label-memorisation and zero-shot probes of §5.2 and
@@ -1964,7 +1982,7 @@ reverse.
 **Why the headline number must not simply be overwritten.** `0.850 ± 0.058` and `0.807 ± 0.103`
 differ on three axes at once: 631 → 720 molecules, 10 → 20 seeds, and nondeterministic → deterministic
 with a changed checkpoint rule. The drop is not a measurement of any one of them. Seeds 10–19 are
-substantially harder than 0–9 (test AUROC 0.561–0.928, two seeds with positive rates near 0.18),
+substantially harder than 0–9 (test AUROC 0.561–0.929, two seeds with test positive rates of 0.18 and 0.19),
 and the seed-set change alone accounts for most of the difference: on seeds 0–9 the new arm scores
 0.844, against the archived draw's 0.844. The abstract's figure stands as a correctly computed
 result **on its own 631-molecule, 10-seed, single-draw protocol**, and is superseded as the paper's
@@ -2085,11 +2103,28 @@ clears no significance threshold. We see no evidence that a 9B language model co
 fingerprints cannot at this data scale, and the one hypothesis that suggested otherwise did not
 survive correct scoring.
 
+**The deterministic 20-seed arm of §5.23 sharpens this into two claims of different strengths, and
+they should not be conflated.** On *discrimination*, the fine-tuned model is behind all three cheap
+baselines, but no AUROC gap survives multiple-comparison correction — it is ahead of XGBoost on 9 of
+20 seeds, and the −0.027 interval touches zero. The correct statement is that we found **no
+established difference in ranking ability**, not that the language model is measurably worse at it.
+On *calibration*, the result is firm: worse than all three baselines at Holm p ≤ 0.0083, better on
+only 3–5 of 20 seeds, with the worst selective-prediction AURC of the four. So the case against the
+language model here rests on reliability and cost, not on discrimination — and §5.23 also shows
+that no cascade recovers value from it, since its errors coincide with the baselines' at
+φ = 0.58–0.65 and the baselines correct it more often than it corrects them.
+
+That arm carries a second lesson that applies to any comparison of this size. Training
+nondeterminism moves a single seed's AUROC by up to 0.095 while leaving the mean unchanged — about
+four times the Qwen-versus-XGBoost gap. **A difference of this magnitude cannot be established from
+one training draw at all**, whichever direction it points, which is why our own earlier
+single-draw framing of this comparison is reported as superseded rather than refined.
+
 This is not a claim about language models in chemistry generally. It is a claim about one model
-family, one readout method, one target and 631 molecules. A fair reading is that the LLM approach
-was not given a regime where it could plausibly win: these methods are motivated by data scarcity
-and transfer, and our novel-chemistry stratum — the one place transfer could have shown itself —
-contains six positive molecules.
+family, one readout method, one target and 631 molecules (720 under the corrected labels of §5.22
+and §5.23). A fair reading is that the LLM approach was not given a regime where it could plausibly
+win: these methods are motivated by data scarcity and transfer, and our novel-chemistry stratum —
+the one place transfer could have shown itself — contains six positive molecules.
 
 ### 7.2 What the negative results say about the target
 
@@ -2176,10 +2211,19 @@ script reads only the corrected-set file (§10.3 is amended accordingly), and th
 absent from its own artifact. The direction of the result is corroborated by three later analyses on
 the corrected 720-molecule set, one of which finds the Brier deficit on 10 of 10 seeds
 ([`qwen_validation_baseline_comparison_2026-11-17.md`](qwen_validation_baseline_comparison_2026-11-17.md)
-§2.3), so this is a weakness of evidence rather than a reason to doubt the conclusion. It should be
-closed before submission by the ~9 h deterministic 20-seed run specified in
-[`qwen_20_seed_feasibility_2026-11-17.md`](qwen_20_seed_feasibility_2026-11-17.md) §6, which that
-document recommends should become the paper's primary result.
+§2.3), so this is a weakness of evidence rather than a reason to doubt the conclusion.
+
+**This gap has since been closed, and the closure changed what can be claimed.** The deterministic
+20-seed arm specified in
+[`qwen_20_seed_feasibility_2026-11-17.md`](qwen_20_seed_feasibility_2026-11-17.md) §6 was trained
+and is reported in §5.23; it is the paper's primary Qwen result, and the arms described in this
+paragraph are retained as superseded single draws. That arm also measured what the old draws were
+worth: nondeterminism leaves the mean unmoved (ΔAUROC +0.0005, CI spanning zero, 5 of 10 seeds each
+way) but moves individual seeds by up to **0.095 AUROC**, roughly four times the
+Qwen-versus-XGBoost gap it was used to establish. The honest consequence is that the *direction*
+survives and the *AUROC effect size does not*: on 20 reproducible seeds no AUROC comparison
+survives Holm correction, while the calibration deficit does (Holm p ≤ 0.0083). Readers should take
+§5.23, not this paragraph's figures, as the current state of the comparison.
 
 **Small subsets behind the strongest claims.** The novel-chemistry stratum has 42 molecules, 23
 Butina clusters and 6 positives. The selectivity publication-held-out folds average 15 molecules.
@@ -2195,7 +2239,19 @@ retrospective ranking of published values.
 
 **One hyperparameter regime for the language model.** A single λ beyond zero, three epochs, one
 LoRA rank, no learning-rate sweep — by design, to avoid a search that the evaluation could not
-resolve. Validation selected the final epoch in 5 of 10 seeds, so 0.850 is a lower bound.
+resolve. Validation selected the final epoch in 5 of 10 seeds, so 0.850 is a lower bound; on the
+deterministic 20-seed arm of §5.23 it selected the final epoch on **9 of 20 seeds (45%)**, so
+0.807 ± 0.103 is a lower bound for the same reason. The budget was deliberately left frozen rather
+than extended after the results were seen, since retuning a hyperparameter in response to an
+observed outcome is the failure mode this paper is about.
+
+**Twenty seeds buy precision on 720 molecules, not generalization.** The seeds of §5.23 vary only
+the Bemis–Murcko scaffold split; every one draws from the same 720 molecules and the same
+source-paper population. So the tighter intervals there describe this dataset more exactly and say
+nothing about new chemical populations or a different assay. Seeds 10–19 are markedly harder than
+0–9 (test AUROC 0.561–0.929, two seeds with test positive rates of 0.18 and 0.19), which is why every 20-seed
+mean sits below its 10-seed counterpart — a change of split difficulty, not of model quality.
+**Comparing a 20-seed mean against a published 10-seed mean compares different molecule subsets.**
 
 **The KL anchors are used off-label.** The published method motivates them by preserving general
 chat behaviour; we asked them to preserve a chemical prior and never measured the former [3].
@@ -2778,16 +2834,22 @@ submission.** The correction ledger is [`audit_2026-11-05.md`](audit_2026-11-05.
 summarised here.
 
 *Verified.* Every headline number is recomputed from a committed result table by
-`scripts/check_paper.py` (113 values, all passing) — **with one exception found on 2026-11-18: the
+`scripts/check_paper.py` (336 values, all passing) — **with one exception found on 2026-11-18: the
 abstract's and §5.2's fine-tuned Qwen AUROC (`0.850 ± 0.058`) has no entry in that script, which
 reads `results/jev_qlora_tg2_tg2v2.csv` and `results/tuned_baselines_tg2.csv` and never reads the
 file the value comes from (`results/jev_qlora_tg2_combined.csv`). It is a committed table, so the
 value is traceable, but it is unchecked, and the run behind it is not reproducible (§4.6, §8).**
-Adding a checker entry for it is a blocking item below; for sections written after the replication
+That value is now labelled throughout as a superseded single draw rather than a current result, and
+the arm that replaces it as primary — §5.23 — **is** checked: the script recomputes its AUROC, SD,
+AUPRC, Brier, ECE, the three baselines it is compared against, the nondeterminism spread, and the
+count of seeds that hit the epoch budget, and it asserts that every seed carries
+`deterministic=True` and the frozen selection rule. The lesson is kept deliberately: the number
+that went unchecked for weeks was the one nothing in the pipeline read, so a replacement result was
+wired into the checker in the same commit that introduced it. For sections written after the replication
 campaign the check is anchored to the section that must carry the number, because a document-wide
 substring test had already passed six values the paper did not contain. The statistical unit is
 stated per regime in §4.5 and publication-clustered intervals are used wherever the molecule is not
-independent. 406 automated tests pass. §5.16's implementation was checked against its own theorem by
+independent. 1,022 automated tests pass. §5.16's implementation was checked against its own theorem by
 15 synthetic-data tests before any result from it was read, which is how a boundary bug that turned
 the smallest usable calibration set into a trivial predictor was caught. All 28 references have been
 checked against publisher, PubMed, arXiv or institutional-repository records.
@@ -3087,6 +3149,8 @@ cuDNN 9.24), transformers 5.21.0, peft 0.21.2, bitsandbytes 0.50.2, NumPy 2.5.4.
 | Baselines | `python scripts/run_baselines.py`, `scripts/run_tuned_baselines.py` | CPU, minutes |
 | Zero-shot readout | `python scripts/run_jev_probe.py` | GPU, minutes |
 | QLoRA fine-tune | `python scripts/run_jev_qlora.py --seeds 10 --epochs 3 --data combined --kl {0,1} --deterministic --tag det_kl{0,1}` | GPU, ~6 h |
+| **QLoRA, primary arm (§5.23)** | `python scripts/run_jev_qlora.py --seeds 20 --epochs 3 --data combined --kl 0 --policy exact --deterministic --select valid_auroc --tag tg2v2_det20` | GPU, ~6.8 h |
+| Qwen vs baselines, 20 seeds | `python scripts/analyse_det20_comparison.py` | CPU, ~1 min |
 | Determinism probe | `python scripts/check_determinism.py --steps 64 --repeats 3` | GPU, minutes |
 | End-to-end reproducibility | `python scripts/compare_repro.py` | CPU, seconds |
 | Novelty statistics | `python scripts/run_novelty_stats.py` | CPU, seconds |

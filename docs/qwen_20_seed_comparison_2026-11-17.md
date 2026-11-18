@@ -489,8 +489,8 @@ they compare whatever each run actually shipped.
 
 All 20 seeds draw from the same 720 molecules and the same source-paper population; the seeds vary
 only the scaffold split. So 20 seeds buys **precision on this dataset**, not generalization to new
-chemistry or a new assay. Seeds 10–19 are markedly harder (test AUROC 0.561–0.928, two seeds with
-positive rates near 0.18), which is why every 20-seed mean sits below its 10-seed counterpart —
+chemistry or a new assay. Seeds 10–19 are markedly harder (test AUROC 0.561–0.929, two seeds with
+test positive rates of 0.18 and 0.19), which is why every 20-seed mean sits below its 10-seed counterpart —
 `qwen_det20` 0.807 against the archived 0.844 on seeds 0–9. **Comparing a 20-seed mean against a
 published 10-seed mean is comparing different molecule sets, not measuring a change in the model.**
 
