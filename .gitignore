@@ -11,6 +11,10 @@ checkpoints/
 # track the per-seed result tables (small, and the record of every experiment); not logs or arrays
 results/*
 !results/*.csv
+# `results/*` stops git descending into subdirectories at all, so an experiment that keeps its
+# tables in its own directory needs the directory un-ignored before its files can be.
+!results/calibration_det20/
+!results/calibration_det20/*.csv
 # 118 MB of exported MAO-B folds, over GitHub's 100 MB file limit.
 # scripts/export_splits.py regenerates it byte-for-byte.
 results/splits_maob.csv

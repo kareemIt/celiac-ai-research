@@ -1935,7 +1935,16 @@ are not re-run — their `paper_lopo` input is the same experiment in a differen
 (§5.22, [`determinism_2026-11-11.md`](determinism_2026-11-11.md)), so a re-run would measure order
 sensitivity rather than the correction. The
 applicability floor survives and its TabPFN exception does not. Post-hoc calibration still fails,
-and now fails for the fine-tuned language model too, so the claim loses its one exception. Conformal
+and now fails for the fine-tuned language model too, so the claim loses its one exception.
+**This sentence needs qualifying on the deterministic arm, and the qualification narrows it rather
+than overturning it** ([`qwen_calibration_det20_2026-11-18.md`](qwen_calibration_det20_2026-11-18.md)):
+on 20 reproducible seeds, a calibrator chosen on validation data alone improves the fine-tuned
+model's test Brier by −0.026 (Holm p = 0.044) and its log loss by −0.189 (Holm p = 0.025), bringing
+its log loss to parity with uncalibrated XGBoost. What does *not* improve is ECE (Holm p = 0.19),
+and calibrated Qwen is still worse than the uncalibrated baselines on Brier, so "calibration does
+not make the language model reliable enough to prefer" survives while "post-hoc calibration does
+nothing for it" does not. Calibration continues to make the *baselines* worse on Brier, which is
+the original finding. Conformal
 coverage holds at 0.912 against a 0.90 target with more decisive sets than before, 77.3% against
 65.9%. Selective prediction on ensemble agreement improves to a 0.029 error rate at 10% coverage,
 and similarity-based abstention becomes worse than random rather than merely useless. The ensemble
