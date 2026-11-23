@@ -3031,7 +3031,7 @@ wired into the checker in the same commit that introduced it. For sections writt
 campaign the check is anchored to the section that must carry the number, because a document-wide
 substring test had already passed six values the paper did not contain. The statistical unit is
 stated per regime in §4.5 and publication-clustered intervals are used wherever the molecule is not
-independent. 1,094 automated tests pass. §5.16's implementation was checked against its own theorem by
+independent. 1,104 automated tests pass. §5.16's implementation was checked against its own theorem by
 15 synthetic-data tests before any result from it was read, which is how a boundary bug that turned
 the smallest usable calibration set into a trivial predictor was caught. All 28 references have been
 checked against publisher, PubMed, arXiv or institutional-repository records.
@@ -3063,8 +3063,12 @@ within-fold design's exchangeability was justified by a property the fold assign
 (39,400 including tables and references; rev. 4 quoted 21,900, and §§5.17–5.24 are what grew it)
 the manuscript is long for every venue we would consider — by a wider margin than rev. 4 thought —
 and the six-failure structure needs compressing for anything but a methods journal. Author and affiliation details, data-availability and competing-interests
-statements, figure preparation (Appendix B lists figures not yet drawn to publication quality) and
-any venue-specific reporting checklist remain.
+statements and any venue-specific reporting checklist remain. Figure preparation is done as of
+2026-11-23: all seven are regenerated from committed tables at 300 dpi and as vector PDF, Figures
+1–4 now on the corrected labels, and the script that makes them runs again after a definition-order
+bug that had made it raise `NameError` since 2026-11-13 (Appendix B). One input is still missing
+rather than stale — the three-model ensemble has no run on the twenty scaffold seeds, so it is
+absent from Figure 2 instead of being drawn from an incomparable one.
 
 *Venues, in the order we would try them.* **Journal of Cheminformatics** is the best fit: it
 publishes evaluation-methodology work at length, has published much of the conformal-prediction
@@ -3355,20 +3359,54 @@ statistical logic, including unit conversion, censored-label rules and split-gro
 
 ## Appendix B — Figures
 
-**Every figure is drawn from the 631-molecule dataset (TG2v1).** `scripts/make_figures.py` reads the
-untagged result files throughout, and it was last run on 2026-11-03, before the label-policy
-correction of §3.3 and §5.22. Where a section reports both policies, the figure shows the v1 number
-and the text carries the v2 one, so the two must be read together rather than against each other.
-The "v2 available" column says what a regeneration would cost, and §10.3 carries it as an
-outstanding item.
+Regenerated on 2026-11-23 by `scripts/make_figures.py`, which reads committed result tables and
+refits nothing. Each is written twice, `.png` at 300 dpi and `.pdf` as vector, and the two label
+policies are never mixed inside one panel. Before that run the script could not be executed at
+all: the two figures added on 2026-11-13 were defined below the `__main__` block, so it raised
+`NameError` on import-time ordering and the five older figures on disk were the 2026-11-03 files.
 
-| Figure | File | Shows | Dataset | v2 available? |
-|---|---|---|---|---|
-| 1 | `results/figures/similarity_vs_auroc.png` | Model performance against maximum Tanimoto to training set; the 0.4 applicability floor | v1 (631) | partly — `sota_tg2v2_bands_scaffold.csv` holds the v2 bands in a different schema, so the figure needs new plotting code, not just a new input |
-| 2 | `results/figures/model_comparison.png` | All models across ten scaffold splits | v1 (631) | no — needs v2 counterparts of `baselines_tg2_combined.csv` and `tuned_baselines_tg2.csv`, which were not re-run |
-| 3 | `results/figures/conformal.png` | Conformal coverage and set size under random and scaffold splits | v1 (631) | **yes** — `uncertainty_conformal_tg2v2.csv` exists; a one-line input change |
-| 4 | `results/figures/risk_coverage.png` | Selective prediction: error against coverage for confidence- and similarity-based abstention | v1 (631) | **yes** — `uncertainty_selective_tg2v2.csv` exists; a one-line input change |
-| 5 | `results/figures/forgetting.png` | Overall and novel-subset AUROC per epoch for λ = 0 and λ = 1, deterministic runs | v1 (631) | n/a — §5.5 is a v1 result and the KL experiments are stopped, so v1 is the correct dataset for this figure |
+| Figure | File | Shows | Dataset |
+|---|---|---|---|
+| 1 | `similarity_vs_auroc` | Band AUROC against maximum Tanimoto to the training set, for all ten entrants; the applicability floor | **v2 (720)** |
+| 2 | `model_comparison` | Eleven entrants plus the two Qwen arms on the twenty scaffold seeds, mean with 95% CI | **v2 (720)** |
+| 3 | `conformal` | Conformal coverage against target, and mean set size, under random and scaffold splits | **v2 (720)** |
+| 4 | `risk_coverage` | Selective prediction: error against coverage for four abstention criteria | **v2 (720)** |
+| 5 | `forgetting` | Overall and novel-subset AUROC per epoch for λ = 0 and λ = 1, deterministic runs | v1 (631) |
+| 6 | `ranking_distribution` | Share of replicates each baseline lands at rank 1, 2, 3, per protocol and perturbation arm | v1 (631) |
+| 7 | `paired_differences` | Publication-clustered CI against per-replicate spread, for the three baseline pairs | v1 (631) |
 
-None of the five is at publication quality (§10.3), so the regeneration above is worth doing as part
-of redrawing them rather than on its own.
+Figures 1–4 moved to the corrected labels in that run. Figures 5–7 stay on v1 and are correct
+there: §5.5's KL experiments are stopped, and the ranking-stability sweep behind 6 and 7 was only
+ever run on `tg2`, so a v2 version of those two would be a new 1,860-fit sweep, not a redraw.
+
+Three things changed in the figures themselves rather than in their inputs, each because the old
+version overstated something.
+
+- **Figure 2 no longer plots the three-model ensemble.** Its numbers come from
+  `uncertainty_ensemble_tg2v2.csv`, a separate ten-seed run on splits that are not the ones
+  `sota_tg2v2.csv` was scored on — random forest alone is 0.044 higher there. On a shared axis the
+  ensemble therefore appeared as the best model in the field on the strength of an easier split
+  set, which is the failure this paper is about. It needs a re-run on the twenty scaffold seeds
+  before it can return. The Qwen arm was checked the same way and does match: it sits 0.0265 below
+  this file's XGBoost, the paired figure §5.23 reports. Any row resting on fewer than twenty seeds
+  now says so on the row.
+- **Figures 2 and 3 use dots against a reference line where they used bars.** A bar carries
+  length from zero; both panels were clipped to start at 0.45 and 0.70, so a 0.01 difference in
+  AUROC or in conformal coverage read as most of the panel.
+- **Figure 1 labels the actives per band, not just n.** Its leftmost band is 32 molecules holding
+  2 actives, so the spread from 0.15 to 0.68 across ten models there is the resolution of the band,
+  not ten findings.
+
+Figure 2 also drops `results/jev_qlora_tg2_combined.csv`, the superseded single draw, for the
+deterministic twenty-seed arm; the script asserts that arm's seed count and `deterministic` flag
+rather than trusting the filename.
+
+The nine `sota_*.png` files in the same directory are diagnostics written by
+`scripts/audit_replication_feasibility.py` and `scripts/run_lopo_conformal.py`. They are not
+manuscript figures and were not part of this pass.
+
+None of these files is tracked: `.gitignore` un-ignores only CSVs under `results/`, so a fresh
+checkout has the tables but no images, and `python scripts/make_figures.py` is what puts them
+there. That is the right default for a regenerable 2.8 MB, but it means the figure files a
+submission needs do not exist until someone runs the script, and `tests/test_make_figures.py` is
+what guarantees the script still runs.

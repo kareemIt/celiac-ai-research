@@ -148,7 +148,7 @@ justified.**
 ```bash
 cd ~/projects/celiac-ai-research
 bash scripts/setup_env.sh && source .venv/bin/activate
-pytest                                  # 1,094 tests, ~6 min
+pytest                                  # 1,104 tests, ~6 min
 python scripts/check_paper.py           # 400 paper values recomputed from results/
 ```
 
