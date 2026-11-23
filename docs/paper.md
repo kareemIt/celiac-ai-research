@@ -3031,7 +3031,7 @@ wired into the checker in the same commit that introduced it. For sections writt
 campaign the check is anchored to the section that must carry the number, because a document-wide
 substring test had already passed six values the paper did not contain. The statistical unit is
 stated per regime in §4.5 and publication-clustered intervals are used wherever the molecule is not
-independent. 1,104 automated tests pass. §5.16's implementation was checked against its own theorem by
+independent. 1,106 automated tests pass. §5.16's implementation was checked against its own theorem by
 15 synthetic-data tests before any result from it was read, which is how a boundary bug that turned
 the smallest usable calibration set into a trivial predictor was caught. All 28 references have been
 checked against publisher, PubMed, arXiv or institutional-repository records.
@@ -3066,9 +3066,10 @@ and the six-failure structure needs compressing for anything but a methods journ
 statements and any venue-specific reporting checklist remain. Figure preparation is done as of
 2026-11-23: all seven are regenerated from committed tables at 300 dpi and as vector PDF, Figures
 1–4 now on the corrected labels, and the script that makes them runs again after a definition-order
-bug that had made it raise `NameError` since 2026-11-13 (Appendix B). One input is still missing
-rather than stale — the three-model ensemble has no run on the twenty scaffold seeds, so it is
-absent from Figure 2 instead of being drawn from an incomparable one.
+bug that had made it raise `NameError` since 2026-11-13 (Appendix B). The one missing input was
+filled the same day: the three-model ensemble was re-run on the twenty scaffold folds rather than
+drawn from an incomparable ten-seed file, and on those folds it is 0.0018 of AUROC above XGBoost,
+p = 0.49 — no advantage, where the incomparable version had shown 0.05.
 
 *Venues, in the order we would try them.* **Journal of Cheminformatics** is the best fit: it
 publishes evaluation-methodology work at length, has published much of the conformal-prediction
@@ -3344,6 +3345,8 @@ cuDNN 9.24), transformers 5.21.0, peft 0.21.2, bitsandbytes 0.50.2, NumPy 2.5.4.
 | Novelty statistics | `python scripts/run_novelty_stats.py` | CPU, seconds |
 | KL comparison | `python scripts/run_kl_compare.py --tag det_kl` | CPU, ~1 min |
 | Calibration / uncertainty | `python scripts/run_calibration.py`, `scripts/run_uncertainty.py` | CPU, minutes |
+| Three-model ensemble on the frozen folds | `python scripts/run_sota.py --model ensemble --target tg2v2 --split scaffold` | CPU, ~12 min |
+| Figures | `python scripts/make_figures.py` | CPU, seconds |
 | Transglutaminase family | `python scripts/fetch_chembl_tg2.py --target all`, `scripts/audit_tg_family.py` | network + CPU |
 | Selectivity | `python scripts/run_selectivity.py` | CPU, ~1 min |
 | Covalent audit and model | `python scripts/audit_covalent.py`, `scripts/run_covalent.py` | CPU, ~1 min |
@@ -3369,6 +3372,7 @@ all: the two figures added on 2026-11-13 were defined below the `__main__` block
 |---|---|---|---|
 | 1 | `similarity_vs_auroc` | Band AUROC against maximum Tanimoto to the training set, for all ten entrants; the applicability floor | **v2 (720)** |
 | 2 | `model_comparison` | Eleven entrants plus the two Qwen arms on the twenty scaffold seeds, mean with 95% CI | **v2 (720)** |
+| | | *(the eleventh is the three-model ensemble, re-run onto these folds on 2026-11-23)* | |
 | 3 | `conformal` | Conformal coverage against target, and mean set size, under random and scaffold splits | **v2 (720)** |
 | 4 | `risk_coverage` | Selective prediction: error against coverage for four abstention criteria | **v2 (720)** |
 | 5 | `forgetting` | Overall and novel-subset AUROC per epoch for λ = 0 and λ = 1, deterministic runs | v1 (631) |
@@ -3382,14 +3386,21 @@ ever run on `tg2`, so a v2 version of those two would be a new 1,860-fit sweep, 
 Three things changed in the figures themselves rather than in their inputs, each because the old
 version overstated something.
 
-- **Figure 2 no longer plots the three-model ensemble.** Its numbers come from
-  `uncertainty_ensemble_tg2v2.csv`, a separate ten-seed run on splits that are not the ones
-  `sota_tg2v2.csv` was scored on — random forest alone is 0.044 higher there. On a shared axis the
-  ensemble therefore appeared as the best model in the field on the strength of an easier split
-  set, which is the failure this paper is about. It needs a re-run on the twenty scaffold seeds
-  before it can return. The Qwen arm was checked the same way and does match: it sits 0.0265 below
-  this file's XGBoost, the paired figure §5.23 reports. Any row resting on fewer than twenty seeds
-  now says so on the row.
+- **The three-model ensemble was re-run onto the frozen folds, and its advantage went away.** Its
+  old numbers came from `uncertainty_ensemble_tg2v2.csv`, a separate ten-seed run on splits that
+  are not the ones `sota_tg2v2.csv` was scored on: `run_uncertainty.py` re-derives its own scaffold
+  split where `run_sota.py` reads the committed one, and that difference alone puts the random
+  forest 0.044 of AUROC higher. On a shared axis the ensemble therefore appeared to lead the field
+  by 0.05, which is this paper's own central failure drawn in its headline figure. On 2026-11-23 it
+  was re-run as an entrant (`run_sota.py --model ensemble --target tg2v2`), on the same twenty
+  folds as everything else, and now scores **0.835 ± 0.106** — against XGBoost's 0.833. Paired by
+  seed that is **+0.0018 [−0.005, +0.008], better on 11 of 20 seeds, Wilcoxon p = 0.49**: no
+  advantage at all. Against logreg, the weakest member, it is +0.019 [+0.002, +0.043], p = 0.09,
+  which we do not call a finding either. Averaging the three baselines buys nothing on this
+  dataset; the 0.05 it looked worth was the split. Its Brier is nominally the best of the four
+  (0.1497 against 0.1526 for the random forest), on no significance test. The Qwen arm was checked
+  the same way and does match: it sits 0.0265 below this file's XGBoost, the paired figure §5.23
+  reports. Any row resting on fewer than twenty seeds now says so on the row.
 - **Figures 2 and 3 use dots against a reference line where they used bars.** A bar carries
   length from zero; both panels were clipped to start at 0.45 and 0.70, so a 0.01 difference in
   AUROC or in conformal coverage read as most of the panel.

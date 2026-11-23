@@ -118,18 +118,20 @@ def fig_models():
     Dots rather than bars: AUROC has a floor at 0.5, and a bar from zero that is then clipped to
     start at 0.45 overstates every difference in it.
 
-    The three-model ensemble is NOT plotted. results/uncertainty_ensemble_tg2v2.csv is a separate
-    10-seed run whose splits are not the ones sota_tg2v2.csv was scored on -- rf alone comes out
-    0.044 higher there -- so putting its ensemble row on this axis would read as the best model on
-    the strength of an easier split set, which is the failure this paper is about. It needs a
-    re-run on the 20 scaffold seeds before it can appear here.
+    Every row is on the same 20 frozen scaffold folds. The ensemble was re-run onto them on
+    2026-11-23 (`run_sota.py --model ensemble`) and now comes from this same file; the older
+    results/uncertainty_ensemble_tg2v2.csv is NOT read here and is not comparable to these rows,
+    because run_uncertainty.py re-derives its own scaffold split rather than reading the committed
+    one, which alone put its random forest 0.044 of AUROC higher.
 
-    The Qwen arm is matched: its mean is 0.0265 below this file's XGBoost, which is the paired
+    The Qwen arm is matched too: its mean is 0.0265 below this file's XGBoost, which is the paired
     figure the 20-seed comparison reports, so the two were scored on the same splits.
     """
     sota = pd.read_csv("results/sota_tg2v2.csv")
     sota = sota[sota.split == "scaffold"]
-    rows = [(m, "cheap" if m in CHEAP else "learned", g.auroc.values)
+    # The ensemble is the mean of logreg/rf/xgb, so it belongs to the fingerprint family rather
+    # than to the learned representations it is plotted against.
+    rows = [(m, "cheap" if m in CHEAP or m == "ensemble" else "learned", g.auroc.values)
             for m, g in sota.groupby("model")]
 
     zs = pd.read_csv("results/jev_probe_tg2_tg2v2.csv")

@@ -129,8 +129,15 @@ def artifacts(valid, test):
         rows.append({"check": name, "value": got, "expected": want,
                      "ok": bool(got == want), "detail": detail})
 
-    check("validation rows in file", len(raw), 4374, "3 models x 20 seeds")
-    check("models in file", len(set(raw.model)), 3, ",".join(sorted(set(raw.model))))
+    # Scoped to the three baselines this comparison is about. The file also carries the three-model
+    # ensemble's validation predictions since 2026-11-23, which are not wrong and are not ours: the
+    # counts below would otherwise move every time an unrelated entrant is run. The extra models
+    # are pinned by name on their own line, so a fourth one still fails here rather than passing.
+    base = raw[raw.model.isin(BASELINES)]
+    check("validation rows for the baselines", len(base), 4374, "3 models x 20 seeds")
+    check("baselines in file", len(set(base.model)), 3, ",".join(sorted(set(base.model))))
+    check("other models in file", ",".join(sorted(set(raw.model) - set(BASELINES))), "ensemble",
+          "a combination of the three, written by run_sota.py --model ensemble")
     check("seeds in file", raw.seed.nunique(), 20, "baselines cover 0-19")
     check("splits in file", len(set(raw.split)), 1, SPLIT)
     check("fold column values", len(set(raw.fold)), 1, "valid")

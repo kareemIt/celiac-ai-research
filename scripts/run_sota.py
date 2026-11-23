@@ -167,6 +167,36 @@ def fit_sklearn(name, fold, seed, params=None):
                                           "features": feat, "n_params": np.nan, "p_valid": pv}
 
 
+ENSEMBLE_MEMBERS = ("logreg", "rf", "xgb")
+
+
+def fit_ensemble(name, fold, seed):
+    """Mean probability of the three tuned fingerprint baselines, on this fold.
+
+    Each member is tuned on the validation fold exactly as it is when run alone, so this is the
+    ensemble *of* the logreg/rf/xgb rows in the same file, scored on the same frozen folds. The
+    earlier ensemble (results/uncertainty_ensemble_tg2v2.csv) is not comparable to those rows:
+    run_uncertainty.py re-derives its own scaffold split instead of reading the committed one, and
+    that alone puts its random forest 0.044 of AUROC higher.
+
+    Averaging probabilities, not ranks or votes: it is what the ensemble in 5.6 always was, and a
+    mean of three calibrated-ish probabilities keeps a probability, which the Brier and ECE columns
+    then mean something for.
+    """
+    ps, pvs, cfgs, n_configs = [], [], [], 0
+    for m in ENSEMBLE_MEMBERS:
+        p, info = fit_sklearn(m, fold, seed)
+        ps.append(p)
+        pvs.append(info["p_valid"])
+        cfgs.append(f"{m}: {info['config']}")
+        n_configs += info["n_configs"]
+    p = np.mean(ps, axis=0)
+    pv = np.mean(pvs, axis=0)
+    va_auc, va_brier = _valid_score(fold["y"][fold["idx"][1]], pv)
+    return p, {"valid_auroc": va_auc, "valid_brier": va_brier, "config": " | ".join(cfgs),
+               "n_configs": n_configs, "features": "morgan", "n_params": np.nan, "p_valid": pv}
+
+
 CHECKPOINTS = {"chemberta_ft": "DeepChem/ChemBERTa-77M-MTR",
                "chemberta_frozen": "DeepChem/ChemBERTa-77M-MTR",
                "molformer_frozen": "ibm-research/MoLFormer-XL-both-10pct"}
@@ -328,6 +358,7 @@ def _env_python(name):
 
 ENTRANTS = {
     "logreg": fit_sklearn, "rf": fit_sklearn, "xgb": fit_sklearn,
+    "ensemble": fit_ensemble,
     "tabpfn": fit_subprocess,
     "chemprop": fit_subprocess, "chemprop_rdkit": fit_subprocess, "chemeleon": fit_subprocess,
     "chemberta_ft": fit_chemberta_ft,

@@ -131,7 +131,8 @@ under happens to be an outlier for `rf − xgb`.
 
 Cheap fingerprint baselines beat every learned representation, the fine-tuned LLM included; on the
 corrected labels the random forest is one of three indistinguishable baselines rather than the
-winner. The LLM arm is closed: it is a deterministic 20-seed run, its probabilities can be
+winner, and averaging all three buys +0.002 AUROC over XGBoost (p = 0.49) — the 0.05 the ensemble
+once appeared to be worth was a different split, not an ensembling gain. The LLM arm is closed: it is a deterministic 20-seed run, its probabilities can be
 calibrated but its ranking cannot be improved, and four attempts to close the remaining gap all
 failed. Below ~0.4 Tanimoto every model ranks at chance on TG2
 (but not on CDK2 or MAO-B — that floor is dataset-specific). Selectivity against FXIII-A is
@@ -148,7 +149,7 @@ justified.**
 ```bash
 cd ~/projects/celiac-ai-research
 bash scripts/setup_env.sh && source .venv/bin/activate
-pytest                                  # 1,104 tests, ~6 min
+pytest                                  # 1,106 tests, ~6 min
 python scripts/check_paper.py           # 400 paper values recomputed from results/
 ```
 

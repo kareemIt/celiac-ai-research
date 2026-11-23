@@ -86,7 +86,10 @@ def test_baseline_validation_keeps_only_the_scaffold_valid_rows_of_the_pairable_
     raw = pd.read_csv(VALID_PREDS)
     assert set(v.model) == set(BASELINES)
     assert set(v.seed) == set(SEEDS)
-    assert len(v) == len(raw[(raw.split == SPLIT) & raw.seed.isin(list(SEEDS))])
+    # Restricted to BASELINES: the file also holds the three-model ensemble's validation rows,
+    # which this comparison deliberately does not pair against Qwen.
+    assert len(v) == len(raw[(raw.split == SPLIT) & raw.seed.isin(list(SEEDS))
+                             & raw.model.isin(BASELINES)])
     assert list(v.columns) == ["model", "seed", "smiles", "y", "p"]
 
 

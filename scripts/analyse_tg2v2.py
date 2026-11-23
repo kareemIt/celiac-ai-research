@@ -35,6 +35,16 @@ ROOT = Path(__file__).resolve().parents[1]
 SWEEP = ROOT / "results" / "sota_tg2v2.csv"
 BOOT, SEED = 4000, 0
 
+# Entrants in the sweep file that are combinations of other entrants in it. The ensemble is the
+# mean of logreg/rf/xgb, so ranking it against its own members answers nothing, and the paired
+# tests below would compare it with three models it contains. Its standing is reported in the
+# paper's Appendix B instead, from the same file, as a paired test against each member.
+#
+# Excluding it also keeps the published intervals still: one `rng` is drawn through the whole
+# model loop, so an extra row shifts every later row's bootstrap sample and moves committed CI
+# endpoints in their last digits with nothing to mark the change.
+DERIVED = {"ensemble"}
+
 
 def holm(pvals):
     """Holm-Bonferroni adjusted p-values, order preserved."""
@@ -68,6 +78,7 @@ def main():
     if not SWEEP.exists():
         raise SystemExit(f"{SWEEP} does not exist yet")
     d = pd.read_csv(SWEEP)
+    d = d[~d.model.isin(DERIVED)]
     for path in a.extra:
         e = pd.read_csv(ROOT / path if not Path(path).is_absolute() else path)
         if "split" not in e:

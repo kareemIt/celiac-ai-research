@@ -47,6 +47,12 @@ THRESHOLD = 0.5
 BOOT, RNG_SEED = 4000, 0
 TIE_DRAWS = 200            # random tie-breaks averaged over in the risk-coverage curve
 QWEN = "qwen_qlora"
+
+# Models in sota_preds that are combinations of other models in the same file. This diagnostic
+# places Qwen among the individual entrants, so a mean of logreg/rf/xgb would both triple-count
+# those three and move every rank for a reason that is not a new model. Excluded by name rather
+# than by filtering to a fixed list, so that a genuinely new entrant does enter and is noticed.
+DERIVED = {"ensemble"}
 # Tanimoto bands from docs/generalization.md, so this table is readable against that one.
 SIM_EDGES = [0.0, 0.3, 0.4, 0.5, 0.7, 1.0]
 
@@ -97,7 +103,8 @@ def load_predictions():
     q = pd.DataFrame({"model": QWEN, "seed": q.seed, "smiles": q.smiles, "y": q.y,
                       "p": sigmoid(q.logodds.to_numpy())})
     s = pd.read_csv(RESULTS / "sota_preds_tg2v2.csv")
-    s = s[(s.split == "scaffold") & s.seed.isin(SEEDS)][["model", "seed", "smiles", "y", "p"]]
+    s = s[(s.split == "scaffold") & s.seed.isin(SEEDS) & ~s.model.isin(DERIVED)]
+    s = s[["model", "seed", "smiles", "y", "p"]]
     s["model"] = s.model.astype(str)
     both = pd.concat([q, s], ignore_index=True)
 
