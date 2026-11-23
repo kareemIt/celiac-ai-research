@@ -3,6 +3,12 @@
 **Research report — 2026-10-27, revised 2026-10-29**
 All computation performed locally on one RTX 5070 Ti. No hosted model APIs, no cloud GPUs.
 
+> **⚠️ Superseded.** This report predates the 2026-11-11 label-policy correction, so every number
+> in it is measured on the defective 631-molecule set, and it predates the withdrawal of the
+> random-forest-beats-the-LLM significance claim. It is kept as a record of the 2026-10-29 state.
+> The current write-up is [`paper.md`](paper.md); the short version is
+> [`../START_HERE.md`](../START_HERE.md).
+
 ---
 
 ## 1. Research question

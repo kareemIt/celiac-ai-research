@@ -1,10 +1,12 @@
 # When the Split Decides the Answer: Reliability of Molecular Property Prediction under Publication and Chemical Distribution Shift, with Transglutaminase 2 and Celiac Disease as the Motivating Application
 
-**Draft for supervisor review — rev. 4, 2026-11-05 (hierarchical conformal comparison added;
-references verified; full numerical and statistical audit)**
+**Draft for supervisor review — rev. 5, 2026-11-18 (corrected 720-molecule labels throughout; the
+fine-tuned language-model arm replaced by a deterministic 20-seed run; post-hoc calibration added
+as §5.24; three claims withdrawn)**
 
-*Status: complete draft, ready for supervisor review, **not** submission-ready. See §10.3 for the
-blocking items and [`audit_2026-11-05.md`](audit_2026-11-05.md) for the correction ledger.*
+*Status: complete draft, ready for supervisor review, **not** submission-ready. What remains is
+editorial — no further experiment is required. See §10.3 for the blocking items and
+[`audit_2026-11-05.md`](audit_2026-11-05.md) for the rev.-4 correction ledger.*
 
 **What this paper is about.** Whether a machine-learned model of molecular bioactivity can be
 trusted when the molecules it is asked about come from a publication, and a region of chemical
@@ -3004,13 +3006,17 @@ assembled from a small number of papers.
 
 ### 10.3 Status of this draft
 
-Revision 4, 2026-11-05, after a full numerical and statistical audit, a reference verification pass
-and the hierarchical conformal comparison. **Ready for supervisor review. Not ready for
-submission.** The correction ledger is [`audit_2026-11-05.md`](audit_2026-11-05.md); the state is
-summarised here.
+Revision 5, 2026-11-18. Revision 4 (2026-11-05) closed a full numerical and statistical audit, a
+reference verification pass and the hierarchical conformal comparison; its correction ledger is
+[`audit_2026-11-05.md`](audit_2026-11-05.md). What rev. 5 adds is the corrected 720-molecule label
+policy carried through every section, the deterministic 20-seed replacement for the fine-tuned
+language-model arm (§5.23, now the primary Qwen result), the post-hoc calibration investigation
+(§5.24), and the withdrawal of three directions that did not survive testing — ordinal potency
+labels, publication balancing and the selective-prediction cascade. **Ready for supervisor review.
+Not ready for submission.** The state is summarised here.
 
 *Verified.* Every headline number is recomputed from a committed result table by
-`scripts/check_paper.py` (336 values, all passing) — **with one exception found on 2026-11-18: the
+`scripts/check_paper.py` (400 values, all passing) — **with one exception found on 2026-11-18: the
 abstract's and §5.2's fine-tuned Qwen AUROC (`0.850 ± 0.058`) has no entry in that script, which
 reads `results/jev_qlora_tg2_tg2v2.csv` and `results/tuned_baselines_tg2.csv` and never reads the
 file the value comes from (`results/jev_qlora_tg2_combined.csv`). It is a committed table, so the
@@ -3025,7 +3031,7 @@ wired into the checker in the same commit that introduced it. For sections writt
 campaign the check is anchored to the section that must carry the number, because a document-wide
 substring test had already passed six values the paper did not contain. The statistical unit is
 stated per regime in §4.5 and publication-clustered intervals are used wherever the molecule is not
-independent. 1,022 automated tests pass. §5.16's implementation was checked against its own theorem by
+independent. 1,094 automated tests pass. §5.16's implementation was checked against its own theorem by
 15 synthetic-data tests before any result from it was read, which is how a boundary bug that turned
 the smallest usable calibration set into a trivial predictor was caught. All 28 references have been
 checked against publisher, PubMed, arXiv or institutional-repository records.
@@ -3053,9 +3059,10 @@ within-fold design's exchangeability was justified by a property the fold assign
    exploratory rather than as a finding.
 5. **The assay confound cannot be closed within ChEMBL at all** (§5.14). A limitation, not a gap.
 
-*Outstanding and editorial.* No target venue selected. At roughly 21,900 words the manuscript is
-long for every venue we would consider and the six-failure structure needs compressing for anything
-but a methods journal. Author and affiliation details, data-availability and competing-interests
+*Outstanding and editorial.* No target venue selected. At roughly 33,900 words of prose through §10
+(39,400 including tables and references; rev. 4 quoted 21,900, and §§5.17–5.24 are what grew it)
+the manuscript is long for every venue we would consider — by a wider margin than rev. 4 thought —
+and the six-failure structure needs compressing for anything but a methods journal. Author and affiliation details, data-availability and competing-interests
 statements, figure preparation (Appendix B lists figures not yet drawn to publication quality) and
 any venue-specific reporting checklist remain.
 

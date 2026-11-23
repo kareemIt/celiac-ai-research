@@ -21,9 +21,10 @@ not an embarrassment to it.
 
 | | document | what it is |
 |---|---|---|
-| 1 | [`docs/summary.md`](docs/summary.md) | the index and the short version — **start here** |
-| 2 | [`docs/paper.md`](docs/paper.md) | the full write-up, ~9,000 words, eight sections |
+| 1 | [`docs/professor_summary.md`](docs/professor_summary.md) | the one-page version — **start here** |
+| 2 | [`docs/paper.md`](docs/paper.md) | the full write-up, ~34,000 words, eleven sections plus two appendices. §10.3 is its own status and blocking items |
 | 3 | [`docs/data.md`](docs/data.md) | provenance and validation. **Read before trusting any number** |
+| 4 | [`docs/summary.md`](docs/summary.md) | the old index. **Superseded** — 631-molecule numbers, kept as a record of 2026-10-29 |
 
 Then, by theme:
 
@@ -39,7 +40,7 @@ Then, by theme:
 - [`docs/zed1227_analysis.md`](docs/zed1227_analysis.md) — the clinical compound as a reference
 - [`docs/adme_analysis.md`](docs/adme_analysis.md) — intestinal exposure and ADME, and one withdrawn claim
 
-**The language model itself (2026-11-16/17)**
+**The language model itself (2026-11-16/18) — this thread is now closed; see the summary below it**
 - [`docs/qwen_diagnostic_2026-11-16.md`](docs/qwen_diagnostic_2026-11-16.md) — eleven diagnostics on
   why the fine-tune fails. One finding survives multiplicity adjustment: every model reproduces each
   source publication's class prior rather than reading the molecule
@@ -47,7 +48,8 @@ Then, by theme:
   levels instead of the binary label. **It does not help**, over ten matched seeds, and a coarse
   control localises the null to the granularity itself
 - [`docs/proposal_publication_balance_2026-11-17.md`](docs/proposal_publication_balance_2026-11-17.md)
-  — the next experiment: designed, costed, **not run and not approved**
+  — designed and costed, then **withdrawn before it ran** by the two documents below it. Kept as a
+  record of the reasoning, not as a live plan
 - [`docs/weighted_baselines_2026-11-17.md`](docs/weighted_baselines_2026-11-17.md) — the same
   intervention pre-tested for free on random forest and XGBoost. It leaves their publication
   class-prior dependence unchanged (ρ −0.92 → −0.91, −0.96 → −0.96) and harms XGBoost's
@@ -68,6 +70,23 @@ Then, by theme:
   2.1%-at-20%-coverage asset, tested as a real cascade and **withdrawn**: on the molecules Qwen
   accepts, it and both baselines classify every single one identically, so the cascade is a no-op.
   XGBoost is the better selective predictor across the whole curve
+- [`docs/qwen_validation_baseline_comparison_2026-11-17.md`](docs/qwen_validation_baseline_comparison_2026-11-17.md)
+  — Qwen against rf/xgb/logreg with every decision frozen on validation, so nothing is chosen on
+  test labels
+- [`docs/qwen_20_seed_comparison_2026-11-17.md`](docs/qwen_20_seed_comparison_2026-11-17.md) — the
+  deterministic 20-seed arm that **replaces the old single draw as the primary Qwen result** (paper
+  §5.23), and what the old draw was worth: it sat about 3.6× the arm's own noise above the mean
+- [`docs/qwen_calibration_det20_2026-11-18.md`](docs/qwen_calibration_det20_2026-11-18.md) — post-hoc
+  calibration (paper §5.24). It **partly works**: significant Brier and log-loss gains after Holm,
+  null on ECE, and it does not make Qwen competitive, because a monotone calibrator leaves every
+  molecule ranked exactly where it was
+
+**The LLM question, settled.** Direction unchanged and now measured properly: on the corrected
+720-molecule set the fine-tuned model trails all four cheap baselines and is significantly behind
+none of them. The clean significant version of the result (random forest ahead by 0.049 AUROC,
+p = 0.007) belongs to the superseded 631 set and does not survive. Four remedies were tried in
+2026-11-16/18 and four failed; the only thing that worked repairs the probabilities without
+improving the predictions. **No further GPU spending on this arm is justified.**
 
 **Where it was heading**
 - [`docs/experimental_plan.md`](docs/experimental_plan.md) — the preregistered 16-compound study
@@ -112,7 +131,9 @@ under happens to be an outlier for `rf − xgb`.
 
 Cheap fingerprint baselines beat every learned representation, the fine-tuned LLM included; on the
 corrected labels the random forest is one of three indistinguishable baselines rather than the
-winner. Below ~0.4 Tanimoto every model ranks at chance on TG2
+winner. The LLM arm is closed: it is a deterministic 20-seed run, its probabilities can be
+calibrated but its ranking cannot be improved, and four attempts to close the remaining gap all
+failed. Below ~0.4 Tanimoto every model ranks at chance on TG2
 (but not on CDK2 or MAO-B — that floor is dataset-specific). Selectivity against FXIII-A is
 predictable inside *one* 69-molecule series and nowhere else. The clinical compound ZED1227 is
 already in our training data, and our own compounds beat it on both potency and selectivity — what
@@ -127,13 +148,34 @@ justified.**
 ```bash
 cd ~/projects/celiac-ai-research
 bash scripts/setup_env.sh && source .venv/bin/activate
-pytest                                  # 794 tests
-python scripts/check_paper.py           # 325 paper values recomputed from results/
+pytest                                  # 1,094 tests, ~6 min
+python scripts/check_paper.py           # 400 paper values recomputed from results/
 ```
+
+Both counts were last confirmed on 2026-11-23, at commit `9413206`.
+
+There are **two copies of this repository**, and only one of them can run anything. The Linux copy
+above (WSL Ubuntu-22.04, `~/projects/celiac-ai-research`) owns the only working environment —
+`.venv`, rdkit, and the `checkpoints/`. A Windows copy also exists, at `C:\Users\karee\celiac cure`;
+it has no venv and rdkit is not installed for its Python, so nothing runs there directly. The venv
+works out-of-tree, so the usual way to run the Windows copy's code is to point the Linux
+interpreter at it rather than rebuild anything:
+
+```bash
+wsl -d Ubuntu-22.04 -- bash -lc 'cd "/mnt/c/Users/karee/celiac cure" && \
+  ~/projects/celiac-ai-research/.venv/bin/python -m pytest -q'
+```
+
+The two copies diverge as soon as either is committed to. Whichever one you edit, the other needs a
+manual pull or copy before it will run the same code — in particular, GPU work in the Linux copy
+will silently use that copy's older sources.
 
 `scripts/check_paper.py` is worth knowing about: it recomputes every headline number in the paper
 straight from `results/` and fails if the paper has drifted. It has already caught one stale table
-and two rounding errors.
+and three rounding errors, and on 2026-11-18 it caught a ΔAUROC that had been rounded the wrong way
+in five places. Its own blind spot is documented in paper §10.3: a value no part of the pipeline
+reads is a value the checker does not read either, which is how the old Qwen AUROC went unchecked
+for weeks.
 
 ## What is NOT in this copy
 
@@ -142,7 +184,7 @@ and two rounding errors.
   (commit `4b4de52`) they rebuild **bit-exactly**, so they are reproducible rather than precious.
   Roughly 6 GPU-hours for the full set.
 
-Everything else is here, including the complete `.git` history (21 commits) and the raw ChEMBL
+Everything else is here, including the complete `.git` history (100 commits) and the raw ChEMBL
 downloads in `data/raw/` (214 MB), so nothing needs re-fetching.
 
 ## Standing constraints, carried throughout

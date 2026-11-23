@@ -1,5 +1,20 @@
 # Project summary — state as of 2026-10-29
 
+> **⚠️ This page is three weeks stale and its headline table is superseded. Read
+> [`../START_HERE.md`](../START_HERE.md) and [`paper.md`](paper.md) for the current state.**
+>
+> Every number below is measured on the **631-molecule** label policy, which was found to be
+> defective and corrected to **720 molecules** on 2026-11-11
+> ([`label_policy_fix_2026-11-11.md`](label_policy_fix_2026-11-11.md)). Two specific claims on this
+> page no longer hold. **The ΔAUROC of −0.049 (p = 0.007) is withdrawn**: on the corrected labels
+> the fine-tuned model is significantly behind none of the four cheap baselines, and no AUROC
+> comparison between it and them survives multiplicity correction
+> ([`qwen_20_seed_comparison_2026-11-17.md`](qwen_20_seed_comparison_2026-11-17.md), paper §§5.22–5.23).
+> **The `0.850 ± 0.058` Qwen row is a single nondeterministic draw**, not a result; it sat about
+> 3.6× the replacement arm's own noise above that arm's mean, and the run behind it is not
+> reproducible. The random forest is also no longer the winner — it is one of three
+> indistinguishable baselines. This page is kept as a record of what was believed on 2026-10-29.
+
 Start here. [`report.md`](report.md) is the full write-up for the professor; this page is the index
 and the short version.
 

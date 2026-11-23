@@ -7,6 +7,11 @@ corrections ledger: [`audit_2026-11-05.md`](audit_2026-11-05.md)
 headline comparison in §1, and adds §4 (the reproducibility diagnosis) and §6 (measurement
 conflicts). Two findings are revised; none is withdrawn.*
 
+*Current as of 2026-11-11 and still accurate on the central claim. It does not yet cover the
+2026-11-16/18 work on the language-model arm — the deterministic 20-seed replacement (paper §5.23),
+post-hoc calibration (§5.24), and three withdrawn directions. None of that changes the conclusion
+here; all of it is summarised in [`../START_HERE.md`](../START_HERE.md).*
+
 **We have not discovered a celiac disease treatment and make no such claim.** TG2 is the motivating
 application; the contribution is about how molecular AI is evaluated.
 
