@@ -1,0 +1,6 @@
+target,chemistry,surface,n
+label (ceiling),0.1623,0.0532,638
+logreg,0.1231,0.1537,638
+qwen_qlora,0.2745,0.2138,638
+rf,0.2344,0.1724,638
+xgb,0.2768,0.2469,638

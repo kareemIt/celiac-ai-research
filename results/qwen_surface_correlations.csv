@@ -1,0 +1,17 @@
+model,feature,seeds,mean_r,p_wilcoxon
+logreg,n_chars,10,-0.0994,0.0371
+logreg,heavy_atoms,10,-0.1089,0.084
+logreg,n_rings,10,0.006,0.9219
+logreg,rot_bonds,10,-0.1228,0.1055
+qwen_qlora,n_chars,10,-0.0634,0.2324
+qwen_qlora,heavy_atoms,10,-0.0712,0.1309
+qwen_qlora,n_rings,10,0.0295,0.6953
+qwen_qlora,rot_bonds,10,-0.0997,0.1934
+rf,n_chars,10,-0.1432,0.0273
+rf,heavy_atoms,10,-0.1554,0.0137
+rf,n_rings,10,0.064,0.375
+rf,rot_bonds,10,-0.1947,0.0098
+xgb,n_chars,10,-0.1079,0.0645
+xgb,heavy_atoms,10,-0.1174,0.0645
+xgb,n_rings,10,-0.0042,0.8457
+xgb,rot_bonds,10,-0.1413,0.0488

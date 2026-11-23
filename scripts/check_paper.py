@@ -464,6 +464,44 @@ def claims():
         out.append(("5.22 flipped rf vs carried", e.loc[("flipped", "rf")].vs_carried, 3, "5.22"))
         out.append(("5.22 flipped false positives",
                     int(e.loc["flipped"].fp.sum()), 0, "5.22"))
+    # --- 5.25 the ensemble on the frozen folds ---------------------------------------------------
+    # Every number in 5.25 is recomputed here, including the bootstrap interval, which uses the
+    # project's own convention (BOOT=4000, seed 0) so that it reproduces exactly rather than
+    # approximately. The point of the section is that two scaffold splits of the same molecules
+    # are not the same folds, so the cross-file gap is checked too.
+    if os.path.exists("results/sota_tg2v2.csv"):
+        import numpy as np
+        from scipy import stats
+        s = pd.read_csv("results/sota_tg2v2.csv")
+        w = s[s.split == "scaffold"].pivot_table(index="seed", columns="model", values="auroc")
+        out.append(("5.25 ensemble auroc", w.ensemble.mean(), 3, "5.25"))
+        out.append(("5.25 ensemble sd", w.ensemble.std(ddof=1), 3, "5.25"))
+        out.append(("5.25 ensemble seeds", int(w.ensemble.notna().sum()), 0, "5.25"))
+        out.append(("5.25 xgb auroc", w.xgb.mean(), 3, "5.25"))
+        d = (w.ensemble - w.xgb).dropna()
+        rng = np.random.default_rng(0)
+        b = rng.choice(np.asarray(d, float), (4000, len(d)), replace=True).mean(1)
+        out.append(("5.25 ensemble vs xgb", d.mean(), 4, "5.25"))
+        out.append(("5.25 ensemble vs xgb ci lo", float(np.percentile(b, 2.5)), 3, "5.25"))
+        out.append(("5.25 ensemble vs xgb ci hi", float(np.percentile(b, 97.5)), 3, "5.25"))
+        out.append(("5.25 ensemble vs xgb better seeds", int((d > 0).sum()), 0, "5.25"))
+        out.append(("5.25 ensemble vs xgb p", stats.wilcoxon(d).pvalue, 2, "5.25"))
+        for m in ("rf", "logreg"):
+            dm = (w.ensemble - w[m]).dropna()
+            out.append((f"5.25 ensemble vs {m}", dm.mean(), 3, "5.25"))
+            out.append((f"5.25 ensemble vs {m} p", stats.wilcoxon(dm).pvalue, 2, "5.25"))
+        bri = s[s.split == "scaffold"].pivot_table(index="seed", columns="model", values="brier")
+        out.append(("5.25 ensemble brier", bri.ensemble.mean(), 3, "5.25"))
+        out.append(("5.25 rf brier", bri.rf.mean(), 3, "5.25"))
+        out.append(("5.25 committed-split rf auroc", w.rf.mean(), 3, "5.25"))
+        if os.path.exists("results/uncertainty_ensemble_tg2v2.csv"):
+            e = pd.read_csv("results/uncertainty_ensemble_tg2v2.csv")
+            e = e[e.split == "scaffold"]
+            out.append(("5.25 re-derived-split rf auroc",
+                        e[e.model == "rf"].auroc.mean(), 3, "5.25"))
+            out.append(("5.25 rf gap between the two splits",
+                        e[e.model == "rf"].auroc.mean() - w.rf.mean(), 3, "5.25"))
+
     # The Qwen re-fit shares only 10 of the sweep's 20 scaffold seeds, so its claims come from the
     # merged files (--extra), never from the sweep's own ranking.
     if os.path.exists("results/tg2v2_ranking_auprc_with_extra.csv"):

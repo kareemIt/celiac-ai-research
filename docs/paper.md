@@ -2155,6 +2155,46 @@ more precisely and say nothing about new chemical populations.
 
 ---
 
+### 5.25 The three-model ensemble's advantage was the split, not the ensembling — *demonstrated*
+
+The ensemble of logistic regression, random forest and XGBoost was carried through this project as
+the strongest cheap entrant. On the corrected labels it is not, and the reason is a split
+construction rather than a modelling fact.
+
+**Two scaffold splits, not one.** `run_sota.py` reads the committed fold assignment in
+`results/splits_tg2v2.csv`, so every entrant is scored on identical folds. `run_uncertainty.py`,
+which produced the ensemble, instead re-derives a scaffold split at runtime from the same
+molecules. Both are legitimate scaffold splits of the same 720 molecules; they are not the same
+partition. Scored across them, the **random forest alone differs by 0.044 AUROC** (0.866 on the
+re-derived split against 0.822 on the committed one). The ensemble's apparent lead over every
+other entrant — about 0.05 — is of that size and arises the same way. It was never measured against
+the models it appeared to beat.
+
+**The controlled comparison.** Re-run as an entrant on the twenty committed scaffold folds
+(`run_sota.py --model ensemble --target tg2v2`), with each member tuned on its own validation fold
+exactly as when it runs alone and their probabilities averaged, the ensemble scores
+**0.835 ± 0.105**, against XGBoost's 0.833. Paired by seed the difference is **+0.0018, 95% CI
+[−0.005, +0.008], better on 11 of 20 seeds, Wilcoxon p = 0.49**. Against the random forest it is
++0.013 [−0.002, +0.031], p = 0.39; against logistic regression, its weakest member, +0.019
+[+0.002, +0.040], p = 0.09. Its Brier is nominally the best of the four (0.150 against 0.153 for
+the random forest) on no significance test. Two integrity checks hold: the ensemble's fold sizes
+match every other entrant's on every seed, and its stored probabilities equal the mean of its three
+members' to 2 × 10⁻¹⁶ across all 1,320 test predictions, so it is the ensemble *of* the rows it is
+plotted beside.
+
+**What this does and does not support.** It supports one claim: *this* ensemble, of *these* three
+members, on *this* dataset, shows no advantage over XGBoost under a controlled evaluation. It does
+not support any general statement about ensembling, which is a well-established technique whose
+benefit on larger and more diverse datasets is not in question here; twenty folds of 720 molecules
+cannot test that. The transferable point is the one this paper keeps making: a difference of 0.05
+AUROC between two models is uninterpretable unless they were scored on the same folds, and two
+honest implementations of "scaffold split" over the same molecules are not the same folds. It joins
+§§5.1, 5.3, 5.11, 5.14 and 5.22 as an apparent result that was a property of the protocol — and
+unlike those, it was caught while redrawing a figure rather than while testing a claim, which is
+the only reason it survived as long as it did.
+
+---
+
 ## 6. Discussion I: six failures, six different controls
 
 The failures are worth separating because they are not variations on one theme, and no single
@@ -3016,7 +3056,7 @@ labels, publication balancing and the selective-prediction cascade. **Ready for 
 Not ready for submission.** The state is summarised here.
 
 *Verified.* Every headline number is recomputed from a committed result table by
-`scripts/check_paper.py` (400 values, all passing) — **with one exception found on 2026-11-18: the
+`scripts/check_paper.py` (418 values, all passing) — **with one exception found on 2026-11-18: the
 abstract's and §5.2's fine-tuned Qwen AUROC (`0.850 ± 0.058`) has no entry in that script, which
 reads `results/jev_qlora_tg2_tg2v2.csv` and `results/tuned_baselines_tg2.csv` and never reads the
 file the value comes from (`results/jev_qlora_tg2_combined.csv`). It is a committed table, so the
@@ -3031,7 +3071,7 @@ wired into the checker in the same commit that introduced it. For sections writt
 campaign the check is anchored to the section that must carry the number, because a document-wide
 substring test had already passed six values the paper did not contain. The statistical unit is
 stated per regime in §4.5 and publication-clustered intervals are used wherever the molecule is not
-independent. 1,106 automated tests pass. §5.16's implementation was checked against its own theorem by
+independent. 1,129 automated tests pass. §5.16's implementation was checked against its own theorem by
 15 synthetic-data tests before any result from it was read, which is how a boundary bug that turned
 the smallest usable calibration set into a trivial predictor was caught. All 28 references have been
 checked against publisher, PubMed, arXiv or institutional-repository records.
@@ -3393,7 +3433,7 @@ version overstated something.
   forest 0.044 of AUROC higher. On a shared axis the ensemble therefore appeared to lead the field
   by 0.05, which is this paper's own central failure drawn in its headline figure. On 2026-11-23 it
   was re-run as an entrant (`run_sota.py --model ensemble --target tg2v2`), on the same twenty
-  folds as everything else, and now scores **0.835 ± 0.106** — against XGBoost's 0.833. Paired by
+  folds as everything else, and now scores **0.835 ± 0.105** — against XGBoost's 0.833. Paired by
   seed that is **+0.0018 [−0.005, +0.008], better on 11 of 20 seeds, Wilcoxon p = 0.49**: no
   advantage at all. Against logreg, the weakest member, it is +0.019 [+0.002, +0.043], p = 0.09,
   which we do not call a finding either. Averaging the three baselines buys nothing on this

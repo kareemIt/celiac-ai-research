@@ -81,6 +81,13 @@ Then, by theme:
   null on ECE, and it does not make Qwen competitive, because a monotone calibrator leaves every
   molecule ranked exactly where it was
 
+- [`docs/qwen_next_directions_2026-11-23.md`](docs/qwen_next_directions_2026-11-23.md) — **read
+  this before proposing any new Qwen experiment.** It closes the seven standing diagnostic
+  questions, shows with a lexical probe that Qwen is *not* reading SMILES superficially (its output
+  is less surface-predictable than XGBoost's, which cannot see the string), records that the
+  corrected-label adapters no longer exist so no rescore-style diagnostic can run without a
+  retrain, and ranks three interventions. **None is started; all need approval**
+
 **The LLM question, settled.** Direction unchanged and now measured properly: on the corrected
 720-molecule set the fine-tuned model trails all four cheap baselines and is significantly behind
 none of them. The clean significant version of the result (random forest ahead by 0.049 AUROC,
@@ -149,8 +156,8 @@ justified.**
 ```bash
 cd ~/projects/celiac-ai-research
 bash scripts/setup_env.sh && source .venv/bin/activate
-pytest                                  # 1,106 tests, ~6 min
-python scripts/check_paper.py           # 400 paper values recomputed from results/
+pytest                                  # 1,129 tests, ~6 min
+python scripts/check_paper.py           # 418 paper values recomputed from results/
 ```
 
 Both counts were last confirmed on 2026-11-23, at commit `9413206`.
