@@ -35,10 +35,18 @@ LABEL = {"smilesaug_A": "A canonical (share 100%)", "smilesaug_B": "B repeat (ma
          "smilesaug_C": "C variant (augmented, 4.9x exposure)",
          "smilesaug_D": "D substitute uniform (share ~20%)",
          "smilesaug_E": "E substitute mixture (share 50%)",
-         "smilesaug_G": "G substitute variant-only (share 0%)"}
+         "smilesaug_G": "G substitute variant-only (share 0%)",
+         "smilesaug_E2": "E substitute mixture (share 50%), confirmation seeds",
+         "tg2v2_det20": "A canonical (share 100%), from the committed det20 adapters"}
 # Fixed in docs/smiles_aug_followup_design_2026-11-24.md section 4 before any arm was trained.
 STAGE1 = {"flip_rate_max": 0.12, "spearman_min": 0.85,
           "auroc_margin_mean": -0.03, "auroc_margin_seed": -0.05, "confidence_floor": 0.75}
+# Stage 2, same section: sign reproduction on >= 4/5 seeds, and the canonical margin kept with
+# >= 3/5 seeds inside -0.05. Deliberately NOT the stage-1 set: stage 2 has no absolute flip-rate or
+# Spearman threshold and no timidity test, because confirmation asks whether the development result
+# reproduces, not whether it would have qualified again.
+STAGE2 = {"sign_seeds_min": 4, "auroc_margin_mean": -0.03,
+          "auroc_margin_seed": -0.05, "seeds_within_margin_min": 3, "seeds_expected": 5}
 EXEMPT_FROM_CANONICAL = {"smilesaug_G"}   # the mechanism probe; it cannot be promoted
 
 
@@ -71,6 +79,39 @@ def stage1_verdicts(base, other, shared, arm):
     if arm in EXEMPT_FROM_CANONICAL:
         out[2] = (out[2][0] + " (exempt)", None, out[2][2] + " -- mechanism probe, not promoted")
     return out
+
+
+def stage2_verdicts(base, other, shared):
+    """The two prespecified confirmation criteria (design section 4, "Stage 2").
+
+    The thresholds are counts of seeds, fixed as 4/5 and 3/5, so they are only meaningful on the
+    five prespecified folds. A different seed count is reported as such rather than rescaled into a
+    proportion -- rescaling a prespecified count is how a criterion quietly becomes a choice.
+    """
+    n = len(shared)
+    fr_down = int((other.loc[shared, "flip_rate"].to_numpy()
+                   < base.loc[shared, "flip_rate"].to_numpy()).sum())
+    sp_up = int((other.loc[shared, "spearman"].to_numpy()
+                 > base.loc[shared, "spearman"].to_numpy()).sum())
+    dauroc = other.loc[shared, "auroc_canonical"] - base.loc[shared, "auroc_canonical"]
+    within = int((dauroc >= STAGE2["auroc_margin_seed"]).sum())
+    if n != STAGE2["seeds_expected"]:
+        return [("seed count", False,
+                 f"{n} seeds scored, but the criteria are fixed at 4/5 and 3/5 -- not evaluable")]
+    return [
+        ("1 flip rate sign reproduces", fr_down >= STAGE2["sign_seeds_min"],
+         f"lower than the control on {fr_down}/{n} seeds (need "
+         f"{STAGE2['sign_seeds_min']}/{n})"),
+        ("2 Spearman sign reproduces", sp_up >= STAGE2["sign_seeds_min"],
+         f"higher than the control on {sp_up}/{n} seeds (need "
+         f"{STAGE2['sign_seeds_min']}/{n})"),
+        ("3 canonical AUROC margin",
+         bool(dauroc.mean() >= STAGE2["auroc_margin_mean"]
+              and within >= STAGE2["seeds_within_margin_min"]),
+         f"{dauroc.mean():+.3f} mean (need >= {STAGE2['auroc_margin_mean']:+.2f}), "
+         f"{within}/{n} seeds >= {STAGE2['auroc_margin_seed']:+.2f} (need "
+         f"{STAGE2['seeds_within_margin_min']}/{n})"),
+    ]
 
 
 def sigmoid(x):
@@ -227,7 +268,7 @@ def slices(d):
     return out
 
 
-def main(arms, prefix=DEFAULT_PREFIX, criteria="pilot"):
+def main(arms, prefix=DEFAULT_PREFIX, criteria="pilot", control="smilesaug_A"):
     o = outputs(prefix)
     d = load(arms)
     ps = per_seed_metrics(d)
@@ -271,10 +312,12 @@ def main(arms, prefix=DEFAULT_PREFIX, criteria="pilot"):
                 dlt = other.loc[shared, c] - base.loc[shared, c]
                 sign = f"{int((dlt > 0).sum())}/{len(shared)} seeds up"
                 print(f"  {c:22s} {dlt.mean():+.4f}   ({sign})")
-            if criteria == "stage1":
-                for name, ok, detail in stage1_verdicts(base, other, shared, arm):
-                    verdict = "n/a" if ok is None else ("MET" if ok else "FAILED")
-                    print(f"  criterion {name:24s} {verdict:7s} {detail}")
+            verdicts = (stage1_verdicts(base, other, shared, arm) if criteria == "stage1"
+                        else stage2_verdicts(base, other, shared) if criteria == "stage2"
+                        else [])
+            for name, ok, detail in verdicts:
+                verdict = "n/a" if ok is None else ("MET" if ok else "FAILED")
+                print(f"  criterion {name:28s} {verdict:7s} {detail}")
 
     print("\n## Per-seed results (every seed, not just the mean)\n")
     print(ps[["arm", "seed", "n_molecules", "auroc_canonical", "auroc_rewritten", "spearman",
@@ -297,8 +340,12 @@ if __name__ == "__main__":
     ap.add_argument("--arms", default="smilesaug_A,smilesaug_B,smilesaug_C")
     ap.add_argument("--prefix", default=DEFAULT_PREFIX,
                     help="output file prefix; the default writes the k=4 pilot's committed tables")
-    ap.add_argument("--criteria", default="pilot", choices=["pilot", "stage1"],
+    ap.add_argument("--criteria", default="pilot", choices=["pilot", "stage1", "stage2"],
                     help="which prespecified criteria to print; 'stage1' is the budget-neutral "
-                         "design's four promotion criteria, paired against arm A")
+                         "design's four promotion criteria and 'stage2' its two confirmation "
+                         "criteria, both paired against the control arm")
+    ap.add_argument("--control", default="smilesaug_A",
+                    help="the arm everything is paired against; stage 2's control is the committed "
+                         "det20 run, scored by inference rather than retrained")
     a = ap.parse_args()
-    main(a.arms.split(","), a.prefix, a.criteria)
+    main(a.arms.split(","), a.prefix, a.criteria, a.control)

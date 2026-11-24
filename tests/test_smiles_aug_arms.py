@@ -184,3 +184,82 @@ def test_the_checker_uses_the_sampling_band_and_not_a_flat_tolerance():
     src = (ROOT / "scripts" / "check_smiles_aug_budget.py").read_text(encoding="utf-8")
     assert "SD_BAND = 4" in src and "canonical_share_sd" in src
     assert "SHARE_TOL" not in src, "the flat tolerance was the wrong kind of check"
+
+
+# --- stage 2: the confirmation rule -------------------------------------------------------------
+# These pin docs/smiles_aug_followup_design_2026-11-24.md section 4's two confirmation criteria:
+# sign reproduction on >= 4/5 seeds, and mean canonical dAUROC >= -0.03 with >= 3/5 seeds inside
+# -0.05. A silently wrong threshold here would decide whether the project's main positive result
+# confirms or fails, which is the one verdict nobody should have to take on trust.
+
+def _frames(flip, spear, auroc, base_flip=0.30, base_spear=0.50, base_auroc=0.88):
+    import pandas as pd
+    seeds = list(range(3, 3 + len(flip)))
+    base = pd.DataFrame({"flip_rate": [base_flip] * len(flip),
+                         "spearman": [base_spear] * len(flip),
+                         "auroc_canonical": [base_auroc] * len(flip),
+                         "seed": seeds}).set_index("seed")
+    other = pd.DataFrame({"flip_rate": flip, "spearman": spear, "auroc_canonical": auroc,
+                          "seed": seeds}).set_index("seed")
+    return base, other, seeds
+
+
+def _verdicts(flip, spear, auroc, **kw):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "ana", ROOT / "scripts" / "analyse_smiles_aug.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    base, other, shared = _frames(flip, spear, auroc, **kw)
+    return {name: ok for name, ok, _ in mod.stage2_verdicts(base, other, shared)}
+
+
+def test_stage2_confirms_when_every_seed_reproduces():
+    v = _verdicts([0.04] * 5, [0.89] * 5, [0.879] * 5)
+    assert all(v.values()), v
+
+
+def test_stage2_confirms_on_the_prespecified_four_of_five():
+    # One seed going the wrong way must still confirm: the rule is 4/5, not 5/5.
+    v = _verdicts([0.04, 0.04, 0.04, 0.04, 0.40], [0.89, 0.89, 0.89, 0.89, 0.40], [0.879] * 5)
+    assert v["1 flip rate sign reproduces"] and v["2 Spearman sign reproduces"]
+
+
+def test_stage2_fails_at_three_of_five():
+    v = _verdicts([0.04, 0.04, 0.04, 0.40, 0.40], [0.89, 0.89, 0.89, 0.40, 0.40], [0.879] * 5)
+    assert not v["1 flip rate sign reproduces"]
+    assert not v["2 Spearman sign reproduces"]
+
+
+def test_stage2_fails_when_the_mean_canonical_margin_is_breached():
+    # mean delta -0.04, outside -0.03, even though every seed is individually inside -0.05.
+    v = _verdicts([0.04] * 5, [0.89] * 5, [0.84] * 5)
+    assert not v["3 canonical AUROC margin"]
+
+
+def test_stage2_fails_when_too_few_seeds_are_inside_the_per_seed_margin():
+    # Mean is fine (-0.028) but only 2/5 seeds are within -0.05, and the rule needs 3/5.
+    auroc = [0.88, 0.88, 0.82, 0.82, 0.81]
+    v = _verdicts([0.04] * 5, [0.89] * 5, auroc)
+    assert not v["3 canonical AUROC margin"]
+
+
+def test_stage2_refuses_to_rescale_its_counts_to_a_different_seed_total():
+    """4/5 and 3/5 are counts, not proportions; three seeds must not silently become 2.4/3."""
+    v = _verdicts([0.04] * 3, [0.89] * 3, [0.879] * 3)
+    assert v == {"seed count": False}
+
+
+def test_both_runners_expose_the_seed_range():
+    for script in ("run_jev_qlora.py", "rescore_smiles_invariance.py"):
+        src = (ROOT / "scripts" / script).read_text(encoding="utf-8")
+        assert '"--seed-start"' in src, script
+        assert "for seed in range(seed_start, seeds)" in src, script
+
+
+def test_the_stage2_arm_is_trained_under_its_own_tag():
+    """Resuming into smilesaug_E would rewrite the stage-1 artifacts its report guard reads."""
+    sh = (ROOT / "scripts" / "run_smiles_aug_stage2.sh").read_text(encoding="utf-8")
+    assert "ARM=smilesaug_E2" in sh
+    assert "--aug-canonical-p 0.5" in sh, "stage 2 must run the arm that was promoted"
+    assert "SEED_START=3" in sh and "SEEDS=8" in sh

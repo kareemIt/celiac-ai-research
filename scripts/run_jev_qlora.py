@@ -242,7 +242,7 @@ def reset_adapter(model):
 
 def main(seeds, epochs, data="pubchem", kl=0.0, tag=None, optim="paged8bit", compare=True,
          policy="drop", select="brier", provenance=None, resume=False,
-         aug_mode=None, aug_k=4, aug_canonical_p=None, epoch_adapters=True):
+         aug_mode=None, aug_k=4, aug_canonical_p=None, epoch_adapters=True, seed_start=0):
     tg2.require_tag(policy, tag)   # before the default below: "combined_kl0" is a v1 path
     tag = tag or f"{data}_kl{kl:g}"
     out_csv = f"results/jev_qlora_tg2_{tag}.csv"
@@ -298,7 +298,11 @@ def main(seeds, epochs, data="pubchem", kl=0.0, tag=None, optim="paged8bit", com
             prior_tl = pd.read_csv(trainloss_csv)
             tloss.append(prior_tl[prior_tl.seed.isin(done)])
         print(f"resuming: {len(done)} seeds already complete, skipping {sorted(done)}", flush=True)
-    for seed in range(seeds):
+    # `seed_start` exists so a confirmation stage can name its seeds exactly. Stage 2 of
+    # docs/smiles_aug_followup_design_2026-11-24.md prespecifies seeds 3-7; without this the only
+    # ways to reach them are to retrain seeds 0-2 (~1.4 GPU-h wasted) or to resume into the
+    # development tag, which would rewrite the stage-1 artifacts its report guard recomputes from.
+    for seed in range(seed_start, seeds):
         if seed in done:
             continue
         tr, va, te = chem.scaffold_split(smiles, seed=seed)
@@ -468,6 +472,10 @@ if __name__ == "__main__":
                     help="do not write an adapter after every epoch. The default writes them "
                          "(~170 MB per epoch per seed) so that invariance can be compared at "
                          "matched epochs, which the k=4 pilot could not do")
+    ap.add_argument("--seed-start", type=int, default=0,
+                    help="first seed to run; --seed-start 3 --seeds 8 runs seeds 3-7, which is how "
+                         "a confirmation stage names its folds without touching the development "
+                         "tag's artifacts")
     ap.add_argument("--resume", action="store_true",
                     help="skip seeds whose metrics, predictions, per-epoch rows and adapter are all "
                          "already present under --tag, and keep them in the rewritten outputs; for "
@@ -493,5 +501,6 @@ if __name__ == "__main__":
     print("provenance:", prov, flush=True)
     main(a.seeds, a.epochs, a.data, a.kl, a.tag, a.optim, compare=not a.no_compare,
          policy=a.policy, select=a.select, provenance=prov, resume=a.resume,
+         seed_start=a.seed_start,
          aug_mode=a.aug_mode, aug_k=a.aug_k, aug_canonical_p=a.aug_canonical_p,
          epoch_adapters=not a.no_epoch_adapters)

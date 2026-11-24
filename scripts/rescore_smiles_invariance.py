@@ -70,7 +70,7 @@ def logodds(model, prompts, digit_ids):
 
 
 def main(tag, seeds, variants, fold, ckpt_root, no_adapter=False, out=OUT,
-         policy=DEFAULT_POLICY, family="rooted", eval_seed=0):
+         policy=DEFAULT_POLICY, family="rooted", eval_seed=0, seed_start=0):
     d = tg2.load_raw()
     table = tg2.combined("classification", blank_qualifier=policy)
     names = d.groupby("smiles")["Compound_Name"].first().to_dict()
@@ -79,7 +79,9 @@ def main(tag, seeds, variants, fold, ckpt_root, no_adapter=False, out=OUT,
 
     base, tok = load_qwen_4bit()
     rows = []
-    for seed in range(seeds):
+    # See run_jev_qlora's --seed-start: a confirmation stage scores exactly its own seeds, so its
+    # output file never mixes confirmation folds with the development folds that chose the arm.
+    for seed in range(seed_start, seeds):
         ckpt = os.path.join(ckpt_root, f"jev_qlora_{tag}", f"seed{seed}")
         if no_adapter:
             # The base-model control: is the instability something fine-tuning introduced, or
@@ -166,6 +168,8 @@ if __name__ == "__main__":
                     help="which generator the EVALUATION spellings come from; use "
                          "'random' against arms trained on the 'rooted' family")
     ap.add_argument("--eval-seed", type=int, default=0)
+    ap.add_argument("--seed-start", type=int, default=0,
+                    help="first seed to score; --seed-start 3 --seeds 8 scores seeds 3-7")
     a = ap.parse_args()
     main(a.tag, a.seeds, a.variants, a.fold, os.path.expanduser(a.ckpt_root),
-         a.no_adapter, a.out, a.policy, a.family, a.eval_seed)
+         a.no_adapter, a.out, a.policy, a.family, a.eval_seed, a.seed_start)

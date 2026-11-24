@@ -39,7 +39,10 @@ import pandas as pd
 
 from src.data import chem, smiles_aug, tg2
 
-CONTROL = "smilesaug_A"      # arm A, which reproduces results/jev_qlora_tg2_tg2v2_det20.csv exactly
+# Arm A. The default is the stage-1 tag, which reproduces results/jev_qlora_tg2_tg2v2_det20.csv
+# exactly; stage 2 passes --control tg2v2_det20, because its control is that committed run scored
+# by inference and arm A was never trained on seeds 3-7.
+DEFAULT_CONTROL = "smilesaug_A"
 EPOCHS = 3
 # run_jev_qlora's gradient-accumulation window, copied rather than imported: importing the runner
 # pulls in torch and bitsandbytes, and this script is meant to run on CPU beside a training GPU.
@@ -62,16 +65,16 @@ def policy_records(tag):
         return {r["seed"]: r for r in (json.loads(x) for x in fh if x.strip())}
 
 
-def main(arms, k, seeds):
+def main(arms, k, seeds, control=DEFAULT_CONTROL):
     checks = []
 
     def check(name, ok, detail=""):
         checks.append({"check": name, "ok": bool(ok), "detail": detail})
 
     smiles = tg2.combined("classification", blank_qualifier="exact")["smiles"].tolist()
-    control_preds = f"results/jev_qlora_preds_{CONTROL}.csv"
+    control_preds = f"results/jev_qlora_preds_{control}.csv"
     if not os.path.exists(control_preds):
-        print(f"control arm {CONTROL} has not been run", file=sys.stderr)
+        print(f"control arm {control} has not been run", file=sys.stderr)
         return 1
     cp = pd.read_csv(control_preds)
     control_folds = {(s, f): frozenset(g.smiles) for (s, f), g in cp.groupby(["seed", "fold"])}
@@ -144,7 +147,7 @@ def main(arms, k, seeds):
             d = pd.read_csv(pp)
             folds = {(s, f): frozenset(g.smiles) for (s, f), g in d.groupby(["seed", "fold"])}
             shared = sorted(set(folds) & set(control_folds))
-            check(f"{tag}: evaluated on the same molecules as {CONTROL}",
+            check(f"{tag}: evaluated on the same molecules as {control}",
                   bool(shared) and all(folds[kk] == control_folds[kk] for kk in shared),
                   f"{len(shared)} (seed, fold) groups compared")
             bad = []
@@ -171,5 +174,7 @@ if __name__ == "__main__":
     ap.add_argument("--arms", default="smilesaug_D,smilesaug_E,smilesaug_G")
     ap.add_argument("--k", type=int, default=4)
     ap.add_argument("--seeds", type=int, default=3)
+    ap.add_argument("--control", default=DEFAULT_CONTROL,
+                    help="the arm whose folds and budget every arm is checked against")
     a = ap.parse_args()
-    sys.exit(main(a.arms.split(","), a.k, a.seeds))
+    sys.exit(main(a.arms.split(","), a.k, a.seeds, a.control))
