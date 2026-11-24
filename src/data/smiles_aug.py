@@ -119,6 +119,47 @@ def augment_training_fold(smiles, train_idx, held_out_idx, k):
     return out
 
 
+def pick_spellings(variant_counts, rng, canonical_p=None):
+    """Which spelling each molecule is shown this epoch: 0 = canonical, 1..n = that variant.
+
+    This is the budget-neutral family of arms (docs/smiles_aug_followup_design_2026-11-24.md):
+    one training item per molecule per epoch, so items and optimizer steps match the unaugmented
+    arm exactly, with only the *choice* of spelling varying. `canonical_p` is P(canonical);
+    None means uniform over the canonical spelling and every variant, and 0.0 means never
+    canonical.
+
+    A molecule with no variants is shown canonical whatever the policy says -- small molecules
+    have no second spelling, and silently dropping them would change the item count, which is the
+    one thing these arms must hold fixed. Callers report the realized share rather than assuming
+    the requested one.
+    """
+    out = []
+    for n in variant_counts:
+        if n <= 0:
+            out.append(0)
+        elif canonical_p is None:
+            out.append(int(rng.integers(n + 1)))
+        else:
+            out.append(0 if rng.random() < canonical_p else 1 + int(rng.integers(n)))
+    return out
+
+
+def expected_canonical_share(variant_counts, canonical_p=None):
+    """The share of items `pick_spellings` shows canonically, given the policy and the counts.
+
+    Requested and realized differ, which is why this exists: a molecule with no second spelling is
+    shown canonical whatever the policy says. Uniform means one of (n + 1) spellings, so the share
+    is the mean of 1/(n + 1) -- **not** 1/(1 + mean n), which is a different and smaller number.
+    """
+    counts = [float(n) for n in variant_counts]
+    if not counts:
+        return 1.0
+    if canonical_p is None:
+        return sum(1.0 / (n + 1.0) for n in counts) / len(counts)
+    none = sum(n == 0 for n in counts) / len(counts)
+    return canonical_p + (1.0 - canonical_p) * none
+
+
 def policy_record(k, train_idx, variants):
     """The augmentation policy and what it produced, for the provenance sidecar."""
     counts = [len(variants[j]) for j in train_idx]

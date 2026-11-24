@@ -150,13 +150,19 @@ def train_epoch(model, opt, params, tr, rng, ctx, y, kl, items=None):
 
 
 def build_arm_items(tok, smiles, names, y, tr, held_out, k, mode, P):
-    """The training item list for one SMILES-augmentation arm, plus the policy record.
+    """The training items for one SMILES-augmentation arm, plus the policy record.
 
     mode "variant": each training molecule contributes its canonical prompt and one prompt per
     distinct re-spelling. mode "repeat": the same molecule contributes its canonical prompt that
     same number of times. So the two arms are matched **per molecule**, not merely in total --
     a molecule too small to yield k spellings is repeated exactly as often as it is re-spelled,
     and neither arm's exposure is tilted toward large molecules.
+
+    mode "substitute" is the budget-neutral family, and returns a **pool** rather than an item
+    list: {molecule index -> (canonical prompt pair, [variant prompt pairs])}. Those arms show
+    each molecule once per epoch under a spelling redrawn every epoch, so the item list cannot be
+    built once per seed; `pick_items` builds it per epoch from this pool. The caller branches on
+    the mode, which is why one function returns two shapes.
 
     Variants are generated here, after the split, from the training indices only, and
     `augment_training_fold` raises if any spelling collides with a held-out molecule.
@@ -165,12 +171,24 @@ def build_arm_items(tok, smiles, names, y, tr, held_out, k, mode, P):
     variants = smiles_aug.augment_training_fold(smiles, tr, held_out, k)
     flat = [(j, v) for j in tr for v in variants[j]]
     vctx = None
-    if mode == "variant" and flat:
+    if mode in ("variant", "substitute") and flat:
         vnames = dict(names)
         for j, v in flat:
             vnames[v] = names.get(smiles[j])
         vctx = build_inputs(tok, [v for _, v in flat], vnames,
                             np.array([y[j] for j, _ in flat]), kl=0.0)
+
+    if mode == "substitute":
+        pool, pos = {}, 0
+        for j in tr:
+            n = len(variants[j])
+            pool[int(j)] = (P[j], [vctx["P"][pos + i] for i in range(n)])
+            pos += n                               # indexes `flat`, which is built in this order
+        assert pos == len(flat), "variant prompts and pool disagree"
+        record = smiles_aug.policy_record(k, list(tr), variants)
+        # one item per molecule per epoch: the unaugmented arm's budget, exactly
+        record.update({"mode": mode, "training_items": len(tr)})
+        return pool, record, variants
 
     items, pos = [], 0
     for j in tr:
@@ -185,6 +203,23 @@ def build_arm_items(tok, smiles, names, y, tr, held_out, k, mode, P):
     record = smiles_aug.policy_record(k, list(tr), variants)
     record.update({"mode": mode, "training_items": len(items)})
     return items, record, variants
+
+
+def pick_items(pool, tr, rng, canonical_p=None):
+    """This epoch's items for a budget-neutral arm: each molecule once, spelling drawn afresh.
+
+    Returns the item list and the **realized** canonical share, which is what the integrity check
+    compares against the declared policy -- requested and realized differ because a molecule with
+    no second spelling is always shown canonical.
+
+    The choice logic itself is in src.data.smiles_aug.pick_spellings, which needs no GPU and is
+    tested there; this only maps the chosen indices onto prompt pairs.
+    """
+    from src.data import smiles_aug
+    picks = smiles_aug.pick_spellings([len(pool[int(j)][1]) for j in tr], rng, canonical_p)
+    items = [(int(j), pool[int(j)][0] if p == 0 else pool[int(j)][1][p - 1])
+             for j, p in zip(tr, picks)]
+    return items, sum(p == 0 for p in picks) / len(picks)
 
 
 def load_trainable():
@@ -207,7 +242,7 @@ def reset_adapter(model):
 
 def main(seeds, epochs, data="pubchem", kl=0.0, tag=None, optim="paged8bit", compare=True,
          policy="drop", select="brier", provenance=None, resume=False,
-         aug_mode=None, aug_k=4):
+         aug_mode=None, aug_k=4, aug_canonical_p=None, epoch_adapters=True):
     tg2.require_tag(policy, tag)   # before the default below: "combined_kl0" is a v1 path
     tag = tag or f"{data}_kl{kl:g}"
     out_csv = f"results/jev_qlora_tg2_{tag}.csv"
@@ -222,6 +257,11 @@ def main(seeds, epochs, data="pubchem", kl=0.0, tag=None, optim="paged8bit", com
                       fh, indent=2, sort_keys=True, default=str)
     preds_csv = f"results/jev_qlora_preds_{tag}.csv"
     epochs_csv = f"results/jev_qlora_epochs_{tag}.csv"
+    # The pilot could say nothing about the train/validation gap because these losses were thrown
+    # away (docs/smiles_aug_pilot_2026-11-24.md section 10.5). `canonical_share` is constant within
+    # a (seed, epoch) and repeated on every row: denormalized on purpose, so the realized share of
+    # canonical spellings needs no second file to live in.
+    trainloss_csv = f"results/jev_qlora_trainloss_{tag}.csv"
 
     d = tg2.load_raw()
     table = (tg2.combined("classification", blank_qualifier=policy) if data == "combined"
@@ -235,7 +275,7 @@ def main(seeds, epochs, data="pubchem", kl=0.0, tag=None, optim="paged8bit", com
 
     ckpt_dir = f"checkpoints/jev_qlora_{tag}"
     os.makedirs(ckpt_dir, exist_ok=True)
-    rows, preds, curve = [], [], []
+    rows, preds, curve, tloss = [], [], [], []
     done = set()
     if resume:
         # A multi-hour run on a machine that reboots for updates loses everything without this; the
@@ -251,6 +291,12 @@ def main(seeds, epochs, data="pubchem", kl=0.0, tag=None, optim="paged8bit", com
             rows.extend(have[0][have[0].seed.isin(done)].to_dict("records"))
             preds.append(have[1][have[1].seed.isin(done)])
             curve.append(have[2][have[2].seed.isin(done)])
+        # Deliberately not part of the `done` intersection above: a tag written before training
+        # losses were persisted has no such file, and requiring one would silently re-train every
+        # seed of an arm that is in fact complete.
+        if os.path.exists(trainloss_csv):
+            prior_tl = pd.read_csv(trainloss_csv)
+            tloss.append(prior_tl[prior_tl.seed.isin(done)])
         print(f"resuming: {len(done)} seeds already complete, skipping {sorted(done)}", flush=True)
     for seed in range(seeds):
         if seed in done:
@@ -258,10 +304,15 @@ def main(seeds, epochs, data="pubchem", kl=0.0, tag=None, optim="paged8bit", com
         tr, va, te = chem.scaffold_split(smiles, seed=seed)
         torch.manual_seed(seed)
         rng = np.random.default_rng(seed)
-        items = None
+        items = pool = None
         if aug_mode:
-            items, arm_record, _ = build_arm_items(tok, smiles, names, y, tr,
+            built, arm_record, _ = build_arm_items(tok, smiles, names, y, tr,
                                                    list(va) + list(te), aug_k, aug_mode, P)
+            if aug_mode == "substitute":
+                pool = built           # the item list is rebuilt per epoch from this
+                arm_record["canonical_p"] = aug_canonical_p
+            else:
+                items = built
             print(f"  seed {seed}: arm {aug_mode!r}, {arm_record['training_items']} training items "
                   f"from {len(tr)} molecules ({arm_record['variants_total']} variants, "
                   f"{arm_record['molecules_with_fewer_than_k']} below k={aug_k})", flush=True)
@@ -290,7 +341,17 @@ def main(seeds, epochs, data="pubchem", kl=0.0, tag=None, optim="paged8bit", com
         # parameters only (~170 MiB), so three of them cost host RAM rather than VRAM.
         cand = []
         for epoch in range(epochs):
-            train_epoch(model, opt, params, tr, rng, ctx, y, kl, items)
+            share = np.nan
+            if pool is not None:
+                items, share = pick_items(pool, tr, rng, aug_canonical_p)
+            losses = train_epoch(model, opt, params, tr, rng, ctx, y, kl, items)
+            tloss.append(pd.DataFrame({"seed": seed, "epoch": epoch + 1,
+                                       "step": np.arange(len(losses)), "loss": losses,
+                                       "canonical_share": share}))
+            if epoch_adapters:
+                # Invariance could not be compared at matched epochs in the pilot because only the
+                # selected epoch's adapter was ever written. ~170 MB per epoch per seed.
+                model.save_pretrained(f"{ckpt_dir}/seed{seed}_ep{epoch + 1}")
             z_va = snapshot(epoch + 1)
             if select == epoch_rule.NAME:
                 p_va = sigmoid(z_va)
@@ -323,6 +384,7 @@ def main(seeds, epochs, data="pubchem", kl=0.0, tag=None, optim="paged8bit", com
                                        "y": y[idx], "logodds": z}))
         pd.concat(preds).to_csv(preds_csv, index=False)
         pd.concat(curve).to_csv(epochs_csv, index=False)
+        pd.concat(tloss).to_csv(trainloss_csv, index=False)
         rows.append({"model": f"jev_qlora_kl{kl:g}", "seed": seed, "best_epoch": best[1] + 1,
                      # provenance travels with the data: docs/qwen_20_seed_feasibility_2026-11-17.md
                      # section 4.6 cost a GPU probe because a committed run recorded none of this.
@@ -387,13 +449,25 @@ if __name__ == "__main__":
                     help=f"checkpoint selection; 'brier' is the historical behaviour and the "
                          f"default so committed runs stay reproducible, '{epoch_rule.NAME}' is the "
                          f"rule frozen in src/evaluation/epoch_rule.py on {epoch_rule.FROZEN_ON}")
-    ap.add_argument("--aug-mode", default=None, choices=["repeat", "variant"],
+    ap.add_argument("--aug-mode", default=None, choices=["repeat", "variant", "substitute"],
                     help="SMILES-augmentation arm: 'variant' trains on re-spellings of each "
                          "training molecule, 'repeat' is its matched-compute control and trains "
-                         "on the canonical spelling the same number of times. Default: neither, "
-                         "which is the committed behaviour")
+                         "on the canonical spelling the same number of times, and 'substitute' "
+                         "shows each molecule once per epoch under a spelling redrawn each epoch, "
+                         "which is the unaugmented arm's exact item and optimizer-step budget. "
+                         "Default: neither, which is the committed behaviour")
     ap.add_argument("--aug-k", type=int, default=4,
-                    help="re-spellings requested per training molecule (both arms)")
+                    help="re-spellings requested per training molecule (every arm)")
+    ap.add_argument("--aug-canonical-p", type=float, default=None,
+                    help="with --aug-mode substitute, P(the canonical spelling is the one shown). "
+                         "Omitted means uniform over the canonical spelling and every variant; "
+                         "0 means never canonical. Molecules with no second spelling are shown "
+                         "canonical regardless, so the realized share is recorded per epoch in "
+                         "results/jev_qlora_trainloss_{tag}.csv")
+    ap.add_argument("--no-epoch-adapters", action="store_true",
+                    help="do not write an adapter after every epoch. The default writes them "
+                         "(~170 MB per epoch per seed) so that invariance can be compared at "
+                         "matched epochs, which the k=4 pilot could not do")
     ap.add_argument("--resume", action="store_true",
                     help="skip seeds whose metrics, predictions, per-epoch rows and adapter are all "
                          "already present under --tag, and keep them in the rewritten outputs; for "
@@ -419,4 +493,5 @@ if __name__ == "__main__":
     print("provenance:", prov, flush=True)
     main(a.seeds, a.epochs, a.data, a.kl, a.tag, a.optim, compare=not a.no_compare,
          policy=a.policy, select=a.select, provenance=prov, resume=a.resume,
-         aug_mode=a.aug_mode, aug_k=a.aug_k)
+         aug_mode=a.aug_mode, aug_k=a.aug_k, aug_canonical_p=a.aug_canonical_p,
+         epoch_adapters=not a.no_epoch_adapters)

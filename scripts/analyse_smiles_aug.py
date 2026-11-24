@@ -26,12 +26,51 @@ from sklearn.metrics import average_precision_score, log_loss, roc_auc_score
 
 from src.evaluation.metrics import ece
 
-OUT_SEED = "results/smiles_aug_per_seed.csv"
-OUT_SUMMARY = "results/smiles_aug_summary.csv"
-OUT_MOL = "results/smiles_aug_per_molecule.csv"
-OUT_SLICE = "results/smiles_aug_slices.csv"
-LABEL = {"smilesaug_A": "A canonical", "smilesaug_B": "B repeat (matched compute)",
-         "smilesaug_C": "C variant (augmented)"}
+KINDS = ("per_seed", "summary", "per_molecule", "slices")
+# --prefix keeps a later experiment from overwriting an earlier one's tables. The k=4 pilot's four
+# files are committed evidence for docs/smiles_aug_pilot_2026-11-24.md; the budget-neutral arms
+# write results/smiles_aug_stage1_*.csv instead.
+DEFAULT_PREFIX = "smiles_aug"
+LABEL = {"smilesaug_A": "A canonical (share 100%)", "smilesaug_B": "B repeat (matched compute)",
+         "smilesaug_C": "C variant (augmented, 4.9x exposure)",
+         "smilesaug_D": "D substitute uniform (share ~20%)",
+         "smilesaug_E": "E substitute mixture (share 50%)",
+         "smilesaug_G": "G substitute variant-only (share 0%)"}
+# Fixed in docs/smiles_aug_followup_design_2026-11-24.md section 4 before any arm was trained.
+STAGE1 = {"flip_rate_max": 0.12, "spearman_min": 0.85,
+          "auroc_margin_mean": -0.03, "auroc_margin_seed": -0.05, "confidence_floor": 0.75}
+EXEMPT_FROM_CANONICAL = {"smilesaug_G"}   # the mechanism probe; it cannot be promoted
+
+
+def outputs(prefix):
+    return {k: f"results/{prefix}_{k}.csv" for k in KINDS}
+
+
+def stage1_verdicts(base, other, shared, arm):
+    """The four prespecified promotion criteria, evaluated paired by seed against arm A."""
+    n = len(shared)
+    fr, sp = other.loc[shared, "flip_rate"], other.loc[shared, "spearman"]
+    dauroc = other.loc[shared, "auroc_canonical"] - base.loc[shared, "auroc_canonical"]
+    conf = other.loc[shared, "mean_abs_logodds"].mean() / base.loc[shared, "mean_abs_logodds"].mean()
+    half = other.loc[shared, "flip_rate_confident_half"] - base.loc[shared, "flip_rate_confident_half"]
+    out = [
+        ("1 flip rate", fr.mean() < STAGE1["flip_rate_max"]
+         and int((fr.to_numpy() < base.loc[shared, "flip_rate"].to_numpy()).sum()) == n,
+         f"{fr.mean():.1%} mean, below arm A on "
+         f"{int((fr.to_numpy() < base.loc[shared, 'flip_rate'].to_numpy()).sum())}/{n}"),
+        ("2 Spearman", sp.mean() > STAGE1["spearman_min"]
+         and int((sp.to_numpy() > base.loc[shared, "spearman"].to_numpy()).sum()) == n,
+         f"{sp.mean():.3f} mean, above arm A on "
+         f"{int((sp.to_numpy() > base.loc[shared, 'spearman'].to_numpy()).sum())}/{n}"),
+        ("3 canonical AUROC", dauroc.mean() >= STAGE1["auroc_margin_mean"]
+         and bool(dauroc.min() >= STAGE1["auroc_margin_seed"]),
+         f"{dauroc.mean():+.3f} mean, worst seed {dauroc.min():+.3f}"),
+        ("4 not timidity", conf >= STAGE1["confidence_floor"] and int((half < 0).sum()) == n,
+         f"confidence {conf:.2f}x arm A, confident-half flips lower on {int((half < 0).sum())}/{n}"),
+    ]
+    if arm in EXEMPT_FROM_CANONICAL:
+        out[2] = (out[2][0] + " (exempt)", None, out[2][2] + " -- mechanism probe, not promoted")
+    return out
 
 
 def sigmoid(x):
@@ -188,12 +227,13 @@ def slices(d):
     return out
 
 
-def main(arms):
+def main(arms, prefix=DEFAULT_PREFIX, criteria="pilot"):
+    o = outputs(prefix)
     d = load(arms)
     ps = per_seed_metrics(d)
-    ps.to_csv(OUT_SEED, index=False)
+    ps.to_csv(o["per_seed"], index=False)
     pm = per_molecule(d)
-    pm.to_csv(OUT_MOL, index=False)
+    pm.to_csv(o["per_molecule"], index=False)
 
     cols = ["auroc_canonical", "auprc_canonical", "brier_canonical", "ece_canonical",
             "logloss_canonical", "auroc_rewritten", "auprc_rewritten", "brier_rewritten",
@@ -203,17 +243,18 @@ def main(arms):
             "auroc_canonical_named", "auroc_canonical_unnamed", "n_named", "n_unnamed"]
     summary = ps.groupby("arm")[cols].mean().round(4)
     summary.insert(0, "seeds", ps.groupby("arm").seed.nunique())
-    summary.to_csv(OUT_SUMMARY)
+    summary.to_csv(o["summary"])
 
     print("\n## Per-arm means over seeds (3 seeds: descriptive, not significance)\n")
     print(summary.rename(index=LABEL).to_string())
 
-    print("\n## Prespecified pilot targets\n")
-    for arm, r in summary.iterrows():
-        checks = [("flip rate < 10%", r.flip_rate < 0.10, f"{r.flip_rate:.1%}"),
-                  ("Spearman > 0.90", r.spearman > 0.90, f"{r.spearman:.3f}")]
-        print(f"{LABEL.get(arm, arm)}: " +
-              "  ".join(f"{n} {'MET' if ok else 'not met'} ({v})" for n, ok, v in checks))
+    if criteria == "pilot":
+        print("\n## Prespecified pilot targets\n")
+        for arm, r in summary.iterrows():
+            checks = [("flip rate < 10%", r.flip_rate < 0.10, f"{r.flip_rate:.1%}"),
+                      ("Spearman > 0.90", r.spearman > 0.90, f"{r.spearman:.3f}")]
+            print(f"{LABEL.get(arm, arm)}: " +
+                  "  ".join(f"{n} {'MET' if ok else 'not met'} ({v})" for n, ok, v in checks))
 
     if len(summary) > 1 and "smilesaug_A" in summary.index:
         print("\n## Against arm A, paired by seed\n")
@@ -230,6 +271,10 @@ def main(arms):
                 dlt = other.loc[shared, c] - base.loc[shared, c]
                 sign = f"{int((dlt > 0).sum())}/{len(shared)} seeds up"
                 print(f"  {c:22s} {dlt.mean():+.4f}   ({sign})")
+            if criteria == "stage1":
+                for name, ok, detail in stage1_verdicts(base, other, shared, arm):
+                    verdict = "n/a" if ok is None else ("MET" if ok else "FAILED")
+                    print(f"  criterion {name:24s} {verdict:7s} {detail}")
 
     print("\n## Per-seed results (every seed, not just the mean)\n")
     print(ps[["arm", "seed", "n_molecules", "auroc_canonical", "auroc_rewritten", "spearman",
@@ -238,17 +283,22 @@ def main(arms):
 
     try:
         sl = slices(d)
-        sl.to_csv(OUT_SLICE, index=False)
+        sl.to_csv(o["slices"], index=False)
         print("\n## Unfamiliar scaffolds and activity cliffs (descriptive; note the counts)\n")
         print(sl.round(3).to_string(index=False))
     except Exception as exc:          # a missing cliff/split input must not lose the main analysis
         print(f"\n(slice analysis unavailable: {type(exc).__name__}: {exc})")
 
-    print(f"\n-> {OUT_SEED}, {OUT_SUMMARY}, {OUT_MOL}, {OUT_SLICE}")
+    print("\n-> " + ", ".join(o[k] for k in KINDS))
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--arms", default="smilesaug_A,smilesaug_B,smilesaug_C")
+    ap.add_argument("--prefix", default=DEFAULT_PREFIX,
+                    help="output file prefix; the default writes the k=4 pilot's committed tables")
+    ap.add_argument("--criteria", default="pilot", choices=["pilot", "stage1"],
+                    help="which prespecified criteria to print; 'stage1' is the budget-neutral "
+                         "design's four promotion criteria, paired against arm A")
     a = ap.parse_args()
-    main(a.arms.split(","))
+    main(a.arms.split(","), a.prefix, a.criteria)
