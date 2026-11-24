@@ -108,12 +108,25 @@ def build_inputs(tok, smiles, names, y, kl):
             "decision": n_prefill, "context": [0, A + n_prefill]}
 
 
-def train_epoch(model, opt, params, tr, rng, ctx, y, kl):
+def train_epoch(model, opt, params, tr, rng, ctx, y, kl, items=None):
     """One pass over the training indices in a fresh random order. Returns the per-example losses,
-    which is what scripts/check_determinism.py compares between repeats."""
-    order = rng.permutation(tr)
+    which is what scripts/check_determinism.py compares between repeats.
+
+    `items`, when given, replaces "one example per training molecule, its canonical prompt" with an
+    explicit list of (molecule index, prompt pair) -- which is how the SMILES-augmentation arms
+    show a molecule several times, under the same spelling (the matched-compute control) or under
+    several (the intervention). With items=None every line below runs exactly as it did before the
+    option existed, including the order in which `rng` is consumed, so the committed arms
+    reproduce bit-for-bit; tests/test_smiles_aug_arms.py pins that.
+    """
+    if items is None:
+        order = rng.permutation(tr)
+        pairs = [(int(j), ctx["P"][j]) for j in order]
+    else:
+        assert kl == 0, "the augmentation arms are defined for kl=0 only"
+        pairs = [items[i] for i in rng.permutation(len(items))]
     losses = []
-    for i, j in enumerate(order):
+    for i, (j, prompt_pair) in enumerate(pairs):
         pf = rng.random() < 0.5
         gold = gold_of(y[j], pf)
         target = torch.tensor([gold], device="cuda")
@@ -125,15 +138,53 @@ def train_epoch(model, opt, params, tr, rng, ctx, y, kl):
             loss = F.cross_entropy(lg[ctx["decision"], ctx["digit_ids"]].float()[None], target)
             loss = (loss + kl * anchor_loss(lg, ref, ctx["decision"], ctx["context"], ctx["digit_ids"])) / ACCUM
         else:
-            loss = F.cross_entropy(option_logits(model, ctx["P"][j][0 if pf else 1], ctx["digit_ids"])[None],
+            loss = F.cross_entropy(option_logits(model, prompt_pair[0 if pf else 1], ctx["digit_ids"])[None],
                                    target) / ACCUM
         loss.backward()
         losses.append(loss.item() * ACCUM)
-        if (i + 1) % ACCUM == 0 or i == len(order) - 1:
+        if (i + 1) % ACCUM == 0 or i == len(pairs) - 1:
             torch.nn.utils.clip_grad_norm_(params, 1.0)
             opt.step()
             opt.zero_grad(set_to_none=True)
     return np.array(losses)
+
+
+def build_arm_items(tok, smiles, names, y, tr, held_out, k, mode, P):
+    """The training item list for one SMILES-augmentation arm, plus the policy record.
+
+    mode "variant": each training molecule contributes its canonical prompt and one prompt per
+    distinct re-spelling. mode "repeat": the same molecule contributes its canonical prompt that
+    same number of times. So the two arms are matched **per molecule**, not merely in total --
+    a molecule too small to yield k spellings is repeated exactly as often as it is re-spelled,
+    and neither arm's exposure is tilted toward large molecules.
+
+    Variants are generated here, after the split, from the training indices only, and
+    `augment_training_fold` raises if any spelling collides with a held-out molecule.
+    """
+    from src.data import smiles_aug
+    variants = smiles_aug.augment_training_fold(smiles, tr, held_out, k)
+    flat = [(j, v) for j in tr for v in variants[j]]
+    vctx = None
+    if mode == "variant" and flat:
+        vnames = dict(names)
+        for j, v in flat:
+            vnames[v] = names.get(smiles[j])
+        vctx = build_inputs(tok, [v for _, v in flat], vnames,
+                            np.array([y[j] for j, _ in flat]), kl=0.0)
+
+    items, pos = [], 0
+    for j in tr:
+        items.append((int(j), P[j]))               # the canonical spelling, in both arms
+        for _ in variants[j]:
+            items.append((int(j), vctx["P"][pos] if mode == "variant" else P[j]))
+            pos += 1                               # indexes `flat`, which is built in this order
+    assert mode != "variant" or pos == len(flat), "variant prompts and training items disagree"
+    # The property the control exists to provide: both arms see each molecule the same number of
+    # times, so "repeat" and "variant" differ only in which spelling each of those times uses.
+    assert len(items) == len(tr) + sum(len(v) for v in variants.values())
+    record = smiles_aug.policy_record(k, list(tr), variants)
+    record.update({"mode": mode, "training_items": len(items)})
+    return items, record, variants
 
 
 def load_trainable():
@@ -155,7 +206,8 @@ def reset_adapter(model):
 
 
 def main(seeds, epochs, data="pubchem", kl=0.0, tag=None, optim="paged8bit", compare=True,
-         policy="drop", select="brier", provenance=None, resume=False):
+         policy="drop", select="brier", provenance=None, resume=False,
+         aug_mode=None, aug_k=4):
     tg2.require_tag(policy, tag)   # before the default below: "combined_kl0" is a v1 path
     tag = tag or f"{data}_kl{kl:g}"
     out_csv = f"results/jev_qlora_tg2_{tag}.csv"
@@ -206,6 +258,16 @@ def main(seeds, epochs, data="pubchem", kl=0.0, tag=None, optim="paged8bit", com
         tr, va, te = chem.scaffold_split(smiles, seed=seed)
         torch.manual_seed(seed)
         rng = np.random.default_rng(seed)
+        items = None
+        if aug_mode:
+            items, arm_record, _ = build_arm_items(tok, smiles, names, y, tr,
+                                                   list(va) + list(te), aug_k, aug_mode, P)
+            print(f"  seed {seed}: arm {aug_mode!r}, {arm_record['training_items']} training items "
+                  f"from {len(tr)} molecules ({arm_record['variants_total']} variants, "
+                  f"{arm_record['molecules_with_fewer_than_k']} below k={aug_k})", flush=True)
+            with open(f"results/jev_qlora_augpolicy_{tag}.json", "a") as fh:
+                import json
+                fh.write(json.dumps({"seed": seed, **arm_record}, sort_keys=True) + "\n")
         reset_adapter(model)
         params = [p for p in model.parameters() if p.requires_grad]
         opt = OPTIMS[optim](params)
@@ -228,7 +290,7 @@ def main(seeds, epochs, data="pubchem", kl=0.0, tag=None, optim="paged8bit", com
         # parameters only (~170 MiB), so three of them cost host RAM rather than VRAM.
         cand = []
         for epoch in range(epochs):
-            train_epoch(model, opt, params, tr, rng, ctx, y, kl)
+            train_epoch(model, opt, params, tr, rng, ctx, y, kl, items)
             z_va = snapshot(epoch + 1)
             if select == epoch_rule.NAME:
                 p_va = sigmoid(z_va)
@@ -325,6 +387,13 @@ if __name__ == "__main__":
                     help=f"checkpoint selection; 'brier' is the historical behaviour and the "
                          f"default so committed runs stay reproducible, '{epoch_rule.NAME}' is the "
                          f"rule frozen in src/evaluation/epoch_rule.py on {epoch_rule.FROZEN_ON}")
+    ap.add_argument("--aug-mode", default=None, choices=["repeat", "variant"],
+                    help="SMILES-augmentation arm: 'variant' trains on re-spellings of each "
+                         "training molecule, 'repeat' is its matched-compute control and trains "
+                         "on the canonical spelling the same number of times. Default: neither, "
+                         "which is the committed behaviour")
+    ap.add_argument("--aug-k", type=int, default=4,
+                    help="re-spellings requested per training molecule (both arms)")
     ap.add_argument("--resume", action="store_true",
                     help="skip seeds whose metrics, predictions, per-epoch rows and adapter are all "
                          "already present under --tag, and keep them in the rewritten outputs; for "
@@ -349,4 +418,5 @@ if __name__ == "__main__":
                    "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None}
     print("provenance:", prov, flush=True)
     main(a.seeds, a.epochs, a.data, a.kl, a.tag, a.optim, compare=not a.no_compare,
-         policy=a.policy, select=a.select, provenance=prov, resume=a.resume)
+         policy=a.policy, select=a.select, provenance=prov, resume=a.resume,
+         aug_mode=a.aug_mode, aug_k=a.aug_k)
