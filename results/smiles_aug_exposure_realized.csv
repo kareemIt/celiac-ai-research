@@ -1,0 +1,10 @@
+arm,seed,selected_epoch,items_per_epoch,realized_items,realized_optimizer_steps,realized_prompt_tokens,trained_epochs,train_s
+A canonical,0,3,581,1743,219,300066,3,1173
+A canonical,1,3,576,1728,216,289374,3,1180
+A canonical,2,2,591,1182,148,198520,3,1266
+B repeat,0,1,2865,2865,359,493897,3,5008
+B repeat,1,1,2839,2839,355,476092,3,5514
+B repeat,2,1,2909,2909,364,489356,3,5975
+C variant,0,3,2865,8595,1077,1477620,3,5753
+C variant,1,1,2839,2839,355,474719,3,4374
+C variant,2,1,2909,2909,364,487729,3,4374

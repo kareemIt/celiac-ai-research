@@ -102,6 +102,42 @@ def main(arms):
             check(f"{t} is evaluated on the same molecules as {base_tag}", same and shared,
                   f"{len(shared)} (seed, fold) groups compared")
 
+    # --- 4. training and evaluation representations are different things ------------------------
+    # The arms were trained on the deterministic `rooted` family; the invariance rescore uses the
+    # seeded `random` family. If those ever became the same generator, the pilot would be measuring
+    # the model on spellings it had already been taught, and "invariance" would mean nothing.
+    for t in arms[1:]:
+        for rec in policy_records(t):
+            check(f"{t} seed {rec['seed']}: training family is rooted, evaluation family is random",
+                  rec["family"].startswith("rooted") and rec["eval_family"].startswith("random"),
+                  f"train {rec['family'].split(' ')[0]}, eval {rec['eval_family'].split(' ')[0]}")
+            check(f"{t} seed {rec['seed']}: chemical equivalence was checked",
+                  "formula" in rec["equivalence_checked_on"], rec["equivalence_checked_on"])
+            break      # the policy is identical across seeds; one row per arm is enough to show it
+
+    # Leakage: the molecules an arm trained on must not be the molecules it is scored on. The
+    # augmentation builder already refuses to emit a held-out molecule's spelling, but that is an
+    # assertion inside the training run; this re-checks it from the written artifacts.
+    for t in arms:
+        pp, ep = f"results/jev_qlora_preds_{t}.csv", f"results/jev_qlora_epochs_{t}.csv"
+        if not (os.path.exists(pp) and os.path.exists(ep)):
+            continue
+        ev = pd.read_csv(ep)
+        import sys as _sys
+        _sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+        from src.data import chem, tg2
+        smiles = tg2.combined("classification", blank_qualifier="exact")["smiles"].tolist()
+        bad = []
+        for seed in sorted(ev.seed.unique()):
+            tr, va, te = chem.scaffold_split(smiles, seed=int(seed))
+            train_smiles = {smiles[j] for j in tr}
+            scored = set(ev[ev.seed == seed].smiles)
+            overlap = train_smiles & scored
+            if overlap:
+                bad.append(f"seed {seed}: {len(overlap)} molecules")
+        check(f"{t}: no training molecule appears in a scored fold", not bad,
+              "; ".join(bad) if bad else f"{len(ev.seed.unique())} seeds clean")
+
     out = pd.DataFrame(checks)
     print(out.to_string(index=False))
     bad = out[~out.ok]

@@ -100,6 +100,14 @@ p = 0.007) belongs to the superseded 631 set and does not survive. Four remedies
 2026-11-16/18 and four failed; the only thing that worked repairs the probabilities without
 improving the predictions. **No further GPU spending on this arm is justified.**
 
+**The representation question, open and awaiting review**
+- [`docs/qwen_smiles_invariance_2026-11-23.md`](docs/qwen_smiles_invariance_2026-11-23.md) — the
+  measurement: fine-tuning *introduced* the instability, it did not inherit it
+- [`docs/smiles_aug_pilot_2026-11-24.md`](docs/smiles_aug_pilot_2026-11-24.md) — the three-arm
+  pilot: augmentation fixes invariance (25.8% → 8.1% flips) and costs 0.10 canonical AUROC on 3/3
+  seeds. Three of four prespecified criteria met, the fourth failed. **Not expanded to 20 seeds;
+  the recommendation against doing so is in §12.**
+
 **Where it was heading**
 - [`docs/experimental_plan.md`](docs/experimental_plan.md) — the preregistered 16-compound study
 - [`docs/collaboration/`](docs/collaboration/) — summary, proposal, and **unsent** outreach drafts
@@ -146,7 +154,16 @@ corrected labels the random forest is one of three indistinguishable baselines r
 winner, and averaging all three buys +0.002 AUROC over XGBoost (p = 0.49) — the 0.05 the ensemble
 once appeared to be worth was a different split, not an ensembling gain. The LLM arm is closed: it is a deterministic 20-seed run, its probabilities can be
 calibrated but its ranking cannot be improved, and four attempts to close the remaining gap all
-failed. Below ~0.4 Tanimoto every model ranks at chance on TG2
+failed. A fifth has now run and come back split: **SMILES augmentation fixes the model's
+representation instability and costs a tenth of its accuracy doing it** (pilot, 3 seeds,
+`docs/smiles_aug_pilot_2026-11-24.md`). The canonical arm changes its predicted class on 25.8% of
+molecules when the string is rewritten; augmentation takes that to 8.1% with Spearman 0.912, and a
+matched-compute repetition control shows the gain comes from representation diversity rather than
+from the extra training or from reduced confidence. But canonical AUROC falls 0.884 → 0.784 on
+3/3 seeds. **Awaiting review; not expanded to 20 seeds, and the manuscript is unchanged.** One
+thing it turned up is worth the manuscript's attention: the canonical arm scores 0.884 on canonical
+SMILES and 0.711 on re-spellings of the same molecules, so a large part of the headline number is a
+canonical-spelling bonus rather than representation-independent chemistry. Below ~0.4 Tanimoto every model ranks at chance on TG2
 (but not on CDK2 or MAO-B — that floor is dataset-specific). Selectivity against FXIII-A is
 predictable inside *one* 69-molecule series and nowhere else. The clinical compound ZED1227 is
 already in our training data, and our own compounds beat it on both potency and selectivity — what
@@ -161,11 +178,12 @@ justified.**
 ```bash
 cd ~/projects/celiac-ai-research
 bash scripts/setup_env.sh && source .venv/bin/activate
-pytest                                  # 1,138 tests, ~6 min
+pytest                                  # 1,179 tests, ~6 min
 python scripts/check_paper.py           # 418 paper values recomputed from results/
+python scripts/check_smiles_aug_report.py   # 53 pilot values recomputed from results/
 ```
 
-Both counts were last confirmed on 2026-11-23, at commit `9413206`.
+Both counts were last confirmed on 2026-11-24, after the SMILES-augmentation pilot.
 
 There are **two copies of this repository**, and only one of them can run anything. The Linux copy
 above (WSL Ubuntu-22.04, `~/projects/celiac-ai-research`) owns the only working environment —
@@ -181,7 +199,16 @@ wsl -d Ubuntu-22.04 -- bash -lc 'cd "/mnt/c/Users/karee/celiac cure" && \
 
 The two copies diverge as soon as either is committed to. Whichever one you edit, the other needs a
 manual pull or copy before it will run the same code — in particular, GPU work in the Linux copy
-will silently use that copy's older sources.
+will silently use that copy's older sources. **The Linux copy has been stale since October 2026**:
+its `scripts/` predate `--policy`, `--select`, `--resume` and `--aug-mode`, so a run started with
+`cd ~/projects/celiac-ai-research` dies on `unrecognized arguments` — or, worse, would run a
+different configuration under a familiar name. Use it only as a path to `.venv/bin/python`, with
+the working directory always on `/mnt/c`, exactly as the command above does.
+
+One consequence: the 2026-11-24 augmentation pilot's adapters
+(`checkpoints/jev_qlora_smilesaug_{A,B,C}/seed{0,1,2}`, ~170 MB each) live in the **Windows** copy,
+not the Linux one, because that is where they were trained. The older `checkpoints/` described
+above are still the Linux copy's.
 
 `scripts/check_paper.py` is worth knowing about: it recomputes every headline number in the paper
 straight from `results/` and fails if the paper has drifted. It has already caught one stale table

@@ -14,14 +14,22 @@ Usage: python scripts/analyse_smiles_aug.py [--arms smilesaug_A,smilesaug_B,smil
 import argparse
 import os
 
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+
 import numpy as np
 import pandas as pd
 from scipy import stats
 from sklearn.metrics import average_precision_score, log_loss, roc_auc_score
 
+from src.evaluation.metrics import ece
+
 OUT_SEED = "results/smiles_aug_per_seed.csv"
 OUT_SUMMARY = "results/smiles_aug_summary.csv"
 OUT_MOL = "results/smiles_aug_per_molecule.csv"
+OUT_SLICE = "results/smiles_aug_slices.csv"
 LABEL = {"smilesaug_A": "A canonical", "smilesaug_B": "B repeat (matched compute)",
          "smilesaug_C": "C variant (augmented)"}
 
@@ -58,22 +66,31 @@ def per_seed_metrics(d):
              "auroc_canonical": roc_auc_score(can.y, can.logodds),
              "auprc_canonical": average_precision_score(can.y, can.logodds),
              "brier_canonical": float(np.mean((can.y - p_can) ** 2)),
+             "ece_canonical": float(ece(can.y.to_numpy(), p_can)),
              "logloss_canonical": log_loss(can.y, np.clip(p_can, 1e-6, 1 - 1e-6), labels=[0, 1])}
 
         # Rewritten AUROC/AUPRC: scored once per re-spelling INDEX (each index is a complete
         # alternative test set), then averaged. Pooling every re-spelling into one scoring would
         # silently multiply the sample size by four.
-        aurocs, auprcs, rhos = [], [], []
+        aurocs, auprcs, rhos, briers, eces, lls = [], [], [], [], [], []
         for _, gv in var.groupby("variant"):
             if gv.y.nunique() < 2 or len(gv) < 8:
                 continue
             aurocs.append(roc_auc_score(gv.y, gv.logodds))
             auprcs.append(average_precision_score(gv.y, gv.logodds))
+            p_v = sigmoid(gv.logodds)
+            briers.append(float(np.mean((gv.y - p_v) ** 2)))
+            eces.append(float(ece(gv.y.to_numpy(), p_v)))
+            lls.append(log_loss(gv.y, np.clip(p_v, 1e-6, 1 - 1e-6), labels=[0, 1]))
             ref = can.set_index("smiles").logodds.reindex(gv.smiles).to_numpy()
             rhos.append(stats.spearmanr(ref, gv.logodds).statistic)
         r["auroc_rewritten"] = float(np.mean(aurocs)) if aurocs else np.nan
         r["auprc_rewritten"] = float(np.mean(auprcs)) if auprcs else np.nan
+        r["brier_rewritten"] = float(np.mean(briers)) if briers else np.nan
+        r["ece_rewritten"] = float(np.mean(eces)) if eces else np.nan
+        r["logloss_rewritten"] = float(np.mean(lls)) if lls else np.nan
         r["auroc_drop"] = r["auroc_canonical"] - r["auroc_rewritten"]
+        r["auprc_drop"] = r["auprc_canonical"] - r["auprc_rewritten"]
         r["spearman"] = float(np.mean(rhos)) if rhos else np.nan
 
         # How decisive the arm is at all. A model whose log-odds shrink toward zero looks more
@@ -113,6 +130,12 @@ def per_seed_metrics(d):
         for lab, sub in [("named", pm[pm.named] if len(pm) else pm),
                          ("unnamed", pm[~pm.named] if len(pm) else pm)]:
             r[f"flip_rate_{lab}"] = float(sub.flip.mean()) if len(sub) else np.nan
+        # Canonical discrimination split the same way. A named molecule can be recognised from the
+        # name alone, so the unnamed subset is the one that actually tests reading the string.
+        for lab, sub in [("named", can[can.named]), ("unnamed", can[~can.named])]:
+            r[f"auroc_canonical_{lab}"] = (roc_auc_score(sub.y, sub.logodds)
+                                           if sub.y.nunique() == 2 else np.nan)
+            r[f"n_{lab}"] = len(sub)
         rows.append(r)
     return pd.DataFrame(rows)
 
@@ -134,6 +157,37 @@ def per_molecule(d):
     return pd.DataFrame(out)
 
 
+def slices(d):
+    """Canonical performance by nearest-train similarity, and on MoleculeACE cliff pairs.
+
+    Both reuse scripts/analyse_qwen_errors.py rather than reimplementing them, so the pilot's
+    "unfamiliar scaffold" bands and cliff scoring are the same ones the manuscript already uses.
+    Sample sizes here are tiny -- three seeds of a ~69-molecule test fold -- so these are reported
+    with their counts and read as descriptive only.
+    """
+    from analyse_qwen_errors import cliff_accuracy, nearest_train_similarity, similarity_bins
+
+    can = d[d.variant == 0].copy()
+    preds = pd.DataFrame({"model": can.arm, "seed": can.seed, "smiles": can.smiles,
+                          "y": can.y, "p": sigmoid(can.logodds)})
+    sim = nearest_train_similarity()
+    sim = sim[sim.seed.isin(preds.seed.unique())]
+    bands = similarity_bins(preds, sim)
+    bands["slice"] = "similarity_band:" + bands.band
+    cliffs = cliff_accuracy(preds)
+    agg = (cliffs.groupby(["model", "pair_kind"])
+           .agg(value=("value", "mean"), pairs=("pairs", "sum"), seeds_scored=("seed", "nunique"))
+           .reset_index())
+    agg["slice"] = "pairwise_accuracy:" + agg.pair_kind
+    out = pd.concat([
+        bands.rename(columns={"auroc_mean": "value"})[
+            ["model", "slice", "value", "molecules", "seeds_scored"]],
+        agg.rename(columns={"pairs": "molecules"})[
+            ["model", "slice", "value", "molecules", "seeds_scored"]],
+    ], ignore_index=True)
+    return out
+
+
 def main(arms):
     d = load(arms)
     ps = per_seed_metrics(d)
@@ -141,10 +195,12 @@ def main(arms):
     pm = per_molecule(d)
     pm.to_csv(OUT_MOL, index=False)
 
-    cols = ["auroc_canonical", "auprc_canonical", "brier_canonical", "logloss_canonical",
-            "auroc_rewritten", "auprc_rewritten", "auroc_drop", "spearman", "flip_rate",
-            "flip_rate_confident_half", "abs_logodds_shift", "shift_over_sd",
-            "mean_abs_logodds", "sd_logodds", "flip_rate_named", "flip_rate_unnamed"]
+    cols = ["auroc_canonical", "auprc_canonical", "brier_canonical", "ece_canonical",
+            "logloss_canonical", "auroc_rewritten", "auprc_rewritten", "brier_rewritten",
+            "ece_rewritten", "logloss_rewritten", "auroc_drop", "auprc_drop", "spearman",
+            "flip_rate", "flip_rate_confident_half", "abs_logodds_shift", "shift_over_sd",
+            "mean_abs_logodds", "sd_logodds", "flip_rate_named", "flip_rate_unnamed",
+            "auroc_canonical_named", "auroc_canonical_unnamed", "n_named", "n_unnamed"]
     summary = ps.groupby("arm")[cols].mean().round(4)
     summary.insert(0, "seeds", ps.groupby("arm").seed.nunique())
     summary.to_csv(OUT_SUMMARY)
@@ -170,12 +226,25 @@ def main(arms):
             print(f"{LABEL.get(arm, arm)} (n={len(shared)} seeds)")
             for c in ["flip_rate", "flip_rate_confident_half", "spearman", "shift_over_sd",
                       "mean_abs_logodds", "auroc_canonical", "auroc_rewritten", "auroc_drop",
-                      "brier_canonical"]:
+                      "brier_canonical", "ece_canonical"]:
                 dlt = other.loc[shared, c] - base.loc[shared, c]
                 sign = f"{int((dlt > 0).sum())}/{len(shared)} seeds up"
-                print(f"  {c:20s} {dlt.mean():+.4f}   ({sign})")
+                print(f"  {c:22s} {dlt.mean():+.4f}   ({sign})")
 
-    print(f"\n-> {OUT_SEED}, {OUT_SUMMARY}, {OUT_MOL}")
+    print("\n## Per-seed results (every seed, not just the mean)\n")
+    print(ps[["arm", "seed", "n_molecules", "auroc_canonical", "auroc_rewritten", "spearman",
+              "flip_rate", "flip_rate_confident_half", "mean_abs_logodds",
+              "brier_canonical", "ece_canonical"]].round(4).to_string(index=False))
+
+    try:
+        sl = slices(d)
+        sl.to_csv(OUT_SLICE, index=False)
+        print("\n## Unfamiliar scaffolds and activity cliffs (descriptive; note the counts)\n")
+        print(sl.round(3).to_string(index=False))
+    except Exception as exc:          # a missing cliff/split input must not lose the main analysis
+        print(f"\n(slice analysis unavailable: {type(exc).__name__}: {exc})")
+
+    print(f"\n-> {OUT_SEED}, {OUT_SUMMARY}, {OUT_MOL}, {OUT_SLICE}")
 
 
 if __name__ == "__main__":

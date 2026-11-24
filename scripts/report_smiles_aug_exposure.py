@@ -66,14 +66,20 @@ def main(seeds, k, epochs):
                          "items_total": items * epochs,
                          # the loop steps the optimizer every ACCUM examples and once more at the
                          # end of each epoch if the epoch does not divide evenly
-                         "optimizer_steps": math.ceil(items / ACCUM) * epochs,
+                         "optimizer_steps_per_epoch": math.ceil(items / ACCUM),
+                         # named _total because it is the whole budget, not one epoch: the printed
+                         # table used to carry this under a bare "optimizer_steps" heading beside
+                         # per-epoch columns, which read as a per-epoch figure three times too big
+                         "optimizer_steps_total": math.ceil(items / ACCUM) * epochs,
                          "prompt_tokens_per_epoch": int(round(tokens)),
                          "prompt_tokens_total": int(round(tokens * epochs))})
 
     out = pd.DataFrame(rows)
     out.to_csv(OUT, index=False)
 
-    agg = out.groupby("arm")[["items_per_epoch", "optimizer_steps", "prompt_tokens_total"]].mean()
+    agg = out.groupby("arm")[["items_per_epoch", "optimizer_steps_per_epoch",
+                              "prompt_tokens_per_epoch", "optimizer_steps_total",
+                              "prompt_tokens_total"]].mean()
     agg["items_vs_A"] = (agg.items_per_epoch / agg.loc["A canonical", "items_per_epoch"]).round(2)
     agg["tokens_vs_A"] = (agg.prompt_tokens_total / agg.loc["A canonical", "prompt_tokens_total"]).round(2)
     print("\n## Training exposure per arm (mean over seeds)\n")
@@ -81,24 +87,63 @@ def main(seeds, k, epochs):
 
     b, c = agg.loc["B repeat"], agg.loc["C variant"]
     print(f"\nB vs C: items and optimizer steps identical "
-          f"({int(b.items_per_epoch)} vs {int(c.items_per_epoch)}; "
-          f"{int(b.optimizer_steps)} vs {int(c.optimizer_steps)} steps). "
+          f"({int(b.items_per_epoch)} vs {int(c.items_per_epoch)} items/epoch; "
+          f"{int(b.optimizer_steps_per_epoch)} vs {int(c.optimizer_steps_per_epoch)} steps/epoch). "
           f"Token exposure differs by {100 * (c.prompt_tokens_total / b.prompt_tokens_total - 1):+.1f}%, "
           f"which is unavoidable: a re-spelling is a different string.")
 
-    # the measured side: selected epochs and wall time, from the runs themselves
+    # --- realized exposure, which is not the same thing -------------------------------------------
+    # Every arm trains the full epoch budget, so the COMPUTE SPENT is 3 epochs for all of them.
+    # But the model that gets evaluated is the selected checkpoint, so the exposure actually
+    # embodied in the evaluated weights is the per-epoch figure times the SELECTED epoch. If the
+    # arms select different epochs, their realized exposures differ even though the per-epoch
+    # exposures match exactly -- and the comparison would be confounded without saying so.
+    realized = []
     for tag, label in [("smilesaug_A", "A canonical"), ("smilesaug_B", "B repeat"),
                        ("smilesaug_C", "C variant")]:
         p = f"results/jev_qlora_tg2_{tag}.csv"
-        if os.path.exists(p):
-            r = pd.read_csv(p)
-            print(f"\n{label}: selected epochs {r.best_epoch.tolist()}, "
-                  f"train {r.train_s.tolist()} s, peak VRAM {r.peak_gib.max():.2f} GiB")
-            pol = f"results/jev_qlora_augpolicy_{tag}.json"
-            if os.path.exists(pol):
-                recs = [json.loads(x) for x in open(pol) if x.strip()]
-                print(f"  recorded policy: {recs[0]['family']}, k={recs[0]['k_requested']}, "
-                      f"{recs[0]['variants_total']} variants on seed {recs[0]['seed']}")
+        if not os.path.exists(p):
+            continue
+        r = pd.read_csv(p)
+        print(f"\n{label}: selected epochs {r.best_epoch.tolist()}, "
+              f"train {r.train_s.tolist()} s, peak VRAM {r.peak_gib.max():.2f} GiB")
+        pol = f"results/jev_qlora_augpolicy_{tag}.json"
+        if os.path.exists(pol):
+            recs = [json.loads(x) for x in open(pol) if x.strip()]
+            print(f"  recorded policy: {recs[0]['family']}, k={recs[0]['k_requested']}, "
+                  f"{recs[0]['variants_total']} variants on seed {recs[0]['seed']}")
+        per = out[out.arm == label].set_index("seed")
+        for _, row in r.iterrows():
+            if row.seed not in per.index:
+                continue
+            e = int(row.best_epoch)
+            realized.append({
+                "arm": label, "seed": int(row.seed), "selected_epoch": e,
+                "items_per_epoch": int(per.loc[row.seed, "items_per_epoch"]),
+                "realized_items": int(per.loc[row.seed, "items_per_epoch"]) * e,
+                "realized_optimizer_steps": math.ceil(per.loc[row.seed, "items_per_epoch"] / ACCUM) * e,
+                "realized_prompt_tokens": int(per.loc[row.seed, "prompt_tokens_per_epoch"]) * e,
+                "trained_epochs": int(row.epochs_budget), "train_s": int(row.train_s)})
+
+    if realized:
+        rz = pd.DataFrame(realized)
+        rz.to_csv(OUT.replace(".csv", "_realized.csv"), index=False)
+        print("\n## Realized exposure of the SELECTED checkpoint (per seed)\n")
+        print(rz.to_string(index=False))
+        print("\n## Realized exposure, mean over seeds\n")
+        print(rz.groupby("arm")[["selected_epoch", "realized_items",
+                                 "realized_optimizer_steps", "realized_prompt_tokens",
+                                 "train_s"]].mean().round(1).to_string())
+        if {"B repeat", "C variant"} <= set(rz.arm):
+            b = rz[rz.arm == "B repeat"].set_index("seed")
+            c = rz[rz.arm == "C variant"].set_index("seed")
+            shared = sorted(set(b.index) & set(c.index))
+            same = [s for s in shared if b.loc[s, "selected_epoch"] == c.loc[s, "selected_epoch"]]
+            print(f"\nB vs C selected the same epoch on {len(same)}/{len(shared)} seeds"
+                  + ("; realized exposure therefore matches on those seeds and differs on the rest"
+                     " -- read the per-seed table above before any B-vs-C claim."
+                     if len(same) < len(shared) else
+                     "; realized exposure matches exactly, not merely per epoch."))
     print(f"\n-> {OUT}")
 
 

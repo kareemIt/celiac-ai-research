@@ -19,6 +19,11 @@ results/*
 # settings and library versions that section 5.23 cites as the record of how the arm was trained.
 # A fresh checkout without them cannot check the paper's reproducibility claims. ~1 KB each.
 !results/jev_qlora_provenance_*.json
+# Same reasoning for the augmentation policy records: they state the generator family, k, the
+# per-molecule variant counts and the basis on which chemical equivalence was checked, which is
+# what scripts/check_smiles_aug_arms.py verifies the arms against. Without them a fresh checkout
+# cannot tell arm B from arm C. ~1 KB each.
+!results/jev_qlora_augpolicy_*.json
 # A narrow exception to "not logs": these four are the evidence for the determinism self-checks of
 # section 5.23, which the reports cite by name. 66 KB in total. Other logs stay untracked.
 !results/tg2v2_det20.log
