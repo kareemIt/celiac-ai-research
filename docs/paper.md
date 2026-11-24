@@ -3071,7 +3071,7 @@ wired into the checker in the same commit that introduced it. For sections writt
 campaign the check is anchored to the section that must carry the number, because a document-wide
 substring test had already passed six values the paper did not contain. The statistical unit is
 stated per regime in §4.5 and publication-clustered intervals are used wherever the molecule is not
-independent. 1,129 automated tests pass. §5.16's implementation was checked against its own theorem by
+independent. 1,138 automated tests pass. §5.16's implementation was checked against its own theorem by
 15 synthetic-data tests before any result from it was read, which is how a boundary bug that turned
 the smallest usable calibration set into a trivial predictor was caught. All 28 references have been
 checked against publisher, PubMed, arXiv or institutional-repository records.

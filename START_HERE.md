@@ -81,6 +81,11 @@ Then, by theme:
   null on ECE, and it does not make Qwen competitive, because a monotone calibrator leaves every
   molecule ranked exactly where it was
 
+- [`docs/qwen_smiles_invariance_2026-11-23.md`](docs/qwen_smiles_invariance_2026-11-23.md) — **the
+  one live lead.** Rewriting a molecule's SMILES into an equivalent string flips **16.4%** of the
+  fine-tuned model's decisions, against 4.1% for the untuned base model (p = 0.003): fine-tuning
+  introduced the instability, and roughly half of the AUROC it buys does not survive the rewrite.
+  Measured on the v1 adapters in 10 GPU-minutes, self-check exact
 - [`docs/qwen_next_directions_2026-11-23.md`](docs/qwen_next_directions_2026-11-23.md) — **read
   this before proposing any new Qwen experiment.** It closes the seven standing diagnostic
   questions, shows with a lexical probe that Qwen is *not* reading SMILES superficially (its output
@@ -156,7 +161,7 @@ justified.**
 ```bash
 cd ~/projects/celiac-ai-research
 bash scripts/setup_env.sh && source .venv/bin/activate
-pytest                                  # 1,129 tests, ~6 min
+pytest                                  # 1,138 tests, ~6 min
 python scripts/check_paper.py           # 418 paper values recomputed from results/
 ```
 

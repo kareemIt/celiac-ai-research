@@ -82,7 +82,7 @@ dependence of the four. There is no complexity pathology specific to the LLM.
 | # | question | answer | basis |
 |---|---|---|---|
 | 1 | meaningful chemistry or superficial text? | **Not superficial, and not distinctively so.** Real descriptors beat lexical ones for its output, and XGBoost's output is *more* lexically predictable | §1 above |
-| 2 | sensitivity to alternative valid SMILES | **Never measured, and currently unmeasurable — see §3.** This is the one open question of the seven | — |
+| 2 | sensitivity to alternative valid SMILES | **Measured 2026-11-23: broken.** 16.4% of decisions flip when the string is rewritten, against 4.1% for the untuned base model (p = 0.003). Roughly half of fine-tuning's AUROC gain does not survive the rewrite | [`qwen_smiles_invariance_2026-11-23.md`](qwen_smiles_invariance_2026-11-23.md) |
 | 3 | disproportionate trouble with unfamiliar scaffolds | **Not answerable on this dataset, for anyone.** 33 test rows below 0.4 Tanimoto, 3 positives, no seed with both classes in the 0.3–0.4 band | diagnostic §7.1 |
 | 4 | small structural changes, large activity differences | **Worse than XGBoost descriptively, not significantly.** Near-threshold pair accuracy 0.388 vs 0.542; but not significantly below chance (p = 0.30), and the XGBoost gap does not survive Holm (p = 0.312). ~45 pair-scorings per seed | diagnostic §4 and its 11-16b correction |
 | 5 | what are the errors associated with? | **Training-data structure, overwhelmingly.** Error rate tracks the source publication's own class balance at ρ = −0.88 (FN) and +0.78 (FP) — the same strength as rf and xgb. Worst fifth of publications carries 38% of error mass on 16.8% of rows. Not complexity (§1), not class imbalance (FN−FP = −0.015, the most balanced of the strong models) | diagnostic §§2, 3, 5 |
@@ -133,19 +133,30 @@ Ranked by scientific value per GPU-hour. **None is started. All need approval.**
 
 ## I1. Measure SMILES representation invariance, then augment only if it is broken
 
-**Rank 1 — because it is the only one of the three that is a measurement before it is an
-intervention, and the measurement is cheap.**
+**Rank 1 — and the measurement half is now done (2026-11-23): invariance is broken, and
+fine-tuning is what broke it. The intervention is live.**
 
 **The weakness it addresses.** A canonical SMILES is one of many valid strings for the same
 molecule. If the fine-tune's output moves when the string is rewritten, the model has learned
 string-specific regularities rather than molecular ones, and its effective training set is smaller
 than 720 molecules. Randomized-SMILES augmentation is the standard remedy.
 
-**Supporting evidence from our experiments.** *Honestly: none yet, and §1 above argues against it.*
-The lexical probe says Qwen is not distinctively surface-driven, which lowers the prior that
-invariance is broken. What makes this rank first is not the strength of the hypothesis but that
-**it is the single unmeasured property in the list**, and that a negative result closes the
-representation question for good rather than leaving it as a standing "we never checked".
+**Supporting evidence from our experiments.** **The measurement was run on 2026-11-23 and
+invariance is broken** — see [`qwen_smiles_invariance_2026-11-23.md`](qwen_smiles_invariance_2026-11-23.md).
+Both prespecified criteria are met: Spearman 0.784 against the 0.90 bar, decision flips 16.4%
+against the 10% bar, where the project's own null precedent is 0.95–0.99 and 3.7%. The base-model
+control shows fine-tuning *introduced* the instability (+12.2 points of flip rate, p = 0.003), and
+roughly half of the +0.131 AUROC that fine-tuning buys on canonical SMILES does not survive
+rewriting the string.
+
+This reverses the prior stated when the measurement was proposed. §1's lexical probe found Qwen's
+output *less* surface-predictable than XGBoost's, which looked like evidence against. Both hold:
+the probe asks whether string shape predicts the output, invariance asks whether the same molecule
+gets the same answer, and a model can pass the first and fail the second.
+
+**The intervention is therefore the only Qwen-side proposal in this project's history to rest on a
+demonstrated weakness in this model before being run.** It is still subject to the caveats in that
+document — v1 adapters, 3 seeds, one family of rewritings.
 
 **Published research.** Bjerrum's SMILES enumeration (arXiv 1703.07076) and Schwaller et al.'s
 augmentation results established that randomized SMILES act as data augmentation for
@@ -294,12 +305,17 @@ seeds if the paired mean is below +0.01.
 
 ## Recommendation
 
-**Run the 15-minute measurement in I1 first, on an existing v1 adapter.** It is the only unmeasured
-property among the seven questions, it needs no training, and its outcome is decision-relevant
-either way: broken invariance makes I1's intervention the clear next experiment, and intact
-invariance closes the representation question and promotes I2's rescoped pair-accuracy endpoint.
+**Done 2026-11-23, and it came back broken.** The I1 measurement ran on the v1 adapters in about
+10 GPU-minutes. Both prespecified criteria are met and the base-model control attributes the
+instability to fine-tuning. **I1's intervention is now the clear next experiment**, and it is the
+only one of the three whose motivating weakness has been demonstrated in this model.
 
 **Do not start I3** on current evidence.
+
+The honest caveat on the recommendation: the measurement is on the v1 adapters, because the
+corrected-label ones do not exist. Confirming it on the §5.23 arm costs a retrain (≈ 2.3 GPU-hours
+for 10 seeds) and should probably be folded into the intervention run rather than paid separately —
+arm A of the design below has to be retrained anyway to be scored on rewritten strings.
 
 A caution that applies to all three, and the honest summary of §2: the evidence says the binding
 constraint is the dataset. The realistic expected effect of any of these on headline AUROC is
