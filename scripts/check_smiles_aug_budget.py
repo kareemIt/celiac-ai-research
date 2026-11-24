@@ -45,9 +45,13 @@ EPOCHS = 3
 # pulls in torch and bitsandbytes, and this script is meant to run on CPU beside a training GPU.
 # tests/test_smiles_aug_arms.py asserts the two still agree.
 ACCUM = 8
-# The realized share is one draw of ~583 Bernoulli trials per epoch, so it scatters around the
-# expected value by about 0.02. 0.05 passes honest sampling noise and fails a mislabelled arm.
-SHARE_TOL = 0.05
+# The realized share is one draw per molecule per epoch, so it scatters around the expected value.
+# The band is that draw's own sd (smiles_aug.canonical_share_sd), not a flat number: at p = 0.5 and
+# ~580 molecules the sd is 0.021, so a flat 0.05 would be a 2.4-sd band that an honest run trips
+# about one epoch in nine, while at p = 0 the share is deterministic and any flat band is too
+# loose. 4 sd passes sampling noise and still fails a mislabelled arm by a wide margin -- an arm
+# that declared p = 0.5 but ran uniform would land 14 sd out.
+SD_BAND = 4
 
 
 def policy_records(tag):
@@ -110,11 +114,14 @@ def main(arms, k, seeds):
             # --- 2. the realized canonical share against the declared policy -------------------
             if tl is not None and seed in counts:
                 want = smiles_aug.expected_canonical_share(counts[seed], r.get("canonical_p"))
+                tol = SD_BAND * smiles_aug.canonical_share_sd(counts[seed], r.get("canonical_p"))
                 got = tl[tl.seed == seed].groupby("epoch").canonical_share.first()
+                worst = (got - want).abs().max() if len(got) else float("nan")
                 check(f"{tag} seed {seed}: realized canonical share matches the policy",
-                      len(got) and bool((got - want).abs().max() <= SHARE_TOL),
-                      f"declared p={r.get('canonical_p')}, expected {want:.3f}, realized "
-                      + ", ".join(f"{v:.3f}" for v in got))
+                      len(got) and bool(worst <= tol),
+                      f"declared p={r.get('canonical_p')}, expected {want:.3f} +/- {tol:.3f} "
+                      f"({SD_BAND} sd), realized " + ", ".join(f"{v:.3f}" for v in got)
+                      + f" (worst {worst:.3f})")
                 check(f"{tag} seed {seed}: a loss per item per epoch",
                       len(tl[tl.seed == seed]) == EPOCHS * r["training_items"],
                       f"{len(tl[tl.seed == seed])} rows for {EPOCHS}x{r['training_items']}")

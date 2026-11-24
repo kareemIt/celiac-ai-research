@@ -80,14 +80,22 @@ def claims():
     return out
 
 
-def main():
-    if not os.path.exists(REPORT):
-        print(f"{REPORT} not found", file=sys.stderr)
+def main(report=REPORT, claims_fn=None):
+    """Check every recomputed claim against `report`.
+
+    Parameterised so the stage-1 guard (scripts/check_smiles_aug_stage1_report.py) reuses this loop
+    instead of copying it: the matching rule and the weak-match caveat must stay identical across
+    reports, or two guards drift into disagreeing about what counts as a match.
+    """
+    claims_fn = claims_fn or claims
+    if not os.path.exists(report):
+        print(f"{report} not found", file=sys.stderr)
         return 1
-    text = io.open(REPORT, encoding="utf-8").read()
+    text = io.open(report, encoding="utf-8").read()
     bad = []
     print(f"{'claim':<46}{'computed':>10}  hits  verdict")
-    for claim in claims():
+    checked = claims_fn()
+    for claim in checked:
         label, value, dp = claim[:3]
         needle, hits, _ = locate(claim, text)
         s = f"{float(value):.{dp}f}"
@@ -99,11 +107,11 @@ def main():
         if hits == 0:
             bad.append((label, s))
     if bad:
-        print(f"\nFAIL: these computed values do not appear in {REPORT}:", file=sys.stderr)
+        print(f"\nFAIL: these computed values do not appear in {report}:", file=sys.stderr)
         for label, s in bad:
             print(f"  {label} = {s}", file=sys.stderr)
         return 1
-    print(f"\nOK: all {len(claims())} recomputed values appear in {REPORT}")
+    print(f"\nOK: all {len(checked)} recomputed values appear in {report}")
     return 0
 
 

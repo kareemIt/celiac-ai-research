@@ -141,3 +141,46 @@ def test_training_losses_are_persisted():
     src = (ROOT / "scripts" / "run_jev_qlora.py").read_text(encoding="utf-8")
     assert "losses = train_epoch(" in src
     assert "trainloss_csv" in src and "canonical_share" in src
+
+
+def test_the_share_sd_is_the_sd_the_draw_actually_has():
+    """The integrity band is this number times four, so an inflated sd would hide a mislabelled arm."""
+    counts = [4] * 581
+    sd = aug.canonical_share_sd(counts, 0.5)
+    assert sd == pytest.approx((0.25 / 581) ** 0.5, rel=1e-6)   # the Bernoulli case, by hand
+    g = rng(9)
+    realized = [np.mean([q == 0 for q in aug.pick_spellings(counts, g, 0.5)]) for _ in range(200)]
+    assert np.std(realized) == pytest.approx(sd, rel=0.2)
+
+
+def test_the_share_sd_is_zero_where_the_policy_is_deterministic():
+    # p = 0 and p = 1 fix every draw, and a molecule with no variants is fixed whatever p says.
+    assert aug.canonical_share_sd([4, 4, 4], 0.0) == 0.0
+    assert aug.canonical_share_sd([4, 4, 4], 1.0) == 0.0
+    assert aug.canonical_share_sd([0, 0], 0.5) == 0.0
+
+
+def test_the_share_sd_mixes_per_molecule_probabilities_under_the_uniform_policy():
+    # Each molecule has its own 1/(n + 1), so the sd is not a single-p binomial.
+    counts = [4] * 400 + [1] * 400
+    sd = aug.canonical_share_sd(counts, None)
+    want = ((400 * 0.2 * 0.8 + 400 * 0.5 * 0.5) ** 0.5) / 800
+    assert sd == pytest.approx(want, rel=1e-6)
+    g = rng(10)
+    realized = [np.mean([q == 0 for q in aug.pick_spellings(counts, g, None)]) for _ in range(200)]
+    assert np.std(realized) == pytest.approx(sd, rel=0.2)
+
+
+def test_the_band_catches_an_arm_that_declared_the_wrong_policy():
+    """What the check exists for: a 50% arm that actually ran uniform must fail, not squeak by."""
+    counts = [4] * 581
+    sd = aug.canonical_share_sd(counts, 0.5)
+    drift = abs(aug.expected_canonical_share(counts, None)
+                - aug.expected_canonical_share(counts, 0.5))
+    assert drift / sd > 10
+
+
+def test_the_checker_uses_the_sampling_band_and_not_a_flat_tolerance():
+    src = (ROOT / "scripts" / "check_smiles_aug_budget.py").read_text(encoding="utf-8")
+    assert "SD_BAND = 4" in src and "canonical_share_sd" in src
+    assert "SHARE_TOL" not in src, "the flat tolerance was the wrong kind of check"

@@ -172,3 +172,21 @@ def policy_record(k, train_idx, variants):
             "variants_per_molecule_max": int(max(counts)) if counts else 0,
             "molecules_with_fewer_than_k": int(sum(c < k for c in counts)),
             "equivalence_checked_on": "canonical isomeric SMILES + molecular formula + net charge"}
+
+
+def canonical_share_sd(variant_counts, canonical_p=None):
+    """SD of the canonical share `pick_spellings` realizes -- the noise an integrity check allows.
+
+    One independent draw per molecule, so the share is a mean of independent Bernoullis with
+    *different* success probabilities: `canonical_p` where the molecule has variants, 1 where it
+    has none (shown canonical with certainty, contributing no variance), and 1/(n + 1) under the
+    uniform policy. A flat tolerance cannot stand in for this -- at p = 0.5 and ~580 molecules the
+    sd is 0.021, so a flat 0.05 is only a 2.4-sd band and an honest run trips it about one epoch in
+    nine, while at p = 0 the realized share is deterministic and any tolerance at all is too loose.
+    """
+    n = len(variant_counts)
+    if n == 0:
+        return 0.0
+    ps = [1.0 if c <= 0 else (1.0 / (c + 1.0) if canonical_p is None else canonical_p)
+          for c in variant_counts]
+    return (sum(p * (1.0 - p) for p in ps) ** 0.5) / n

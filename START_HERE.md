@@ -108,9 +108,16 @@ improving the predictions. **No further GPU spending on this arm is justified.**
   seeds. Three of four prespecified criteria met, the fourth failed. **Not expanded to 20 seeds;
   the recommendation against doing so is in §12.**
 - [`docs/smiles_aug_followup_design_2026-11-24.md`](docs/smiles_aug_followup_design_2026-11-24.md) —
-  the proposed follow-up: budget-neutral arms that vary canonical share (100/50/20/0%) with the
-  committed `det20` arm as the already-trained matched control, ≈2.7 GPU-hours for stage 1.
-  **Design only, awaiting approval — nothing has been run.**
+  the follow-up design: budget-neutral arms that vary canonical share (100/50/20/0%) with the
+  committed `det20` arm as the already-trained matched control. **Stage 1 approved and run; stage 2
+  is not approved.**
+- [`docs/smiles_aug_stage1_2026-11-24.md`](docs/smiles_aug_stage1_2026-11-24.md) — **the answer:
+  invariance is available for free.** At exactly arm A's budget, a 50/50 canonical-variant mixture
+  (arm E) takes flips from 25.8% → 3.6% and Spearman from 0.548 → 0.886 at a canonical AUROC cost
+  of −0.001, and it is *more* confident, not less. All four prespecified criteria met, so arm E is
+  promotable. Two caveats that matter: calibration still degrades (ECE +0.066), and the share curve
+  is **non-monotonic** — 20% canonical (arm D) loses 0.120 AUROC while 0% loses 0.002.
+  **3 seeds, development evidence; stage 2 on seeds 3–7 awaits approval.**
 
 **Where it was heading**
 - [`docs/experimental_plan.md`](docs/experimental_plan.md) — the preregistered 16-compound study
@@ -164,7 +171,11 @@ representation instability and costs a tenth of its accuracy doing it** (pilot, 
 molecules when the string is rewritten; augmentation takes that to 8.1% with Spearman 0.912, and a
 matched-compute repetition control shows the gain comes from representation diversity rather than
 from the extra training or from reduced confidence. But canonical AUROC falls 0.884 → 0.784 on
-3/3 seeds. **Awaiting review; not expanded to 20 seeds, and the manuscript is unchanged.** One
+3/3 seeds. **A budget-neutral follow-up has now removed that cost**
+(`docs/smiles_aug_stage1_2026-11-24.md`): at the unaugmented arm's exact item and optimizer-step
+budget, a 50/50 canonical-variant mixture takes flips to 3.6% with Spearman 0.886 while canonical
+AUROC holds at 0.883, so the pilot's penalty came from its particular mixture, not from invariance
+itself. **Awaiting review; 3 seeds, not expanded to 20, and the manuscript is unchanged.** One
 thing it turned up is worth the manuscript's attention: the canonical arm scores 0.884 on canonical
 SMILES and 0.711 on re-spellings of the same molecules, so a large part of the headline number is a
 canonical-spelling bonus rather than representation-independent chemistry. Below ~0.4 Tanimoto every model ranks at chance on TG2
@@ -182,12 +193,14 @@ justified.**
 ```bash
 cd ~/projects/celiac-ai-research
 bash scripts/setup_env.sh && source .venv/bin/activate
-pytest                                  # 1,179 tests, ~6 min
+pytest                                  # 1,202 tests, ~6 min
 python scripts/check_paper.py           # 418 paper values recomputed from results/
-python scripts/check_smiles_aug_report.py   # 53 pilot values recomputed from results/
+python scripts/check_smiles_aug_report.py          # 53 pilot values recomputed from results/
+python scripts/check_smiles_aug_stage1_report.py   # 89 stage-1 values recomputed from results/
+python scripts/check_smiles_aug_budget.py          # 90 budget-integrity checks on the stage-1 arms
 ```
 
-Both counts were last confirmed on 2026-11-24, after the SMILES-augmentation pilot.
+All four counts were last confirmed on 2026-11-24, after stage 1.
 
 There are **two copies of this repository**, and only one of them can run anything. The Linux copy
 above (WSL Ubuntu-22.04, `~/projects/celiac-ai-research`) owns the only working environment —
