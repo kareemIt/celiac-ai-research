@@ -31,7 +31,8 @@ What came out:
    stability by hedging; and among the molecules it is most confident about, its flip rate is
    **0.2%** against arm A's 25.0%. Meanwhile arm B — same extra exposure, same optimizer steps,
    no extra spellings — moves invariance essentially not at all (flip rate −0.1 points against A).
-   Exposure is therefore ruled out as the cause, and representation diversity is what is left.
+   Extra exposure is therefore not *sufficient* to produce invariance, which leaves representation
+   diversity as the explanation — strongly, but not conclusively. See the caveat in section 6.
 4. **It costs a lot of canonical accuracy.** Arm C's canonical AUROC is **0.784** against arm A's
    **0.884** on the same three seeds — down on **3 of 3 seeds**, and still down at every matched
    epoch. The prespecified "no meaningful canonical deterioration" condition fails.
@@ -231,8 +232,18 @@ molecule it is confident in. Arm A changes its mind about one confident molecule
 **Exposure is ruled out by arm B.** B received the identical 4.9× increase in items, optimizer
 steps and token exposure that C did, differing only in whether the extra copies were re-spelled.
 B's invariance against A: flip rate −0.1 points, Spearman +0.091, normalised shift −0.050 — a null.
-**Whatever fixed invariance in arm C, it was not the extra training.** This is the single most
-valuable thing arm B bought, and it is why the matched-compute control was worth its 27 GPU-hours.
+**Extra training exposure is therefore not sufficient to produce invariance.** This is the single
+most valuable thing arm B bought, and it is why the matched-compute control was worth its cost.
+
+**But exposure is not completely eliminated as a contributing factor, and this report should not
+claim it is.** Two gaps. First, invariance could only be measured at the selected checkpoint:
+intermediate adapters were never saved, so there is no matched-epoch invariance comparison, and B
+and C selected different epochs on seed 0. Second, realized exposure at the *scored* checkpoint was
+not matched — on seed 0 arm C's checkpoint had seen 3× arm B's items. So the defensible claim is
+the conditional one: repetition at matched per-epoch exposure buys no invariance, while re-spelling
+at the same per-epoch exposure buys a large amount. Whether some interaction between exposure and
+re-spelling contributes cannot be separated from these three runs. Preserving per-epoch adapters in
+future runs would close this gap directly.
 
 **Named versus unnamed.** The prompt carries a compound name when the dataset has one, and that
 text is identical across re-spellings, so a named molecule can be recognised without reading the
@@ -501,8 +512,11 @@ additional exposure?**
 **Yes, on both counts, and this is the strongest claim in the pilot.** *Not confidence:* arm C is
 more confident than arm A (3.58 vs 2.34 mean |log-odds|), its advantage survives normalisation by
 its own spread, and among confident molecules its flip rate is 0.2% against A's 25.0%. *Not
-exposure:* arm B received the identical 4.9× exposure increase and moved invariance by −0.1 points
-of flip rate — a null. Representation diversity is the only remaining difference.
+exposure:* arm B received the identical 4.9× per-epoch exposure increase and moved invariance by
+−0.1 points of flip rate — a null, so exposure is not *sufficient*. Representation diversity is the
+remaining difference between the arms. **Exposure is not completely excluded as a contributing
+factor**, because invariance could not be measured at matched epochs (no intermediate adapters) and
+realized exposure at the scored checkpoint differed on seed 0. Section 6 states the gap in full.
 
 **7. Does augmentation change the training or overfitting behaviour?**
 **Yes, markedly, and differently from repetition.** Arm A peaks at epoch 2 and declines. Arm B

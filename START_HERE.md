@@ -107,6 +107,10 @@ improving the predictions. **No further GPU spending on this arm is justified.**
   pilot: augmentation fixes invariance (25.8% → 8.1% flips) and costs 0.10 canonical AUROC on 3/3
   seeds. Three of four prespecified criteria met, the fourth failed. **Not expanded to 20 seeds;
   the recommendation against doing so is in §12.**
+- [`docs/smiles_aug_followup_design_2026-11-24.md`](docs/smiles_aug_followup_design_2026-11-24.md) —
+  the proposed follow-up: budget-neutral arms that vary canonical share (100/50/20/0%) with the
+  committed `det20` arm as the already-trained matched control, ≈2.7 GPU-hours for stage 1.
+  **Design only, awaiting approval — nothing has been run.**
 
 **Where it was heading**
 - [`docs/experimental_plan.md`](docs/experimental_plan.md) — the preregistered 16-compound study
