@@ -7,6 +7,12 @@ __pycache__/
 # data, weights, outputs
 data/raw/
 data/processed/
+# The one exception inside it: the Europe PMC full-text XML, which is 94 MB of re-fetchable
+# documents against the 4 MB the rest of data/discovery costs. The search results and the
+# download index stay tracked, so what was found and what was retrieved is still in the history,
+# and results/literature_*.csv carry everything the extraction read out of the XML. Re-fetching is
+# possible but slow: Europe PMC throttles bulk full text to ~26 s per document after a few hundred.
+data/discovery/raw/literature/fulltext/
 # data/discovery/ is deliberately NOT ignored. It is 4 MB in total against data/raw's 169 MB, it is
 # the discovery phase's own versioned dataset rather than a bulk download, and
 # scripts/check_discovery_report.py reads it -- so a fresh checkout can verify every count in

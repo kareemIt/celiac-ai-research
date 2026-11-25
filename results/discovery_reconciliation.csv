@@ -1,0 +1,13 @@
+quantity,count,definition
+committed rows (tg2v2 classification table),720,"one row per source record, de-duplicated on the exact SMILES string"
+committed structures,720,distinct full InChIKey
+committed constitutions,510,distinct InChIKey connectivity block
+committed flat SMILES,512,distinct stereo-free canonical SMILES of the largest fragment
+discovery structures (human TG2),843,"distinct full InChIKey across ChEMBL, BindingDB and PubChem"
+discovery constitutions (human TG2),803,distinct InChIKey connectivity block
+discovery flat SMILES (human TG2),803,distinct stereo-free canonical SMILES
+shared structures,506,discovery structures that are also committed structures
+new structures,337,"discovery structures absent from the committed set, by InChIKey"
+"new structures, flat-matched",298,"the version-1 rule: stereo-free match, so a stereo-resolved copy of a held molecule is not new"
+committed structures absent from the discovery pull,214,"held molecules the three databases no longer return, mostly the PubChem-export half of the committed set"
+discovery measurements (human TG2),3556,one row per measurement before any de-duplication

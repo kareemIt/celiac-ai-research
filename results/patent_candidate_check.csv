@@ -1,0 +1,5 @@
+label,tg2_ic50_nM,inchikey,in_committed_720,in_discovery_v2,chembl_id,pubchem_cid,smiles
+Ex-1,57,VMLHODSDKHMDPA-UHFFFAOYSA-N,False,False,,176143065,C=CC(=O)NCC(=O)N1CCN(S(=O)(=O)n2ccc3c(OC(F)F)nccc32)CC1
+Ex-12,503,HWGZZSCPOCILAA-UHFFFAOYSA-N,False,False,,176143024,C=CC(=O)NCC(=O)N1CCN(S(=O)(=O)c2csc3c(OC)ncnc23)CC1
+Ex-17,9,DCXIDGWQYNCRSZ-UHFFFAOYSA-N,False,False,,176143050,C=CC(=O)N(C)CC(=O)N1CCN(S(=O)(=O)n2ccc3c(OC(F)F)nccc32)CC1
+Ex-31,15,ZCUQIAPVHMNYDH-DICFDUPASA-N,False,False,,176143040,[2H]C([2H])=CC(=O)NCC(=O)N1CCN(S(=O)(=O)n2ccc3c(OC)ncc(C)c32)CC1

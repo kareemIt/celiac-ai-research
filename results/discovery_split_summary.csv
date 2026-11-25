@@ -1,0 +1,7 @@
+protocol,endpoint,structures_usable,unusable,folds,smallest_fold,constitutions_crossing_a_boundary,both_classes_in_every_fold
+publication-held-out,IC50,456,22,18,6,0,False
+temporal,IC50,205,273,2,84,0,True
+scaffold-held-out,IC50,478,0,5,95,0,True
+publication-held-out,Ki,214,19,12,5,0,False
+temporal,Ki,21,212,2,5,0,True
+scaffold-held-out,Ki,233,0,5,46,0,True

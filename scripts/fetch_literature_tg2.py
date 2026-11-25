@@ -25,6 +25,7 @@ Usage: python scripts/fetch_literature_tg2.py [--out-dir DIR] [--max-per-query N
 import argparse
 import json
 import os
+import re
 import time
 import urllib.parse
 import urllib.request
@@ -110,8 +111,26 @@ def row(r, query):
     }
 
 
-def main(out_dir, max_per_query, check_chembl):
+# Titles that promise a potency table. A medicinal-chemistry paper says so in its title, and the
+# first harvest showed why this matters: 517 documents downloaded in publication-date order yielded
+# six tables with an endpoint column, because the TG2 literature is mostly biology and the SAR
+# papers are a thin minority scattered through it.
+PRIORITY = re.compile(
+    r"inhibitor|inhibition|synthesis|structure[- ]activity|SAR\b|analog|derivativ|"
+    r"warhead|covalent|design|discovery|potent|selectiv|scaffold|series", re.I)
+
+
+def main(out_dir, max_per_query, check_chembl, fulltext_only, limit, title_regex):
     os.makedirs(f"{out_dir}/fulltext", exist_ok=True)
+    sp = f"{out_dir}/search_results.csv"
+    if fulltext_only and os.path.exists(sp):
+        t = pd.read_csv(sp)
+        print(f"reusing {sp}: {len(t)} articles")
+        if title_regex:
+            t = t[t.title.fillna("").str.contains(title_regex, case=False, regex=True)]
+            print(f"{len(t)} match --title-regex {title_regex!r}")
+        return fulltext(t, out_dir, limit)
+
     rows = []
     for name, q in QUERIES.items():
         hits = search(q, max_per_query)
@@ -142,10 +161,19 @@ def main(out_dir, max_per_query, check_chembl):
     t = t.sort_values(["year", "journal"], ascending=[False, True])
     t.to_csv(f"{out_dir}/search_results.csv", index=False)
     print(f"wrote {out_dir}/search_results.csv")
+    return fulltext(t, out_dir, limit)
 
-    # --- full text for the open-access hits -----------------------------------------------------
-    oa = t[(t.has_fulltext == "Y") & t.pmcid.notna()]
-    print(f"\ndownloading JATS full text for {len(oa)} open-access articles", flush=True)
+
+def fulltext(t, out_dir, limit):
+    """Download JATS full text, the papers most likely to carry a potency table first."""
+    oa = t[(t.has_fulltext == "Y") & t.pmcid.notna()].copy()
+    oa["priority"] = oa.title.fillna("").str.contains(PRIORITY)
+    oa = oa.sort_values(["priority", "year"], ascending=[False, False])
+    if limit:
+        oa = oa.head(limit)
+    print(f"\ndownloading JATS full text for {len(oa)} open-access articles "
+          f"({int(oa.priority.sum())} of them titled like medicinal chemistry, fetched first)",
+          flush=True)
     index = []
     for pmcid in oa.pmcid:
         path = f"{out_dir}/fulltext/{pmcid}.xml"
@@ -182,5 +210,12 @@ if __name__ == "__main__":
     ap.add_argument("--max-per-query", type=int, default=500)
     ap.add_argument("--no-chembl", action="store_true",
                     help="skip the ChEMBL DOI cross-reference (one request per distinct DOI)")
+    ap.add_argument("--fulltext-only", action="store_true",
+                    help="reuse an existing search_results.csv and only fetch full text")
+    ap.add_argument("--limit", type=int, default=0,
+                    help="stop after this many full texts (0 = all)")
+    ap.add_argument("--title-regex", default="",
+                    help="restrict the full-text fetch to titles matching this pattern")
     a = ap.parse_args()
-    raise SystemExit(main(a.out_dir, a.max_per_query, not a.no_chembl))
+    raise SystemExit(main(a.out_dir, a.max_per_query, not a.no_chembl, a.fulltext_only,
+                          a.limit, a.title_regex))

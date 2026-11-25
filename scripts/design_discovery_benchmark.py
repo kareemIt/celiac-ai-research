@@ -39,6 +39,7 @@ import time
 import urllib.parse
 import urllib.request
 
+import numpy as np
 import pandas as pd
 from rdkit import Chem, RDLogger
 from rdkit.Chem.Scaffolds import MurckoScaffold
@@ -138,9 +139,8 @@ def main(endpoint, fetch):
             "largest_scaffold": int(counts.max()) if len(counts) else 0,
             "potent_at_1uM": int((med < POTENCY_CUT_NM).sum()),
             "not_potent_at_1uM": int((med >= POTENCY_CUT_NM).sum()),
-            "log10_range": round(float(
-                (med.max() / med.min()).__float__()) and __import__("math").log10(
-                med.max() / med.min()), 2) if med.min() > 0 else None,
+            "log10_range": round(float(np.log10(med.max() / med.min())), 2)
+            if med.min() > 0 else None,
         })
     t = pd.DataFrame(rows).sort_values("structures_exact", ascending=False)
     print("\n--- what each endpoint could support, human TG2")

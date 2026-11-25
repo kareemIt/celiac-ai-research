@@ -24,7 +24,13 @@ SMILES-augmentation threads are finished and written up, and no further GPU work
 
 **A drug-discovery phase has started**, with its own data, its own versioning and its own
 directory — the objective is candidate molecules that inhibit human TG2, not benchmark scores.
-Start at [`docs/discovery_feasibility_2026-11-25.md`](docs/discovery_feasibility_2026-11-25.md):
+**Stage D2 is complete: read [`docs/discovery_stage_d2_2026-11-25.md`](docs/discovery_stage_d2_2026-11-25.md)
+first.** It carries the verified counts (843 structures, 803 constitutions, 337 new), the
+identity-resolved curated dataset, the per-endpoint tables, the leakage-checked evaluation
+protocols, the patent transcription, and the finding that the 0.4 Tanimoto gate is a Morgan
+number whose effect is on ranking rather than on accuracy. Its predecessor
+[`docs/discovery_feasibility_2026-11-25.md`](docs/discovery_feasibility_2026-11-25.md) is the
+Stage D1 survey:
 it reports what new experimental data exists (304 new human TG2 molecules, 190 of them
 quantitatively labelled, almost all from BindingDB and from measurement types the evaluation
 pipeline excludes — ChEMBL has **no** new human TG2 records), what can be modelled on it, and a
@@ -272,7 +278,10 @@ python scripts/check_smiles_aug_stage2_report.py   # 62 stage-2 values recompute
 python scripts/check_smiles_aug_stage3a_report.py  # 54 stage-3 step-A values recomputed
 python scripts/check_smiles_aug_stage3b_report.py  # 41 stage-3 step-B values recomputed
 python scripts/check_stage3b_gate.py               # 16 checks: the retrained control == det20
-python scripts/check_discovery_report.py           # 24 discovery-report counts recomputed
+python scripts/check_discovery_report.py           # 24 Stage D1 report counts recomputed
+python scripts/check_stage_d2_report.py            # 86 Stage D2 report counts recomputed
+python scripts/reconcile_discovery_counts.py       # every molecule count under one identity rule
+python scripts/build_discovery_splits.py           # evaluation protocols, leakage asserted
 python scripts/audit_discovery_sources.py          # the discovery data audit, zero GPU
 python scripts/audit_stereo_duplicates.py          # the 512-constitution finding and its leakage check
 python scripts/analyse_matched_epoch.py            # the 15-cell matched-epoch verdicts

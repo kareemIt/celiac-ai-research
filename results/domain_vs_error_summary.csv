@@ -1,0 +1,5 @@
+descriptor,spearman_similarity_vs_abs_error,median_nn,n_inside,n_outside,error_rate_inside,error_rate_outside,auroc_inside,auroc_outside,error_lift
+atom_pair_2048,-0.232,0.736,1275,45,0.215,0.222,0.847,0.213,0.007
+morgan_r2_2048,-0.205,0.701,1251,69,0.222,0.087,0.843,0.29,-0.135
+morgan_r3_2048,-0.203,0.629,1182,138,0.222,0.159,0.845,0.56,-0.063
+maccs_166,-0.081,0.917,1320,0,0.215,,0.846,,
