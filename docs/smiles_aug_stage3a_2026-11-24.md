@@ -4,6 +4,62 @@ Date: 2026-11-24. Step A of `docs/smiles_aug_stage3_design_2026-11-24.md`, appro
 **Diagnostic only.** Nothing here promotes an arm, stage 2's confirmation verdict is unchanged, and
 any configuration this suggests needs its own confirmation on the still-unused seeds 8-12.
 
+> ## ⚠ Correction, 2026-11-25 — the "unused confirmation folds" claim in this report is false
+>
+> Two places in this report — the "Diagnostic only" header paragraph above and section 6
+> ("it would have to be prespecified and confirmed on seeds 8–12") — state that seeds 8–12 are
+> still unused and available as confirmation folds.
+>
+> **They are not unused.** `results/jev_qlora_tg2_tg2v2_det20.csv` holds trained, selected and
+> scored results for all twenty seeds 0–19, so there is no seed on which the canonical baseline's
+> test accuracy is unknown. What is genuinely unmeasured on seeds 8–19 is **invariance** — every
+> `results/qwen_smiles_invariance_*.csv` file covers seeds 0–2 or 3–7 only. That makes those folds
+> half-used, which is the worst case for any criterion pairing an accuracy margin against a
+> robustness gain: the robustness axis is fresh there and the accuracy axis is not.
+>
+> The audit is `docs/smiles_aug_stage4_design_2026-11-25.md` §§1–3. Its three further findings that
+> bear on this report, each re-verified from `results/` on 2026-11-25:
+>
+> - **The test folds overlap, and no fold structure in this project avoids it.** The splits are
+>   scaffold splits re-drawn per seed over one 720-molecule set, not a partition. Of the 298
+>   molecules in the union of seeds 8–12's test folds, **142 (48%) have already served as test
+>   molecules under seeds 0–7** (per seed 8–12: 43%, 56%, 15%, 68%, 47%). Pairwise test-fold
+>   overlap across the twenty seeds runs 0–40 molecules, median 3. Fresh seeds 20+ are mechanically
+>   available but draw from the same 720 molecules, so roughly half of any new test fold would be
+>   molecules already used as test data. This is a property of a 720-molecule dataset, not of a
+>   design choice.
+> - **Prior exposure to the baseline results on those folds.** While auditing whether seeds 8–12
+>   had been used, `tg2v2_det20`'s test AUROC on seeds 8–12 (0.842, 0.778, 0.822, 0.674, 0.877),
+>   its selected epochs there (2, 3, 2, 3, 1) and the 0.561–0.955 AUROC range across all twenty
+>   seeds were printed and seen. Knowing those values does not reveal how an alternative rule would
+>   score, but it does mean the baseline level on those folds is known, so **no rule written after
+>   2026-11-25 against seeds 8–12 can be called fully blind.**
+> - **The equivalent-SMILES evaluation spellings are identical across matched checkpoints.** For
+>   both arms, the evaluation strings match on **1615/1615** rows across epochs 1, 2 and 3 (same
+>   (seed, molecule, variant) index, equal `variant_smiles`), and identically across arms at every
+>   epoch. Spellings were not independently redrawn between epochs, so the matched-epoch comparison
+>   carries **no redraw confound**. This follows from every rescore running
+>   `--family random --eval-seed 0` over the same molecule set with a seeded generator — a property
+>   of how the rescores were invoked, not of the code.
+>
+> **What this does not change.** Every measurement, table, criterion and verdict in this report
+> stands exactly as written. The false claim concerned what a *future* stage would be permitted to
+> use as confirmation data, not any number measured here. Nothing is promoted, no criterion is
+> revisited, and no finding is withdrawn.
+>
+> **Second correction, same date: two prose figures in section 1 are double-rounded.** The epoch
+> curves are quoted as "0.796 -> 0.820 -> 0.849" (canonical AUROC) and "0.896 -> 0.801 -> 0.757"
+> (Spearman), and section 7 repeats "0.796". Recomputed from
+> `results/smiles_aug_stage3a_per_seed.csv`, epoch 1 is **0.79545** and **0.89547**, which round to
+> **0.795** and **0.895**. The 0.796/0.896 figures come from re-rounding this document's own
+> 4-decimal table (0.7955, 0.8955) rather than the underlying mean. The 4-decimal table is right,
+> every other epoch is right, the monotone trend that carries the section is unaffected, and
+> `docs/paper.md` §5.26 quotes the corrected 0.795/0.895. `scripts/check_smiles_aug_stage3a_report.py`
+> passed these because its substring matcher finds "0.795" inside "0.7955" — the blind spot that
+> script's own docstring records. Found 2026-11-25 by the §5.26 guard added to
+> `scripts/check_paper.py`, which anchors its search to the section that must carry the number.
+
+
 ## 1. The answer
 
 Both prespecified step-A criteria come back negative, and the diagnostic they were meant to serve is

@@ -2,6 +2,54 @@
 
 Date: 2026-11-25. Status: **complete. Diagnostic only — nothing here promotes any arm.**
 
+> ## ⚠ Correction, 2026-11-25 — the "unused confirmation folds" claim in this report is false
+>
+> Section 6 of this report states that "seeds 0–7 are all spent; **seeds 8–12 are the only
+> unused folds**", and that any new rule needs its own prespecified confirmation there.
+>
+> **They are not unused.** `results/jev_qlora_tg2_tg2v2_det20.csv` holds trained, selected and
+> scored results for all twenty seeds 0–19, so there is no seed on which the canonical baseline's
+> test accuracy is unknown. What is genuinely unmeasured on seeds 8–19 is **invariance** — every
+> `results/qwen_smiles_invariance_*.csv` file covers seeds 0–2 or 3–7 only. That makes those folds
+> half-used, which is the worst case for any criterion pairing an accuracy margin against a
+> robustness gain: the robustness axis is fresh there and the accuracy axis is not.
+>
+> The audit is `docs/smiles_aug_stage4_design_2026-11-25.md` §§1–3. Its three further findings that
+> bear on this report, each re-verified from `results/` on 2026-11-25:
+>
+> - **The test folds overlap, and no fold structure in this project avoids it.** The splits are
+>   scaffold splits re-drawn per seed over one 720-molecule set, not a partition. Of the 298
+>   molecules in the union of seeds 8–12's test folds, **142 (48%) have already served as test
+>   molecules under seeds 0–7** (per seed 8–12: 43%, 56%, 15%, 68%, 47%). Pairwise test-fold
+>   overlap across the twenty seeds runs 0–40 molecules, median 3. Fresh seeds 20+ are mechanically
+>   available but draw from the same 720 molecules, so roughly half of any new test fold would be
+>   molecules already used as test data. This is a property of a 720-molecule dataset, not of a
+>   design choice.
+> - **Prior exposure to the baseline results on those folds.** While auditing whether seeds 8–12
+>   had been used, `tg2v2_det20`'s test AUROC on seeds 8–12 (0.842, 0.778, 0.822, 0.674, 0.877),
+>   its selected epochs there (2, 3, 2, 3, 1) and the 0.561–0.955 AUROC range across all twenty
+>   seeds were printed and seen. Knowing those values does not reveal how an alternative rule would
+>   score, but it does mean the baseline level on those folds is known, so **no rule written after
+>   2026-11-25 against seeds 8–12 can be called fully blind.**
+> - **The equivalent-SMILES evaluation spellings are identical across matched checkpoints.** For
+>   both arms, the evaluation strings match on **1615/1615** rows across epochs 1, 2 and 3 (same
+>   (seed, molecule, variant) index, equal `variant_smiles`), and identically across arms at every
+>   epoch. Spellings were not independently redrawn between epochs, so the matched-epoch comparison
+>   carries **no redraw confound**. This follows from every rescore running
+>   `--family random --eval-seed 0` over the same molecule set with a seeded generator — a property
+>   of how the rescores were invoked, not of the code.
+> - **The 15 cells are not 15 independent observations.** They are 5 seeds × 3 epochs over the
+>   same molecules and the same spellings, so the three epochs within a seed share everything
+>   except the adapter, and the seeds' test folds overlap as above. The counting criteria in
+>   sections 1–2 are descriptive tallies over those cells, not a sample of size 15, and any
+>   manuscript sentence about step B must say so.
+>
+> **What this does not change.** Every measurement, table, criterion and verdict in this report
+> stands exactly as written. The false claim concerned what a *future* stage would be permitted to
+> use as confirmation data, not any number measured here. Nothing is promoted, no criterion is
+> revisited, and no finding is withdrawn.
+
+
 Step B retrained the canonical control on seeds 3-7 with per-epoch adapters (tag `smilesaug_A2`)
 and compared it against arm E2 at matched checkpoint epochs, 5 seeds x 3 epochs. It answers the
 question step A could not: step A found arm E2 trading decision stability for canonical accuracy

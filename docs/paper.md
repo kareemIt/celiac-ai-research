@@ -109,6 +109,27 @@ method carried outside the shift it was validated under; the sixth is our own in
 correlation between two components to the behaviour of their difference, which direct measurement
 refuted.
 
+A final campaign turns the same scrutiny on the model instead of the protocol, and finds the one
+defect that is the model's own. **Rewriting a test molecule's SMILES into an equivalent string flips
+the fine-tuned model's predicted class on 16.4% of rescorings, against 4.1% for the untuned base
+model** (+12.2 points paired, Wilcoxon p = 0.003), so fine-tuning introduced the instability rather
+than inheriting it; fine-tuning buys +0.131 AUROC on canonical SMILES and +0.059 on rewritten ones,
+so roughly half of what it learns does not survive the rewrite, and on the corrected labels the
+canonical arm scores 0.884 on canonical strings against 0.711 on re-spellings of the same molecules.
+This is a failure mode the fingerprint baselines cannot have, since their inputs are computed from
+the molecular graph. The obvious remedy was tested over four stages and **is not established**:
+randomised-SMILES augmentation does buy invariance (8.1% flips, more confident rather than less,
+with an exposure-matched control ruling out extra training as the cause) but costs a tenth of the
+canonical accuracy, and the budget-neutral mixture that met all four prespecified criteria on three
+development seeds raised the flip rate on five prespecified held-out seeds (16.8% → 22.8%, the sign
+reproducing on 2 of 5 where 4 of 5 was required). Two findings do survive it: **rank invariance
+decays with continued fine-tuning for canonical and augmented training alike** — not a property of
+augmentation, as a retrained control that reproduces the committed arm to 0.000000 shows the same
+decay on 5 of 5 seeds — and decision stability and rank invariance dissociate, so a robustness
+criterion's verdict depends on which of the two it reads. We declined the follow-up that would
+decide the remedy, because this 720-molecule dataset has no confirmation fold left that is both
+unused and independent (§5.26, §8, §9).
+
 We distinguish throughout between statistically supported findings, inconclusive results, withdrawn
 hypotheses and findings since scoped, and we claim a three-target case study rather than a general
 law.
@@ -386,6 +407,23 @@ than 10× and the worst spans 77×; we take the per-molecule median of pIC50. Ki
 percentage-inhibition records are excluded from the potency label as different quantities (§5.7
 treats the kinetic records separately). Thirty ChEMBL rows flagged by its own curation as outside
 the typical range are dropped.
+
+**Added 2026-11-25: the corrected 720-molecule set holds 512 distinct constitutions, not 720.**
+`tg2.combined()` de-duplicates on the exact canonical SMILES string, and the two sources specify
+stereochemistry differently — the PubChem export has none, ChEMBL often does — so a compound
+present in both enters twice, once as the flat structure and once as a stereoisomer. 200
+constitutions are repeated, covering 408 of the 720 rows: **192 are one unspecified plus one
+stereo-specified copy of the same compound**, and 8 are groups holding two or more genuinely
+distinct stereoisomers. Seven of the 200 carry **both class labels at once**, which is an
+irreducible label-noise floor on those molecules. Two consequences, and the second is the one that
+matters. The effective sample size is smaller than every "720 molecules" in this paper implies, so
+read those counts as rows rather than as independent compounds. But **it does not leak**: the
+Murcko scaffold RDKit computes is stereochemistry-free, so both copies of a compound always receive
+the same scaffold and always land in the same fold — measured at **0** straddling pairs on all 20
+scaffold-split seeds (`scripts/audit_stereo_duplicates.py`, `results/stereo_dupes.csv`). No AUROC
+in this paper is inflated by it, and no result is withdrawn. Discovery-phase work should match
+molecules on the stereo-free form, which
+[`discovery_feasibility_2026-11-25.md`](discovery_feasibility_2026-11-25.md) does.
 
 ---
 
@@ -2195,6 +2233,134 @@ the only reason it survived as long as it did.
 
 ---
 
+### 5.26 Fine-tuning made the model read the string rather than the molecule, and the remedy did not survive confirmation — *instability demonstrated twice; the remedy not established*
+
+Every result above scores the models on canonical SMILES, because that is what the pipeline feeds
+them. A canonical SMILES is one of many valid strings for the same molecule, so a model that reads
+chemistry should give the same answer when the string is rewritten. This section asks whether the
+fine-tuned arm does, and what happened when we tried to fix it. It is the last experimental thread
+in the project, and it closed on 2026-11-25 with the instability demonstrated and no remedy
+promoted.
+
+**The measurement.** Four rewritings of each test molecule, generated by rooting the SMILES
+traversal at different atoms (`rootedAtAtom`, `canonical=False`) rather than by RDKit's `doRandom`,
+which in this version draws from an unseeded global RNG. Every variant is verified to round-trip to
+the same canonical SMILES, so a variant can never be a different molecule, and the compound name is
+carried unchanged, so only the string changes. The criteria were fixed before the run from this
+project's own precedent — the option-order rescore, which found Spearman 0.95–0.99 with 3.7%
+decision flips and was reported as a null: *invariance is broken if Spearman < 0.90 or decision
+flips > 10%*.
+
+**[demonstrated] The fine-tuned model is not invariant, and fine-tuning is what broke it.** On the
+v1 (631-molecule) adapters, over 3 seeds, 178 distinct molecules and 725 variant scorings, the
+fine-tuned model has Spearman **0.784** against its own canonical ranking and flips its predicted
+class on **16.4%** of scorings; the untuned base model flips on **4.1%** with Spearman 0.836. Both
+prespecified bars are breached. Paired over the twelve (seed, variant) groups the fine-tuned model
+flips **12.2 percentage points** more often (Wilcoxon p = **0.003**), and its mean absolute log-odds
+shift is nearly five times larger (**0.508** against **0.107**). The Spearman difference is not
+significant (−0.053, p = 0.30) and is not quoted as one: the base model's stability is partly a
+stability of indifference, since a model that does not commit cannot change its mind, which is why
+the flip rate rather than the Spearman is the load-bearing statistic here.
+
+The fairest summary compares each model against itself. Fine-tuning buys **+0.131** AUROC on
+canonical SMILES (0.696 → 0.827) and **+0.059** on rewritten SMILES (0.689 → 0.748). **Roughly half
+of what fine-tuning learns does not survive rewriting the string.**
+
+**[demonstrated] On the corrected labels the instability is worse, and the headline number is
+substantially a canonical-spelling bonus.** Retrained on the corrected 720-molecule set, the
+canonical arm flips on **25.8%** of molecules with Spearman **0.548**, and its AUROC falls from
+**0.884** on canonical SMILES to **0.711** on re-spellings of the same molecules — a loss of 0.173.
+That does not make the canonical number wrong, since the pipeline always feeds canonical SMILES, but
+it does mean it is not a measure of the model reading the molecule. Every committed AUROC in this
+paper stands; this measures a property those numbers never described.
+
+**[demonstrated] Randomised-SMILES augmentation fixes the instability and costs a tenth of the
+accuracy.** Three arms on identical folds differing in one thing — one spelling per molecule (A,
+the committed configuration retrained), five repeats of the same spelling (B, the exposure control),
+five different spellings (C) — give arm C a flip rate of **8.1%** with Spearman **0.912**, the only
+arm to meet either prespecified bar and it meets both. The fix is consistency rather than timidity
+or extra exposure: C is *more* confident than A (mean |log-odds| **3.58** against **2.34**), among
+the molecules it is most confident about it flips on **0.2%** against A's **25.0%**, and arm B moves
+invariance essentially not at all (**−0.1** points against A), which leaves representation diversity
+as the explanation. But C's canonical AUROC is **0.784** against A's **0.884**, down on **3 of 3**
+seeds and at every matched epoch. Three of four prespecified criteria met, the fourth failed, and
+the 20-seed expansion was not run. The reframing worth keeping is that arm C loses almost nothing to
+rewriting (0.784 → **0.773**) where arm A loses 0.173, so **on rewritten input arm C is the better
+model** — 0.773 against 0.711 — and the arms' ordering depends entirely on which spelling of the
+molecule the evaluation happens to use.
+
+**[not established] The budget-neutral version appeared to remove the cost on development seeds and
+then failed confirmation.** At arm A's exact item and optimizer-step budget, a 50/50
+canonical-variant mixture took the flip rate from 25.8% to **3.6%** and Spearman from 0.548 to
+**0.886** at a canonical-AUROC cost of **−0.001**, meeting all four criteria on seeds 0–2. On the
+five prespecified held-out seeds 3–7 the same configuration *raises* the flip rate, **16.8% →
+22.8%**, reproducing the flip-rate sign on **2/5** seeds and Spearman on **1/5** where 4/5 was
+required. Only the accuracy criterion held (mean canonical AUROC **+0.002**, all five seeds inside
+the −0.05 margin). No criterion was adjusted, nothing else was tried on those seeds, and the arm was
+not promoted. Two things did reproduce and are worth stating because they are narrower than the
+withdrawn claim: **rewritten** AUROC improved by **+0.030** on 4/5 held-out seeds, so the mixture is
+a better model on rewritten input without being worse on canonical input; and the pilot's accuracy
+penalty was reproduced at zero extra exposure by a 20%-canonical arm, so that cost came from
+representation share rather than exposure volume. The share curve is non-monotonic — 20% canonical
+loses **0.120** AUROC while 0% loses **0.002** — which is itself a reason to distrust any single
+mixture ratio chosen on three seeds.
+
+**[demonstrated] Rank invariance decays with continued fine-tuning for canonical and augmented
+training alike, and decision stability dissociates from rank invariance.** Per-epoch adapters show
+the mixture's canonical AUROC rising monotonically (**0.795 → 0.820 → 0.849**) while its Spearman
+falls monotonically (**0.895 → 0.801 → 0.757**): at epoch 1 it flips on **5.9%** of molecules
+against the canonical arm's 16.8%, with a confident-half flip rate of **0.001**, and pays **0.039**
+canonical AUROC for it. The frozen `valid_auroc` rule selects epoch 2 or 3 on every seed, so it
+systematically selects that invariance away. A retrained canonical control with per-epoch adapters —
+which reproduces the committed `tg2v2_det20` arm to **0.000000** on 16/16 integrity checks — then
+shows that *it* loses Spearman from epoch 1 to epoch 3 on **5/5** seeds as well. The decline is a
+property of continued fine-tuning, not of the mixture. Where the arms genuinely differ is the
+direction of the decision-level trend: the mixture's flip rate rises with training on **5/5** seeds,
+the control's on **0/5**. Of the two prespecified matched-epoch criteria, flip rate failed (the
+mixture is lower on 6/15 cells) and Spearman was met at exactly the **10/15** threshold on margins
+as thin as **0.004**, so that comparison is reported as unresolved rather than as a win. Stage 2's
+confidence gap is itself a late-checkpoint property (ratio **0.914** at epoch 1 against 0.640 and
+0.670 at epochs 2 and 3).
+
+**What the matched-epoch comparison is and is not.** The 15 cells are 5 seeds × 3 epochs over the
+same molecules and the same evaluation spellings — verified identical on **1615/1615** rows across
+epochs and across arms, so there is no redraw confound — which means the three epochs within a seed
+share everything except the adapter. They are **not** 15 independent observations, and the counting
+criteria are descriptive tallies rather than a sample of size 15.
+
+**One definitional caveat, so the two flip rates are not read as one series.** The v1 figure of
+16.4% is the mean over the twelve (seed, variant) groups the Wilcoxon test uses; the augmentation
+reports' flip rates are means over molecules. On the same v1 data the per-molecule figure is
+**16.8%**, so the v1 → corrected-label comparison is 16.8% → 25.8% rather than 16.4% → 25.8%. The
+difference is immaterial to every verdict above, and it is recorded because the two statistics were
+quoted side by side in the underlying reports as though they were the same one.
+
+**Why this thread stops here.** A reliability-aware checkpoint-selection rule is the obvious next
+step, and it was designed and then declined. The audit that design required found that no clean
+confirmation folds exist in this project: the committed canonical control has trained, selected and
+scored results on **all twenty** seeds, so the claim repeated through the augmentation reports that
+seeds 8–12 were unused is false; what is unmeasured there is invariance alone, which makes those
+folds half-used, the worst case for a criterion pairing an accuracy margin against a robustness
+gain. The folds also overlap by construction — scaffold splits re-drawn per seed over one
+720-molecule set rather than a partition, so of the 298 molecules in seeds 8–12's test folds **142
+(48%)** have already served as test molecules, and fresh seeds draw from the same 720 — and during
+the audit the control's test AUROC and selected epochs on those folds were seen, so no rule written
+afterwards against them could be called blind. A three-epoch budget also makes a selection-rule
+comparison close to circular, and the selection signal (flip-rate and Spearman differences of
+0.02–0.07, read off 61–92 validation molecules) is noisier than the effect it would choose on.
+**Nothing further was run, and the retrospective illustration that would have cost no GPU time was
+declined as too easy to misread as a result.**
+
+**What this costs the paper's central claim: nothing, and it sharpens it.** The language model was
+already behind every cheap baseline on the corrected labels (§5.22). This thread adds that part of
+the accuracy it does have is tied to the spelling of its input rather than to the molecule — a
+failure mode the fingerprint baselines cannot have, since a fingerprint is computed from the
+molecular graph and is invariant to the string by construction. It is also another instance of the
+paper's pattern, this time inside the model rather than the protocol: a number that looked like
+chemistry was partly an artefact of how the input was written down.
+
+---
+
 ## 6. Discussion I: six failures, six different controls
 
 The failures are worth separating because they are not variations on one theme, and no single
@@ -2320,6 +2486,19 @@ nondeterminism moves a single seed's AUROC by up to 0.095 while leaving the mean
 three and a half times the Qwen-versus-XGBoost gap. **A difference of this magnitude cannot be established from
 one training draw at all**, whichever direction it points, which is why our own earlier
 single-draw framing of this comparison is reported as superseded rather than refined.
+
+**The one defect that is the model's own rather than the protocol's is representational** (§5.26).
+Everything above compares scores computed on canonical SMILES, and the fine-tuned model's score
+depends on which valid string of a molecule it is shown: one rescoring in six changes the predicted
+class, and about half of the AUROC fine-tuning buys does not survive a rewrite. That is not a
+protocol artefact and not something a better evaluation would have caught — it is a property of what
+the model learned, and it is the one deficit in this comparison that a fingerprint baseline cannot
+have by construction. It is also the one we could not fix: augmentation trades it against canonical
+accuracy, the budget-neutral version failed confirmation, and the decay of rank invariance with
+continued training turns out to afflict canonical training just as much, so it is a fine-tuning
+phenomenon rather than an augmentation side-effect. The practical reading for anyone fine-tuning a
+chemical language model is to measure invariance on re-spellings alongside accuracy, early, and to
+expect the accuracy-based checkpoint rule to select invariance away.
 
 This is not a claim about language models in chemistry generally. It is a claim about one model
 family, one readout method, one target and 631 molecules (720 under the corrected labels of §5.22
@@ -2769,9 +2948,38 @@ difference crosses zero and identical AUROC means it is a threshold property, no
 advantage. `docs/wichka_reproduction_2026-11-11.md` and `docs/wichka_phase2_2026-11-11.md` record the
 reproduction and the comparison; `docs/literature_20papers_2026-11-10.md` records the reading.
 
+**Every accuracy number in this paper is a canonical-SMILES number, and for the language model that
+matters** (added 2026-11-25; §5.26). The fine-tuned arm changes its predicted class on 16.4% of
+rescorings when a molecule's SMILES is rewritten into an equivalent string (25.8% on the corrected
+labels), and its AUROC falls from 0.884 to 0.711 on re-spellings of the same molecules. The
+pipeline always feeds canonical SMILES, so no reported number is wrong; but the language-model
+numbers measure performance on one spelling of each molecule rather than on the molecule, and that
+qualification does not apply to the fingerprint baselines, whose inputs are computed from the
+molecular graph and are string-invariant by construction. The remedy was tested and is not
+established: randomised-SMILES augmentation buys invariance at a tenth of the canonical accuracy,
+and the budget-neutral version that appeared to buy it for free on three development seeds failed
+its prespecified confirmation on five held-out seeds. Three further limits bound what §5.26 can
+say. The augmentation work ran on 3 + 5 + 5 seeds and was never expanded to twenty. The invariance
+measurement uses one family of rewritings (rooted traversals), so its magnitude is family-specific
+even if its direction is unlikely to be. And no clean confirmation fold exists for a follow-up: the
+canonical control has committed results on all twenty seeds, the per-seed scaffold splits overlap
+(48% of seeds 8-12's test molecules have already been test molecules), and fresh seeds redraw from
+the same 720 molecules — which is a property of a dataset this size, not a fixable design choice.
+
 ---
 
 ## 9. Future work
+
+**Representation invariance for fine-tuned chemical language models — closed here, open in
+general.** §5.26 leaves a well-posed question this project cannot answer: does a
+checkpoint-selection rule that reads reliability as well as accuracy off a validation fold keep the
+epoch-1 invariance that the frozen `valid_auroc` rule trains away? The rule was specified, costed
+at roughly 11-12 GPU-hours to test properly, and declined, because this dataset offers no
+independent confirmation fold, a three-epoch budget makes the comparison close to circular, and the
+selection signal (Spearman differences of 0.02-0.07 read off 61-92 validation molecules) is noisier
+than the effect. It is a study for a dataset large enough to hold out folds that do not overlap,
+and the finding that motivates it — rank invariance decaying with continued fine-tuning for
+canonical and augmented training alike — is reported here as the part that generalises.
 
 **Separate the aggregation effect from publication shift.** §5.21 has run, and it leaves one
 question that its own design cannot answer: its readable shift term compares an out-of-fold estimate
@@ -3000,6 +3208,33 @@ positives on them across ten entrants, the random forest wrong on 0.786 of their
 cliff ranking accuracy falling 0.776 → 0.682 while its accuracy on distant pairs does not move.
 Direction, not effect size.
 
+**Demonstrated about the model rather than the protocol, and the last finding added:** **fine-tuning
+made the language model read the string rather than the molecule.** Rewriting a test molecule's
+SMILES into an equivalent string flips the fine-tuned arm's predicted class on 16.4% of rescorings
+against the untuned base model's 4.1% (+12.2 points paired, Wilcoxon p = 0.003, log-odds shift 0.508
+against 0.107), so the instability is something fine-tuning introduced rather than inherited; and
+fine-tuning buys +0.131 AUROC on canonical SMILES but only +0.059 on rewritten ones, so roughly half
+of what it learns does not survive the rewrite. On the corrected labels the canonical arm flips on
+25.8% of molecules and scores 0.884 canonically against 0.711 on re-spellings. **Rank invariance also
+decays with continued fine-tuning for canonical and augmented training alike** (Spearman falls from
+epoch 1 to epoch 3 on 5/5 seeds in both arms, with a retrained control reproducing the committed arm
+to 0.000000), which makes the decay a property of fine-tuning rather than of augmentation, and
+decision stability dissociates from rank invariance — the two criteria disagree on the same cells
+(§5.26).
+
+**Tested and not established, with the confirmation failing on prespecified folds:**
+**randomised-SMILES augmentation does not buy invariance for free.** It does buy invariance — 8.1%
+flips against 25.8%, more confident rather than less, with an exposure-matched control moving
+invariance by 0.1 points — but at 0.784 canonical AUROC against 0.884 on 3/3 seeds. The
+budget-neutral 50/50 mixture that met all four criteria on three development seeds (3.6% flips,
+−0.001 AUROC) *raised* the flip rate on the five prespecified held-out seeds, 16.8% → 22.8%,
+reproducing the flip-rate sign on 2/5 and Spearman on 1/5 where 4/5 was required. What reproduced is
+narrower: +0.030 rewritten AUROC on 4/5 seeds at no canonical cost, and a 20%-canonical arm
+reproducing the accuracy penalty at zero extra exposure, so the penalty is a representation-share
+effect rather than an exposure effect. Nothing was promoted, no criterion was adjusted, and the
+follow-up that would decide it was declined for want of an independent confirmation fold (§5.26,
+§8, §9).
+
 ### 10.2 The contribution
 
 On literature-derived bioactivity datasets, the evaluation protocol determined the conclusion more
@@ -3045,6 +3280,31 @@ measures an effect below ~0.05 AUROC, and (iii) a publication-held-out split whe
 assembled from a small number of papers.
 
 ### 10.3 Status of this draft
+
+**Revision 6, 2026-11-25 — the experimental phase is closed.** Rev. 6 adds §5.26 (SMILES
+invariance and the four-stage augmentation campaign), the limitation and future-work entries that
+travel with it, and the decision to stop: no further GPU work, no stage 4, no checkpoint-selection
+experiment, and no retrospective illustration of a selection rule. Three things were corrected in
+the record rather than re-run. The claim repeated through the augmentation reports that seeds 8–12
+were unused confirmation folds is **false** — the committed canonical control has results on all
+twenty seeds — and the three reports that carry it now hold dated correction blocks; the per-seed
+scaffold test folds **overlap** (48% of seeds 8–12's test molecules have already been test
+molecules), so this dataset has no clean confirmation fold left; and the evaluation spellings were
+verified **identical across matched checkpoints** (1615/1615 rows, within and across arms), so the
+matched-epoch comparison in §5.26 carries no redraw confound. Two reporting errors were found by the
+new guard and fixed rather than inherited: the step-A report's prose epoch-1 figures (0.796, 0.896)
+were double-rounded from its own 4-decimal table and are 0.795 and 0.895, and the v1 invariance
+report's flip rate and log-odds shift are means over (seed, variant) groups while the augmentation
+reports average over molecules, which §5.26 now states explicitly rather than quoting the two as one
+series. One further defect was found while auditing the discovery-phase sources and is recorded in
+§3.4 rather than fixed: the 720-molecule set holds **512 distinct constitutions**, because a
+compound present in both sources enters once flat and once stereo-specified. It costs effective
+sample size and it adds seven molecules carrying both labels, but it leaks nothing — the Murcko
+scaffold is stereo-free, so both copies always share a fold, measured at 0 straddling pairs on all
+20 seeds. `scripts/check_paper.py` grew from 418 to **467** recomputed values, all of §5.26's and
+§3.4's anchored to their sections; the five augmentation report guards and the step-B integrity gate all pass. **Ready
+for supervisor review. Not ready for submission, and no further experiment is required for it to
+be.** The rest of this section is unchanged from rev. 5 except where it says otherwise.
 
 Revision 5, 2026-11-18. Revision 4 (2026-11-05) closed a full numerical and statistical audit, a
 reference verification pass and the hierarchical conformal comparison; its correction ledger is
@@ -3099,8 +3359,10 @@ within-fold design's exchangeability was justified by a property the fold assign
    exploratory rather than as a finding.
 5. **The assay confound cannot be closed within ChEMBL at all** (§5.14). A limitation, not a gap.
 
-*Outstanding and editorial.* No target venue selected. At roughly 33,900 words of prose through §10
-(39,400 including tables and references; rev. 4 quoted 21,900, and §§5.17–5.24 are what grew it)
+*Outstanding and editorial.* No target venue selected. At roughly 37,700 words of prose through §10
+(43,700 for the whole file including tables and references, both recounted on 2026-11-25 with
+table rows excluded from the prose figure; rev. 5 quoted 33,900 and 39,400, rev. 4 quoted 21,900,
+and §§5.17–5.24 and now §5.26 are what grew it)
 the manuscript is long for every venue we would consider — by a wider margin than rev. 4 thought —
 and the six-failure structure needs compressing for anything but a methods journal. Author and affiliation details, data-availability and competing-interests
 statements and any venue-specific reporting checklist remain. Figure preparation is done as of

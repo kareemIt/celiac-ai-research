@@ -663,6 +663,144 @@ def claims():
         pm = r[r.arm == "permute"].groupby("repeat").auroc.mean()
         out.append(("rf permute mean low", pm.min(), 4, "8"))
         out.append(("rf permute mean high", pm.max(), 4, "8"))
+    out += claims_526()
+    out += claims_stereo_dupes()
+    return out
+
+
+def claims_stereo_dupes():
+    """§3.4's repeated-constitution counts, recomputed. The leakage count is the load-bearing one:
+    it is 0, and if it ever stops being 0 the section is wrong and a result may be inflated."""
+    from rdkit import Chem
+
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from src.data import tg2
+
+    df = tg2.combined("classification", blank_qualifier=tg2.policy_for("tg2v2"))
+
+    def flat(s):
+        m = Chem.MolFromSmiles(s)
+        Chem.RemoveStereochemistry(m)
+        return Chem.MolToSmiles(m)
+
+    df["flat"] = [flat(s) for s in df.smiles]
+    size = df.groupby("flat").size()
+    rep = size[size > 1]
+    out = [("3.4 distinct constitutions", df.flat.nunique(), 0, "3.4"),
+           ("3.4 repeated constitutions", len(rep), 0, "3.4"),
+           ("3.4 rows in repeated groups", int(rep.sum()), 0, "3.4"),
+           ("3.4 groups with both labels", int((df.groupby("flat").y.nunique() > 1).sum()), 0,
+            "3.4")]
+
+    def stereo(s):
+        return any(t in s for t in ("@", "/", "\\"))
+
+    pure = sum(1 for _, g in df.groupby("flat")
+               if len(g) > 1 and len({s for s in g.smiles if stereo(s)}) < 2)
+    out.append(("3.4 pure duplicate groups", pure, 0, "3.4"))
+    out.append(("3.4 genuine isomer groups", len(rep) - pure, 0, "3.4"))
+    if os.path.exists("results/stereo_dupes.csv"):
+        d = pd.read_csv("results/stereo_dupes.csv")
+        assert int(d.dup_groups_straddling_test.max()) == 0, (
+            "a repeated constitution now straddles a fold boundary; paper section 3.4 says 0 and "
+            "a result may be leakage-inflated")
+        out.append(("3.4 straddling pairs", int(d.dup_groups_straddling_test.max()), 0, "3.4"))
+        out.append(("3.4 seeds checked", int(d.seed.nunique()), 0, "3.4"))
+    return out
+
+
+def claims_526():
+    """§5.26: SMILES invariance and the augmentation thread, recomputed from the rescores.
+
+    Every stage of this thread already has its own report guard (check_smiles_aug_*.py), but those
+    check the stage reports, not the manuscript, and §10.3's standing lesson is that the number
+    nothing recomputes is the number that goes stale. The metric definitions are imported from
+    analyse_smiles_aug rather than reimplemented, so this cannot drift from the reports by
+    redefining a flip.
+    """
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from analyse_smiles_aug import per_molecule, per_seed_metrics
+
+    out = []
+
+    # --- the v1 measurement (docs/qwen_smiles_invariance_2026-11-23.md) -------------------------
+    # That report averages its flip rate and log-odds shift over the twelve (seed, variant) groups,
+    # which is the unit its Wilcoxon test uses; the augmentation reports average over molecules
+    # instead. The two differ (16.4% against 16.8% on the same rows), §5.26 quotes both and says
+    # so, and both are recomputed here.
+    grouped = {}
+    for tag, path in (("finetuned", "results/qwen_smiles_invariance.csv"),
+                      ("base", "results/qwen_smiles_invariance_base.csv")):
+        if not os.path.exists(path):
+            continue
+        d = pd.read_csv(path)
+        d["arm"] = tag
+        m = per_seed_metrics(d).mean(numeric_only=True)
+        out.append((f"5.26 v1 {tag} spearman", m.spearman, 3, "5.26"))
+        out.append((f"5.26 v1 {tag} canonical auroc", m.auroc_canonical, 3, "5.26"))
+        out.append((f"5.26 v1 {tag} rewritten auroc", m.auroc_rewritten, 3, "5.26"))
+        canon = d[d.variant == 0].set_index(["seed", "smiles"]).logodds
+        v = d[d.variant > 0]
+        ref = canon.loc[list(zip(v.seed, v.smiles))].to_numpy()
+        # "dlo", not "shift": a column named shift would shadow DataFrameGroupBy.shift.
+        v = v.assign(flip=(v.logodds > 0).to_numpy() != (ref > 0),
+                     dlo=abs(v.logodds.to_numpy() - ref))
+        g = v.groupby(["seed", "variant"])
+        grouped[tag] = g.flip.mean()
+        out.append((f"5.26 v1 {tag} flip % over groups", 100 * grouped[tag].mean(), 1, "5.26"))
+        out.append((f"5.26 v1 {tag} logodds shift over groups", g.dlo.mean().mean(), 3, "5.26"))
+        if tag == "finetuned":
+            out.append(("5.26 v1 per-molecule flip %",
+                        100 * per_molecule(d).flip.mean(), 1, "5.26"))
+            out.append(("5.26 v1 molecules", d.smiles.nunique(), 0, "5.26"))
+            out.append(("5.26 v1 variant scorings", len(v), 0, "5.26"))
+    if len(grouped) == 2:
+        d = grouped["finetuned"] - grouped["base"]
+        out.append(("5.26 v1 paired flip gap pp", 100 * d.mean(), 1, "5.26"))
+        assert len(d) == 12, f"the paired comparison now has {len(d)} groups, not 12"
+
+    # --- the pilot and stages 1-2, from the committed per-seed tables ---------------------------
+    pilot = pd.read_csv("results/smiles_aug_per_seed.csv").groupby("arm").mean(numeric_only=True)
+    for tag, name in (("smilesaug_A", "A"), ("smilesaug_C", "C")):
+        r = pilot.loc[tag]
+        out.append((f"5.26 pilot {name} flip %", 100 * r.flip_rate, 1, "5.26"))
+        out.append((f"5.26 pilot {name} spearman", r.spearman, 3, "5.26"))
+        out.append((f"5.26 pilot {name} canonical auroc", r.auroc_canonical, 3, "5.26"))
+        out.append((f"5.26 pilot {name} rewritten auroc", r.auroc_rewritten, 3, "5.26"))
+        out.append((f"5.26 pilot {name} confident-half flip %",
+                    100 * r.flip_rate_confident_half, 1, "5.26"))
+        out.append((f"5.26 pilot {name} mean abs logodds", r.mean_abs_logodds, 2, "5.26"))
+
+    s1 = pd.read_csv("results/smiles_aug_stage1_per_seed.csv").groupby("arm").mean(
+        numeric_only=True)
+    out.append(("5.26 stage1 E flip %", 100 * s1.loc["smilesaug_E"].flip_rate, 1, "5.26"))
+    out.append(("5.26 stage1 E spearman", s1.loc["smilesaug_E"].spearman, 3, "5.26"))
+
+    s2 = pd.read_csv("results/smiles_aug_stage2_per_seed.csv").set_index(["arm", "seed"])
+    ctl, arm = s2.loc["tg2v2_det20"], s2.loc["smilesaug_E2"]
+    out.append(("5.26 stage2 control flip %", 100 * ctl.flip_rate.mean(), 1, "5.26"))
+    out.append(("5.26 stage2 E2 flip %", 100 * arm.flip_rate.mean(), 1, "5.26"))
+    out.append(("5.26 stage2 canonical auroc delta",
+                (arm.auroc_canonical - ctl.auroc_canonical).mean(), 3, "5.26"))
+    out.append(("5.26 stage2 rewritten auroc delta",
+                (arm.auroc_rewritten - ctl.auroc_rewritten).mean(), 3, "5.26"))
+
+    # --- step A's epoch curve ------------------------------------------------------------------
+    s3 = pd.read_csv("results/smiles_aug_stage3a_per_seed.csv").groupby("arm").mean(
+        numeric_only=True)
+    for ep in (1, 2, 3):
+        r = s3.loc[f"smilesaug_E2_ep{ep}"]
+        out.append((f"5.26 stepA epoch {ep} canonical auroc", r.auroc_canonical, 3, "5.26"))
+        out.append((f"5.26 stepA epoch {ep} spearman", r.spearman, 3, "5.26"))
+    out.append(("5.26 stepA epoch 1 flip %",
+                100 * s3.loc["smilesaug_E2_ep1"].flip_rate, 1, "5.26"))
+
+    # --- step B's two prespecified counts, from the same helper the step-B guard uses -----------
+    from analyse_matched_epoch import cells
+    t = cells()
+    out.append(("5.26 stepB cells E2 flip lower", int((t.arm_flip < t.ctl_flip).sum()), 0, "5.26"))
+    out.append(("5.26 stepB cells E2 spearman higher",
+                int((t.arm_spearman > t.ctl_spearman).sum()), 0, "5.26"))
     return out
 
 

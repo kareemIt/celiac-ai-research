@@ -1,6 +1,31 @@
 # Stage 4 design, proposed: reliability-aware checkpoint selection
 
-Date: 2026-11-25. Status: **proposed, not approved, nothing launched.**
+Date: 2026-11-25. Status: **not approved, not run, and now closed** — the recommendation in section
+9 was accepted on 2026-11-25 and no stage 4, further augmentation work or checkpoint-selection
+illustration will be run. The zero-GPU retrospective illustration offered in section 9 was
+**declined**; it does not appear in the manuscript.
+
+> **Correction, 2026-11-25 (later the same day), to this document's own two errors.**
+>
+> - **Section 10 misattributes the false claim.** It says the "seeds 8–12 remain the only unused
+>   confirmation folds" sentence appears in "the stage 2, 3-design, step-A and step-B reports" and
+>   in `START_HERE.md`, in five places. `docs/smiles_aug_stage2_2026-11-24.md` **does not contain
+>   the claim** in any form. It appears in three reports — the stage-3 design (3 places), step A
+>   (2 places) and step B (1 place) — plus the stage-4 entry of `START_HERE.md`, which states the
+>   audit's finding correctly but repeated this same misattribution. Dated correction blocks were
+>   added to the three reports that carry it on 2026-11-25; stage 2 was left alone, since adding a
+>   correction there would put a false record into a report that never made the claim.
+> - **The dataset is 720 molecules, not 714.** Sections 2 and 3 describe "one 714-molecule set".
+>   `tg2.combined("classification", blank_qualifier="exact")` returns **720** rows, which is the
+>   corrected `tg2v2` count the rest of the project uses. The overlap table in section 2 is
+>   unaffected: recomputing it on 2026-11-25 reproduces every cell exactly — per-seed 30, 37, 11,
+>   45, 34 (43%, 56%, 15%, 68%, 47%), union 298 with 142 (48%) reused, pairwise 0–40 with median 3.
+>   Only the prose figure was wrong.
+>
+> Everything else in this document stands. The audit's three findings (§§1–3) were re-verified
+> independently from `results/` on 2026-11-25 and all reproduce: 20/20 seeds present in
+> `jev_qlora_tg2_tg2v2_det20.csv`, the seeds 8–12 AUROCs and selected epochs as quoted, the
+> 0.561–0.955 range, and 1615/1615 identical evaluation spellings across epochs and across arms.
 
 **Recommendation up front: do not run this. Stop experimentation and finalize the manuscript.**
 The design below is complete and could be executed, but the audit this design required turned up
