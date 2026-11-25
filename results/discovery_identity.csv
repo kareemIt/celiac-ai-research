@@ -1,0 +1,12 @@
+target,structures,constitutions,measurements,new_vs_720,duplicate_across_sources,with_conflict,tier_achiral,tier_fully_specified,tier_partially_specified,tier_unspecified,tier_unparseable,rel_single,rel_identical,rel_stereo_refinement,rel_genuine_stereoisomers,rel_mixed
+f13_mouse_complex,1,1,6,0,0,0,0,1,0,0,0,1,0,0,0,0
+f13a1,268,260,454,56,144,0,103,129,16,20,0,252,0,2,6,0
+f13a1_bovine,8,8,8,8,0,0,8,0,0,0,0,8,0,0,0,0
+f13b,5,5,5,5,0,0,0,5,0,0,0,5,0,0,0,0
+tgm1,182,173,273,62,90,0,82,79,2,19,0,164,0,2,7,0
+tgm2,843,803,3556,319,743,33,283,430,58,72,0,764,0,5,33,1
+tgm2_gp2,141,141,141,140,0,0,141,0,0,0,0,141,0,0,0,0
+tgm2_mouse,14,14,14,8,0,0,1,12,0,1,0,14,0,0,0,0
+tgm3,112,109,180,18,67,0,66,28,1,17,0,106,0,1,2,0
+tgm6,23,23,52,8,18,0,4,11,0,8,0,23,0,0,0,0
+tgm7,1,1,1,0,0,0,0,1,0,0,0,1,0,0,0,0

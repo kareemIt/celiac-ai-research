@@ -1,0 +1,31 @@
+patent,label,name_verbatim,reported_mh_plus,structure_resolved,cid,smiles,formula,pubchem_mh_plus,evidence,structure_id,constitution_id,stereo_tier,flat_smiles,tg2_ic50_nM,tg2_ic50_relation
+WO2025008627A1,Ex-1,"N-(2-(4-((4- (difluoromethoxy)-1H-pyrrolo[3,2-c]pyridin-1-yl)sulfonyl)piperazin-1-yl)-2- oxoethyl)acrylamide",444.2,True,176143065.0,C=CC(=O)NCC(=O)N1CCN(CC1)S(=O)(=O)N2C=CC3=C2C=CN=C3OC(F)F,C17H19F2N5O5S,444.1148,unique chemotype-matching PubChem patent compound within 0.15 Da of the reported [M+H]+ 444.2: CID 176143065 at 444.115,VMLHODSDKHMDPA-UHFFFAOYSA-N,VMLHODSDKHMDPA,achiral,C=CC(=O)NCC(=O)N1CCN(S(=O)(=O)n2ccc3c(OC(F)F)nccc32)CC1,57.0,=
+WO2025008627A1,Ex-2,,408.2,False,,,,,no chemotype-matching PubChem patent compound within 0.15 Da of [M+H]+ 408.2,,,,,54.0,=
+WO2025008627A1,Ex-3,,422.2,False,,,,,no chemotype-matching PubChem patent compound within 0.15 Da of [M+H]+ 422.2,,,,,139.0,=
+WO2025008627A1,Ex-4,,422.3,False,,,,,no chemotype-matching PubChem patent compound within 0.15 Da of [M+H]+ 422.3,,,,,12.0,=
+WO2025008627A1,Ex-5,,426.2,False,,,,426.09,CID 176143024 matched 2 different example labels; withdrawn as ambiguous,,,achiral,,56.0,=
+WO2025008627A1,Ex-6,,458.2,False,,,,458.1304,CID 176143050 matched 2 different example labels; withdrawn as ambiguous,,,achiral,,26.0,=
+WO2025008627A1,Ex-7,,446.2,False,,,,,no chemotype-matching PubChem patent compound within 0.15 Da of [M+H]+ 446.2,,,,,139.0,=
+WO2025008627A1,Ex-8,,427.2,False,,,,,no chemotype-matching PubChem patent compound within 0.15 Da of [M+H]+ 427.2,,,,,103.0,=
+WO2025008627A1,Ex-9,,423.2,False,,,,,no chemotype-matching PubChem patent compound within 0.15 Da of [M+H]+ 423.2,,,,,379.0,=
+WO2025008627A1,Ex-10,,425.2,False,,,,,no chemotype-matching PubChem patent compound within 0.15 Da of [M+H]+ 425.2,,,,,72.0,=
+WO2025008627A1,Ex-11,,,False,,,,,structure appears only in a table image; not transcribed,,,,,571.0,=
+WO2025008627A1,Ex-12,"N-(2-(4-((4-methoxythieno[3,2-d]pyrimidin-7- yl)sulfonyl)piperazin-1-yl)-2-oxoethyl)acrylamide",426.2,False,,,,426.09,CID 176143024 matched 2 different example labels; withdrawn as ambiguous,,,achiral,,503.0,=
+WO2025008627A1,Ex-13,,,False,,,,,structure appears only in a table image; not transcribed,,,,,302.0,=
+WO2025008627A1,Ex-14,,,False,,,,,structure appears only in a table image; not transcribed,,,,,18.0,=
+WO2025008627A1,Ex-15,,,False,,,,,structure appears only in a table image; not transcribed,,,,,581.0,=
+WO2025008627A1,Ex-16,,,False,,,,,structure appears only in a table image; not transcribed,,,,,340.0,=
+WO2025008627A1,Ex-17,"N-(2-(4-((4- (difluoromethoxy)-1H-pyrrolo[3,2-c]pyridin-1-yl)sulfonyl)piperazin-1-yl)-2-oxoethyl)- N-methylacrylamide",458.2,False,,,,458.1304,CID 176143050 matched 2 different example labels; withdrawn as ambiguous,,,achiral,,9.0,=
+WO2025008627A1,Ex-18,,,False,,,,,structure appears only in a table image; not transcribed,,,,,8.0,=
+WO2025008627A1,Ex-20,,,False,,,,,structure appears only in a table image; not transcribed,,,,,165.0,=
+WO2025008627A1,Ex-21,,,False,,,,,structure appears only in a table image; not transcribed,,,,,24.0,=
+WO2025008627A1,Ex-22,,,False,,,,,structure appears only in a table image; not transcribed,,,,,24.0,=
+WO2025008627A1,Ex-23,,,False,,,,,structure appears only in a table image; not transcribed,,,,,751.0,=
+WO2025008627A1,Ex-24,,,False,,,,,structure appears only in a table image; not transcribed,,,,,55.0,=
+WO2025008627A1,Ex-25,,,False,,,,,structure appears only in a table image; not transcribed,,,,,223.0,=
+WO2025008627A1,Ex-26,,,False,,,,,structure appears only in a table image; not transcribed,,,,,186.0,=
+WO2025008627A1,Ex-27,,,False,,,,,structure appears only in a table image; not transcribed,,,,,66.0,=
+WO2025008627A1,Ex-28,,,False,,,,,structure appears only in a table image; not transcribed,,,,,393.0,=
+WO2025008627A1,Ex-29,,,False,,,,,structure appears only in a table image; not transcribed,,,,,345.0,=
+WO2025008627A1,Ex-31,"N-(2- (4-((4-methoxy-7-methyl-1H-pyrrolo[3,2-c]pyridin-1-yl)sulfonyl)piperazin-1-yl)-2- oxoethyl)acrylamide-3,3-d2",424.3,True,176143040.0,[2H]C(=CC(=O)NCC(=O)N1CCN(CC1)S(=O)(=O)N2C=CC3=C2C(=CN=C3OC)C)[2H],C18H23N5O5S,424.1618,unique chemotype-matching PubChem patent compound within 0.15 Da of the reported [M+H]+ 424.3: CID 176143040 at 424.162,ZCUQIAPVHMNYDH-DICFDUPASA-N,ZCUQIAPVHMNYDH,achiral,[2H]C([2H])=CC(=O)NCC(=O)N1CCN(S(=O)(=O)n2ccc3c(OC)ncc(C)c32)CC1,15.0,=
+WO2025008627A1,Ex-32,,,False,,,,,structure appears only in a table image; not transcribed,,,,,47.0,=

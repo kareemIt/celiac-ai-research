@@ -1,0 +1,148 @@
+gene,AID,assay_name,target_accessions,target_matches_gene,endpoint_columns,rows_extracted,path,status
+f13a1,238626,Second-order rate constant (ki/Ki) for inactivation of factor XIIIa was measured,P00488,True,,5,standard_columns,ok
+f13a1,240700,In vitro inhibitory concentration of compound against factor XIIIa,P00488,True,,13,standard_columns,ok
+f13a1,683887,Inhibition of thrombin activated human F13a by fluorescent transamidation assay,P00488,True,,90,standard_columns,ok
+f13a1,692649,Inhibition of human factor-13A,P00488,True,,2,standard_columns,ok
+f13a1,712437,Inhibition of coagulation factor 13a,P00488,True,,4,standard_columns,ok
+f13a1,764489,"Inhibition of recombinant human F13a-mediated biotin X-cadaverine incorporation into N,N'-dimethylcasein after 1 hr",P00488,True,,16,standard_columns,ok
+f13a1,1059556,Inhibition of factor13a (unknown origin),P00488,True,,3,standard_columns,ok
+f13a1,1169756,Inhibition of human factor 13a using QEQVSPLSLLK peptide substrate assessed as Kinh/Ki ratio by GDH coupled assay,P00488,True,,8,standard_columns,ok
+f13a1,1171554,Binding affinity to recombinant F13A (unknown origin) by microscale thermophoresis method,P00488,True,,2,standard_columns,ok
+f13a1,1204592,Inhibition of thrombin-activated F13-A (unknown origin) in plasma assessed as inhibition of fibrin clot formation after ,P00488,True,,13,standard_columns,ok
+f13a1,1204593,Inhibition of F13-A in human plasma assessed as inhibition of fibrin clot formation at 1 X 10'-6 M by biotin incorporati,P00488,True,,2,standard_columns,ok
+f13a1,1204594,Inhibition of F13-A in human plasma assessed as inhibition of fibrin clot formation at 2 X 10'-7 M by biotin incorporati,P00488,True,,2,standard_columns,ok
+f13a1,1204595,Inhibition of F13-A in human plasma assessed as inhibition of fibrin clot formation at 7.5 X 10'-8 M by biotin incorpora,P00488,True,,2,standard_columns,ok
+f13a1,1204596,Inhibition of F13-A in human plasma assessed as inhibition of fibrin clot formation at 2 X 10'-8 M by biotin incorporati,P00488,True,,2,standard_columns,ok
+f13a1,1204597,Inhibition of F13-A in human plasma assessed as inhibition of fibrin clot formation at 1 X 10'-6 M by biotin incorporati,P00488,True,,2,standard_columns,ok
+f13a1,1204598,Inhibition of F13-A in human plasma assessed as inhibition of fibrin clot formation at 2 X 10'-7 M by biotin incorporati,P00488,True,,2,standard_columns,ok
+f13a1,1204599,Inhibition of F13-A in human plasma assessed as inhibition of fibrin clot formation at 7.5 X 10'-8 M by biotin incorpora,P00488,True,,2,standard_columns,ok
+f13a1,1204600,Inhibition of F13-A in human plasma assessed as inhibition of fibrin clot formation at 2 X 10'-8 M by biotin incorporati,P00488,True,,2,standard_columns,ok
+f13a1,1204605,Inhibition of F13-A in human plasma assessed as inhibition of fibrin clot formation by biotin incorporation assay in pre,P00488,True,,1,standard_columns,ok
+f13a1,1392216,Irreversible inhibition of human Factor 13a assessed as ratio of Kinact/Ki using Z-Glu(HMC)-Gly-OH as substrate measured,P00488,True,,3,standard_columns,ok
+f13a1,1451664,Inactivation of human F13a assessed as rate constant of enzyme inhibition using FRET- quenched A101 as substrate by fluo,P00488,True,,2,standard_columns,ok
+f13a1,1801716,"TG Activity Assays from Article 10.1016/j.chembiol.2015.08.013: ""Development of Potent and Selective Tissue Transglutami",,False,IC50,83,standard_columns,ok
+f13a1,1806929,"Isopeptidase Assay for Estimating Inhibitor Potency from US Patent US11472838-B2: ""Inhibitors of blood coagulation facto",,False,IC50,148,standard_columns,ok
+f13a1,1806930,"Transamidation Assay for Determining Inhibitor Selectivity from US Patent US11472838-B2: ""Inhibitors of blood coagulatio",,False,IC50,14,standard_columns,ok
+f13a1,1902359,Inhibition of FXIIIa (unknown origin) using peptidic FRET quenched probe A101 as substrate and measured by fluorescence-,P00488,True,,3,standard_columns,ok
+f13a1,1929913,Irreversible inhibition of human factor XIIIa using peptidic FRET-quenched probe A101 as substrate assessed as observed ,P00488,True,,3,standard_columns,ok
+f13a1,1929914,Reversible inhibition of human factor XIIIa using peptidic FRET-quenched probe A101 as substrate by fluorescence based a,P00488,True,,1,standard_columns,ok
+f13a1,1931541,Inhibition of human coagulation factor XIIIa assessed as inhibition of factor 13a mediated crosslinking of fibronectin-c,P00488,True,,2,standard_columns,ok
+f13a1,1931543,Binding affinity to human plasma coagulation factor XIIIa assessed as rate constant in presence of GSH by DTNB based UV-,P00488,True,,5,standard_columns,ok
+f13a1,1931545,Inhibition of human plasma coagulation factor XIIIa,P00488,True,,2,standard_columns,ok
+f13a1,1931553,Inhibition of human plasma coagulation factor XIIIa by fluorescence spectrophotometeric assay,P00488,True,,4,standard_columns,ok
+f13a1,1931554,Inhibition of human recombinant coagulation factor XIIIa incubated for 55 mins by fluorometric assay,P00488,True,,1,standard_columns,ok
+f13a1,1931556,Inhibition of human coagulation factor XIIIa,P00488,True,,3,standard_columns,ok
+f13a1,1931557,Inhibition of human recombinant coagulation factor XIIIa,P00488,True,,4,standard_columns,ok
+f13a1,1931558,Inhibition of human coagulation factor XIIIa assessed as maximal efficacy upto 20 nM,P00488,True,,2,standard_columns,ok
+f13a1,1931559,Binding affinity to human coagulation factor XIIIa by Spectrofluorometric assay,P00488,True,,1,standard_columns,ok
+f13a1,1931563,Inhibition of human coagulation factor XIIIa assessed as enzyme residual activity at 100 uM in presence of polybrene by ,P00488,True,,1,standard_columns,ok
+f13a1,1931564,Inhibition of human coagulation factor XIIIa assessed as inhibition of factor 13a mediated fibrin polymerization incubat,P00488,True,,1,standard_columns,ok
+f13a1,1931565,Inhibition of human coagulation factor XIIIa assessed as maximal inhibition of factor 13a mediated fibrin polymerization,P00488,True,,1,standard_columns,ok
+tgm1,240715,Inhibitory concentration against guinea pig liver transglutaminase,P22735,True,,5,standard_columns,ok
+tgm1,683885,Inhibition of human recombinant TG1 by fluorescent transamidation assay,P22735,True,,90,standard_columns,ok
+tgm1,692646,Inhibition of human TGM1,P22735,True,,2,standard_columns,ok
+tgm1,712440,Inhibition of transglutaminase 1,P22735,True,,4,standard_columns,ok
+tgm1,1059554,Inhibition of human TGase1,P22735,True,,3,standard_columns,ok
+tgm1,1169752,Inhibition of human transglutaminase 1 using ((benzyloxy)carbonyl)-L-glutaminyl-L-serine peptide substrate assessed as K,P22735,True,,48,standard_columns,ok
+tgm1,1392213,Irreversible inhibition of human TGase 1 assessed as ratio of Kinact/Ki using Z-Glu(HMC)-Gly-OH as substrate measured at,P22735,True,,3,standard_columns,ok
+tgm1,1451663,Inactivation of human TG1 using AL5 as substrate by colorimetric assay,P22735,True,,2,standard_columns,ok
+tgm1,1801716,"TG Activity Assays from Article 10.1016/j.chembiol.2015.08.013: ""Development of Potent and Selective Tissue Transglutami",,False,IC50,83,standard_columns,ok
+tgm1,1806930,"Transamidation Assay for Determining Inhibitor Selectivity from US Patent US11472838-B2: ""Inhibitors of blood coagulatio",,False,IC50,14,standard_columns,ok
+tgm1,1902356,Inhibition of TG1 (unknown origin) using Cbz-Glu(gamma-p-nitrophenyl ester)Gly (AL5) as substrate and measured by colori,P22735,True,,3,standard_columns,ok
+tgm1,1929910,Irreversible inhibition of human TG1 using Cbz-Glu-(gamma-p-nitrophenylester)Gly (AL5) as substrate assessed as substrat,P22735,True,,4,standard_columns,ok
+tgm2,242038,Inhibitory concentration against tissue transglutaminase,P21980,True,,36,standard_columns,ok
+tgm2,242128,Inhibitory concentration against tissue transglutaminase was determined using full progress curves,P21980,True,,25,standard_columns,ok
+tgm2,274534,Inhibition of human recombinant TG2 expressed in Escherichia coli,P21980,True,,15,standard_columns,ok
+tgm2,308736,Inhibition of human recombinant TG2,P21980,True,,3,standard_columns,ok
+tgm2,506810,Inhibition of tissue transglutaminase,P21980,True,,1,standard_columns,ok
+tgm2,594815,Inhibition of human transglutaminase 2 using Cbz-Gln-Gly as a substrate by GDH-coupled assay,P21980,True,,71,standard_columns,ok
+tgm2,594816,Partial inhibition of human transglutaminase 2 using Cbz-Gln-Gly as a substrate by GDH-coupled assay,P21980,True,,2,standard_columns,ok
+tgm2,594818,Inhibition of human transglutaminase 2 using ZGBC as a substrate after 30 to 60 mins by fluorometric assay,P21980,True,,43,standard_columns,ok
+tgm2,594819,Partial inhibition of human transglutaminase 2 using ZGBC as a substrate after 30 to 60 mins by fluorometric assay,P21980,True,,5,standard_columns,ok
+tgm2,683883,Inhibition of human recombinant TG2 by fluorescent transamidation assay,P21980,True,,106,standard_columns,ok
+tgm2,683884,Irreversible inhibition of human recombinant TG2 assessed as ratio of Kinact to Ki,P21980,True,,55,standard_columns,ok
+tgm2,683895,Inhibition of human TG2 in HEK cells by fluorescent transamidation assay,P21980,True,,16,standard_columns,ok
+tgm2,683896,Ratio of IC50 to human TG2 in HEK cells to IC50 for human recombinant TG2,P21980,True,,16,standard_columns,ok
+tgm2,692644,Inhibition of human TGM2,P21980,True,,39,standard_columns,ok
+tgm2,712442,Irreversible inhibition of transglutaminase 2,P21980,True,,44,standard_columns,ok
+tgm2,764490,"Inhibition of recombinant human tissue transglutaminase-mediated biotin X-cadaverine incorporation into N,N'-dimethylcas",P21980,True,,16,standard_columns,ok
+tgm2,1059555,Inhibition of human TGase2,P21980,True,,3,standard_columns,ok
+tgm2,1169753,Inhibition of human transglutaminase 2 using ((benzyloxy)carbony l)-L-glutaminylglycine peptide substrate assessed as Ki,P21980,True,,48,standard_columns,ok
+tgm2,1171551,Inhibition of human TGase-2 using fluorogenic FRET substrate at 10 uM,P21980,True,,2,standard_columns,ok
+tgm2,1204604,Inhibition of transglutaminase 2 (unknown origin),P21980,True,,12,standard_columns,ok
+tgm2,1252169,Competitive inhibition of recombinant human TG2 V224 mutant deamidation activity using Cbz-Gln-Gly as substrate preincub,P21980,True,,1,standard_columns,ok
+tgm2,1252172,Non-competitive inhibition of recombinant human TG2 V224 mutant deamidation activity using Cbz-Gln-Gly as substrate prei,P21980,True,,4,standard_columns,ok
+tgm2,1392207,Irreversible inhibition of human TGase 2 using Z-Glu(HMC)-Gly-OH as substrate measured at 20 secs interval over 900 secs,P21980,True,,19,standard_columns,ok
+tgm2,1392208,Irreversible inhibition of human TGase 2 assessed as ratio of Kinact/Ki using Z-Glu(HMC)-Gly-OH as substrate measured at,P21980,True,,42,standard_columns,ok
+tgm2,1392210,Inhibition of human TGase 2 using R-I-Cad/DMC as substrate preincubated for 5 mins followed by substrate addition measur,P21980,True,,12,standard_columns,ok
+tgm2,1392217,Inhibition of TGase 2 in human A375 cells using R-I-Cad/DMC as substrate preincubated for 5 mins followed by substrate a,P21980,True,,3,standard_columns,ok
+tgm2,1392226,Inhibition of human TGase 2 assessed as enzyme activity factor using R-I-Cad/DMC as substrate at 10 to 240 nM preincubat,P21980,True,,1,standard_columns,ok
+tgm2,1392227,Inhibition of human TGase 2 assessed as enzyme activity factor using Z-Glu(HMC)-Gly-OH as substrate at 5 to 100 nM prein,P21980,True,,1,standard_columns,ok
+tgm2,1392229,Reversible inhibition of human TGase 2 using Z-Glu(HMC)-Gly-OH as substrate measured at 20 secs interval over 900 secs b,P21980,True,,12,standard_columns,ok
+tgm2,1392230,Reversible inhibition of human TGase 2 assessed as ratio of Kinact/Ki using Z-Glu(HMC)-Gly-OH as substrate measured at 2,P21980,True,,10,standard_columns,ok
+tgm2,1451660,Irreversible inhibition of human TG2 using AL5 as substrate by colorimetric assay,P21980,True,,54,standard_columns,ok
+tgm2,1451661,Ratio of kinact to Ki for human TG2 by by colorimetric assay,P21980,True,,27,standard_columns,ok
+tgm2,1451668,Irreversible inhibition of human TG2 using AL5 as substrate by double reciprocal plot method,P21980,True,,10,standard_columns,ok
+tgm2,1451669,Ratio of kinact to Ki for human TG2 by double reciprocal plot method,P21980,True,,5,standard_columns,ok
+tgm2,1469834,Inhibition of human TG2 using glycine methyl ester/Abz-APE as substrate after 5 mins,P21980,True,,3,standard_columns,ok
+tgm2,1469839,Inhibition of recombinant human TG2 by fluorescence assay,P21980,True,,1,standard_columns,ok
+tgm2,1500946,Inhibition recombinant human TG2 using N-CbzGlu(gamma-p-nitrophenylester)Gly as substrate after 10 mins,P21980,True,,6,standard_columns,ok
+tgm2,1506609,Inhibition of human transglutaminase 2,P21980,True,,3,standard_columns,ok
+tgm2,1506616,Competitive inhibition of human transglutaminase 2 using N-Cbz-Glu(gamma-p-nitrophenylester)Gly (AL5) substrate measured,P21980,True,,3,standard_columns,ok
+tgm2,1799497,"TG Inhibition Assay from Article 10.1016/j.chembiol.2005.02.007: ""Chemistry and biology of dihydroisoxazole derivatives:",,False,Ki,18,standard_columns,ok
+tgm2,1799534,"BP Incorporation Assay from Article 10.1016/j.chembiol.2008.07.015: ""Identification of chemical inhibitors to human tiss",,False,IC50,9,standard_columns,ok
+tgm2,1801716,"TG Activity Assays from Article 10.1016/j.chembiol.2015.08.013: ""Development of Potent and Selective Tissue Transglutami",,False,IC50,83,standard_columns,ok
+tgm2,1802193,"TGM2 Inhibitory Activity Assay from US Patent US9260454-B2: ""Isothiazolopyridine-2-carboxamides and their use as pharmac",,False,IC50,41,standard_columns,ok
+tgm2,1806929,"Isopeptidase Assay for Estimating Inhibitor Potency from US Patent US11472838-B2: ""Inhibitors of blood coagulation facto",,False,IC50,148,standard_columns,ok
+tgm2,1806930,"Transamidation Assay for Determining Inhibitor Selectivity from US Patent US11472838-B2: ""Inhibitors of blood coagulatio",,False,IC50,14,standard_columns,ok
+tgm2,1850702,Inhibition of recombinant human TG2 expressed in Escherichia coli assessed as Kinact using Cbz-Glu(gamma-p-nitrophenyl e,P21980,True,,16,standard_columns,ok
+tgm2,1850703,Inhibition of recombinant human TG2 expressed in Escherichia coli assessed as inhibition constant using Cbz-Glu(gamma-p-,P21980,True,,16,standard_columns,ok
+tgm2,1850704,Inhibition of recombinant human TG2 expressed in Escherichia coli assessed as Kinact/Ki ratio using Cbz-Glu(gamma-p-nitr,P21980,True,,16,standard_columns,ok
+tgm2,1858590,Inhibition of recombinant human TG2 using N-Cbz-Glu(gamma-p-nitrophenylester) as substrate measured for 10 mins by absor,P21980,True,,1,standard_columns,ok
+tgm2,1902353,Inhibition of TG2 (unknown origin) using Cbz-Glu(gamma-p-nitrophenyl ester)Gly (AL5) as substrate assessed as Kinact/Ki ,P21980,True,,46,standard_columns,ok
+tgm2,1902354,Inhibition of TG2 (unknown origin) using Cbz-Glu(gamma-p-nitrophenyl ester)Gly (AL5) as substrate and measured by colori,P21980,True,,92,standard_columns,ok
+tgm2,1922388,Inhibition of TG2 (unknown origin),P21980,True,,3,standard_columns,ok
+tgm2,1929893,Inhibition of human recombinant tissue transglutaminase expressed in Escherichia coli using Cbz-Glu-(gamma-p-nitrophenyl,P21980,True,,2,standard_columns,ok
+tgm2,1929894,Inhibition of human recombinant tissue transglutaminase expressed in Escherichia coli using Cbz-Glu-(gamma-p-nitrophenyl,P21980,True,,12,standard_columns,ok
+tgm2,1929898,Inhibition of human recombinant tissue transglutaminase expressed in Escherichia coli using Cbz-Glu-(gamma-p-nitrophenyl,P21980,True,,1,standard_columns,ok
+tgm2,1929899,Inhibition of human recombinant tissue transglutaminase expressed in Escherichia coli using Cbz-Glu-(gamma-p-nitrophenyl,P21980,True,,1,standard_columns,ok
+tgm2,1929900,Irreversible inhibition of human recombinant tissue transglutaminase expressed in Escherichia coli using Cbz-Glu-(gamma-,P21980,True,,12,standard_columns,ok
+tgm2,1929901,Reversible inhibition of human recombinant tissue transglutaminase expressed in Escherichia coli using Cbz-Glu-(gamma-p-,P21980,True,,1,standard_columns,ok
+tgm2,1929902,Irreversible inhibition of human recombinant tissue transglutaminase expressed in Escherichia coli using Cbz-Glu-(gamma-,P21980,True,,4,standard_columns,ok
+tgm2,1929903,Reversible inhibition of human recombinant tissue transglutaminase expressed in Escherichia coli using Cbz-Glu-(gamma-p-,P21980,True,,1,standard_columns,ok
+tgm2,1929904,Irreversible inhibition of human recombinant tissue transglutaminase expressed in Escherichia coli using Cbz-Glu-(gamma-,P21980,True,,11,standard_columns,ok
+tgm2,1929905,Irreversible inhibition of human recombinant tissue transglutaminase expressed in Escherichia coli using Cbz-Glu-(gamma-,P21980,True,,4,standard_columns,ok
+tgm2,1929906,Irreversible inhibition of human recombinant tissue transglutaminase expressed in Escherichia coli using Cbz-Glu-(gamma-,P21980,True,,11,standard_columns,ok
+tgm2,1929907,Irreversible inhibition of human recombinant tissue transglutaminase expressed in Escherichia coli using Cbz-Glu-(gamma-,P21980,True,,4,standard_columns,ok
+tgm2,1929909,Irreversible inhibition of human TG2 using Cbz-Glu-(gamma-p-nitrophenylester)Gly (AL5) as substrate assessed as substrat,P21980,True,,4,standard_columns,ok
+tgm2,1929971,Irreversible inhibition of recombinant human TG2 expressed in Escherichia coli BL21 assessed as inhibition constant usin,P21980,True,,29,standard_columns,ok
+tgm2,1929972,Irreversible inhibition of recombinant human TG2 expressed in Escherichia coli BL21 assessed as Kinact using AL5 as subs,P21980,True,,29,standard_columns,ok
+tgm2,1929973,Irreversible inhibition of recombinant human TG2 expressed in Escherichia coli BL21 assessed as ratio of Kinact/Ki using,P21980,True,,25,standard_columns,ok
+tgm2,1929974,Irreversible inhibition of recombinant human TG2 expressed in Escherichia coli BL21 assessed as ratio of Kinact/Ki using,P21980,True,,4,standard_columns,ok
+tgm2,1931555,Inhibition of tissue transglutaminase (unknown origin),P21980,True,,1,standard_columns,ok
+tgm2,1998251,Binding affinity to TG2 (unknown origin) assessed as dissociation constant at 30 degree C by isothermal titration calori,P21980,True,,3,standard_columns,ok
+tgm2,1998252,"Potency index, ratio of MT4 KD to test compound KD for binding affinity to TG2 (unknown origin) assessed as dissociation",P21980,True,,2,standard_columns,ok
+tgm2,1998253,Induction of TG2 degradation in human OVCAR-5 cells assessed as reduction in TG2 level measured within 6 hrs by Western ,P21980,True,,2,standard_columns,ok
+tgm2,1998254,Induction of TG2 degradation in human SK-OV-3 cells assessed as reduction in TG2 level measured within 6 hrs by Western ,P21980,True,,2,standard_columns,ok
+tgm2,1998257,Induction of TG2 degradation in human SK-OV-3 cells assessed as reduction in TG2 level measured after 2 to 12 hrs by Wes,P21980,True,,2,standard_columns,ok
+tgm2,1998258,Induction of TG2 degradation in human SK-OV-3 cells assessed as reduction in TG2 level at 0.1 to 30 uM by Western blot a,P21980,True,,2,standard_columns,ok
+tgm2,2021782,Inhibition of human recombinant His6-tagged TG2 expressed in insect cells assessed as reduction in incorporation of dans,P21980,True,,10,standard_columns,ok
+tgm3,683886,Inhibition of thrombin activated human TG3 by fluorescent transamidation assay,Q08188,True,,69,standard_columns,ok
+tgm3,692647,Inhibition of human TGM3,Q08188,True,,1,standard_columns,ok
+tgm3,712439,Inhibition of transglutaminase 3,Q08188,True,,4,standard_columns,ok
+tgm3,1169754,Inhibition of human transglutaminase 3 using ((benzyloxy)carbonyl)-L-glutaminyl-L-serine peptide substrate assessed as K,Q08188,True,,8,standard_columns,ok
+tgm3,1392214,Irreversible inhibition of human TGase 3 assessed as ratio of Kinact/Ki using Z-Glu(HMC)-Gly-OH as substrate measured at,Q08188,True,,3,standard_columns,ok
+tgm3,1451665,Inactivation of activated human TG3 assessed as rate constant of enzyme inactivation using FRET- quenched A101 as substr,Q08188,True,,2,standard_columns,ok
+tgm3,1801716,"TG Activity Assays from Article 10.1016/j.chembiol.2015.08.013: ""Development of Potent and Selective Tissue Transglutami",,False,IC50,83,standard_columns,ok
+tgm3,1806930,"Transamidation Assay for Determining Inhibitor Selectivity from US Patent US11472838-B2: ""Inhibitors of blood coagulatio",,False,IC50,14,standard_columns,ok
+tgm3,1902358,Inhibition of TG3 (unknown origin) using peptidic FRET quenched probe A101 as substrate and measured by fluorescence-bas,Q08188,True,,3,standard_columns,ok
+tgm3,1929912,Reversible inhibition of activated human TG3 using peptidic FRET-quenched probe A101 as substrate by fluorescence based ,Q08188,True,,4,standard_columns,ok
+tgm6,683893,Inhibition of human recombinant TG6 by fluorescent transamidation assay,O95932,True,,1,standard_columns,ok
+tgm6,692648,Inhibition of human TGM6,O95932,True,,2,standard_columns,ok
+tgm6,712438,Inhibition of transglutaminase 6,O95932,True,,3,standard_columns,ok
+tgm6,1392215,Irreversible inhibition of human TGase 6 assessed as ratio of Kinact/Ki using Z-Glu(HMC)-Gly-OH as substrate measured at,O95932,True,,3,standard_columns,ok
+tgm6,1451666,Inactivation of human TG6 using AL5 as substrate by colorimetric assay,O95932,True,,2,standard_columns,ok
+tgm6,1801716,"TG Activity Assays from Article 10.1016/j.chembiol.2015.08.013: ""Development of Potent and Selective Tissue Transglutami",,False,IC50,83,standard_columns,ok
+tgm6,1806930,"Transamidation Assay for Determining Inhibitor Selectivity from US Patent US11472838-B2: ""Inhibitors of blood coagulatio",,False,IC50,14,standard_columns,ok
+tgm6,1902357,Inhibition of TG6 (unknown origin) using Cbz-Glu(gamma-p-nitrophenyl ester)Gly (AL5) as substrate and measured by colori,O95932,True,,3,standard_columns,ok
+tgm6,1929911,Irreversible inhibition of human TG6 using Cbz-Glu-(gamma-p-nitrophenylester)Gly (AL5) as substrate assessed as substrat,O95932,True,,4,standard_columns,ok

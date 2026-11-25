@@ -1,0 +1,4 @@
+descriptor,threshold,inside_base,inside_this,agree,disagree,spearman_vs_base
+morgan_r3_2048,0.4,227,208,300,19,0.9854333472621489
+atom_pair_2048,0.4,227,312,232,87,0.7995180101432648
+maccs_166,0.4,227,318,228,91,0.870286607862809
