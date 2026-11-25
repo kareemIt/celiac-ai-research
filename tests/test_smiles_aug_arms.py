@@ -305,3 +305,69 @@ def test_the_paired_block_and_its_verdicts_survive_a_non_default_control(tmp_pat
     assert "paired by seed" in out, out
     assert "criterion" in out, out
     assert "5 seeds" in out, out   # not the old hardcoded "3 seeds"
+
+
+def _strata_mod():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "strata", ROOT / "scripts" / "analyse_confidence_strata.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _pm(arm_flips, ctl_flips, arm_conf, ctl_conf, arm="A", control="C"):
+    import pandas as pd
+    n = len(arm_flips)
+    rows = []
+    for i in range(n):
+        rows.append({"arm": arm, "seed": 3, "smiles": f"m{i}", "flip": arm_flips[i],
+                     "canonical_logodds": arm_conf[i]})
+        rows.append({"arm": control, "seed": 3, "smiles": f"m{i}", "flip": ctl_flips[i],
+                     "canonical_logodds": ctl_conf[i]})
+    return pd.DataFrame(rows)
+
+
+def test_a1_strata_compare_the_same_molecules_in_each_bin():
+    """The primary comparison must bin on the control, so a stratum holds one molecule set."""
+    mod = _strata_mod()
+    conf = list(range(1, 21))
+    # The arm's confidence is reversed, so binning by the arm would shuffle molecules between bins.
+    pm = _pm([0.0] * 20, [0.0] * 20, conf[::-1], conf)
+    table, d = mod.strata(pm, "A", "C", bins=4)
+    assert list(table.n) == [5, 5, 5, 5]
+    assert table.ctl_conf_lo.is_monotonic_increasing
+    assert len(d) == 20
+
+
+def test_a1_verdict_is_supported_only_at_the_prespecified_count():
+    mod = _strata_mod()
+    import pandas as pd
+    # 7 of 10 deciles no worse -> supported; 6 of 10 -> inconclusive, not a near miss rounded up.
+    seven = pd.DataFrame({"delta": [-0.1] * 7 + [0.1] * 3})
+    six = pd.DataFrame({"delta": [-0.1] * 6 + [0.1] * 4})
+    assert mod.verdict(seven)[0] == "SUPPORTED"
+    assert mod.verdict(six)[0] == "INCONCLUSIVE"
+    assert mod.verdict(pd.DataFrame({"delta": [0.1] * 7 + [-0.1] * 3}))[0] == "REFUTED"
+
+
+def test_a1_counts_a_tie_as_not_worse():
+    """A stratum where both arms flip identically is not evidence the arm is worse."""
+    mod = _strata_mod()
+    import pandas as pd
+    assert mod.verdict(pd.DataFrame({"delta": [0.0] * 10}))[0] == "SUPPORTED"
+
+
+def test_a1_does_not_invent_empty_strata_when_confidence_ties():
+    """Fewer distinct quantiles than bins must shrink the denominator, not pad it with empties."""
+    mod = _strata_mod()
+    pm = _pm([0.0] * 12, [0.0] * 12, [1.0] * 12, [5.0] * 12)
+    table, _ = mod.strata(pm, "A", "C", bins=10)
+    assert len(table) == 1
+    assert int(table.n.iloc[0]) == 12
+
+
+def test_a1_refuses_a_verdict_on_an_empty_table():
+    """No strata means no evidence; it must not read as a legitimate 'inconclusive'."""
+    import pandas as pd
+    assert _strata_mod().verdict(pd.DataFrame({"delta": []}))[0] == "NOT EVALUABLE"
