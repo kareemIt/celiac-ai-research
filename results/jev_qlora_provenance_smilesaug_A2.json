@@ -1,0 +1,42 @@
+[
+  {
+    "args": {
+      "aug_canonical_p": null,
+      "aug_k": 4,
+      "aug_mode": null,
+      "data": "combined",
+      "deterministic": true,
+      "epochs": 3,
+      "kl": 0.0,
+      "loose": false,
+      "no_compare": false,
+      "no_epoch_adapters": false,
+      "optim": "paged8bit",
+      "policy": "exact",
+      "resume": true,
+      "seed_start": 3,
+      "seeds": 8,
+      "select": "valid_auroc",
+      "tag": "smilesaug_A2"
+    },
+    "argv": "--seed-start 3 --seeds 8 --epochs 3 --data combined --kl 0 --policy exact --select valid_auroc --optim paged8bit --deterministic --resume --tag smilesaug_A2",
+    "determinism": {
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+      "cudnn_deterministic": true,
+      "deterministic_algorithms": true,
+      "seed": 0,
+      "strict": true,
+      "tf32": false
+    },
+    "deterministic": true,
+    "env": {
+      "bitsandbytes": "0.50.2",
+      "cuda": "13.0",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "numpy": "2.5.4",
+      "python": "3.12.16",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.21.0"
+    }
+  }
+]

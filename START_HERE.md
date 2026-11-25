@@ -127,8 +127,9 @@ improving the predictions. **No further GPU spending on this arm is justified.**
   loss. **Arm E is not promoted. No criterion was adjusted and nothing else was tried on seeds
   3–7.**
 - [`docs/smiles_aug_stage3_design_2026-11-24.md`](docs/smiles_aug_stage3_design_2026-11-24.md) — the
-  diagnostic design: a cheap step A gating an expensive step B. **Step A approved and run; step B is
-  not approved.**
+  diagnostic design: a cheap step A gating an expensive step B. **Both steps approved and run.** It
+  carries a dated correction: the control configuration it first named was wrong, and the control
+  was trained unaugmented instead.
 - [`docs/smiles_aug_stage3a_2026-11-24.md`](docs/smiles_aug_stage3a_2026-11-24.md) — **the
   invariance is at epoch 1, and the selection rule trains it away.** Both step-A criteria come back
   negative (A1 inconclusive at 4/10 vs 6/10 deciles, A2 not met at 1/5), but the epoch curve answers
@@ -136,9 +137,19 @@ improving the predictions. **No further GPU spending on this arm is justified.**
   while Spearman falls monotonically (0.896 → 0.801 → 0.757). At epoch 1 arm E2 flips on 5.9% of
   molecules against the control's 16.8% with a confident-half flip rate of 0.001 — and pays 0.039
   canonical AUROC for it. A matched-epoch comparison that turned out to be free shows Spearman
-  reproducing on **4/5** seeds, against 1/5 at the selected checkpoints, so part of stage 2's
-  Spearman failure is a checkpoint-selection artifact; flip rate stays at 2/5. **Diagnostic only;
-  seeds 8–12 remain the only unused confirmation folds.**
+  reproducing on **4/5** seeds, against 1/5 at the selected checkpoints; flip rate stays at 2/5.
+  **Diagnostic only.** Read it with the step-B report below: step B shows the canonical control's
+  Spearman declines across epochs too, so this report's reading of its own epoch curve as a property
+  of the mixture does not survive a control.
+- [`docs/smiles_aug_stage3b_2026-11-25.md`](docs/smiles_aug_stage3b_2026-11-25.md) — **the
+  rank-invariance decline is not the mixture's, and the verdict is split.** The canonical control,
+  retrained on seeds 3–7 with per-epoch adapters, reproduces `tg2v2_det20` to 0.000000 (integrity
+  gate, 16/16) and then loses Spearman from epoch 1 to epoch 3 on **5/5 seeds**, exactly as arm E2
+  does. Of the two prespecified criteria, flip rate fails (lower on 6/15 cells) and Spearman is met
+  at exactly the 10/15 threshold — on margins as thin as 0.004, so it is reported as unresolved
+  rather than as a win. The arms do differ in direction: E2's flip rate rises with training on 5/5
+  seeds, the control's on 0/5. Stage 2's 0.66× confidence gap is itself a late-checkpoint property
+  (0.914 at epoch 1). **Nothing promoted; seeds 8–12 remain the only unused confirmation folds.**
 
 **Where it was heading**
 - [`docs/experimental_plan.md`](docs/experimental_plan.md) — the preregistered 16-compound study
@@ -220,12 +231,15 @@ justified.**
 ```bash
 cd ~/projects/celiac-ai-research
 bash scripts/setup_env.sh && source .venv/bin/activate
-pytest                                  # 1,219 tests, ~6 min
+pytest                                  # 1,225 tests, ~6 min
 python scripts/check_paper.py           # 418 paper values recomputed from results/
 python scripts/check_smiles_aug_report.py          # 53 pilot values recomputed from results/
 python scripts/check_smiles_aug_stage1_report.py   # 89 stage-1 values recomputed from results/
 python scripts/check_smiles_aug_stage2_report.py   # 62 stage-2 values recomputed from results/
 python scripts/check_smiles_aug_stage3a_report.py  # 54 stage-3 step-A values recomputed
+python scripts/check_smiles_aug_stage3b_report.py  # 41 stage-3 step-B values recomputed
+python scripts/check_stage3b_gate.py               # 16 checks: the retrained control == det20
+python scripts/analyse_matched_epoch.py            # the 15-cell matched-epoch verdicts
 python scripts/analyse_confidence_strata.py        # the step-A1 stratified flip rate, zero GPU
 python scripts/check_smiles_aug_budget.py          # 90 budget-integrity checks on the stage-1 arms
 python scripts/check_smiles_aug_budget.py --arms smilesaug_E2 --seeds 8 --control tg2v2_det20
