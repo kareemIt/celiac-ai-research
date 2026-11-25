@@ -135,6 +135,17 @@ def claims():
     if os.path.exists(lt):
         d = pd.read_csv(lt)
         out.append(("literature tables", len(d), 0))
+        out.append(("literature tables with an endpoint",
+                    int(d.endpoint_columns.fillna("").ne("").sum()), 0))
+    lp = "results/literature_potency.csv"
+    if os.path.exists(lp):
+        d = pd.read_csv(lp, low_memory=False)
+        out.append(("literature endpoint cells", len(d), 0))
+        num = d[d.value.notna()]
+        out.append(("literature numeric cells", len(num), 0))
+        tg2 = num[num.about_tg2.astype(str).str.lower() == "true"]
+        out.append(("literature TG2 values", len(tg2), 0))
+        out.append(("literature TG2 compound labels", int(tg2.compound_label.nunique()), 0))
     return out
 
 

@@ -278,19 +278,39 @@ this report was written; `data/discovery/raw/literature/fulltext_index.csv` is t
 has actually arrived, and re-running the extractor refreshes the counts below.
 
 `scripts/extract_literature_potency.py` parses JATS tables, classifies header columns into
-endpoints with their declared units, and emits one row per (compound label, endpoint) cell. Run
-against the first 517 documents it found **1,266 tables, 6 with an endpoint column** — because the
-TG2 literature is overwhelmingly biology, clinical and review work, and the SAR papers are a thin
-minority. The extractor is correct; the corpus is the constraint. Results are in
-`results/literature_potency.csv` and `results/literature_tables.csv`.
+endpoints with their declared units, and emits one row per (compound label, endpoint) cell. It
+found **1,292 tables, 29 with an endpoint column**, and recovered **415 endpoint cells, 281 of them
+numeric, 207 in TG2 papers over 71 compound labels** — all 207 from papers with **no ChEMBL
+document**. Results are in `results/literature_potency.csv` and `results/literature_tables.csv`.
 
-**The structure gap applies here too, and harder.** A paper's compounds are drawn, and its names
-live in the experimental section in formats that vary by journal. OPSIN now works through EBI's web
-service, so a name that can be *extracted* can be *resolved*; what is missing is reliable extraction
-of names and their pairing to table labels, which differs per paper. The one confirmed high-value
-target remains **Mader, Maunick, Borean & Keillor, *RSC Med Chem* 2025;16(12):6228–6261,
-doi 10.1039/d5md00777a** — the keto-alkyne warhead series, kinact/K_I from about 3 to 805 ×10³
-M⁻¹ min⁻¹, **0 documents in ChEMBL for that DOI**.
+One correction was needed to get there, and it is worth recording because it looked like a corpus
+problem and was a parser problem. The first run recovered six endpoint columns from 1,266 tables,
+which read as "the TG2 literature is all biology". It is mostly biology — but four of the five
+tables in the keto-alkyne paper open with an empty spanning row before the real header, so taking
+row 0 as the header silently discarded every endpoint column in them. The extractor now picks the
+header row by how many endpoint columns it carries, and the recovery went from 6 tables to 29.
+
+**What was actually recovered**, by paper:
+
+| paper | year | values | what it is |
+|---|---|---|---|
+| PMC12631574, *RSC Med Chem*, doi 10.1039/d5md00815h | **2026** | 93 | SAR of hydrophobic irreversible TG2 inhibitors — kinact, K_I, kinact/K_I |
+| PMC12560834, *RSC Med Chem*, doi 10.1039/d5md00777a | 2025 | 75 | the keto-alkyne warhead series, kinact/K_I about 3 to 910 ×10³ M⁻¹ min⁻¹ |
+| PMC13485644, *J Biol Chem* | 2026 | 28 | a cryo-EM study: the Kd values are fibronectin binding, **not** inhibitor potency |
+| PMC11098434, *PLoS One* | 2024 | 11 | zampilimab, a monoclonal antibody — not a small molecule |
+
+Only the first two are small-molecule inhibitor data, and together they are **56 compound labels
+with covalent kinetics** in exactly the chemotype the committed set is thinnest on. The other two
+are counted here and must not enter a potency dataset; a Kd for a protein-protein interaction and
+an antibody IC50 are different quantities, and the endpoint separation in section 1.4 exists to
+keep them out.
+
+**The structure gap applies here too, and harder.** Those 56 labels are labels: a paper's compounds
+are drawn, and its names live in an experimental section whose format differs by journal. OPSIN now
+works through EBI's web service, so a name that can be *extracted* can be *resolved* and validated;
+what is missing is reliable extraction of names and their pairing to table labels. That is the
+single highest-value next step in the literature thread, and it is worth doing for these two papers
+specifically rather than in general.
 
 ---
 

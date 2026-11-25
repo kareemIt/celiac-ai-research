@@ -66,6 +66,21 @@ def tables(root):
                 yield label, caption, rows
 
 
+def header_row(rows, look=3):
+    """Which row is the header? The one carrying the most endpoint columns, among the first few.
+
+    JATS tables from several publishers open with an empty spanning row before the real header --
+    four of the five tables in the keto-alkyne paper do -- so taking row 0 silently loses the
+    endpoint columns and the table yields nothing.
+    """
+    best, best_n = 0, -1
+    for i, r in enumerate(rows[:look]):
+        n = sum(1 for c in r if classify(c)[0])
+        if n > best_n:
+            best, best_n = i, n
+    return best
+
+
 def classify(header_cell):
     for name, pat in HEADERS:
         if re.search(pat, header_cell, re.I):
@@ -106,16 +121,18 @@ def main(lit_dir, out):
         title = next((text(x) for x in root.iter("article-title")), "")
         about_tg2 = bool(re.search(TG2_WORDS, title + " " + body, re.I))
         for label, caption, trows in tables(root):
-            header = trows[0]
-            eps = [(i, *classify(h)) for i, h in enumerate(header)]
+            h = header_row(trows)
+            header = trows[h]
+            eps = [(i, *classify(x)) for i, x in enumerate(header)]
             eps = [(i, name, unit) for i, name, unit in eps if name]
             tabrows.append({"pmcid": pmcid, "table": label, "caption": caption[:200],
-                            "rows": len(trows) - 1, "columns": len(header),
+                            "rows": len(trows) - h - 1, "columns": len(header),
+                            "header_row": h,
                             "endpoint_columns": "|".join(sorted({n for _, n, _ in eps})),
                             "about_tg2": about_tg2})
             if not eps:
                 continue
-            for tr in trows[1:]:
+            for tr in trows[h + 1:]:
                 if not tr or len(tr) < 2:
                     continue
                 compound = tr[0]
