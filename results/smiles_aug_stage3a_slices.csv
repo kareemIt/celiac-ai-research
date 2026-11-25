@@ -1,0 +1,29 @@
+model,slice,value,molecules,seeds_scored
+smilesaug_E2_ep1,"similarity_band:(-0.001, 0.3]",,7,0
+smilesaug_E2_ep1,"similarity_band:(0.3, 0.4]",,13,0
+smilesaug_E2_ep1,"similarity_band:(0.4, 0.5]",0.5666666666666667,18,3
+smilesaug_E2_ep1,"similarity_band:(0.5, 0.7]",0.7895995038100301,111,5
+smilesaug_E2_ep1,"similarity_band:(0.7, 1.0]",0.7912873821025994,147,5
+smilesaug_E2_ep2,"similarity_band:(-0.001, 0.3]",,7,0
+smilesaug_E2_ep2,"similarity_band:(0.3, 0.4]",,13,0
+smilesaug_E2_ep2,"similarity_band:(0.4, 0.5]",0.5333333333333333,18,3
+smilesaug_E2_ep2,"similarity_band:(0.5, 0.7]",0.8804906204906204,111,5
+smilesaug_E2_ep2,"similarity_band:(0.7, 1.0]",0.8161758109040719,147,5
+smilesaug_E2_ep3,"similarity_band:(-0.001, 0.3]",,7,0
+smilesaug_E2_ep3,"similarity_band:(0.3, 0.4]",,13,0
+smilesaug_E2_ep3,"similarity_band:(0.4, 0.5]",0.3,18,3
+smilesaug_E2_ep3,"similarity_band:(0.5, 0.7]",0.8880094174831017,111,5
+smilesaug_E2_ep3,"similarity_band:(0.7, 1.0]",0.8696084943639292,147,5
+tg2v2_det20,"similarity_band:(-0.001, 0.3]",,7,0
+tg2v2_det20,"similarity_band:(0.3, 0.4]",,13,0
+tg2v2_det20,"similarity_band:(0.4, 0.5]",0.5,18,3
+tg2v2_det20,"similarity_band:(0.5, 0.7]",0.7659076985392774,111,5
+tg2v2_det20,"similarity_band:(0.7, 1.0]",0.8562366287094548,147,5
+smilesaug_E2_ep1,pairwise_accuracy:cliff,0.5276298250092176,113,5
+smilesaug_E2_ep1,pairwise_accuracy:near_threshold,0.33953451882845187,308,5
+smilesaug_E2_ep2,pairwise_accuracy:cliff,0.546521455514904,113,5
+smilesaug_E2_ep2,pairwise_accuracy:near_threshold,0.44826359832635987,308,5
+smilesaug_E2_ep3,pairwise_accuracy:cliff,0.8078419694262458,113,5
+smilesaug_E2_ep3,pairwise_accuracy:near_threshold,0.3896722454672245,308,5
+tg2v2_det20,pairwise_accuracy:cliff,0.42555186855365534,113,5
+tg2v2_det20,pairwise_accuracy:near_threshold,0.31039923291492333,308,5

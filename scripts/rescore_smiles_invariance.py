@@ -70,19 +70,31 @@ def logodds(model, prompts, digit_ids):
 
 
 def main(tag, seeds, variants, fold, ckpt_root, no_adapter=False, out=OUT,
-         policy=DEFAULT_POLICY, family="rooted", eval_seed=0, seed_start=0):
+         policy=DEFAULT_POLICY, family="rooted", eval_seed=0, seed_start=0, epoch=None):
     d = tg2.load_raw()
     table = tg2.combined("classification", blank_qualifier=policy)
     names = d.groupby("smiles")["Compound_Name"].first().to_dict()
     smiles, y = table["smiles"].tolist(), table["y"].to_numpy()
-    stored = pd.read_csv(f"results/jev_qlora_preds_{tag}.csv")
+    # With --epoch, the reference is that epoch's own recorded log-odds, not the selected
+    # checkpoint's: an intermediate adapter is a different model and would fail a self-check against
+    # jev_qlora_preds_*.csv. Keeping the check pointed at the right reference preserves it rather
+    # than weakening it to accommodate the new mode.
+    if epoch is None:
+        stored = pd.read_csv(f"results/jev_qlora_preds_{tag}.csv")
+    else:
+        ep = pd.read_csv(f"results/jev_qlora_epochs_{tag}.csv")
+        stored = ep[ep.epoch == epoch].drop(columns=["epoch"])
+        if stored.empty:
+            raise SystemExit(f"no epoch {epoch} rows in results/jev_qlora_epochs_{tag}.csv")
+    label = tag if epoch is None else f"{tag}_ep{epoch}"
 
     base, tok = load_qwen_4bit()
     rows = []
     # See run_jev_qlora's --seed-start: a confirmation stage scores exactly its own seeds, so its
     # output file never mixes confirmation folds with the development folds that chose the arm.
     for seed in range(seed_start, seeds):
-        ckpt = os.path.join(ckpt_root, f"jev_qlora_{tag}", f"seed{seed}")
+        ckpt = os.path.join(ckpt_root, f"jev_qlora_{tag}",
+                            f"seed{seed}" if epoch is None else f"seed{seed}_ep{epoch}")
         if no_adapter:
             # The base-model control: is the instability something fine-tuning introduced, or
             # something it inherited? Same folds, same prompts, no LoRA. The self-check is skipped
@@ -111,7 +123,7 @@ def main(tag, seeds, variants, fold, ckpt_root, no_adapter=False, out=OUT,
               f" on {len(idx)} molecules (max |diff| vs stored {np.nanmax(gap):.4f})", flush=True)
 
         for j, s in enumerate(fold_smiles):
-            rows.append({"seed": seed, "arm": tag, "family": family,
+            rows.append({"seed": seed, "arm": label, "family": family,
                          "smiles": s, "variant": 0, "variant_smiles": s,
                          "y": int(y[idx][j]), "logodds": float(canon_lo[j]),
                          "named": isinstance(names.get(s), str)})
@@ -133,7 +145,7 @@ def main(tag, seeds, variants, fold, ckpt_root, no_adapter=False, out=OUT,
         for (j, v), lo in zip(flat, vlo):
             seen[j] = seen.get(j, 0) + 1
             s = fold_smiles[j]
-            rows.append({"seed": seed, "arm": tag, "family": family,
+            rows.append({"seed": seed, "arm": label, "family": family,
                          "smiles": s, "variant": seen[j], "variant_smiles": v,
                          "y": int(y[idx][j]), "logodds": float(lo),
                          "named": isinstance(names.get(s), str)})
@@ -170,6 +182,9 @@ if __name__ == "__main__":
     ap.add_argument("--eval-seed", type=int, default=0)
     ap.add_argument("--seed-start", type=int, default=0,
                     help="first seed to score; --seed-start 3 --seeds 8 scores seeds 3-7")
+    ap.add_argument("--epoch", type=int, default=None,
+                    help="score the seed{N}_ep{E} intermediate adapter instead of the selected "
+                         "one, for matched-epoch invariance; rows are labelled {tag}_ep{E}")
     a = ap.parse_args()
     main(a.tag, a.seeds, a.variants, a.fold, os.path.expanduser(a.ckpt_root),
-         a.no_adapter, a.out, a.policy, a.family, a.eval_seed, a.seed_start)
+         a.no_adapter, a.out, a.policy, a.family, a.eval_seed, a.seed_start, a.epoch)

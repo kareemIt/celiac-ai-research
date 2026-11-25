@@ -126,6 +126,19 @@ improving the predictions. **No further GPU spending on this arm is justified.**
   control on 5/5 seeds, which plausibly explains why a ranking gain coexists with a decision-level
   loss. **Arm E is not promoted. No criterion was adjusted and nothing else was tried on seeds
   3–7.**
+- [`docs/smiles_aug_stage3_design_2026-11-24.md`](docs/smiles_aug_stage3_design_2026-11-24.md) — the
+  diagnostic design: a cheap step A gating an expensive step B. **Step A approved and run; step B is
+  not approved.**
+- [`docs/smiles_aug_stage3a_2026-11-24.md`](docs/smiles_aug_stage3a_2026-11-24.md) — **the
+  invariance is at epoch 1, and the selection rule trains it away.** Both step-A criteria come back
+  negative (A1 inconclusive at 4/10 vs 6/10 deciles, A2 not met at 1/5), but the epoch curve answers
+  the question anyway: canonical AUROC rises monotonically across epochs (0.796 → 0.820 → 0.849)
+  while Spearman falls monotonically (0.896 → 0.801 → 0.757). At epoch 1 arm E2 flips on 5.9% of
+  molecules against the control's 16.8% with a confident-half flip rate of 0.001 — and pays 0.039
+  canonical AUROC for it. A matched-epoch comparison that turned out to be free shows Spearman
+  reproducing on **4/5** seeds, against 1/5 at the selected checkpoints, so part of stage 2's
+  Spearman failure is a checkpoint-selection artifact; flip rate stays at 2/5. **Diagnostic only;
+  seeds 8–12 remain the only unused confirmation folds.**
 
 **Where it was heading**
 - [`docs/experimental_plan.md`](docs/experimental_plan.md) — the preregistered 16-compound study
@@ -207,11 +220,13 @@ justified.**
 ```bash
 cd ~/projects/celiac-ai-research
 bash scripts/setup_env.sh && source .venv/bin/activate
-pytest                                  # 1,212 tests, ~6 min
+pytest                                  # 1,219 tests, ~6 min
 python scripts/check_paper.py           # 418 paper values recomputed from results/
 python scripts/check_smiles_aug_report.py          # 53 pilot values recomputed from results/
 python scripts/check_smiles_aug_stage1_report.py   # 89 stage-1 values recomputed from results/
 python scripts/check_smiles_aug_stage2_report.py   # 62 stage-2 values recomputed from results/
+python scripts/check_smiles_aug_stage3a_report.py  # 54 stage-3 step-A values recomputed
+python scripts/analyse_confidence_strata.py        # the step-A1 stratified flip rate, zero GPU
 python scripts/check_smiles_aug_budget.py          # 90 budget-integrity checks on the stage-1 arms
 python scripts/check_smiles_aug_budget.py --arms smilesaug_E2 --seeds 8 --control tg2v2_det20
 #                                                 # 48 of the same checks on the stage-2 arm

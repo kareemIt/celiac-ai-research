@@ -344,7 +344,10 @@ if __name__ == "__main__":
     ap.add_argument("--arms", default="smilesaug_A,smilesaug_B,smilesaug_C")
     ap.add_argument("--prefix", default=DEFAULT_PREFIX,
                     help="output file prefix; the default writes the k=4 pilot's committed tables")
-    ap.add_argument("--criteria", default="pilot", choices=["pilot", "stage1", "stage2"],
+    # "none" exists for the stage-3 epoch curve: printing the pilot's absolute targets, or stage 2's
+    # confirmation criteria, against intermediate checkpoints would attach a prespecified verdict to
+    # a comparison it was never written for.
+    ap.add_argument("--criteria", default="pilot", choices=["pilot", "stage1", "stage2", "none"],
                     help="which prespecified criteria to print; 'stage1' is the budget-neutral "
                          "design's four promotion criteria and 'stage2' its two confirmation "
                          "criteria, both paired against the control arm")
