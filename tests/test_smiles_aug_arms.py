@@ -371,3 +371,57 @@ def test_a1_refuses_a_verdict_on_an_empty_table():
     """No strata means no evidence; it must not read as a legitimate 'inconclusive'."""
     import pandas as pd
     assert _strata_mod().verdict(pd.DataFrame({"delta": []}))[0] == "NOT EVALUABLE"
+
+
+def _matched_mod():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "matched", ROOT / "scripts" / "analyse_matched_epoch.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _cells(arm_flip, ctl_flip, arm_sp, ctl_sp):
+    import pandas as pd
+    return pd.DataFrame({"arm_flip": arm_flip, "ctl_flip": ctl_flip,
+                         "arm_spearman": arm_sp, "ctl_spearman": ctl_sp})
+
+
+def test_stage3b_supported_when_both_counts_clear_ten_of_fifteen():
+    mod = _matched_mod()
+    v = {n: ok for n, ok, _ in mod.verdicts(
+        _cells([0.1] * 15, [0.3] * 15, [0.9] * 15, [0.7] * 15))}
+    assert all(v.values()), v
+
+
+def test_stage3b_fails_at_nine_of_fifteen():
+    """10/15 is the rule; 9 must not round up to a pass."""
+    mod = _matched_mod()
+    flip = [0.1] * 9 + [0.9] * 6
+    sp = [0.9] * 9 + [0.1] * 6
+    v = {n: ok for n, ok, _ in mod.verdicts(_cells(flip, [0.3] * 15, sp, [0.7] * 15))}
+    assert not any(v.values()), v
+
+
+def test_stage3b_reports_a_split_verdict_rather_than_averaging_it():
+    """Flip rate passing while Spearman fails is two verdicts, not one blended call."""
+    mod = _matched_mod()
+    sp = [0.9] * 5 + [0.1] * 10
+    out = mod.verdicts(_cells([0.1] * 15, [0.3] * 15, sp, [0.7] * 15))
+    v = {n: ok for n, ok, _ in out}
+    assert list(v.values()) == [True, False], v
+
+
+def test_stage3b_refuses_to_rescale_its_counts_to_a_different_cell_total():
+    mod = _matched_mod()
+    out = mod.verdicts(_cells([0.1] * 12, [0.3] * 12, [0.9] * 12, [0.7] * 12))
+    assert [n for n, _, _ in out] == ["cell count"]
+    assert out[0][1] is False
+
+
+def test_stage3b_ties_do_not_count_as_improvements():
+    """Equal flip rates are not the arm flipping less; strict inequality is the rule."""
+    mod = _matched_mod()
+    out = mod.verdicts(_cells([0.3] * 15, [0.3] * 15, [0.7] * 15, [0.7] * 15))
+    assert not any(ok for _, ok, _ in out)

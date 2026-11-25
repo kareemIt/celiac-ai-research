@@ -96,10 +96,18 @@ to the configuration.
 per-epoch adapters were requested. Stage 2 could not make it, because the control predates that
 change and kept only its selected adapter.
 
-**Matched controls.** This step *is* the control, and it needs training: the canonical arm
-(`--aug-mode substitute --aug-canonical-p 1.0`, which reproduced `tg2v2_det20` bit-for-bit on seeds
-0-2 at stage 1) retrained on seeds 3-7 with `--epoch-adapters`, under its own tag
-`smilesaug_A2`.
+**Matched controls.** This step *is* the control, and it needs training: the canonical arm retrained
+on seeds 3-7 with per-epoch adapters, under its own tag `smilesaug_A2`.
+
+> **Corrected 2026-11-25, before the run.** This section first named
+> `--aug-mode substitute --aug-canonical-p 1.0` as the configuration that "reproduced `tg2v2_det20`
+> bit-for-bit on seeds 0-2". That is wrong. The provenance sidecars show stage 1's arm A, and the
+> `smilesaug_Acheck` verification run, both trained with `aug_mode: null` -- the plain unaugmented
+> path, which is what canonical share 100% means. Substitute mode with `canonical_p = 1.0` has never
+> been checked against `det20`, and stage 1 observed that the augmentation path consumes a different
+> number of RNG draws, so it may well not reproduce it. The control is therefore trained with
+> `aug_mode` unset, the configuration that demonstrably matches `det20` to 0.000000 on seeds 0-2 --
+> which is also the only way the integrity gate below can mean what it claims.
 
 > **Built-in integrity gate.** Because that configuration reproduced `det20` exactly on seeds 0-2,
 > the retrain must reproduce `det20`'s seeds 3-7 as well: the same selected epochs (1,2,2,2,1) and
