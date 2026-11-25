@@ -7,6 +7,11 @@ __pycache__/
 # data, weights, outputs
 data/raw/
 data/processed/
+# data/discovery/ is deliberately NOT ignored. It is 4 MB in total against data/raw's 169 MB, it is
+# the discovery phase's own versioned dataset rather than a bulk download, and
+# scripts/check_discovery_report.py reads it -- so a fresh checkout can verify every count in
+# docs/discovery_feasibility_2026-11-25.md without network access. If a later pull grows it past
+# tens of MB, ignore data/discovery/raw/ and keep data/discovery/processed/.
 checkpoints/
 # track the per-seed result tables (small, and the record of every experiment); not logs or arrays
 results/*

@@ -17,6 +17,20 @@ TG2 and three were reproduced on two unrelated targets.
 Two of our own positive findings were withdrawn after auditing. That is the point of the project,
 not an embarrassment to it.
 
+## Two phases, kept apart
+
+**The evaluation phase is closed** (2026-11-25). `docs/paper.md` is at revision 6, the LLM and
+SMILES-augmentation threads are finished and written up, and no further GPU work on it is planned.
+
+**A drug-discovery phase has started**, with its own data, its own versioning and its own
+directory — the objective is candidate molecules that inhibit human TG2, not benchmark scores.
+Start at [`docs/discovery_feasibility_2026-11-25.md`](docs/discovery_feasibility_2026-11-25.md):
+it reports what new experimental data exists (304 new human TG2 molecules, 190 of them
+quantitatively labelled, almost all from BindingDB and from measurement types the evaluation
+pipeline excludes — ChEMBL has **no** new human TG2 records), what can be modelled on it, and a
+staged roadmap **awaiting approval**. Nothing in it has been trained or screened. Its data is in
+`data/discovery/`, versioned `v1`, and `data/raw/` was not written to.
+
 ## Read in this order
 
 | | document | what it is |
@@ -100,7 +114,12 @@ p = 0.007) belongs to the superseded 631 set and does not survive. Four remedies
 2026-11-16/18 and four failed; the only thing that worked repairs the probabilities without
 improving the predictions. **No further GPU spending on this arm is justified.**
 
-**The representation question, open and awaiting review**
+**The representation question — closed 2026-11-25, and now in the manuscript as §5.26.** The whole
+thread below is folded into `docs/paper.md` §5.26 (plus §7.1, §8, §9 and §10.1), the manuscript is
+at revision 6, and the experimental phase of the project is over: no stage 4, no further
+augmentation arm, no checkpoint-selection experiment, and no retrospective illustration of a
+selection rule. Everything below is kept as the record of how it was reached. Read §5.26 first if
+you only want the conclusions.
 - [`docs/qwen_smiles_invariance_2026-11-23.md`](docs/qwen_smiles_invariance_2026-11-23.md) — the
   measurement: fine-tuning *introduced* the instability, it did not inherit it
 - [`docs/smiles_aug_pilot_2026-11-24.md`](docs/smiles_aug_pilot_2026-11-24.md) — the three-arm
@@ -151,10 +170,14 @@ improving the predictions. **No further GPU spending on this arm is justified.**
   seeds, the control's on 0/5. Stage 2's 0.66× confidence gap is itself a late-checkpoint property
   (0.914 at epoch 1). **Nothing promoted.**
 - [`docs/smiles_aug_stage4_design_2026-11-25.md`](docs/smiles_aug_stage4_design_2026-11-25.md) — a
-  reliability-aware checkpoint-selection design, **proposed with a recommendation not to run it.**
+  reliability-aware checkpoint-selection design, **proposed with a recommendation not to run it —
+  and on 2026-11-25 that recommendation was accepted, closing the augmentation line of work.**
   The audit it required found that **there are no unused confirmation folds**: the committed control
-  `tg2v2_det20` has results on all twenty seeds, so the repeated claim in the stage 2, stage-3
-  design, step-A and step-B reports that "seeds 8–12 remain unused" is false. It also found the
+  `tg2v2_det20` has results on all twenty seeds, so the repeated claim in the stage-3
+  design, step-A and step-B reports that "seeds 8–12 remain unused" is false. (Those three reports
+  now carry dated correction blocks. The stage-4 document's own §10 names stage 2 as a fourth
+  place; it is not — stage 2 never made the claim, and it carries no correction block for that
+  reason.) It also found the
   scaffold test folds overlap (seeds 8–12's union is 48% molecules already used as test data), and
   that no validation-fold invariance exists anywhere, so such a rule needs new training plus new
   inference (~5.9 GPU-h, or ~11–12 to test it properly). It does confirm the evaluation spellings
@@ -242,13 +265,16 @@ justified.**
 cd ~/projects/celiac-ai-research
 bash scripts/setup_env.sh && source .venv/bin/activate
 pytest                                  # 1,226 tests, ~6 min
-python scripts/check_paper.py           # 418 paper values recomputed from results/
+python scripts/check_paper.py           # 467 paper values recomputed from results/
 python scripts/check_smiles_aug_report.py          # 53 pilot values recomputed from results/
 python scripts/check_smiles_aug_stage1_report.py   # 89 stage-1 values recomputed from results/
 python scripts/check_smiles_aug_stage2_report.py   # 62 stage-2 values recomputed from results/
 python scripts/check_smiles_aug_stage3a_report.py  # 54 stage-3 step-A values recomputed
 python scripts/check_smiles_aug_stage3b_report.py  # 41 stage-3 step-B values recomputed
 python scripts/check_stage3b_gate.py               # 16 checks: the retrained control == det20
+python scripts/check_discovery_report.py           # 24 discovery-report counts recomputed
+python scripts/audit_discovery_sources.py          # the discovery data audit, zero GPU
+python scripts/audit_stereo_duplicates.py          # the 512-constitution finding and its leakage check
 python scripts/analyse_matched_epoch.py            # the 15-cell matched-epoch verdicts
 python scripts/analyse_confidence_strata.py        # the step-A1 stratified flip rate, zero GPU
 python scripts/check_smiles_aug_budget.py          # 90 budget-integrity checks on the stage-1 arms
@@ -256,7 +282,7 @@ python scripts/check_smiles_aug_budget.py --arms smilesaug_E2 --seeds 8 --contro
 #                                                 # 48 of the same checks on the stage-2 arm
 ```
 
-All four counts were last confirmed on 2026-11-24, after stage 1.
+Every count above was last confirmed on 2026-11-25, after the paper's revision 6.
 
 There are **two copies of this repository**, and only one of them can run anything. The Linux copy
 above (WSL Ubuntu-22.04, `~/projects/celiac-ai-research`) owns the only working environment —

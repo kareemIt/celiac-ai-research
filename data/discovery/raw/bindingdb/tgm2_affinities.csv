@@ -1,0 +1,833 @@
+target_name,uniprot,query,monomerid,smile,affinity_type,affinity,pmid,doi
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,59173,O=C(N[C@@H](CCc1ccccc1)C(=O)NCC1CC(Br)=NO1)OCc1ccccc1,Ki,740000,15850984,10.1016/j.chembiol.2005.02.007
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,59174,O=C(N[C@@H](CCc1ccc(O)cc1)C(=O)NCC1CC(Br)=NO1)OCc1ccccc1,Ki,420000,15850984,10.1016/j.chembiol.2005.02.007
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,59175,O=C(N[C@@H](CCc1ccc(F)cc1)C(=O)NCC1CC(Br)=NO1)OCc1ccccc1,Ki,430000,15850984,10.1016/j.chembiol.2005.02.007
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,59176,O=C(N[C@@H](CCc1cccc(F)c1)C(=O)NCC1CC(Br)=NO1)OCc1ccccc1,Ki,390000,15850984,10.1016/j.chembiol.2005.02.007
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,59177,O=C(N[C@@H](Cc1c[nH]c2ccc(O)cc12)C(=O)NCC1CC(Br)=NO1)OCc1ccccc1,Ki,310000,15850984,10.1016/j.chembiol.2005.02.007
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,59177,O=C(N[C@@H](Cc1c[nH]c2ccc(O)cc12)C(=O)NCC1CC(Br)=NO1)OCc1ccccc1,Ki,110000,15850984,10.1016/j.chembiol.2005.02.007
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,59179,O=C(C[C@H](NC(=O)OCc1ccccc1)C(=O)NCC1CC(Br)=NO1)NCc1ccccc1,Ki,240000,15850984,10.1016/j.chembiol.2005.02.007
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,59180,O=C(N[C@@H](Cc1ccccc1)C(=O)NCC1CC(Br)=NO1)OCc1ccccc1,Ki,310000,15850984,10.1016/j.chembiol.2005.02.007
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,59181,C[C@H](NC(=O)OCc1ccccc1)C(=O)NCC1CC(Br)=NO1,Ki,910000,15850984,10.1016/j.chembiol.2005.02.007
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,59182,O=C(N[C@@H](Cc1ccccc1)C(=O)OCC1CC(Br)=NO1)OCc1ccccc1,Ki,1300000,15850984,10.1016/j.chembiol.2005.02.007
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,59183,CN(CC1CC(Br)=NO1)C(=O)[C@H](Cc1ccccc1)NC(=O)OCc1ccccc1,Ki,260000,15850984,10.1016/j.chembiol.2005.02.007
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,59184,CC(=O)N[C@@H](Cc1ccccc1)C(=O)NCC1CC(Br)=NO1,Ki,2700000,15850984,10.1016/j.chembiol.2005.02.007
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,59185,O=C(N[C@@H](Cc1ccc(O)cc1)C(=O)NCC1CC(Br)=NO1)Oc1ccncc1,Ki,81000,15850984,10.1016/j.chembiol.2005.02.007
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,59186,O=C(N[C@@H](Cc1ccccc1)C(=O)NCC1CC(Br)=NO1)Oc1cccnc1,Ki,78000,15850984,10.1016/j.chembiol.2005.02.007
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,59187,O=C(N[C@@H](Cc1ccccc1)C(=O)NCC1CC(Br)=NO1)OCCc1ccccc1,Ki,61000,15850984,10.1016/j.chembiol.2005.02.007
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,59188,O=C(N[C@@H](Cc1ccccc1)C(=O)NCC1CC(Br)=NO1)Oc1ccc2ccccc2c1,Ki,43000,15850984,10.1016/j.chembiol.2005.02.007
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,59189,O=C(N[C@@H](Cc1ccccc1)C(=O)NCC1CC(Br)=NO1)OCC1=Cc2ccccc2S1(=O)=O,Ki,87000,15850984,10.1016/j.chembiol.2005.02.007
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,59190,O=C(N[C@@H](Cc1c[nH]c2ccc(O)cc12)C(=O)NCC1CC(Br)=NO1)OCC1=Cc2ccccc2S1(=O)=O,Ki,79000,15850984,10.1016/j.chembiol.2005.02.007
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50200145,O=C(NC(Cc1c[nH]c2ccc(F)cc12)C(=O)NCC1CC(Br)=NO1)OCc1cnc2ccccc2c1,Ki,18000,17149878,10.1021/jm060839a
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50200146,COc1ccc2[nH]cc(CC(NC(=O)OCc3cnc4ccccc4c3)C(=O)NCC3CC(Br)=NO3)c2c1,Ki,51000,17149878,10.1021/jm060839a
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50200147,O=C(NC(Cc1c[nH]c2ncccc12)C(=O)NCC1CC(Br)=NO1)OCc1ccccc1,Ki,22000,17149878,10.1021/jm060839a
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50200148,O=C(N[C@@H](Cc1ccc(O)cc1)C(=O)NC[C@@H]1CC(Br)=NO1)OCc1ccccc1,Ki,68000,17149878,10.1021/jm060839a
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50200150,BrC1=NOC(CNC(=O)C2Cc3ccccc3N2C(=O)OCc2ccccc2)C1 |t:1|,Ki,138000,17149878,10.1021/jm060839a
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50200149,O=C(NC(Cc1c[nH]c2ccc(F)cc12)C(=O)NCC1CC(Br)=NO1)OCc1ccccc1,Ki,19000,17149878,10.1021/jm060839a
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50200152,O=C(N[C@@H](Cc1c[nH]c2ccc(F)cc12)C(=O)NC[C@@H]1CC(Br)=NO1)OCc1cnc2ccccc2c1,Ki,1300,17149878,10.1021/jm060839a
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50200151,O=C(N[C@@H](Cc1ccc(O)cc1)C(=O)NC[C@@H]1CC(Br)=NO1)OCc1cnc2ccccc2c1,Ki,30000,17149878,10.1021/jm060839a
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50200153,O=C(NC(Cc1c[nH]c2ccc(O)cc12)C(=O)NCC1CC(Br)=NO1)OCc1cnc2ccccc2c1,Ki,34000,17149878,10.1021/jm060839a
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50200154,O=C(NC(Cc1c[nH]c2cc(F)ccc12)C(=O)NCC1CC(Br)=NO1)OCc1ccccc1,Ki,18000,17149878,10.1021/jm060839a
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50200155,O=C(N[C@@H](Cc1c[nH]c2ccc(F)cc12)C(=O)NCC1CC(Br)=NO1)OCc1cnc2ccccc2c1,Ki,4000,17149878,10.1021/jm060839a
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50200157,O=C(OCc1ccc2ccccc2n1)[C@@H]1CCCN1C(=O)NCC1CC(Br)=NO1,Ki,62000,17149878,10.1021/jm060839a
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50200156,O=C(NC[C@@H]1CC(Br)=NO1)[C@@H]1CCCN1C(=O)OCc1cnc2ccccc2c1,Ki,11000,17149878,10.1021/jm060839a
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50200158,O=C(NC(Cc1c[nH]c2cccc(F)c12)C(=O)NCC1CC(Br)=NO1)OCc1ccccc1,Ki,99000,17149878,10.1021/jm060839a
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50200159,O=C(N[C@@H](Cc1ccc(O)cc1)C(=O)NCC1CC(Br)=NO1)OCc1cnc2ccccc2c1,Ki,41000,17149878,10.1021/jm060839a
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50216771,CC(C)C[C@H](NC(=O)[C@H](CCNC(=O)C=O)NC(=O)[C@@H]1CCCN1C(=O)[C@H](CCC(N)=O)NC(=O)[C@@H]1CCCN1)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1ccccc1)C(O)=O,Ki,40000,17590341,10.1016/j.bmc.2007.06.020
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50216772,CC(C)C[C@H](NC(=O)[C@H](CNC(=O)C=O)NC(=O)[C@@H]1CCCN1C(=O)[C@H](CCC(N)=O)NC(=O)[C@@H]1CCCN1)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1ccccc1)C(O)=O,Ki,300000,17590341,10.1016/j.bmc.2007.06.020
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50216777,CC(C)C[C@H](NC(=O)[C@H](CCCNC(=O)C=O)NC(=O)[C@@H]1CCCN1C(=O)[C@H](CCC(N)=O)NC(=O)[C@@H]1CCCN1)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1ccccc1)C(O)=O,Ki,200000,17590341,10.1016/j.bmc.2007.06.020
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342569,O=C(\C=C1\C(=O)Nc2ccccc12)c1cccnc1,Ki,86000,26004580,10.1016/j.bmcl.2015.05.006
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342590,Clc1cccc2N(C(=O)\C(=C\C(=O)c3cccnc3)c12)c1ccccc1,Ki,9100,26004580,10.1016/j.bmcl.2015.05.006
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342582,Clc1ccc(cc1)C(=O)\C=C1\C(=O)Nc2cccc(Cl)c12,Ki,47000,26004580,10.1016/j.bmcl.2015.05.006
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342583,COc1ccccc1C(=O)\C=C1\C(=O)Nc2cccc(Cl)c12,Ki,3300,26004580,10.1016/j.bmcl.2015.05.006
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,81791,Nc1nc2c(ncn2[C@@H]2O[C@H](COP(=O)(O)OP(=O)(O)NP(=O)(O)O)[C@@H](O)[C@H]2O)c(=O)[nH]1,Ki,27000,26004580,10.1016/j.bmcl.2015.05.006
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342557,O=C1Nc2ccc(Oc3ccc4NC(=O)C(=O)c4c3)cc2C1=O,Ki,3000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342558,O=C1Nc2ccc(Cc3ccc4NC(=O)C(=O)c4c3)cc2C1=O,Ki,15000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342559,Cc1cc(C)c(CN2C(=O)C(=O)c3ccccc23)cc1CN1C(=O)C(=O)c2ccccc12,Ki,11000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342560,O=C1N(CN2C(=O)C(=O)c3ccccc23)c2ccccc2C1=O,Ki,10000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342561,O=C1Nc2ccccc2\C1=C1/C(=O)Nc2ccccc12,Ki,41000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50132009,CC(=O)C=C1C(=O)Nc2ccccc12 |w:3.2|,Ki,10000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342562,CC(=O)C=C1C(=O)Nc2cccc(Cl)c12 |w:3.2|,Ki,700,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342563,CC(=O)C=C1C(=O)Nc2ccc(Cl)cc12 |w:3.2|,Ki,900,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342564,CC(=O)C=C1C(=O)Nc2cc(F)ccc12 |w:3.2|,Ki,5400,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342565,Clc1cccc2NC(=O)\C(=C\C(=O)c3cccnc3)c12,Ki,1300,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342566,Clc1cccc2NC(=O)\C(=C\C(=O)c3ccccc3)c12,Ki,3300,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342567,CN1C(=O)\C(=C\C(=O)c2cccnc2)c2c1cccc2Cl,Ki,4000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342568,Clc1cccc2N(Cc3ccccc3)C(=O)\C(=C\C(=O)c3cccnc3)c12,Ki,410,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342569,O=C(\C=C1\C(=O)Nc2ccccc12)c1cccnc1,Ki,12000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342570,Brc1cccc2NC(=O)\C(=C\C(=O)c3cccnc3)c12,Ki,400,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342571,Brc1ccc2NC(=O)\C(=C\C(=O)c3cccnc3)c2c1,Ki,3000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342553,Clc1ccc2\C(=C/C(=O)c3cccnc3)C(=O)Nc2c1,Ki,5300,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342568,Clc1cccc2N(Cc3ccccc3)C(=O)\C(=C\C(=O)c3cccnc3)c12,Ki,1000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342570,Brc1cccc2NC(=O)\C(=C\C(=O)c3cccnc3)c12,Ki,250,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342571,Brc1ccc2NC(=O)\C(=C\C(=O)c3cccnc3)c2c1,Ki,680,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241214,NC(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,Ki,35100,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241215,CN(C)c1cccc2c(cccc12)S(=O)(=O)NCCCNC(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,Ki,30500,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241216,CN(C)c1cccc2c(cccc12)S(=O)(=O)NCCNC(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,Ki,23500,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400618,OC(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,Ki,60300,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241217,CN(C)c1cccc2c(cccc12)S(=O)(=O)NCCOCCOCCNC(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,Ki,33900,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241218,CN(C)c1cccc2c(cccc12)S(=O)(=O)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,Ki,12900,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241219,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(CC1)S(=O)(=O)c1cccc2ccccc12 |r|,Ki,10400,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241220,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(CC1)S(=O)(=O)c1ccc2ccccc2c1 |r|,Ki,6700,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241223,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(CC1)S(=O)(=O)Cc1ccccc1 |r|,Ki,14700,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241224,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(CC1)S(=O)(=O)C1CCCCC1 |r|,Ki,11000,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241225,CC(C)S(=O)(=O)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,Ki,9100,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241226,CS(=O)(=O)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,Ki,6400,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241227,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(CC1)S(=O)(=O)c1cccs1 |r|,Ki,40100,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241228,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12 |r|,Ki,8900,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241229,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(CC1)C(=O)c1ccccc1 |r|,Ki,36600,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241230,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(CC1)C(=O)Cc1ccccc1 |r|,Ki,20000,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241231,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(CC1)C(=O)c1ccccn1 |r|,Ki,32100,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241232,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(CC1)C(=O)c1cccnc1 |r|,Ki,23400,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241233,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(CC1)C(=O)c1ccncc1 |r|,Ki,38700,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400625,Clc1ccccc1N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,Ki,17400,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400644,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCOCC1 |r|,Ki,28900,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241234,Oc1ccc2cc(C(=O)N3CCN(CC3)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc3ccccc3)c(=O)oc2c1 |r|,Ki,11200,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241235,OC(=O)CNC(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,Ki,48100,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241236,COC(=O)CNC(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,Ki,40000,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241237,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(CC1)S(=O)(=O)c1ccccc1 |r|,Ki,8800,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241238,CCS(=O)(=O)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,Ki,36000,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241239,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(CC1)C(=O)c1ccc2ccccc2c1 |r|,Ki,13400,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241240,CC(=O)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,Ki,52100,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241241,CN(C)c1cccc2c(cccc12)S(=O)(=O)NCCCCNC(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,Ki,27100,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241246,CN(C)c1cccc2c(cccc12)S(=O)(=O)N1CCN(CC1)C(=O)[C@H](CCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,Ki,47700,28858494,10.1021/acs.jmedchem.7b01070
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50326016,Nc1c(C(=O)c2ccccc2)sc2[nH]c(=O)c(C(=O)O)cc12,Ki,100000,17948018,10.1038/nchembio.2007.43
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461607,Fc1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,Ki,6280,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461608,Brc1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,Ki,5650,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400621,Cc1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,Ki,5730,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461609,Clc1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,Ki,4430,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461610,Ic1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,Ki,2920,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461611,C=CC(=O)NCCCC[C@H](NC(=O)Cc1ccccc1)C(=O)N1CCN(CC1)c1cccc(n1)-c1ccccc1 |r|,Ki,7760,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461612,[O-][N+](=O)c1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,Ki,2260,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461613,CCC(=O)NCCCC[C@H](NC(=O)Cc1ccccc1)C(=O)N1CCN(CC1)c1cccc(C)n1 |r|,Ki,64300,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461614,CCN(CC)c1ccc2c(-c3ccccc3C(=O)N3CCC(CC3)C(=O)NCCCCCN)c3ccc(cc3oc2c1)=[N+](CC)CC,Ki,6810,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461615,[O-][N+](=O)c1ccc(cn1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,Ki,2450,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461616,COC(=O)c1ccc(cn1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,Ki,7120,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461617,C=CC(=O)NCCCC[C@H](NC(=O)Cc1ccccc1)C(=O)N1CCN(CC1)c1ccncc1 |r|,Ki,2550,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461618,Cc1cccc(c1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,Ki,7550,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461619,[O-][N+](=O)c1ccc(cc1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,Ki,2520,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461620,Cc1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1cccs1 |r|,Ki,5560,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461621,Cc1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1F |r|,Ki,4490,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461622,[O-][N+](=O)c1ccc(cn1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccc(F)cc1 |r|,Ki,5020,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461623,[O-][N+](=O)c1ccc(cn1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)c1ccc(F)cc1 |r|,Ki,14000,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461624,[O-][N+](=O)c1ccc(cc1)C(=O)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,Ki,7710,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461625,[O-][N+](=O)c1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1F |r|,Ki,1980,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461627,Fc1ccc(cn1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,Ki,10900,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461628,FC(F)(F)C(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N1CCN(CC1)c1cccc(n1)-c1ccccc1 |r|,Ki,14300,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461630,FC(F)(F)c1ccc(cn1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,Ki,6770,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461629,FCCOc1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,Ki,7320,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461631,C=CC(=O)NCCCC[C@H](NC(=O)Cc1ccccc1)C(=O)N1CCN(CC1)c1ccccn1 |r|,Ki,8420,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461626,CC(C)(C)c1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,Ki,3500,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461632,CCC(=O)NCCCC[C@H](NC(=O)Cc1ccccc1)C(=O)N1CCN(CC1)c1ccc(nc1)[N+]([O-])=O |r|,Ki,15000,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461633,C=CC(=O)NCCCC[C@H](NC(=O)Cc1ccccc1)C(=O)N1CCN(CC1)c1cccnc1 |r|,Ki,2600,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461634,Fc1ccc(cc1)C(=O)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,Ki,13400,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461635,NC(=O)c1ccc(cn1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,Ki,5720,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461636,Fc1ccc(CN2CCN(CC2)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc2ccccc2)cc1 |r|,Ki,7600,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461637,[O-][N+](=O)c1ccc(cn1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Nc1ccccc1 |r|,Ki,7960,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50589233,C=CC(=O)NCC(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,25000,35647547,10.7270/Q23F4TMJ
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50589234,C=CC(=O)NCCC(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,51600,35647547,10.7270/Q23F4TMJ
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50589235,C=CC(=O)NCCCC(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,134000,35647547,10.7270/Q23F4TMJ
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50589236,C=CC(=O)NCCCCC(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,141900,35647547,10.7270/Q23F4TMJ
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50589237,C=CC(=O)NCCCCCC(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,109300,35647547,10.7270/Q23F4TMJ
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185173,C=CC(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,Ki,3200,35647547,10.7270/Q23F4TMJ
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50589238,C=CC(=O)NCCCCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,Ki,4500,35647547,10.7270/Q23F4TMJ
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50589239,C=CC(=O)NCCCCCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,Ki,38000,35647547,10.7270/Q23F4TMJ
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185181,CN(C)c1cccc2c(cccc12)S(=O)(=O)N1CCN(CC1)C(=O)CNC(=O)C=C,Ki,1490,35647547,10.7270/Q23F4TMJ
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50589240,CN(C)c1cccc2c(cccc12)S(=O)(=O)N1CCN(CC1)C(=O)CCNC(=O)C=C,Ki,64500,35647547,10.7270/Q23F4TMJ
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50589241,CN(C)c1cccc2c(cccc12)S(=O)(=O)N1CCN(CC1)C(=O)CCCNC(=O)C=C,Ki,74200,35647547,10.7270/Q23F4TMJ
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50589242,CN(C)c1cccc2c(cccc12)S(=O)(=O)N1CCN(CC1)C(=O)CCCCNC(=O)C=C,Ki,42000,35647547,10.7270/Q23F4TMJ
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50589243,CN(C)c1cccc2c(cccc12)S(=O)(=O)N1CCN(CC1)C(=O)CCCCCNC(=O)C=C,Ki,27400,35647547,10.7270/Q23F4TMJ
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50589244,C=CC(=O)NCC(=O)N1CCN(CC1)S(=O)(=O)c1cccc2ccccc12,Ki,6510,35647547,10.7270/Q23F4TMJ
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461633,C=CC(=O)NCCCC[C@H](NC(=O)Cc1ccccc1)C(=O)N1CCN(CC1)c1cccnc1 |r|,Ki,2600,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241218,CN(C)c1cccc2c(cccc12)S(=O)(=O)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,Ki,3800,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241217,CN(C)c1cccc2c(cccc12)S(=O)(=O)NCCOCCOCCNC(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,Ki,29000,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241228,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12 |r|,Ki,4800,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603618,C=CC(=O)NCCCC[C@H](NC(=O)c1ccccn1)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,41400,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603619,C=CC(=O)NCCCC[C@H](NC(=O)c1cccnc1)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,25400,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603620,C=CC(=O)NCCCC[C@H](NC(=O)c1ccncc1)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,19300,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603621,Cn1ccnc1C(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,15700,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603622,Cn1cncc1C(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,22300,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603623,Cn1cnc(c1)C(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,28700,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603624,C=CC(=O)NCCCC[C@H](NC(=O)C1C2CC3CC(C2)CC1C3)C(=O)N1CCN(C(=O)c2cccc3ccccc23)CC1,Ki,15300,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603625,C=CC(=O)NCCCC[C@H](NC(=O)CC1CCCCC1)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,12200,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603626,C=CC(=O)NCCCC[C@H](NC(=O)C1CCCCC1)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,9900,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603627,C=CC(=O)NCCCC[C@H](NC(=O)C1CC1)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,10600,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603628,CC(C)(C)C(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,8800,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603629,CC(C)CC(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,9700,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603630,CC(C)C(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,9900,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603631,CCC(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,5100,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603632,CC(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,33000,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603633,C=CC(=O)NCCCC[C@H](NC(=O)c1ccccc1)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,27600,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603634,Fc1ccccc1C(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,10000,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603635,Fc1cccc(c1)C(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,13400,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603636,Fc1ccc(cc1)C(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,16200,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603637,C=CC(=O)NCCCC[C@H](NC(=O)c1ccc2ccccc2c1)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,8000,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603638,C=CC(=O)NCCCC[C@H](NC(=O)c1cccc2ccccc12)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,20300,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603639,C=CC(=O)NCCCC[C@H](NC(=O)Cc1ccccc1)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,4100,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603640,C=CC(=O)NCCCC[C@H](NC(=O)CCc1ccccc1)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,2800,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603641,C=CC(=O)NCCCC[C@H](NC(=O)CCCc1ccccc1)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,5300,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603642,Fc1ccc(CC(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N2CCN(CC2)C(=O)c2cccc3ccccc23)cc1,Ki,4200,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603643,Fc1cccc(CC(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N2CCN(CC2)C(=O)c2cccc3ccccc23)c1,Ki,4900,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603644,Fc1ccccc1CC(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,1000,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603645,Clc1cccc(CC(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N2CCN(CC2)C(=O)c2cccc3ccccc23)c1,Ki,1000,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603646,Cc1ccccc1CC(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,6100,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603647,COc1ccccc1CC(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,4600,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603648,Clc1ccccc1CC(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,18000,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603649,Brc1ccccc1CC(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,9800,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603650,Clc1cccc(CC(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N2CCN(CC2)C(=O)c2cccc3ccccc23)c1Cl,Ki,2700,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603651,Clc1ccc(CC(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N2CCN(CC2)C(=O)c2cccc3ccccc23)cc1Cl,Ki,580,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603652,Fc1ccc(CC(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N2CCN(CC2)C(=O)c2cccc3ccccc23)c(F)c1,Ki,2800,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603653,FC(F)(F)c1ccccc1CC(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,10100,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603654,C=CC(=O)NCCCC[C@H](NS(=O)(=O)Cc1ccccc1)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,46700,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603655,C=CC(=O)NCCCC[C@H](NS(=O)(=O)c1ccccc1)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,88800,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603656,CCS(=O)(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,26600,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50603657,CS(=O)(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,253000,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461615,[O-][N+](=O)c1ccc(cn1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,Ki,2450,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185181,CN(C)c1cccc2c(cccc12)S(=O)(=O)N1CCN(CC1)C(=O)CNC(=O)C=C,Ki,1310,35158154,10.7270/Q2K64P4J
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608167,C=C(F)C(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,Ki,38400,36846370,10.7270/Q2ZS31Q6
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185173,C=CC(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,Ki,3980,36846370,10.7270/Q2ZS31Q6
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608168,C/C=C/C(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,Ki,61800,36846370,10.7270/Q2ZS31Q6
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608169,C=C(Br)C(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,Ki,1950,36846370,10.7270/Q2ZS31Q6
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608170,C=C(C(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C(F)(F)F,Ki,30600,36846370,10.7270/Q2ZS31Q6
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608171,C=C(Cl)C(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,Ki,2320,36846370,10.7270/Q2ZS31Q6
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608172,C#CC(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,Ki,70100,36846370,10.7270/Q2ZS31Q6
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185171,O=C(CCl)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,Ki,150,36846370,10.7270/Q2ZS31Q6
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608173,O=C(NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C(F)Cl,Ki,88500,36846370,10.7270/Q2ZS31Q6
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608174,O=C(CN=C=S)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,Ki,8830,36846370,10.7270/Q2ZS31Q6
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608175,[N-]=[N+]=CC(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,Ki,26300,36846370,10.7270/Q2ZS31Q6
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50073654,C[S+]([O-])CCCCN=C=S,Ki,366000,36846370,10.7270/Q2ZS31Q6
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608176,CC(=O)C(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,Ki,154000,36846370,10.7270/Q2ZS31Q6
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608180,CC(C)[C@@H](NC(=O)c1cccc2ccccc12)C(=O)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1,Ki,1300,36846375,10.7270/Q2KH0SH9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608181,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)NCC(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,2300,36846375,10.7270/Q2KH0SH9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608182,CC(C)[C@H](NC(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,5100,36846375,10.7270/Q2KH0SH9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608183,CC(C)[C@@H](NC(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12,Ki,3400,36846375,10.7270/Q2KH0SH9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608184,C[C@H](NC(=O)c1cccc2ccccc12)C(=O)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1C,Ki,9500,36846375,10.7270/Q2KH0SH9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608185,C[C@@H](NC(=O)c1cccc2ccccc12)C(=O)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1C,Ki,14900,36846375,10.7270/Q2KH0SH9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608186,Cc1ccccc1CC(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N1CCN(CC1)C(=O)[C@H](Cc1ccccc1)NC(=O)c1cccc2ccccc12,Ki,8800,36846375,10.7270/Q2KH0SH9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608187,C[C@H](NC(=O)c1cccc2ccccc12)C(=O)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1Cl,Ki,9300,36846375,10.7270/Q2KH0SH9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608188,Clc1ccccc1CC(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N1CCN(CC1)C(=O)[C@H](Cc1ccccc1)NC(=O)c1cccc2ccccc12,Ki,1600,36846375,10.7270/Q2KH0SH9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608189,C[C@H](NC(=O)c1cccc2ccccc12)C(=O)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1Br,Ki,9800,36846375,10.7270/Q2KH0SH9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608190,Brc1ccccc1CC(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N1CCN(CC1)C(=O)[C@H](Cc1ccccc1)NC(=O)c1cccc2ccccc12,Ki,1300,36846375,10.7270/Q2KH0SH9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608191,COc1ccccc1CC(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N1CCN(CC1)C(=O)[C@H](C)NC(=O)c1cccc2ccccc12,Ki,6000,36846375,10.7270/Q2KH0SH9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608192,C[C@H](NC(=O)c1cccc2ccccc12)C(=O)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1F,Ki,3300,36846375,10.7270/Q2KH0SH9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608193,C[C@H](NC(=O)c1cccc2ccccc12)C(=O)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccc(F)cc1F,Ki,5100,36846375,10.7270/Q2KH0SH9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608194,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(CC1)C(=O)[C@H](Cc1ccccc1)NC(=O)c1cccc2ccccc12,Ki,2100,36846375,10.7270/Q2KH0SH9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608195,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(CC1)C(=O)[C@@H](Cc1ccccc1)NC(=O)c1cccc2ccccc12,Ki,1000,36846375,10.7270/Q2KH0SH9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608196,CC(C)[C@H](NC(=O)c1cccc2ccccc12)C(=O)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1,Ki,2900,36846375,10.7270/Q2KH0SH9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608197,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(CC1)C(=O)CNC(=O)c1cccc2ccccc12,Ki,300,36846375,10.7270/Q2KH0SH9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608198,C[C@H](NC(=O)c1cccc2ccccc12)C(=O)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1,Ki,2300,36846375,10.7270/Q2KH0SH9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608199,C[C@@H](NC(=O)c1cccc2ccccc12)C(=O)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1,Ki,1300,36846375,10.7270/Q2KH0SH9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608200,CCC(C)[C@H](NC(=O)c1cccc2ccccc12)C(=O)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1,Ki,8100,36846375,10.7270/Q2KH0SH9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608201,CC(C)C[C@H](NC(=O)c1cccc2ccccc12)C(=O)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1,Ki,12800,36846375,10.7270/Q2KH0SH9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608202,CC(C)C[C@@H](NC(=O)c1cccc2ccccc12)C(=O)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1,Ki,4400,36846375,10.7270/Q2KH0SH9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50241228,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(CC1)C(=O)c1cccc2ccccc12 |r|,Ki,4800,36846375,10.7270/Q2KH0SH9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50661341,C=CC(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1C,Ki,2050,39708924,10.7270/Q23J3JV1
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50661342,C=CC(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)[C@H](C)C1,Ki,5750,39708924,10.7270/Q23J3JV1
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50661343,C=CC(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)[C@@H](C)C1,Ki,590,39708924,10.7270/Q23J3JV1
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50661344,C=CC(=O)NCC(=O)N1CC2CC1CN2C(=O)C12CC3CC(CC(C3)C1)C2,Ki,26600,39708924,10.7270/Q23J3JV1
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185173,C=CC(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,Ki,2820,39708924,10.7270/Q23J3JV1
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50661345,C=CC(=O)NCC(=O)N1CCC[C@@H](NC(=O)C23CC4CC(CC(C4)C2)C3)C1,Ki,115000,39708924,10.7270/Q23J3JV1
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50661346,C=CC(=O)NCC(=O)NC1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,Ki,47200,39708924,10.7270/Q23J3JV1
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50661347,C=CC(=O)NCC(=O)NCCCCNC(=O)C12CC3CC(CC(C3)C1)C2,Ki,38600,39708924,10.7270/Q23J3JV1
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50661348,C=CC(=O)NCC(=O)N1CCC2(CC1)CCN(C(=O)C13CC4CC(CC(C4)C1)C3)C2,Ki,112000,39708924,10.7270/Q23J3JV1
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50661349,C=CC(=O)NCC(=O)N1CCC2(CCN(C(=O)C34CC5CC(CC(C5)C3)C4)CC2)C1,Ki,64000,39708924,10.7270/Q23J3JV1
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50661350,C=CC(=O)NCC(=O)N1CCc2cc(NC(=O)C34CC5CC(CC(C5)C3)C4)ccc2C1,Ki,6790,39708924,10.7270/Q23J3JV1
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50661351,C=CC(=O)NCC(=O)N1CCCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,Ki,8070,39708924,10.7270/Q23J3JV1
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50661352,C=CC(=O)NCC(=O)NC1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)C1,Ki,60300,39708924,10.7270/Q23J3JV1
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50661353,C=CC(=O)N(C)CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,Ki,1380,39708924,10.7270/Q23J3JV1
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50661354,C=CC(=O)N(CC)CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,Ki,19000,39708924,10.7270/Q23J3JV1
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50661355,C=CC(=O)N(CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1)C1CC1,Ki,1820,39708924,10.7270/Q23J3JV1
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50661356,C=CC(=O)N(C)CC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)[C@@H](C)C1,Ki,4310,39708924,10.7270/Q23J3JV1
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,81347,CN(c1ccc(c(c1)O)O)N=O,IC50,5e+3,18804034,10.1016/j.chembiol.2008.07.015
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,81348,CC1(C)CCC2=C(O1)c1ccccc1C(=O)C2=O |c:5|,IC50,1.8e+3,18804034,10.1016/j.chembiol.2008.07.015
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,24778,CC1=CC(=O)c2ccccc2C1=O,IC50,2.2e+3,18804034,10.1016/j.chembiol.2008.07.015
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185155,C[S+](C)CC(=O)NCC(=O)N1CCN(CC1)C(=O)OCc1ccccc1,IC50,1.4e+3,26456735,10.1016/j.chembiol.2015.08.013
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,60582,CC[S+](CC)CC(=O)NCC(=O)N1CCN(CC1)C(=O)OCc1ccccc1,IC50,1.85e+3,26456735,10.1016/j.chembiol.2015.08.013
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185157,Cc1c(C)[n+](C)c(SCC(=O)NCC(=O)N2CCN(CC2)C(=O)OCc2ccccc2)n1C,IC50,1.00e+5,26456735,10.1016/j.chembiol.2015.08.013
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185158,C=CS(=O)(=O)NCC(=O)N1CCN(CC1)C(=O)OCc1ccccc1,IC50,1725,26456735,10.1016/j.chembiol.2015.08.013
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185159,C=CC(=O)NCC(=O)N1CCN(CC1)C(=O)OCc1ccccc1,IC50,5925,26456735,10.1016/j.chembiol.2015.08.013
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185160,BrCC(=O)NCC(=O)N1CCN(CC1)C(=O)OCc1ccc2ccccc2c1,IC50,29,26456735,10.1016/j.chembiol.2015.08.013
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185161,C[S+](C)CC(=O)NCC(=O)N1CCN(CC1)C(=O)OCc1ccc2ccccc2c1,IC50,1.07e+3,26456735,10.1016/j.chembiol.2015.08.013
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185162,C=CC(=O)NCC(=O)N1CCN(CC1)C(=O)OCc1ccc2ccccc2c1,IC50,4.4e+2,26456735,10.1016/j.chembiol.2015.08.013
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185163,COC(=O)c1ccc2cc(COC(=O)N3CCN(CC3)C(=O)CNC(=O)CBr)ccc2c1,IC50,15,26456735,10.1016/j.chembiol.2015.08.013
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,60581,COC(=O)c1ccc2cc(COC(=O)N3CCN(CC3)C(=O)CNC(=O)C=C)ccc2c1,IC50,2100,26456735,10.1016/j.chembiol.2015.08.013
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185164,COC(=O)c1ccc2cc(COC(=O)N3CCN(CC3)C(=O)CNC(=O)C[S+](C)C)ccc2c1,IC50,1500,26456735,10.1016/j.chembiol.2015.08.013
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185166,COC(=O)c1ccc2cc(COC(=O)N3CCN(CC3)C(=O)CNC(=O)CCl)ccc2c1,IC50,6.65,26456735,10.1016/j.chembiol.2015.08.013
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185167,COC(=O)c1ccc(COC(=O)N2CCN(CC2)C(=O)CNC(=O)CBr)cc1,IC50,2.1,26456735,10.1016/j.chembiol.2015.08.013
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185168,COC(=O)c1ccc(COC(=O)N2CCN(CC2)C(=O)CNC(=O)C[S+](C)C)cc1,IC50,3.3e+3,26456735,10.1016/j.chembiol.2015.08.013
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185169,COC(=O)c1ccc(COC(=O)N2CCN(CC2)C(=O)CNC(=O)C=C)cc1,IC50,6.3e+3,26456735,10.1016/j.chembiol.2015.08.013
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185170,O=C(CBr)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,IC50,3.9,26456735,10.1016/j.chembiol.2015.08.013
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185171,O=C(CCl)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,IC50,8.75,26456735,10.1016/j.chembiol.2015.08.013
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185172,C[S+](C)CC(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,IC50,889,26456735,10.1016/j.chembiol.2015.08.013
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185173,C=CC(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,IC50,125,26456735,10.1016/j.chembiol.2015.08.013
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185174,C=CS(=O)(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,IC50,875,26456735,10.1016/j.chembiol.2015.08.013
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185175,O=C(CBr)NCC(=O)N1CCN(C(=O)OCC23CC4CC(CC(C4)C2)C3)CC1,IC50,6.29,26456735,10.1016/j.chembiol.2015.08.013
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185176,C[S+](C)CC(=O)NCC(=O)N1CCN(C(=O)OCC23CC4CC(CC(C4)C2)C3)CC1,IC50,775,26456735,10.1016/j.chembiol.2015.08.013
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185177,C=CC(=O)NCC(=O)N1CCN(C(=O)OCC23CC4CC(CC(C4)C2)C3)CC1,IC50,1625,26456735,10.1016/j.chembiol.2015.08.013
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185178,C[S+](C)CC(=O)NCC(=O)N1CCN(C(=O)OCCC23CC4CC(CC(C4)C2)C3)CC1,IC50,3.15e+3,26456735,10.1016/j.chembiol.2015.08.013
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185179,C=CC(=O)NCC(=O)N1CCN(C(=O)OCCC23CC4CC(CC(C4)C2)C3)CC1,IC50,9e+2,26456735,10.1016/j.chembiol.2015.08.013
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185180,C[S+](C)CC(=O)NCC(=O)N1CCN(CC1)C(=O)OC(C)(C)C,IC50,273,26456735,10.1016/j.chembiol.2015.08.013
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204884,[O-][n+]1cccc2c1sn(C(=O)N1CCOCC1)c2=O,IC50,270,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204882,O=C(N1CCN(CC1)c1ccc(cc1)C#N)n1sc2ncccc2c1=O,IC50,1100,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204883,OC(=O)CN1CCN(CC1)C(=O)n1sc2ncccc2c1=O,IC50,18000,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204885,OC(=O)CN1CCN(CC1)C(=O)n1sc2[n+]([O-])cccc2c1=O,IC50,12000,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204886,CC(NC(=O)n1sc2[n+]([O-])cccc2c1=O)c1ccc2OCCOc2c1,IC50,26000,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204887,O=C(CCOc1ccccc1)N1CCN(CC1)C(=O)n1sc2ncccc2c1=O,IC50,110,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204888,[O-][n+]1cccc2c1sn(C(=O)N1CCN(CC1)C(=O)CCOc1ccccc1)c2=O,IC50,14,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204889,CC(=O)OC[C@H]1O[C@@H](OC(C)=O)[C@H](NC(=O)n2sc3ncccc3c2=O)[C@@H](OC(C)=O)[C@@H]1OC(C)=O |r|,IC50,1400,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204890,OC1O[C@H](NC(=O)n2sc3ncccc3c2=O)[C@H](O)[C@H](O)[C@H]1O |r|,IC50,800,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204891,COc1ccc(CNC(=O)n2sc3[n+]([O-])cccc3c2=O)cc1OC,IC50,370,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204892,CC(=O)N1CCN(CC1)C(=O)n1sc2ncccc2c1=O,IC50,340,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204893,O=C(C1CC1)N1CCN(CC1)C(=O)n1sc2ncccc2c1=O,IC50,420,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204894,[O-][n+]1cccc2c1sn(C(=O)N1CCN(CC1)C(=O)C1CC1)c2=O,IC50,45,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204895,CC(C)C(=O)N1CCN(CC1)C(=O)n1sc2[n+]([O-])cccc2c1=O,IC50,62,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204896,CCS(=O)(=O)N1CCN(CC1)C(=O)n1sc2ncccc2c1=O,IC50,430,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204897,CCS(=O)(=O)N1CCN(CC1)C(=O)n1sc2[n+]([O-])cccc2c1=O,IC50,61,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204898,CN1CCN(CC1)C1CCN(CC1)C(=O)n1sc2[n+]([O-])cccc2c1=O,IC50,340,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204899,CNC1CCN(CC1)C(=O)n1sc2[n+]([O-])cccc2c1=O,IC50,240,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204900,NCC(=O)N1CCN(CC1)C(=O)n1sc2[n+]([O-])cccc2c1=O,IC50,120,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204901,[O-][n+]1cccc2c1sn(C(=O)N1CCC3(CCCN3)CC1)c2=O,IC50,4300,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204902,[O-][n+]1cccc2c1sn(C(=O)N1CCN(CC1)c1ccc(nn1)N1CCCC1)c2=O,IC50,140,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204903,[O-][n+]1cccc2c1sn(C(=O)N1CCN(CC1)C(=O)[C@@H]1CCCN1)c2=O |r|,IC50,2300,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204904,CNC(C)(C)C(=O)N1CCN(CC1)C(=O)n1sc2[n+]([O-])cccc2c1=O,IC50,1700,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204905,CCNCC(=O)N1CCN(CC1)C(=O)n1sc2[n+]([O-])cccc2c1=O,IC50,2000,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204906,[O-][n+]1cccc2c1sn(C(=O)N1CCN(CC1)C(=O)[C@@H]1CCC(=O)N1)c2=O |r|,IC50,1000,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204907,[O-][n+]1cccc2c1sn(C(=O)N1CCC(CC1)N1CCNC1=O)c2=O,IC50,3100,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204908,NS(=O)(=O)N1CCN(CC1)C(=O)n1sc2[n+]([O-])cccc2c1=O,IC50,2600,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204909,COc1ccc(cc1OC)C(=O)N1CCN(CC1)C(=O)n1sc2ncccc2c1=O,IC50,65,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204910,COc1ccc(cc1OC)C(=O)N1CCN(CC1)C(=O)n1sc2[n+]([O-])cccc2c1=O,IC50,54,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204911,CC(=O)N1CCN(CC1)C(=O)n1sc2[n+]([O-])cccc2c1=O,IC50,62,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204912,[O-][n+]1cccc2c1sn(C(=O)N1CCNCC1)c2=O,IC50,1200,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204913,[O-][n+]1cccc2c1sn(C(=O)N1CCN(CC1)C(=O)c1ccncc1)c2=O,IC50,130,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204914,CCCC(=O)C1CCN(CC1)C(=O)n1sc2[n+]([O-])cccc2c1=O,IC50,120,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204915,[O-][n+]1cccc2c1sn(C(=O)N1CCNC(=O)C1)c2=O,IC50,150,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204916,C[C@H]1CN(C[C@@H](C)O1)C(=O)n1sc2[n+]([O-])cccc2c1=O |r|,IC50,2900,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204917,COCCC(=O)N1CCN(CC1)C(=O)n1sc2[n+]([O-])cccc2c1=O,IC50,750,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204919,NC(=O)N1CCN(CC1)C(=O)n1sc2[n+]([O-])cccc2c1=O,IC50,1700,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204908,NS(=O)(=O)N1CCN(CC1)C(=O)n1sc2[n+]([O-])cccc2c1=O,IC50,200,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204918,OC1CCN(CC1)C(=O)n1sc2[n+]([O-])cccc2c1=O,IC50,2100,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204921,CS(=O)(=O)N1CCN(CC1)C(=O)n1sc2[n+]([O-])cccc2c1=O,IC50,250,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,204922,[O-][n+]1cccc2c1sn(C(=O)N1CCN(CC1)C(=O)c1ccccn1)c2=O,IC50,72,,10.7270/Q2DN43VV
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577483,COC(=O)\C=C\CC[C@H](NC(=O)c1ccncc1C(O)=O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,445,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577484,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(ccc1C(O)=O)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,75,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577485,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(ccc1C(O)=O)[N+]([O-])=O)C(=O)N[C@@H](CC1CC1)C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O,IC50,69,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577486,COC(=O)/C=C/CC[C@H](NC(=O)c1nccnc1C(=O)O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,IC50,16,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577487,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(cc(c1)[N+]([O-])=O)C(O)=O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,14,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577483,COC(=O)\C=C\CC[C@H](NC(=O)c1ccncc1C(O)=O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,67,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577488,COC(=O)\C=C\CC[C@H](NC(=O)c1cnc(O)c(c1)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,12,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577489,CCOC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,IC50,610,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577490,CCOC(=O)\C=C\CC[C@H](NC(=O)c1ccncc1C(O)=O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,417,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577491,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(ccc1C(O)=O)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1C[C@H](O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,501,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577492,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(ccc1C(O)=O)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1C[C@H](C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)Oc1ccccc1)C(C)(C)C,IC50,38,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577493,COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1C[C@H](Oc2ccccc2)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,IC50,178,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577494,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(ccc1C(O)=O)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1C[C@@H](C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)OCc1ccccc1)C(C)(C)C,IC50,257,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577495,COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1CC[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,IC50,221,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577496,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(ccc1C(O)=O)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1CCCC[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,59,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577497,CC(C)(C)[C@H](NC(=O)[C@H](CC/C=C/C(N)=O)NC(=O)c1ccncc1C(=O)O)C(=O)N1CC(=O)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1,IC50,483,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577498,COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1CCC[C@@H](C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C2CCCCC2)C2CCCCC2)C1)C(C)(C)C,IC50,204,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577499,CNC(=O)/C=C/CC[C@H](NC(=O)c1ccncc1C(=O)O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,IC50,295,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577500,COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1C[C@H]2[C@@H]([C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C2(C)C)C(C)(C)C,IC50,239,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577501,COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1C2CCCCC2C[C@H]1C(=O)NC(C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,IC50,298,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577502,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(ccc1C(O)=O)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1C[C@H](F)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,218,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577503,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(ccc1C(O)=O)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1C[C@@H](F)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,100,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577504,COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1CC=C[C@H]1C(=O)NC(C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,IC50,56,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577505,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(ccc1C(O)=O)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1CC(F)(F)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,160,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577506,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(ccc1C(O)=O)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1CC(=C)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,63,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577507,COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1CCOC[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,IC50,35,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577508,COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1COC[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,IC50,98,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577509,COC(=O)\C=C\CC[C@H](NC(=O)c1cncc(c1)C(O)=O)C(=O)N[C@H](C(=O)N1CCC[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,64,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577510,COC(=O)\C=C\CC[C@H](NC(=O)c1cnc(O)c(c1)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1C[C@@H]2CCC[C@@H]2[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,41,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577511,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(Cl)c(Cl)cc1C(O)=O)C(=O)N[C@H](C(=O)N1C[C@H]2[C@@H]([C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C2(C)C)C(C)(C)C,IC50,32,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577512,COC(=O)\C=C\CC[C@H](NC(=O)c1ccc(cc1C(O)=O)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1COC[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,16,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577509,COC(=O)\C=C\CC[C@H](NC(=O)c1cncc(c1)C(O)=O)C(=O)N[C@H](C(=O)N1CCC[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,27,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577511,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(Cl)c(Cl)cc1C(O)=O)C(=O)N[C@H](C(=O)N1C[C@H]2[C@@H]([C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C2(C)C)C(C)(C)C,IC50,72,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577515,CCCC[C@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)c1ccc([N+](=O)[O-])cc1C(=O)O)C(=O)N1CCC[C@H]1C(=O)Nc1cccn(CC(=O)N[C@@H](Cc2c[nH]c3ccccc23)C(=O)N2CCC[C@H]2C(N)=O)c1=O,IC50,7980,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577516,COC(=O)\C=C\CC[C@H](NC(=O)c1ccncc1C(O)=O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(O)=O)C(C)(C)C,IC50,356,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577517,COC(=O)/C=C/CC[C@H](NC(=O)c1ccncc1C(=O)O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(=O)OC)C1CCCCC1)C1CCCCC1)C(C)(C)C,IC50,198,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577518,CNC(=O)[C@@H](NC(=O)[C@@H](NC(=O)[C@@H]1CC(=O)CN1C(=O)[C@@H](NC(=O)[C@H](CC\C=C\C(=O)OC)NC(=O)c1ccncc1C(O)=O)C(C)(C)C)C1CCCCC1)C1CCCCC1,IC50,168,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577519,COC(=O)\C=C\CC[C@H](NC(=O)c1ccncc1C(O)=O)C(=O)N[C@@H](CCSC)C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O,IC50,324,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577520,COC(=O)/C=C/CC[C@H](NC(=O)c1ccccc1C(=O)O)C(=O)Nc1cccn(CC(=O)N2CCC[C@H]2C(=O)N[C@@H](Cc2c[nH]c3ccccc23)C(=O)N2CCC[C@H]2C(N)=O)c1=O,IC50,7040,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577521,CCCC[C@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)c1ccccc1C(=O)O)C(=O)Nc1cccn(CC(=O)N2CCC[C@H]2C(=O)N[C@@H](Cc2c[nH]c3ccccc23)C(=O)N2CCC[C@H]2C(N)=O)c1=O,IC50,>10000,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577522,CCCC[C@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)c1ccccc1C(=O)O)C(=O)Nc1cccn(CC(=O)N[C@@H](Cc2c[nH]c3ccccc23)C(=O)N2CCC[C@H]2C(N)=O)c1=O,IC50,>10000,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577523,COC(=O)\C=C\CC[C@H](NC(=O)c1ccccc1C(O)=O)C(=O)N[C@H](C(=O)N1CCC[C@@H](C1)C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C)C(N)=O)C(C)(C)C,IC50,7039,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577524,CCC[C@H](NC(=O)[C@H](CC\C=C\C(=O)OC)NC(=O)c1ccccc1C(O)=O)C(=O)N1CCC[C@@]1(C)C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O,IC50,3462,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577525,CCOC(=O)\C=C\CC[C@H](NC(=O)OCc1ccccc1)C(=O)N[C@@H](C(C)C)C(=O)N1CCCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)OC,IC50,48,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577526,CCOC(=O)\C=C\CC[C@H](NC(=O)OCc1ccccc1)C(=O)N[C@@H](C(C)C)C(=O)N1C2CCCCC2C[C@H]1C(=O)N[C@@H](CC(C)C)C(N)=O,IC50,32,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577527,CCOC(=O)\C=C\CC[C@H](NC(=O)OCc1ccccc1)C(=O)N[C@@H](C(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C1CCCCC1)C(N)=O,IC50,36,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577528,CCOC(=O)\C=C\CC[C@H](NC(=O)c1cc(Cl)c(Cl)cc1C(O)=O)C(=O)N[C@@H](C(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C1CCCCC1)C(N)=O,IC50,760,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577529,CCOC(=O)\C=C\CC[C@H](NC(=O)OCc1ccccc1)C(=O)N[C@@H](CCC(N)=O)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C1CCCCC1)C(N)=O,IC50,26,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577530,CCOC(=O)\C=C\CC[C@H](NC(=O)c1cnccc1C(O)=O)C(=O)N[C@H](C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,698,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577531,CCOC(=O)\C=C\CC[C@H](NC(=O)OCc1ccccc1)C(=O)N[C@@H](C(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)NCCC(C)C,IC50,176,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577532,CCOC(=O)\C=C\CC[C@H](NC(=O)c1cc(cc(c1)[N+]([O-])=O)C(O)=O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)NCCC(C)C)C(C)(C)C,IC50,848,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577533,CCOC(=O)\C=C\CC[C@H](NC(=O)c1cccs1)C(=O)N[C@@H](CCC(N)=O)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C1CCCCC1)C(N)=O,IC50,253,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577534,CCOC(=O)\C=C\CC[C@H](NC(=O)c1ccc(cc1C(O)=O)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1CC(=C)C[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,1207,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577535,CCOC(=O)\C=C\CC[C@H](NC(=O)OCc1ccccc1)C(=O)N[C@@H](C1CCCCC1)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C1CCCCC1)C(N)=O,IC50,345,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577534,CCOC(=O)\C=C\CC[C@H](NC(=O)c1ccc(cc1C(O)=O)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1CC(=C)C[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,679,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577536,CCCC[C@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)[C@@H](CC(=O)O)NC(C)=O)C(=O)N[C@@H](CCCC)C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)O,IC50,2800,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577537,CCCC[C@H](NC(=O)[C@H](CC\C=C\C(=O)OC)NC(=O)[C@@H](CC(O)=O)NC(C)=O)C(=O)N[C@@H](CCCC)C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(O)=O,IC50,2150,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577538,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(cc(c1)[N+]([O-])=O)C(O)=O)C(=O)N[C@H](C(=O)N1CC(=C)C[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(O)=O)C(C)(C)C,IC50,856,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577539,CCCC[C@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)[C@@H]1CC(=O)CN1)C(=O)N[C@H](C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)O)C(C)CC,IC50,117,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577540,CCCC[C@H](NC(=O)[C@H](CC\C=C\C(=O)OC)NC(=O)[C@@H]1CC(=O)CN1)C(=O)N[C@@H](C(C)CC)C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(O)=O,IC50,196,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577541,COC(=O)\C=C\CC[C@H](NC(=O)[C@@H]1CC(=O)CN1)C(=O)N[C@@H](CC1CC1)C(=O)N1CCOC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(O)=O,IC50,798,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577542,COC(=O)\C=C\CC[C@H](NC(=O)[C@H](CC(N)=O)NC(C)=O)C(=O)N[C@@H](CCC(O)=O)C(=O)N[C@@H](CCC(N)=O)C(=O)N[C@@H](C(C)C)C(=O)N[C@@H](CO)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C(C)O)C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](CCCCN)C(O)=O,IC50,227,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577543,COC(=O)\C=C\CC[C@H](NC(=O)[C@H](CC(N)=O)NC(C)=O)C(=O)N[C@@H](CCC(O)=O)C(=O)N[C@@H](CCC(N)=O)C(=O)N[C@@H](C(C)C)C(=O)N[C@@H](CO)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C(C)O)C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](CC(C)C)C(O)=O,IC50,341,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577544,COC(=O)\C=C\CC[C@H](NC(=O)[C@H](CC(N)=O)NC(C)=O)C(=O)N[C@@H](CCC(O)=O)C(=O)N[C@@H](CCC(N)=O)C(=O)N[C@@H](C(C)C)C(=O)N[C@@H](CO)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C(C)O)C(=O)N[C@@H](CC(C)C)C(O)=O,IC50,370,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577545,COC(=O)\C=C\CC[C@H](NC(=O)[C@H](CC(N)=O)NC(C)=O)C(=O)N[C@@H](CCC(O)=O)C(=O)N[C@@H](CCC(N)=O)C(=O)N[C@@H](C(C)C)C(=O)N[C@@H](CO)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C(C)O)C(O)=O,IC50,381,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577546,COC(=O)\C=C\CC[C@H](NC(=O)[C@H](CC(N)=O)NC(C)=O)C(=O)N[C@@H](CCC(O)=O)C(=O)N[C@@H](CCC(N)=O)C(=O)N[C@@H](C(C)C)C(=O)N[C@@H](CO)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(O)=O,IC50,421,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577547,COC(=O)\C=C\CC[C@H](NC(=O)c1ccncc1C(O)=O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C(C)C)C(=O)N[C@@H](C1CCCCC1)C(O)=O)C(C)(C)C,IC50,705,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577548,CCCC[C@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)[C@@H](CC(=O)O)NC(C)=O)C(=O)N[C@@H](CCCC)C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)N1CCC[C@H]1C(=O)O,IC50,2919,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577549,CCCC[C@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)[C@@H]1CC(=O)CN1)C(=O)N[C@H](C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)N1CCC[C@H]1C(=O)O)C(C)CC,IC50,102,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,577550,COC(=O)\C=C\CC[C@H](NC(=O)[C@H](CC(N)=O)NC(C)=O)C(=O)N[C@@H](CCC(O)=O)C(=O)N[C@@H](CCC(N)=O)C(=O)NC(C(C)C)C(=O)N[C@@H](CO)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C(C)O)C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](CCCCNC(=O)OCC=C)C(O)=O,IC50,169,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50245478,CCC(CC)CNC(=O)Cn1cccc(NC(=O)[C@H](CC\C=C\C(=O)OC)NC(=O)c2cncn2C)c1=O |r|,IC50,45,,10.7270/Q2WW7MZ9
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163944,CN(CC(=O)NN)c1nc2scc(-c3ccccc3)c2c(=O)n1-c1ccccc1,IC50,>20000,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163946,NNC(=O)CSc1nc2sc3CCCC(Cc4ccccc4)c3c2c(=O)n1-c1cccc(F)c1,IC50,2300,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163945,CCCN1CCc2c(C1)sc1nc(SCC(=O)NN)n(-c3cccc(F)c3)c(=O)c21,IC50,6000,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163947,CC(C)c1csc2nc(SCC(=O)NN)n(-c3cccc(F)c3)c(=O)c12,IC50,230,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163949,NNC(=O)COc1nc2scc(-c3ccccc3)c2c(=O)n1-c1ccccc1,IC50,4500,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163948,COc1cccc(c1)-n1c(SCC(=O)NN)nc2scc(-c3ccccc3)c2c1=O,IC50,470,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163950,COc1cccc(c1)-c1csc2nc(SCC(=O)NN)n(-c3cccc(F)c3)c(=O)c12,IC50,140,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163952,CNC(=O)CSc1nc2scc(-c3ccc(F)cc3)c2c(=O)n1-c1ccc(F)cc1,IC50,>20000,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163953,COc1ccc(cc1)-n1c(SCC(=O)NN)nc2scc(-c3ccccc3)c2c1=O,IC50,2100,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163951,NNC(=O)CSc1nc2scc(-c3ccccc3O)c2c(=O)n1-c1cccc(F)c1,IC50,1400,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163954,NNC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1-c1ccccc1Cl,IC50,1800,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163955,NNC(=O)CSc1nc2ccccc2c(=O)n1-c1ccccc1,IC50,18000,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163957,NNC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1-c1ccccc1,IC50,800,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163956,NNC(=O)CSc1nc2sc3CCCCc3c2c(=O)n1-c1cccc(F)c1,IC50,450,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163957,NNC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1-c1ccccc1,IC50,250,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163958,NNC(=O)CSc1nc2sc(Cl)c(-c3ccccc3F)c2c(=O)n1-c1cccc(F)c1,IC50,130,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163962,NNC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1-c1cccc(F)c1,IC50,250,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163960,CC(Sc1nc2scc(-c3ccccc3)c2c(=O)n1-c1ccccc1)C(=O)NN,IC50,>10000,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163961,CCOC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1-c1ccc(F)cc1,IC50,>20000,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163959,NNC(=O)CNc1nc2scc(-c3ccccc3)c2c(=O)n1-c1ccccc1,IC50,3700,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163963,NNC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1-c1ccc(Cl)cc1,IC50,1800,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163964,NNC(=O)CSc1nc2sc3CCCC(c3c2c(=O)n1-c1cccc(F)c1)c1ccccc1,IC50,170,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163966,CC(C)c1sc2nc(SCC(=O)NN)n(-c3cccc(F)c3)c(=O)c2c1-c1ccccc1F,IC50,900,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163965,NNC(=O)CSc1nc2ccc(cc2c(=O)n1-c1cccc(F)c1)-c1ccccc1,IC50,1500,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163969,CCN(CC)CCCOc1ccccc1-c1csc2nc(SCC(=O)NN)n(-c3cccc(F)c3)c(=O)c12,IC50,4800,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163970,NNC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1-c1ccccc1F,IC50,160,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163967,NC(=O)CSc1nc2scc(-c3ccccc3F)c2c(=O)n1-c1cccc(F)c1,IC50,>20000,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163968,COc1ccccc1-n1c(SCC(=O)NN)nc2scc(-c3ccccc3)c2c1=O,IC50,2000,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163964,NNC(=O)CSc1nc2sc3CCCC(c3c2c(=O)n1-c1cccc(F)c1)c1ccccc1,IC50,930,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163971,NNC(=O)CSc1nc2scc(-c3ccc(F)cc3)c2c(=O)n1-c1ccccc1,IC50,800,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163972,NCC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1-c1cccc(F)c1,IC50,5300,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163976,CN(N)C(=O)CSc1nc2scc(-c3ccc(F)cc3)c2c(=O)n1-c1ccc(F)cc1,IC50,>20000,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163975,NNC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1-c1ccc(F)cc1,IC50,1300,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163973,Cc1sc2nc(SCC(=O)NN)n(-c3cccc(F)c3)c(=O)c2c1-c1ccccc1F,IC50,150,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163974,ONC(=O)CSc1nc2scc(-c3ccc(F)cc3)c2c(=O)n1-c1ccc(F)cc1,IC50,>20000,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163978,OC(=O)CSc1nc2scc(-c3ccc(F)cc3)c2c(=O)n1-c1ccc(F)cc1,IC50,>20000,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163977,NNC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1-c1cccc(Cl)c1,IC50,1500,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163984,Cc1sc2nc(SCCC(=O)NN)n(-c3ccccc3)c(=O)c2c1-c1ccccc1,IC50,1300,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163979,CNNC(=O)CSc1nc2scc(-c3ccc(F)cc3)c2c(=O)n1-c1ccc(F)cc1,IC50,>20000,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163980,COc1ccc(cc1)-c1csc2nc(SCC(=O)NN)n(-c3cccc(F)c3)c(=O)c12,IC50,280,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163981,NNC(=O)CSc1nc2scc(-c3cccc(F)c3)c2c(=O)n1-c1cccc(F)c1,IC50,290,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163982,NNC(=O)CSc1nc2sc3CNCCc3c2c(=O)n1-c1cccc(F)c1,IC50,7100,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163983,Cc1sc2nc(SCC(=O)NN)n(-c3ccccc3)c(=O)c2c1-c1ccccc1,IC50,160,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163986,NNC(=O)CSc1nc2sc(cc2c(=O)n1-c1ccccc1)-c1ccccc1,IC50,>20000,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163987,Cn1c(SCC(=O)NN)nc2scc(-c3ccccc3)c2c1=O,IC50,8400,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163950,COc1cccc(c1)-c1csc2nc(SCC(=O)NN)n(-c3cccc(F)c3)c(=O)c12,IC50,210,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163970,NNC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1-c1ccccc1F,IC50,500,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163991,CC1CCCc2sc3nc(SCC(=O)NN)n(-c4cccc(F)c4)c(=O)c3c12,IC50,200,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163990,NNC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1Cc1ccccc1,IC50,2300,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163971,NNC(=O)CSc1nc2scc(-c3ccc(F)cc3)c2c(=O)n1-c1ccccc1,IC50,290,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163985,NNC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1C1CCCCC1,IC50,2600,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163989,CC(C)(C)OC(=O)N1CCc2c(C1)sc1nc(SCC(=O)NN)n(-c3cccc(F)c3)c(=O)c21,IC50,1100,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163988,COc1ccccc1-c1csc2nc(SCC(=O)NN)n(-c3cccc(F)c3)c(=O)c12,IC50,140,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163992,NNC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1-c1cccnc1,IC50,1200,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163948,COc1cccc(c1)-n1c(SCC(=O)NN)nc2scc(-c3ccccc3)c2c1=O,IC50,820,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163975,NNC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1-c1ccc(F)cc1,IC50,320,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163993,NNC(=O)CSc1nc2scc(-c3ccccc3F)c2c(=O)n1-c1cccc(F)c1,IC50,140,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163995,Cc1csc2nc(SCC(=O)NN)n(-c3ccc(F)cc3)c(=O)c12,IC50,6300,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163962,NNC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1-c1cccc(F)c1,IC50,180,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163992,NNC(=O)CSc1nc2scc(-c3ccccc3)c2c(=O)n1-c1cccnc1,IC50,480,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50163994,CN1CCc2c(C1)sc1nc(SCC(=O)NN)n(-c3cccc(F)c3)c(=O)c21,IC50,530,15780627,10.1016/j.bmcl.2005.02.005
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50083759,CCCCc1ccc(NC(=O)[C@@H]2O[C@@H]2C(N)=O)cc1 |r|,IC50,150,26005023,10.1016/j.ejmech.2015.05.019
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50083728,NC(=O)[C@H]1O[C@H]1C(=O)Nc1ccc(Oc2ccccc2)cc1 |r|,IC50,46,26005023,10.1016/j.ejmech.2015.05.019
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50083726,NC(=O)[C@H]1O[C@H]1C(=O)Nc1cccc(Cl)c1 |r|,IC50,48,26005023,10.1016/j.ejmech.2015.05.019
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50083725,NC(=O)[C@H]1O[C@H]1C(=O)Nc1cccc(Oc2ccccc2)c1 |r|,IC50,50,26005023,10.1016/j.ejmech.2015.05.019
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50083724,NC(=O)[C@@H]1O[C@@H]1C(=O)Nc1ccccc1 |r|,IC50,1100,26005023,10.1016/j.ejmech.2015.05.019
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50083723,NC(=O)[C@@H]1O[C@@H]1C(=O)Nc1ccc(Br)cc1 |r|,IC50,57,26005023,10.1016/j.ejmech.2015.05.019
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50083722,NC(=O)[C@@H]1O[C@@H]1C(=O)Nc1ccc(Br)c(Cl)c1 |r|,IC50,9.6,26005023,10.1016/j.ejmech.2015.05.019
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50083721,Cc1ccc(NC(=O)[C@H]2O[C@H]2C(N)=O)cc1C |r|,IC50,130,26005023,10.1016/j.ejmech.2015.05.019
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50083720,NC(=O)[C@@H]1O[C@@H]1C(=O)Nc1ccc(CCNS(=O)(=O)c2ccccc2[N+]([O-])=O)cc1 |r|,IC50,88,26005023,10.1016/j.ejmech.2015.05.019
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50083718,NC(=O)[C@@H]1O[C@@H]1C(=O)Nc1ccc(Oc2ccc(N)cc2)cc1 |r|,IC50,48,26005023,10.1016/j.ejmech.2015.05.019
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50083717,NC(=O)[C@@H]1O[C@@H]1C(=O)Nc1ccc(Oc2ccc(NC(=O)c3ccc(F)cc3)cc2)cc1 |r|,IC50,150,26005023,10.1016/j.ejmech.2015.05.019
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342552,[O-][N+](=O)c1ccc2NC(=O)\C(=C\C(=O)c3cccnc3)c2c1,IC50,1700,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342553,Clc1ccc2\C(=C/C(=O)c3cccnc3)C(=O)Nc2c1,IC50,20000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342554,Brc1ccc2\C(=C/C(=O)c3cccnc3)C(=O)Nc2c1,IC50,360,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342555,Clc1cccc2\C(=C/C(=O)c3cccnc3)C(=O)Nc12,IC50,1600,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342556,Brc1cccc2\C(=C/C(=O)c3cccnc3)C(=O)Nc12,IC50,3200,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,11022,c1ccc2c(c1)C(=O)C(=O)N2,IC50,>250000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,22813,c1cc2c(cc1Cl)C(=O)C(=O)N2,IC50,65000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,22814,Brc1ccc2NC(=O)C(=O)c2c1,IC50,65000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,22815,Ic1ccc2NC(=O)C(=O)c2c1,IC50,65000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342572,Fc1cc2C(=O)C(=O)Nc2c(F)c1,IC50,65000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342573,O=C1Nc2cc(Oc3ccc4C(=O)C(=O)Nc4c3)ccc2C1=O,IC50,30000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342557,O=C1Nc2ccc(Oc3ccc4NC(=O)C(=O)c4c3)cc2C1=O,IC50,25000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342558,O=C1Nc2ccc(Cc3ccc4NC(=O)C(=O)c4c3)cc2C1=O,IC50,30000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342559,Cc1cc(C)c(CN2C(=O)C(=O)c3ccccc23)cc1CN1C(=O)C(=O)c2ccccc12,IC50,40000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342574,Cc1cc(CN2C(=O)C(=O)c3ccccc23)c(C)cc1CN1C(=O)C(=O)c2ccccc12,IC50,>250000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342560,O=C1N(CN2C(=O)C(=O)c3ccccc23)c2ccccc2C1=O,IC50,18000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342561,O=C1Nc2ccccc2\C1=C1/C(=O)Nc2ccccc12,IC50,8000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50132009,CC(=O)C=C1C(=O)Nc2ccccc12 |w:3.2|,IC50,11000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342562,CC(=O)C=C1C(=O)Nc2cccc(Cl)c12 |w:3.2|,IC50,1500,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342563,CC(=O)C=C1C(=O)Nc2ccc(Cl)cc12 |w:3.2|,IC50,4300,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342564,CC(=O)C=C1C(=O)Nc2cc(F)ccc12 |w:3.2|,IC50,11000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342575,CC(=O)C=C1C(=O)Nc2cc(OC(F)(F)F)ccc12 |w:3.2|,IC50,3600,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342576,CC(=O)C=C1C(=O)Nc2c1cccc2Cl |w:3.2|,IC50,4700,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342577,Clc1cccc2NC(=O)\C(=C\C(=O)c3ccccn3)c12,IC50,1100,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342565,Clc1cccc2NC(=O)\C(=C\C(=O)c3cccnc3)c12,IC50,900,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342578,Clc1cccc2NC(=O)\C(=C\C(=O)c3ccncc3)c12,IC50,1200,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342579,Clc1cccc2NC(=O)\C(=C\C(=O)c3cncc(Br)c3)c12,IC50,1400,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342580,COc1ccncc1C(=O)\C=C1\C(=O)Nc2cccc(Cl)c12,IC50,1400,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342566,Clc1cccc2NC(=O)\C(=C\C(=O)c3ccccc3)c12,IC50,2800,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342581,Clc1cccc(c1)C(=O)\C=C1\C(=O)Nc2cccc(Cl)c12,IC50,700,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342582,Clc1ccc(cc1)C(=O)\C=C1\C(=O)Nc2cccc(Cl)c12,IC50,800,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342583,COc1ccccc1C(=O)\C=C1\C(=O)Nc2cccc(Cl)c12,IC50,900,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342584,COc1cccc(c1)C(=O)\C=C1\C(=O)Nc2cccc(Cl)c12,IC50,1000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342585,COc1ccc(cc1)C(=O)\C=C1\C(=O)Nc2cccc(Cl)c12,IC50,1100,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342586,Nc1cccc(c1)C(=O)\C=C1\C(=O)Nc2cccc(Cl)c12,IC50,1400,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342587,Nc1ccc(cc1)C(=O)\C=C1\C(=O)Nc2cccc(Cl)c12,IC50,1100,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342567,CN1C(=O)\C(=C\C(=O)c2cccnc2)c2c1cccc2Cl,IC50,4000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342588,CC(C)N1C(=O)\C(=C\C(=O)c2cccnc2)c2c1cccc2Cl,IC50,1400,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342589,CC(C)CN1C(=O)\C(=C\C(=O)c2cccnc2)c2c1cccc2Cl,IC50,1000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342590,Clc1cccc2N(C(=O)\C(=C\C(=O)c3cccnc3)c12)c1ccccc1,IC50,800,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342591,Clc1cccc2N(CC3CCCCC3)C(=O)\C(=C\C(=O)c3cccnc3)c12,IC50,2100,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342568,Clc1cccc2N(Cc3ccccc3)C(=O)\C(=C\C(=O)c3cccnc3)c12,IC50,1500,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342592,Clc1cccc2N(CCc3ccccc3)C(=O)\C(=C\C(=O)c3cccnc3)c12,IC50,1500,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342593,Clc1cccc2N(CCCc3ccccc3)C(=O)\C(=C\C(=O)c3cccnc3)c12,IC50,1300,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342594,CN(C)C(=O)N1C(=O)\C(=C\C(=O)c2cccnc2)c2c1cccc2Cl,IC50,5500,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342595,CCOC(=O)N1C(=O)\C(=C\C(=O)c2cccnc2)c2c1cccc2Cl,IC50,1800,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342596,COC(=O)c1cccc(CN2C(=O)\C(=C\C(=O)c3cccnc3)c3c2cccc3Cl)c1,IC50,1100,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342597,COC(=O)c1ccc(CN2C(=O)\C(=C\C(=O)c3cccnc3)c3c2cccc3Cl)cc1,IC50,1200,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342569,O=C(\C=C1\C(=O)Nc2ccccc12)c1cccnc1,IC50,22000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342570,Brc1cccc2NC(=O)\C(=C\C(=O)c3cccnc3)c12,IC50,900,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342598,Clc1ccc2NC(=O)\C(=C\C(=O)c3cccnc3)c2c1,IC50,6000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342571,Brc1ccc2NC(=O)\C(=C\C(=O)c3cccnc3)c2c1,IC50,4800,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342599,Cc1ccc2NC(=O)\C(=C\C(=O)c3cccnc3)c2c1,IC50,6300,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342552,[O-][N+](=O)c1ccc2NC(=O)\C(=C\C(=O)c3cccnc3)c2c1,IC50,7900,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342553,Clc1ccc2\C(=C/C(=O)c3cccnc3)C(=O)Nc2c1,IC50,2100,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342554,Brc1ccc2\C(=C/C(=O)c3cccnc3)C(=O)Nc2c1,IC50,1500,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342555,Clc1cccc2\C(=C/C(=O)c3cccnc3)C(=O)Nc12,IC50,7300,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342556,Brc1cccc2\C(=C/C(=O)c3cccnc3)C(=O)Nc12,IC50,2900,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50132009,CC(=O)C=C1C(=O)Nc2ccccc12 |w:3.2|,IC50,19000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342563,CC(=O)C=C1C(=O)Nc2ccc(Cl)cc12 |w:3.2|,IC50,3700,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342564,CC(=O)C=C1C(=O)Nc2cc(F)ccc12 |w:3.2|,IC50,20000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342575,CC(=O)C=C1C(=O)Nc2cc(OC(F)(F)F)ccc12 |w:3.2|,IC50,2600,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342576,CC(=O)C=C1C(=O)Nc2c1cccc2Cl |w:3.2|,IC50,3900,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342577,Clc1cccc2NC(=O)\C(=C\C(=O)c3ccccn3)c12,IC50,890,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342565,Clc1cccc2NC(=O)\C(=C\C(=O)c3cccnc3)c12,IC50,1700,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342578,Clc1cccc2NC(=O)\C(=C\C(=O)c3ccncc3)c12,IC50,1000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342579,Clc1cccc2NC(=O)\C(=C\C(=O)c3cncc(Br)c3)c12,IC50,970,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342580,COc1ccncc1C(=O)\C=C1\C(=O)Nc2cccc(Cl)c12,IC50,950,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342566,Clc1cccc2NC(=O)\C(=C\C(=O)c3ccccc3)c12,IC50,20000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342581,Clc1cccc(c1)C(=O)\C=C1\C(=O)Nc2cccc(Cl)c12,IC50,2800,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342582,Clc1ccc(cc1)C(=O)\C=C1\C(=O)Nc2cccc(Cl)c12,IC50,90,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342583,COc1ccccc1C(=O)\C=C1\C(=O)Nc2cccc(Cl)c12,IC50,740,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342584,COc1cccc(c1)C(=O)\C=C1\C(=O)Nc2cccc(Cl)c12,IC50,1100,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342585,COc1ccc(cc1)C(=O)\C=C1\C(=O)Nc2cccc(Cl)c12,IC50,1300,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342586,Nc1cccc(c1)C(=O)\C=C1\C(=O)Nc2cccc(Cl)c12,IC50,1800,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342587,Nc1ccc(cc1)C(=O)\C=C1\C(=O)Nc2cccc(Cl)c12,IC50,3000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342567,CN1C(=O)\C(=C\C(=O)c2cccnc2)c2c1cccc2Cl,IC50,11000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342588,CC(C)N1C(=O)\C(=C\C(=O)c2cccnc2)c2c1cccc2Cl,IC50,1500,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342589,CC(C)CN1C(=O)\C(=C\C(=O)c2cccnc2)c2c1cccc2Cl,IC50,4100,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342590,Clc1cccc2N(C(=O)\C(=C\C(=O)c3cccnc3)c12)c1ccccc1,IC50,570,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342591,Clc1cccc2N(CC3CCCCC3)C(=O)\C(=C\C(=O)c3cccnc3)c12,IC50,6700,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342568,Clc1cccc2N(Cc3ccccc3)C(=O)\C(=C\C(=O)c3cccnc3)c12,IC50,360,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342592,Clc1cccc2N(CCc3ccccc3)C(=O)\C(=C\C(=O)c3cccnc3)c12,IC50,2900,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342593,Clc1cccc2N(CCCc3ccccc3)C(=O)\C(=C\C(=O)c3cccnc3)c12,IC50,1000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342594,CN(C)C(=O)N1C(=O)\C(=C\C(=O)c2cccnc2)c2c1cccc2Cl,IC50,9200,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342595,CCOC(=O)N1C(=O)\C(=C\C(=O)c2cccnc2)c2c1cccc2Cl,IC50,2500,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342596,COC(=O)c1cccc(CN2C(=O)\C(=C\C(=O)c3cccnc3)c3c2cccc3Cl)c1,IC50,5600,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342597,COC(=O)c1ccc(CN2C(=O)\C(=C\C(=O)c3cccnc3)c3c2cccc3Cl)cc1,IC50,660,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342569,O=C(\C=C1\C(=O)Nc2ccccc12)c1cccnc1,IC50,8500,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342570,Brc1cccc2NC(=O)\C(=C\C(=O)c3cccnc3)c12,IC50,1000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342598,Clc1ccc2NC(=O)\C(=C\C(=O)c3cccnc3)c2c1,IC50,1200,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342571,Brc1ccc2NC(=O)\C(=C\C(=O)c3cccnc3)c2c1,IC50,560,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50342599,Cc1ccc2NC(=O)\C(=C\C(=O)c3cccnc3)c2c1,IC50,4500,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50444513,CCOC(=O)\C=C\CC[C@H](NC(=O)OCc1ccccc1)C(=O)N[C@@H](C(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)OC |r|,IC50,30,28122456,10.1021/acs.jmedchem.6b01036
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50444514,CCOC(=O)\C=C\CC[C@H](NC(=O)OCc1ccccc1)C(=O)N[C@@H](CCC(N)=O)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)OC |r|,IC50,20,28122456,10.1021/acs.jmedchem.6b01036
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50245478,CCC(CC)CNC(=O)Cn1cccc(NC(=O)[C@H](CC\C=C\C(=O)OC)NC(=O)c2cncn2C)c1=O |r|,IC50,45,28122456,10.1021/acs.jmedchem.6b01036
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,185181,CN(C)c1cccc2c(cccc12)S(=O)(=O)N1CCN(CC1)C(=O)CNC(=O)C=C,IC50,6.0,28122456,10.1021/acs.jmedchem.6b01036
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50447758,COC1=C(N)C(=O)c2nc(-c3nc(C(=O)O)c(C)c(-c4ccc(OC)c(OC)c4O)c3N)ccc2C1=O,IC50,2950,39445793,10.7270/Q2XD16J5
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50447761,NC1=CC(=O)c2cccnc2C1=O |t:1|,IC50,2010,39445793,10.7270/Q2XD16J5
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50653938,NC1=CC(=O)c2ccc(-c3ccccc3)nc2C1=O,IC50,5880,39445793,10.7270/Q2XD16J5
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50653939,COC1=C(N)C(=O)c2nc(-c3ccccc3)ccc2C1=O,IC50,110200,39445793,10.7270/Q2XD16J5
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50653940,NC1=CC(=O)c2ccc(-c3cncnc3)nc2C1=O,IC50,35420,39445793,10.7270/Q2XD16J5
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50653941,COc1ncc(-c2ccc3c(n2)C(=O)C(N)=CC3=O)cn1,IC50,35420,39445793,10.7270/Q2XD16J5
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50653942,NC1=CC(=O)c2ccc(-c3ccc(C(F)(F)F)nc3)nc2C1=O,IC50,49860,39445793,10.7270/Q2XD16J5
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50653943,COC1=C(N)C(=O)c2nc(-c3cnc(OC)nc3)ccc2C1=O,IC50,51870,39445793,10.7270/Q2XD16J5
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50653944,COC1=C(N)C(=O)c2nc(-c3cnc(C(F)(F)F)nc3)ccc2C1=O,IC50,94090,39445793,10.7270/Q2XD16J5
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50653945,COCCOc1ccc(-c2ccc3c(n2)C(=O)C(N)=CC3=O)cc1,IC50,4070,39445793,10.7270/Q2XD16J5
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50653946,NC1=CC(=O)c2ccc(-c3ccc(OC4CCOCC4)cc3)nc2C1=O,IC50,6230,39445793,10.7270/Q2XD16J5
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50653947,CC(C)N1CCC(Oc2ccc(-c3ccc4c(n3)C(=O)C(N)=CC4=O)cc2)CC1,IC50,2030,39445793,10.7270/Q2XD16J5
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50653948,CN1CCC(Oc2ccc(-c3ccc4c(n3)C(=O)C(N)=CC4=O)cc2)CC1,IC50,1120,39445793,10.7270/Q2XD16J5
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50653949,NC1=CC(=O)c2ccc(-c3ccc(Oc4ccncc4)cc3)nc2C1=O,IC50,30030,39445793,10.7270/Q2XD16J5
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50653950,NC1=CC(=O)c2ccc(-c3ccc(OC(F)F)cc3)nc2C1=O,IC50,90870,39445793,10.7270/Q2XD16J5
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50653951,NC1=CC(=O)c2ccc(-c3ccc(O)cc3)nc2C1=O,IC50,1520,39445793,10.7270/Q2XD16J5
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50653952,NC1=CC(=O)c2ccc(-c3ccccc3N)nc2C1=O,IC50,10110,39445793,10.7270/Q2XD16J5
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50653953,N#Cc1ccccc1-c1ccc2c(n1)C(=O)C(N)=CC2=O,IC50,5790,39445793,10.7270/Q2XD16J5
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50653954,NC1=CC(=O)c2ccc(-c3ccccc3O)nc2C1=O,IC50,5450,39445793,10.7270/Q2XD16J5
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50653955,NC1=CC(=O)c2ccc(Nc3ccccc3)nc2C1=O,IC50,11070,39445793,10.7270/Q2XD16J5
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50447758,COC1=C(N)C(=O)c2nc(-c3nc(C(=O)O)c(C)c(-c4ccc(OC)c(OC)c4O)c3N)ccc2C1=O,IC50,40,39445793,10.7270/Q2XD16J5
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50653938,NC1=CC(=O)c2ccc(-c3ccccc3)nc2C1=O,IC50,90,39445793,10.7270/Q2XD16J5
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50653948,CN1CCC(Oc2ccc(-c3ccc4c(n3)C(=O)C(N)=CC4=O)cc2)CC1,IC50,70,39445793,10.7270/Q2XD16J5
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50653938,NC1=CC(=O)c2ccc(-c3ccccc3)nc2C1=O,IC50,1950,39445793,10.7270/Q2XD16J5
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50653948,CN1CCC(Oc2ccc(-c3ccc4c(n3)C(=O)C(N)=CC4=O)cc2)CC1,IC50,450,39445793,10.7270/Q2XD16J5
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392880,Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)C1CC1,IC50,>80000,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392881,C=CC(=O)NC1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)OCc2ccccc2)cc1,IC50,280,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392882,C=CC(=O)NCC1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)OCc2ccccc2)cc1,IC50,5100,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392883,C=CC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)OCc2ccccc2)cc1,IC50,2900,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392884,CN(CCNC(=O)C=C)S(=O)(=O)c1ccc(NC(=O)OCc2ccccc2)cc1,IC50,3300,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392885,C=CC(=O)N[C@H]1CCCN(C1)S(=O)(=O)c1ccc(NC(=O)OCc2ccccc2)cc1 |r|,IC50,>80000,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392886,C=CC(=O)N[C@@H]1CCCN(C1)S(=O)(=O)c1ccc(NC(=O)OCc2ccccc2)cc1 |r|,IC50,>80000,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392887,C=CC(=O)N[C@H]1CCN(C1)S(=O)(=O)c1ccc(NC(=O)OCc2ccccc2)cc1 |r|,IC50,55000,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392888,C=CC(=O)N[C@@H]1CCN(C1)S(=O)(=O)c1ccc(NC(=O)OCc2ccccc2)cc1 |r|,IC50,30000,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392889,C=CC(=O)NC1CN(C1)S(=O)(=O)c1ccc(NC(=O)OCc2ccccc2)cc1,IC50,1600,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392890,C=CC(=O)NC1CCN(CC1)S(=O)(=O)c1ccc(cc1)C(=O)NCCc1ccccc1,IC50,180,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392891,C=CC(=O)NC1CCN(CC1)S(=O)(=O)c1ccc(cc1)C(=O)NCc1ccccc1,IC50,200,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392892,C=CC(=O)NC1CCN(CC1)S(=O)(=O)c1ccc(cc1)C(=O)NCCCc1ccccc1,IC50,770,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392893,C=CC(=O)NC1CCN(CC1)S(=O)(=O)c1ccc(cc1)C(=O)N[C@@H]1C[C@H]1c1ccccc1 |r|,IC50,410,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392894,C=CC(=O)NC1CCN(CC1)S(=O)(=O)c1ccc(cc1)C(=O)N1CCc2ccccc2C1,IC50,620,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392895,CN(CCc1ccccc1)C(=O)c1ccc(cc1)S(=O)(=O)N1CCC(CC1)NC(=O)C=C,IC50,460,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392896,CN(Cc1ccccc1)C(=O)c1ccc(cc1)S(=O)(=O)N1CCC(CC1)NC(=O)C=C,IC50,630,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392897,C=CC(=O)NC1CCN(CC1)S(=O)(=O)c1ccc(cc1)C(=O)NCCC1CCCCC1,IC50,140,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392898,C=CC(=O)NC1CCN(S(=O)(=O)c2ccc(C(=O)NCCC34CC5CC(CC(C5)C3)C4)cc2)CC1,IC50,660,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392899,C=CC(=O)NC1CCN(CC1)S(=O)(=O)c1ccc(cc1)C(=O)NCCC1CCOCC1,IC50,360,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392900,C=CC(=O)NC1CCN(CC1)S(=O)(=O)c1ccc(cc1)C(=O)NCCN1CCOCC1,IC50,380,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392901,C=CC(=O)NC1CCN(CC1)S(=O)(=O)c1ccc(cc1)C(=O)NCc1cccc2ccccc12,IC50,170,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392902,C=CC(=O)NC1CCN(CC1)S(=O)(=O)c1ccc(cc1)C(=O)NC1CCCc2ccccc12,IC50,320,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392903,C=CC(=O)NC1CCN(CC1)S(=O)(=O)c1ccc(cc1)C(=O)NC1Cc2ccccc2C1,IC50,200,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392904,FC(F)(F)c1ccc(CCNC(=O)c2ccc(cc2)S(=O)(=O)N2CCC(CC2)NC(=O)C=C)cc1,IC50,550,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392905,Clc1ccc(CCNC(=O)c2ccc(cc2)S(=O)(=O)N2CCC(CC2)NC(=O)C=C)cc1,IC50,280,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392906,COc1ccc(CCNC(=O)c2ccc(cc2)S(=O)(=O)N2CCC(CC2)NC(=O)C=C)cc1,IC50,110,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392907,CC(C)(C)c1ccc(CCNC(=O)c2ccc(cc2)S(=O)(=O)N2CCC(CC2)NC(=O)C=C)cc1,IC50,22000,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392908,C=CC(=O)NC1CCN(CC1)S(=O)(=O)c1ccc(cc1)C(=O)NCCc1ccc(cc1)-c1ccccc1,IC50,57000,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392909,C=CC(=O)NC1CCN(CC1)S(=O)(=O)c1ccc(cc1)C(=O)NCCc1ccc2ccccc2c1,IC50,280,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392910,C=CC(=O)NC1CCN(CC1)S(=O)(=O)c1ccc(cc1)C(=O)NCCc1ccc2cccnc2c1,IC50,310,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392911,COc1ccccc1CCNC(=O)c1ccc(cc1)S(=O)(=O)N1CCC(CC1)NC(=O)C=C,IC50,230,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392912,COc1ccc(CCNC(=O)c2ccc(cc2)S(=O)(=O)N2CCC(CC2)NC(=O)C=C)cc1OC,IC50,460,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392913,C=CC(=O)NC1CCN(CC1)S(=O)(=O)c1ccc(cc1)C(=O)NCCc1cccc2OCOc12,IC50,280,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392914,C=CC(=O)NC1CCN(CC1)S(=O)(=O)c1ccc(cc1)C(=O)NCCc1cccc2CCOc12,IC50,260,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392915,Clc1cccc(CCNC(=O)c2ccc(cc2)S(=O)(=O)N2CCC(CC2)NC(=O)C=C)c1,IC50,170,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392916,Cc1ccc(CCNC(=O)c2ccc(cc2)S(=O)(=O)N2CCC(CC2)NC(=O)C=C)cc1C,IC50,180,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392917,C=CC(=O)NC1CCN(CC1)C(=O)c1ccc(NC(=O)OCc2ccccc2)cc1,IC50,8900,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392918,C=CC(=O)NC1CCN(Cc2ccc(NC(=O)OCc3ccccc3)cc2)CC1,IC50,1600,24900540,10.1021/ml3001352
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50277162,Oc1ccc(\C=C\C(=O)c2cccnc2)cc1,IC50,>2000000,28810189,10.1016/j.ejmech.2017.07.058
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50277163,CCOc1cc(\C=C\C(=O)c2cccnc2)ccc1O,IC50,484000,28810189,10.1016/j.ejmech.2017.07.058
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50237134,Oc1cccc(\C=C\C(=O)c2cccnc2)c1,IC50,266000,28810189,10.1016/j.ejmech.2017.07.058
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400618,OC(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,IC50,2700,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400619,CC(C)(C)OC(=O)CNC(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,IC50,3100,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400620,Cc1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)c1ccccc1 |r|,IC50,190,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400621,Cc1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,IC50,14,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400622,CC(=O)N[C@@H](CCCCNC(=O)C=C)C(=O)N1CCN(CC1)c1cccc(C)n1 |r|,IC50,190,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400623,Cc1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)c1ccc2ccccc2c1 |r|,IC50,1600,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400624,Cc1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OC(C)(C)C |r|,IC50,850,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400627,Cc1cccc(n1)N1CCN(CC1)C(=O)[C@@H]1CC(CCNC(=O)C=C)CN1C(=O)OC(C)(C)C |r|,IC50,1800,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400628,CC(C)(C)OC(=O)N[C@@H](CC1CCN(CC1)C(=O)C=C)C(O)=O |r|,IC50,>80000,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400629,OC(=O)[C@H](Cc1ccc(NC(=O)C=C)cc1)NCOCc1ccccc1 |r|,IC50,>80000,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400630,FC(F)(F)c1ccc(nc1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,IC50,110,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400631,FC(F)(F)c1cccnc1N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,IC50,160,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400632,Cc1cccnc1N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,IC50,170,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400633,Cc1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,IC50,55,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400634,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(CC1)c1ccccn1 |r|,IC50,260,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400635,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCN(CC1)c1ccc2ccccc2c1 |r|,IC50,230,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400636,COc1ccc(Cl)cc1N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,IC50,78,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400625,Clc1ccccc1N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,IC50,62,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400637,CN1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,IC50,610,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400626,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCC(CC1)c1ccccc1 |r|,IC50,54,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400638,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1Cc2ccccc2C1 |r|,IC50,240,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400639,FC1(F)CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,IC50,660,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400640,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCCCCC1 |r|,IC50,590,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400641,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCC1 |r|,IC50,2500,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400642,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCCC1 |r|,IC50,580,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400643,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCCCC1 |r|,IC50,1200,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400644,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCOCC1 |r|,IC50,730,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400645,CCN(CC)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,IC50,1400,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400646,CN(C)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,IC50,1100,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400647,OC(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccc2ccccc2c1 |r|,IC50,9100,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400648,OC(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1cccc2ccccc12 |r|,IC50,14000,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400649,OC(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1c(F)cccc1F |r|,IC50,10000,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400650,CC(C)(C)c1ccc(COC(=O)N[C@@H](CCCCNC(=O)C=C)C(O)=O)cc1 |r|,IC50,21000,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400651,CCCCc1ccc(COC(=O)N[C@@H](CCCCNC(=O)C=C)C(O)=O)cc1 |r|,IC50,5900,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400652,Cc1ccc(COC(=O)N[C@@H](CCCCNC(=O)C=C)C(O)=O)cc1 |r|,IC50,14000,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400653,OC(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccc(F)cc1 |r|,IC50,7900,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400654,OC(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccc(cc1)[N+]([O-])=O |r|,IC50,62000,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400655,OC(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccc(cc1)C(F)(F)F |r|,IC50,33000,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400656,OC(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1cccc(c1)C(F)(F)F |r|,IC50,10000,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400657,OC(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1C(F)(F)F |r|,IC50,3500,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400658,OC(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1Cl |r|,IC50,1900,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400659,COC(=O)N[C@@H](CCCCNC(=O)C=C)C(O)=O |r|,IC50,>80000,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400660,C=CC(=O)NCCCCCNC(=O)OCc1ccccc1,IC50,7600,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400661,OC[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,IC50,5400,24900424,10.1021/ml300241m
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50277165,COc1cc(\C=C\C(=O)c2cccnc2)ccc1O,IC50,688000,28810189,10.1016/j.ejmech.2017.07.058
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50277161,Oc1ccc(\C=C\C(=O)c2cccnc2)cc1O,IC50,1001000,28810189,10.1016/j.ejmech.2017.07.058
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420459,C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)C34CC5CC(CC(C5)C3)C4)CC2)cc1,IC50,10,36490325,10.7270/Q28056T7
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392906,COc1ccc(CCNC(=O)c2ccc(cc2)S(=O)(=O)N2CCC(CC2)NC(=O)C=C)cc1,IC50,110,36490325,10.7270/Q28056T7
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50405621,Clc1ccccc1N1CCN(CC1)C(=O)C(CCCCNC(=O)C=C)NC(=O)OCc1ccccc1,IC50,62,36490325,10.7270/Q28056T7
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420434,Brc1ccc(NS(=O)(=O)C=C)cc1,IC50,16000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420437,CC(C)(C)OC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,620,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420438,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N[C@H]1CCN(C1)C(=O)OCc1ccccc1 |r|,IC50,580,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420439,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CC[C@H](C1)NC(=O)OCc1ccccc1 |r|,IC50,500,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420440,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CC2CN(CC2C1)C(=O)OCc1ccccc1,IC50,140,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420441,CN(CCN(C)S(=O)(=O)c1ccc(NC(=O)C=C)cc1)C(=O)OCc1ccccc1,IC50,1500,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420442,CC(C)(C)OC(=O)N1CC2CC1CN2S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,300,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420460,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N2CCCC2,IC50,20300,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420461,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCC(CC1)NC(=O)OCc1ccccc1,IC50,5000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420462,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCCN(CC1)C(=O)OCc1ccccc1,IC50,3200,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420463,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)C1CCCC1,IC50,1200,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420464,Fc1cccc(COC(=O)N2CCN(CC2)S(=O)(=O)c2ccc(NC(=O)C=C)cc2)c1F,IC50,1600,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420465,Fc1cc(F)cc(COC(=O)N2CCN(CC2)S(=O)(=O)c2ccc(NC(=O)C=C)cc2)c1,IC50,3000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420466,CCOC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,1100,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420467,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)C1C[C@@H]1c1ccccc1 |r|,IC50,1200,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420468,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)N1CCCC2CCCCC12,IC50,450,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420469,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)N1CCCCC1,IC50,360,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420470,FC1(F)CCN(CC1)C(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,810,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420459,C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)C34CC5CC(CC(C5)C3)C4)CC2)cc1,IC50,770,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420471,Cc1cccnc1N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,990,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420436,FC(F)(F)c1ccc(nc1)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,1800,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420472,CN(C(=O)C=C)c1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OC(C)(C)C,IC50,32000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420475,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCC(CNC(=O)OCc2ccccc2)CC1,IC50,210,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420476,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)NCC1CCN(CC1)C(=O)OCc1ccccc1,IC50,380,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420461,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCC(CC1)NC(=O)OCc1ccccc1,IC50,220,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420477,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)NC1CCN(CC1)C(=O)OCc1ccccc1,IC50,450,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420462,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCCN(CC1)C(=O)OCc1ccccc1,IC50,460,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420478,C=CC(=O)Nc1cccc(c1)S(=O)(=O)N1CCN(CC1)C(=O)OCc1ccccc1,IC50,350,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420463,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)C1CCCC1,IC50,32,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420479,O=C(Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)C1CCCC1)C1CO1,IC50,28000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420480,CC(C)(C)OC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C(F)=C)cc1,IC50,2300,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420481,CC(=C)C(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OC(C)(C)C,IC50,>80000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420482,C\C=C/C(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OC(C)(C)C,IC50,2800,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420483,C\C=C\C(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OC(C)(C)C,IC50,2800,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420484,C\C=C(/C)C(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OC(C)(C)C,IC50,>80000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420485,CC(C)(C)OC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)\C=C\C(F)(F)F)cc1,IC50,>10000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420486,C\C(=C\C(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OC(C)(C)C)C(F)(F)F,IC50,>10000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420487,CC(C)(C)OC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)\C=C/Cl)cc1,IC50,140,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420488,CC(C)(C)OC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)\C=C\Cl)cc1,IC50,6800,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420489,CC(C)(C)OC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)NCC#N)cc1,IC50,>80000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420490,CCOC(=O)CNc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OC(C)(C)C,IC50,>80000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420491,CC(C)(C)OC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(cc1)C(=O)NCC#N,IC50,>80000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420492,CC(C)(C)OC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)CC#N)cc1,IC50,>80000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420493,CC(=O)C(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OC(C)(C)C,IC50,>80000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420494,CC(C)(C)OC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(cc1)C#N,IC50,>80000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420495,CC#CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OC(C)(C)C,IC50,1400,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420496,CCOC(=O)\C=C\c1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OCc1ccccc1,IC50,>80000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420497,CCOC(=O)\C=C\Cc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OCc1ccccc1,IC50,91000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420498,O=C(CCc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OCc1ccccc1)[CH-][N+]#N,IC50,4000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420499,CC(C)CN(C)c1cc(ccc1NC(=O)C=C)S(=O)(=O)N1CCN(CC1)C(=O)OCc1ccccc1,IC50,76000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420500,Fc1cc(ccc1NC(=O)C=C)S(=O)(=O)N1CCN(CC1)C(=O)OCc1ccccc1,IC50,13000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420501,COc1cc(NC(=O)C=C)ccc1S(=O)(=O)N1CCN(CC1)C(=O)OC(C)(C)C,IC50,2500,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420502,Cc1cc(NC(=O)C=C)ccc1S(=O)(=O)N1CCN(CC1)C(=O)OC(C)(C)C,IC50,910,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420503,FC(F)(F)c1cc(NC(=O)C=C)ccc1S(=O)(=O)N1CCN(CC1)C(=O)OCc1ccccc1,IC50,180,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420464,Fc1cccc(COC(=O)N2CCN(CC2)S(=O)(=O)c2ccc(NC(=O)C=C)cc2)c1F,IC50,46,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420504,Fc1ccc(COC(=O)N2CCN(CC2)S(=O)(=O)c2ccc(NC(=O)C=C)cc2)cc1,IC50,54,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420465,Fc1cc(F)cc(COC(=O)N2CCN(CC2)S(=O)(=O)c2ccc(NC(=O)C=C)cc2)c1,IC50,70,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420505,Clc1ccccc1COC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,94,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420506,FC(F)(F)c1ccccc1COC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,110,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420507,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OCc1ccccc1Oc1ccccc1,IC50,130,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420508,Cc1ccccc1COC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,70,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420509,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OCc1cccc2ccccc12,IC50,82,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420435,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OCc1ccc2ccccc2c1,IC50,220,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420510,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OCc1cccc(Oc2ccccc2)c1,IC50,54,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420511,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OCc1ccc(Oc2ccccc2)cc1,IC50,60,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420512,COC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,110,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420466,CCOC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,72,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420513,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)CCc1ccccc1,IC50,160,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420467,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)C1C[C@@H]1c1ccccc1 |r|,IC50,34,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420514,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)C1CC1,IC50,110,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420515,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)N1CCC2CCCCC2C1,IC50,20,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420468,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)N1CCCC2CCCCC12,IC50,26,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420469,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)N1CCCCC1,IC50,37,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420470,FC1(F)CCN(CC1)C(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,41,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420516,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)N1CCCC1,IC50,57,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420459,C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)C34CC5CC(CC(C5)C3)C4)CC2)cc1,IC50,10,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420517,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)c1ccccn1,IC50,55,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420471,Cc1cccnc1N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,25,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420518,Cc1cccc(n1)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,35,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420443,FC(F)(F)c1cccnc1N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,52,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420436,FC(F)(F)c1ccc(nc1)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,76,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420444,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)c1ccccc1,IC50,180,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420445,FC(F)(F)c1ccccc1N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,190,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420446,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CCCc2ccccc2)CC1,IC50,380,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420447,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CCCCc2ccccc2)CC1,IC50,310,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420448,CC(C)(C)OC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)nc1,IC50,97,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420437,CC(C)(C)OC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,120,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420520,CC(C)C[C@H](NC(=O)[C@H](CCC(=O)[CH-][N+]#N)NC(=O)[C@@H]1CCCN1C(C)=O)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1ccccc1)C(N)=O |r|,IC50,200,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420525,C=CC(=O)Nc1ccc(NC(=O)N2CCCC2)cc1,IC50,30000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420526,COc1ccc(NC(=O)C=C)cc1,IC50,58000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420527,C=CC(=O)Nc1ccc(Oc2ccccc2)cc1,IC50,26000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420528,Cc1ccc(NC(=O)C=C)cc1,IC50,45000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420529,C=CC(=O)Nc1ccccc1,IC50,43000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420530,FC(F)(F)c1ccc(NC(=O)C=C)cc1,IC50,3800,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420531,[O-][N+](=O)c1ccc(NC(=O)C=C)cc1,IC50,670,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420532,CS(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,5000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420460,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N2CCCC2,IC50,1900,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420533,Fc1ccc(NC(=O)C=C)cc1,IC50,29000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420534,Brc1ccccc1NC(=O)C=C,IC50,>80000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420535,Brc1cccc(NC(=O)C=C)c1,IC50,3000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420536,Brc1ccc(CNC(=O)C=C)cc1,IC50,43000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420537,CCC(=O)Nc1ccc(Br)cc1,IC50,>80000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420521,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCNCC1,IC50,1300,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420522,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OCc1ccccc1,IC50,120,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420524,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N[C@@H]1CCN(C1)C(=O)OCc1ccccc1 |r|,IC50,96,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420523,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CC[C@@H](C1)NC(=O)OCc1ccccc1 |r|,IC50,520,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420450,C=CC(=O)Nc1ccc(cn1)S(=O)(=O)N1CCN(CC1)C(=O)C1CC1,IC50,180,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420451,C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)C34CC5CC(CC(C5)C3)C4)CC2)cn1,IC50,15,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420452,CC(C)(C)OC(=O)N1CCN(CC1)S(=O)(=O)c1cnc(NC(=O)C=C)nc1,IC50,26,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420453,C=CC(=O)Nc1ncc(cn1)S(=O)(=O)N1CCN(CC1)C(=O)OCc1ccccc1,IC50,69,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420454,C=CC(=O)Nc1ncc(S(=O)(=O)N2CCN(C(=O)C34CC5CC(CC(C5)C3)C4)CC2)cn1,IC50,14,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420472,CN(C(=O)C=C)c1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OC(C)(C)C,IC50,4500,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420455,NCc1ccc(CNC(=O)c2cccc(c2)-c2noc(CN(Cc3ccccn3)S(=O)(=O)\C=C\c3ccccc3)n2)cc1,IC50,5700,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420473,Cc1cnn(c1)C(=O)c1ccc(Br)s1,IC50,8900,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420474,CCn1nc(nc2c1nc(=O)n(C)c2=O)-c1ccc(OC)cc1,IC50,25,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420456,Brc1ccc(NC(=O)C=C)cc1,IC50,3300,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420457,CC(C)(C)OC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1F,IC50,190,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420458,CC(C)(C)OC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1Cl,IC50,110,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420538,O=C(Cc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OCc1ccccc1)[CH-][N+]#N,IC50,16000,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420519,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OC1CCCC1,IC50,44,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50420449,C=CC(=O)Nc1ccc(cn1)S(=O)(=O)N1CCN(CC1)C(=O)OCc1ccccc1,IC50,78,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50392883,C=CC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)OCc2ccccc2)cc1,IC50,2900,22224594,10.1021/jm201310y
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50349806,O=C1Nc2ccccc2\C1=C1/Nc2ccccc2C1=O,IC50,>100000,21215619,10.1016/j.bmcl.2010.12.037
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50438568,CCCc1c(CCC)[n+](C)c(SCC(=O)CC[C@H](NC(=O)CNC(=O)OCc2ccccc2)C(O)=O)n1C |r|,IC50,10000,23835447,10.1016/j.ejmech.2013.05.018
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50438569,Cc1c(C)[n+](C)c(SCC(=O)CC[C@H](NC(=O)CNC(=O)OCc2ccccc2)C(O)=O)n1Cc1ccccc1 |r|,IC50,>200000,23835447,10.1016/j.ejmech.2013.05.018
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50438570,Cc1c(C)[n+](C)c(SCC(=O)CC[C@H](NC(=O)CNC(=O)OCc2ccccc2)C(O)=O)n1-c1ccccc1 |r|,IC50,>200000,23835447,10.1016/j.ejmech.2013.05.018
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50438571,CCC[n+]1c(C)c(C)n(C)c1SCC(=O)CC[C@H](NC(=O)CNC(=O)OCc1ccccc1)C(O)=O |r|,IC50,>200000,23835447,10.1016/j.ejmech.2013.05.018
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50438572,CCn1c(C)c(C)[n+](CC)c1SCC(=O)CC[C@H](NC(=O)CNC(=O)OCc1ccccc1)C(O)=O |r|,IC50,>200000,23835447,10.1016/j.ejmech.2013.05.018
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50438573,Cc1c(C)[n+](C)c(SCC(=O)CC[C@H](NC(=O)CNC(=O)OCc2ccccc2)C(O)=O)n1C |r|,IC50,1000,23835447,10.1016/j.ejmech.2013.05.018
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50438574,CC[S+](CC)CC(=O)CC[C@H](NC(=O)[C@H](Cc1ccccc1)NC(=O)OCc1ccccc1)C(O)=O |r|,IC50,20000,23835447,10.1016/j.ejmech.2013.05.018
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50438575,C[S+](C)CC(=O)CC[C@H](NC(=O)[C@H](Cc1ccccc1)NC(=O)OCc1ccccc1)C(O)=O |r|,IC50,10000,23835447,10.1016/j.ejmech.2013.05.018
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50438576,CCCc1c(CCC)[n+](C)c(SCC(=O)CC[C@H](NC(=O)[C@H](Cc2ccccc2)NC(=O)OCc2ccccc2)C(O)=O)n1C |r|,IC50,5000,23835447,10.1016/j.ejmech.2013.05.018
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50438577,Cc1c(C)[n+](C)c(SCC(=O)CC[C@H](NC(=O)[C@H](Cc2ccccc2)NC(=O)OCc2ccccc2)C(O)=O)n1Cc1ccccc1 |r|,IC50,>200000,23835447,10.1016/j.ejmech.2013.05.018
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50438578,Cc1c(C)[n+](C)c(SCC(=O)CC[C@H](NC(=O)[C@H](Cc2ccccc2)NC(=O)OCc2ccccc2)C(O)=O)n1-c1ccccc1 |r|,IC50,>200000,23835447,10.1016/j.ejmech.2013.05.018
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50438579,CCC[n+]1c(C)c(C)n(C)c1SCC(=O)CC[C@H](NC(=O)[C@H](Cc1ccccc1)NC(=O)OCc1ccccc1)C(O)=O |r|,IC50,>200000,23835447,10.1016/j.ejmech.2013.05.018
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50438580,CCn1c(C)c(C)[n+](CC)c1SCC(=O)CC[C@H](NC(=O)[C@H](Cc1ccccc1)NC(=O)OCc1ccccc1)C(O)=O |r|,IC50,>200000,23835447,10.1016/j.ejmech.2013.05.018
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50438581,Cc1c(C)[n+](C)c(SCC(=O)CC[C@H](NC(=O)[C@H](Cc2ccccc2)NC(=O)OCc2ccccc2)C(O)=O)n1C |r|,IC50,3000,23835447,10.1016/j.ejmech.2013.05.018
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50438566,CC[S+](CC)CC(=O)CC[C@H](NC(=O)CNC(=O)OCc1ccccc1)C(O)=O |r|,IC50,20000,23835447,10.1016/j.ejmech.2013.05.018
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50438567,C[S+](C)CC(=O)CC[C@H](NC(=O)CNC(=O)OCc1ccccc1)C(O)=O |r|,IC50,8000,23835447,10.1016/j.ejmech.2013.05.018
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50444512,COC(=O)[C@H](CC(C)C)NC(=O)[C@@H]1CCCN1C(=O)[C@H](CCC(N)=O)NC(=O)[C@H](CCC=CS(C)(=O)=O)NC(=O)OCc1ccccc1,IC50,54,24432384,10.1016/j.bmcl.2013.09.060
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50444513,CCOC(=O)\C=C\CC[C@H](NC(=O)OCc1ccccc1)C(=O)N[C@@H](C(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)OC |r|,IC50,30,24432384,10.1016/j.bmcl.2013.09.060
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50444514,CCOC(=O)\C=C\CC[C@H](NC(=O)OCc1ccccc1)C(=O)N[C@@H](CCC(N)=O)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)OC |r|,IC50,20,24432384,10.1016/j.bmcl.2013.09.060
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400621,Cc1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,IC50,310,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461607,Fc1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,IC50,110,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461609,Clc1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,IC50,180,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461610,Ic1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,IC50,140,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461611,C=CC(=O)NCCCC[C@H](NC(=O)Cc1ccccc1)C(=O)N1CCN(CC1)c1cccc(n1)-c1ccccc1 |r|,IC50,200,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461615,[O-][N+](=O)c1ccc(cn1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,IC50,90,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50400621,Cc1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,IC50,790,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461626,CC(C)(C)c1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,IC50,170,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461629,FCCOc1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,IC50,390,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461612,[O-][N+](=O)c1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,IC50,100,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461607,Fc1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,IC50,1100,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461631,C=CC(=O)NCCCC[C@H](NC(=O)Cc1ccccc1)C(=O)N1CCN(CC1)c1ccccn1 |r|,IC50,340,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461608,Brc1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,IC50,220,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50461612,[O-][N+](=O)c1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,IC50,400,29664627,10.1021/acs.jmedchem.8b00286
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50591636,ONC(=O)CCCCNC(=S)Nc1ccc(\C=C\C(=O)c2cccnc2)cc1,IC50,13300,33143937,10.7270/Q2KK9GTQ
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50608715,C[C@@H]1CCC/C=C\C(=O)Cc2cc(O)cc(O)c2C(=O)O1,IC50,3100,32502864,10.7270/Q2542SS4
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50630833,CNC(=O)C(=O)CC[C@H](NC(=O)c1[nH]c2ccccc2c1C)C(=O)Nc1cccn(CC(=O)NC2C3CC4CC(C3)CC2C4)c1=O,IC50,<250,37974952,10.7270/Q2GX4H1F
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50624190,CN(CCOCCC(=O)N[C@H](C(=O)N1C[C@H](O)C[C@H]1C(=O)NCc1ccc(cc1)-c1scnc1C)C(C)(C)C)c1cc(C)nc(Nc2ccc(NC(=O)Cc3ccccc3)cc2)n1,Kd,>100000,37449845,10.1021/acs.jmedchem.2c01859
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50624191,CN(CCOCCOCCOCCOCCOCCC(=O)N[C@H](C(=O)N1C[C@H](O)C[C@H]1C(=O)NCc1ccc(cc1)-c1scnc1C)C(C)(C)C)c1cc(C)nc(Nc2ccc(NC(=O)Cc3ccccc3)cc2)n1,Kd,68900,37449845,10.1021/acs.jmedchem.2c01859
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50624192,CN(C)c1cc(C)nc(Nc2ccc(NC(=O)Cc3ccccc3)cc2)n1,Kd,7800,37449845,10.1021/acs.jmedchem.2c01859
+tgm2,P21980,Protein kinase C alpha type,50085415,Oc1c(Br)cc(\C=C2/C(=O)Nc3ccc(I)cc23)cc1Br,IC50,1.5e+4,18804034,10.1016/j.chembiol.2008.07.015
+tgm2,P21980,Protein kinase C alpha type,50126829,CC(=O)c1c(O)c(C)c(O)c(Cc2c(O)c3c(c(C(=O)C=Cc4ccccc4)c2O)OC(C)(C)C=C3)c1O,IC50,2.0e+4,18804034,10.1016/j.chembiol.2008.07.015
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,81345,C=c1[nH]c2ccc(I)cc2/c1=C/c1cc(Br)c(O)c(Br)c1,IC50,1e+1,18804034,10.1016/j.chembiol.2008.07.015
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,81346,CC(C)N(CCC(=O)c1ccc2ccccc2c1)Cc1ccccc1,IC50,1.8e+4,18804034,10.1016/j.chembiol.2008.07.015
+tgm2,P21980,Receptor protein-tyrosine kinase,4363,NC(=S)C(=C\c1ccc(O)c(O)c1)\C#N,IC50,3e+3,18804034,10.1016/j.chembiol.2008.07.015
+tgm2,P21980,Protein-glutamine gamma-glutamyltransferase 2,50208827,OCCSC1=C(SCCO)C(=O)c2ccccc2C1=O |c:4|,IC50,1e+3,18804034,10.1016/j.chembiol.2008.07.015

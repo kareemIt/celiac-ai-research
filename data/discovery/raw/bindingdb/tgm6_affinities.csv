@@ -1,0 +1,14 @@
+target_name,uniprot,query,monomerid,smile,affinity_type,affinity,pmid,doi
+tgm6,O95932,Protein-glutamine gamma-glutamyltransferase 6,185181,CN(C)c1cccc2c(cccc12)S(=O)(=O)N1CCN(CC1)C(=O)CNC(=O)C=C,IC50,5e+3,26456735,10.1016/j.chembiol.2015.08.013
+tgm6,O95932,Protein-glutamine gamma-glutamyltransferase 6,185182,CN(C)c1cccc2c(cccc12)S(=O)(=O)N1CCN(CC1)C(=O)CNC(=O)C[S+](C)C,IC50,>1.0e+4,26456735,10.1016/j.chembiol.2015.08.013
+tgm6,O95932,Protein-glutamine gamma-glutamyltransferase 6,185173,C=CC(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,IC50,2e+3,26456735,10.1016/j.chembiol.2015.08.013
+tgm6,O95932,Protein-glutamine gamma-glutamyltransferase 6,185172,C[S+](C)CC(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,IC50,>1.0e+4,26456735,10.1016/j.chembiol.2015.08.013
+tgm6,O95932,Protein-glutamine gamma-glutamyltransferase 6,185176,C[S+](C)CC(=O)NCC(=O)N1CCN(C(=O)OCC23CC4CC(CC(C4)C2)C3)CC1,IC50,>1.0e+4,26456735,10.1016/j.chembiol.2015.08.013
+tgm6,O95932,Protein-glutamine gamma-glutamyltransferase 6,185177,C=CC(=O)NCC(=O)N1CCN(C(=O)OCC23CC4CC(CC(C4)C2)C3)CC1,IC50,>1.0e+4,26456735,10.1016/j.chembiol.2015.08.013
+tgm6,O95932,Protein-glutamine gamma-glutamyltransferase 6,577483,COC(=O)\C=C\CC[C@H](NC(=O)c1ccncc1C(O)=O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,17,,10.7270/Q2WW7MZ9
+tgm6,O95932,Protein-glutamine gamma-glutamyltransferase 6,50392881,C=CC(=O)NC1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)OCc2ccccc2)cc1,IC50,8900,24900540,10.1021/ml3001352
+tgm6,O95932,Protein-glutamine gamma-glutamyltransferase 6,50392906,COc1ccc(CCNC(=O)c2ccc(cc2)S(=O)(=O)N2CCC(CC2)NC(=O)C=C)cc1,IC50,34000,24900540,10.1021/ml3001352
+tgm6,O95932,Protein-glutamine gamma-glutamyltransferase 6,50400619,CC(C)(C)OC(=O)CNC(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,IC50,>80000,24900424,10.1021/ml300241m
+tgm6,O95932,Protein-glutamine gamma-glutamyltransferase 6,50400621,Cc1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,IC50,>80000,24900424,10.1021/ml300241m
+tgm6,O95932,Protein-glutamine gamma-glutamyltransferase 6,50400625,Clc1ccccc1N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,IC50,69000,24900424,10.1021/ml300241m
+tgm6,O95932,Protein-glutamine gamma-glutamyltransferase 6,50420459,C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)C34CC5CC(CC(C5)C3)C4)CC2)cc1,IC50,840,22224594,10.1021/jm201310y

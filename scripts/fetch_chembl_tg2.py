@@ -6,9 +6,16 @@ in its own file and never merged here: a measurement against TGM1, TGM3 or FXIII
 that enzyme, not a TG2 label.
 
 Target IDs were resolved from UniProt accessions through the ChEMBL target endpoint, not guessed;
-all four are SINGLE PROTEIN, Homo sapiens.
+the four human ones are SINGLE PROTEIN, Homo sapiens.
 
-Usage: python scripts/fetch_chembl_tg2.py [--target tgm2|tgm1|tgm3|f13a1|all]
+The targets below the original four were added on 2026-11-25 for the discovery phase, from an
+exhaustive sweep of every ChEMBL target whose name matches "glutamyltransferase" in any organism
+(`--target discovery` fetches exactly those). That sweep is also what establishes the negative
+result the discovery audit rests on: in ChEMBL 37 human TG2 holds 1,587 activities, the same count
+this script fetched on 2026-10-27, so ChEMBL has **no new human TG2 measurements** to offer.
+TGM4 (P49221), TGM5 (O43548), TGM7 (Q96PF1) and EPB42 (P16452) have no ChEMBL target at all.
+
+Usage: python scripts/fetch_chembl_tg2.py [--target <name>|all|discovery] [--out-dir DIR]
 """
 import argparse
 import json
@@ -28,7 +35,18 @@ TARGETS = {
     # literature, so it reaches chemistry the human set never saw -- as a separate ortholog label,
     # never as a human TG2 measurement.
     "tgm2_gp": ("CHEMBL3988613", None, "guinea-pig TG2 ortholog, ~80% identical to human"),
+    # --- added 2026-11-25, discovery phase. None of these is a human TG2 measurement. ---
+    "tgm6": ("CHEMBL2079852", "O95932", "TGase 6, human, neuronal -- gluten ataxia autoantigen"),
+    "f13b": ("CHEMBL3351193", "P05160", "Factor XIII-B chain, human, the carrier subunit"),
+    "tgm2_gp2": ("CHEMBL3308976", None, "second guinea-pig TG2 target (Cavia porcellus)"),
+    "tgm2_mouse": ("CHEMBL2079853", None, "mouse TG2 ortholog"),
+    "f13a1_bovine": ("CHEMBL5291510", None, "bovine Factor XIII-A"),
+    "f13_mouse_complex": ("CHEMBL6066544", None, "mouse Factor XIII A/B complex"),
 }
+# The original four plus the guinea-pig ortholog; `--target all` stays this set so a re-run
+# reproduces data/raw/chembl byte for byte.
+ORIGINAL = ["f13a1", "tgm1", "tgm2", "tgm2_gp", "tgm3"]
+DISCOVERY = ["tgm6", "f13b", "tgm2_gp2", "tgm2_mouse", "f13a1_bovine", "f13_mouse_complex"]
 TARGET = TARGETS["tgm2"][0]  # kept so the original TG2 invocation reproduces byte for byte
 BASE = "https://www.ebi.ac.uk/chembl/api/data/activity.json"
 OUT = "data/raw/chembl/{name}_activities.csv"
@@ -54,8 +72,8 @@ def fetch_all(target=TARGET, page=1000):
         time.sleep(0.3)  # be polite to the EBI API
 
 
-def summarize(df, name):
-    print(f"\nwrote {OUT.format(name=name)}: {len(df)} activity records, "
+def summarize(df, path):
+    print(f"\nwrote {path}: {len(df)} activity records, "
           f"{df.molecule_chembl_id.nunique()} molecules")
     for col in ("standard_type", "standard_units", "assay_type", "target_organism"):
         print(f"\n{col}:\n", df[col].value_counts(dropna=False).head(10).to_string())
@@ -65,15 +83,19 @@ def summarize(df, name):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--target", default="tgm2", choices=sorted(TARGETS) + ["all"])
+    ap.add_argument("--target", default="tgm2", choices=sorted(TARGETS) + ["all", "discovery"])
+    ap.add_argument("--out-dir", default="data/raw/chembl",
+                    help="where the raw CSVs go; the discovery phase keeps its own tree so the "
+                         "committed data/raw/chembl is never overwritten")
     a = ap.parse_args()
-    names = sorted(TARGETS) if a.target == "all" else [a.target]
-    os.makedirs("data/raw/chembl", exist_ok=True)
+    names = {"all": ORIGINAL, "discovery": DISCOVERY}.get(a.target, [a.target])
+    os.makedirs(a.out_dir, exist_ok=True)
+    out = os.path.join(a.out_dir, os.path.basename(OUT))
     for name in names:
         tid, acc, what = TARGETS[name]
         print(f"\n=== {name} ({tid}, UniProt {acc or 'n/a'}) -- {what}", flush=True)
         df = fetch_all(tid)
         df.insert(0, "target_name", name)
         df.insert(1, "target_chembl_id", tid)
-        df.to_csv(OUT.format(name=name), index=False)
-        summarize(df, name)
+        df.to_csv(out.format(name=name), index=False)
+        summarize(df, out.format(name=name))

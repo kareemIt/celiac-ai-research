@@ -1,0 +1,21 @@
+source,target,rows_fetched,molecules,new_molecules,with_potency,new_with_potency,already_held
+chembl,f13_mouse_complex,6,1,0,1,0,not in old tree
+chembl,f13a1_bovine,8,8,8,0,0,not in old tree
+chembl,f13b,5,5,5,0,0,not in old tree
+chembl,tgm2,1587,750,281,646,177,identical to committed file
+chembl,tgm2_gp2,141,141,140,141,140,not in old tree
+chembl,tgm2_mouse,14,14,8,3,0,not in old tree
+chembl,tgm6,21,18,7,7,0,not in old tree
+bindingdb,f13a1,242,226,39,226,39,2 rows dropped as another protein; 111 held molecules gain stereochemistry
+bindingdb,tgm1,109,106,9,106,9,0 rows dropped as another protein; 17 held molecules gain stereochemistry
+bindingdb,tgm2,829,674,187,674,187,3 rows dropped as another protein; 218 held molecules gain stereochemistry
+bindingdb,tgm3,86,85,4,85,4,0 rows dropped as another protein; 10 held molecules gain stereochemistry
+bindingdb,tgm4,0,0,0,0,0,empty reply
+bindingdb,tgm5,0,0,0,0,0,empty reply
+bindingdb,tgm6,13,13,1,13,1,0 rows dropped as another protein; 4 held molecules gain stereochemistry
+bindingdb,tgm7,1,1,0,1,0,0 rows dropped as another protein; 1 held molecules gain stereochemistry
+pubchem,f13a1,457,268,51,94,2,2 potency-like columns across assay tables
+pubchem,tgm1,261,184,59,30,2,2 potency-like columns across assay tables
+pubchem,tgm2,1457,737,258,160,19,3 potency-like columns across assay tables
+pubchem,tgm3,191,119,17,30,2,2 potency-like columns across assay tables
+pubchem,tgm6,115,45,9,30,2,2 potency-like columns across assay tables

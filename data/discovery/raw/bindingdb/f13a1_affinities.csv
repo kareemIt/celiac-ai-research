@@ -1,0 +1,245 @@
+target_name,uniprot,query,monomerid,smile,affinity_type,affinity,pmid,doi
+f13a1,P00488,Coagulation factor XIII A chain,185181,CN(C)c1cccc2c(cccc12)S(=O)(=O)N1CCN(CC1)C(=O)CNC(=O)C=C,IC50,>1.00e+5,26456735,10.1016/j.chembiol.2015.08.013
+f13a1,P00488,Coagulation factor XIII A chain,185182,CN(C)c1cccc2c(cccc12)S(=O)(=O)N1CCN(CC1)C(=O)CNC(=O)C[S+](C)C,IC50,>1.00e+5,26456735,10.1016/j.chembiol.2015.08.013
+f13a1,P00488,Coagulation factor XIII A chain,185173,C=CC(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,IC50,3.7e+4,26456735,10.1016/j.chembiol.2015.08.013
+f13a1,P00488,Coagulation factor XIII A chain,185155,C[S+](C)CC(=O)NCC(=O)N1CCN(CC1)C(=O)OCc1ccccc1,IC50,>1.00e+5,26456735,10.1016/j.chembiol.2015.08.013
+f13a1,P00488,Coagulation factor XIII A chain,185161,C[S+](C)CC(=O)NCC(=O)N1CCN(CC1)C(=O)OCc1ccc2ccccc2c1,IC50,>1.00e+5,26456735,10.1016/j.chembiol.2015.08.013
+f13a1,P00488,Coagulation factor XIII A chain,185162,C=CC(=O)NCC(=O)N1CCN(CC1)C(=O)OCc1ccc2ccccc2c1,IC50,>1.00e+5,26456735,10.1016/j.chembiol.2015.08.013
+f13a1,P00488,Coagulation factor XIII A chain,185163,COC(=O)c1ccc2cc(COC(=O)N3CCN(CC3)C(=O)CNC(=O)CBr)ccc2c1,IC50,>1.00e+5,26456735,10.1016/j.chembiol.2015.08.013
+f13a1,P00488,Coagulation factor XIII A chain,60581,COC(=O)c1ccc2cc(COC(=O)N3CCN(CC3)C(=O)CNC(=O)C=C)ccc2c1,IC50,>1.00e+5,26456735,10.1016/j.chembiol.2015.08.013
+f13a1,P00488,Coagulation factor XIII A chain,185164,COC(=O)c1ccc2cc(COC(=O)N3CCN(CC3)C(=O)CNC(=O)C[S+](C)C)ccc2c1,IC50,>1.00e+5,26456735,10.1016/j.chembiol.2015.08.013
+f13a1,P00488,Coagulation factor XIII A chain,185168,COC(=O)c1ccc(COC(=O)N2CCN(CC2)C(=O)CNC(=O)C[S+](C)C)cc1,IC50,>1.00e+5,26456735,10.1016/j.chembiol.2015.08.013
+f13a1,P00488,Coagulation factor XIII A chain,185170,O=C(CBr)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,IC50,>1.00e+5,26456735,10.1016/j.chembiol.2015.08.013
+f13a1,P00488,Coagulation factor XIII A chain,185172,C[S+](C)CC(=O)NCC(=O)N1CCN(C(=O)C23CC4CC(CC(C4)C2)C3)CC1,IC50,>1.00e+5,26456735,10.1016/j.chembiol.2015.08.013
+f13a1,P00488,Coagulation factor XIII A chain,185183,O=C(CBr)NCC(=O)N1CCN(C(=O)OCCC23CC4CC(CC(C4)C2)C3)CC1,IC50,>1.00e+5,26456735,10.1016/j.chembiol.2015.08.013
+f13a1,P00488,Coagulation factor XIII A chain,185176,C[S+](C)CC(=O)NCC(=O)N1CCN(C(=O)OCC23CC4CC(CC(C4)C2)C3)CC1,IC50,>1.00e+5,26456735,10.1016/j.chembiol.2015.08.013
+f13a1,P00488,Coagulation factor XIII A chain,185177,C=CC(=O)NCC(=O)N1CCN(C(=O)OCC23CC4CC(CC(C4)C2)C3)CC1,IC50,>1.00e+5,26456735,10.1016/j.chembiol.2015.08.013
+f13a1,P00488,Coagulation factor XIII A chain,185179,C=CC(=O)NCC(=O)N1CCN(C(=O)OCCC23CC4CC(CC(C4)C2)C3)CC1,IC50,>1.00e+5,26456735,10.1016/j.chembiol.2015.08.013
+f13a1,P00488,Coagulation factor XIII A chain,185180,C[S+](C)CC(=O)NCC(=O)N1CCN(CC1)C(=O)OC(C)(C)C,IC50,>1.00e+5,26456735,10.1016/j.chembiol.2015.08.013
+f13a1,P00488,Coagulation factor XIII A chain,50009353,C(CCNCCCN)CN,IC50,100000,32502864,10.7270/Q2542SS4
+f13a1,P00488,Coagulation factor XIII A chain,79403,C(CCNCCCN)CNCCCN,IC50,100000,32502864,10.7270/Q2542SS4
+f13a1,P00488,Coagulation factor XIII A chain,50164227,CC(=O)CSc1n[n+]2c(C)csc2s1,IC50,100,32502864,10.7270/Q2542SS4
+f13a1,P00488,Coagulation factor XIII A chain,50608710,CC(=O)CSc1n(C)c(c(-c2ccccc2)[n+]1C)-c1ccccc1,IC50,350,32502864,10.7270/Q2542SS4
+f13a1,P00488,Coagulation factor XIII A chain,50608711,OC(=O)CCCCCc1cc1=O,IC50,1900,32502864,10.7270/Q2542SS4
+f13a1,P00488,Coagulation factor XIII A chain,50608712,OC(=O)CCCCCCCc1cc1=O,IC50,610,32502864,10.7270/Q2542SS4
+f13a1,P00488,Coagulation factor XIII A chain,50608713,OC(=O)CCCCCCCCCCc1cc1=O,IC50,310,32502864,10.7270/Q2542SS4
+f13a1,P00488,Coagulation factor XIII A chain,50608714,O=C(CCCCCCCc1cc1=O)NCCc1ccccc1,IC50,26,32502864,10.7270/Q2542SS4
+f13a1,P00488,Coagulation factor XIII A chain,50608715,C[C@@H]1CCC/C=C\C(=O)Cc2cc(O)cc(O)c2C(=O)O1,IC50,5700,32502864,10.7270/Q2542SS4
+f13a1,P00488,Coagulation factor XIII A chain,50136842,CC(=O)NCCc1ccc(O)cc1,IC50,200,32502864,10.7270/Q2542SS4
+f13a1,P00488,Coagulation factor XIII A chain,50608716,[NaH].[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].OS(=O)(=O)Oc1cc(OCCOc2cc(ccc2OS([O-])(=O)=O)-c2oc3cc(OS([O-])(=O)=O)cc(OCCOc4cc(OS([O-])(=O)=O)cc5oc(-c6ccc(OS([O-])(=O)=O)c(OS([O-])(=O)=O)c6)c(OS([O-])(=O)=O)c(=O)c45)c3c(=O)c2OS([O-])(=O)=O)c2c(c1)oc(-c1ccc(OS(O)(=O)=O)c(OS([O-])(=O)=O)c1)c(OS([O-])(=O)=O)c2=O,IC50,36200,32502864,10.7270/Q2542SS4
+f13a1,P00488,Coagulation factor XIII A chain,50608717,O=C1C(OS(=O)(=O)[O-])=C(c2ccc(OS(=O)(=O)[O-])c(OCCCOc3cc(OS(=O)(=O)[O-])cc4oc(-c5ccc(OS(=O)(=O)[O-])c(OS(=O)(=O)[O-])c5)c(OS(=O)(=O)[O-])c(=O)c34)c2)OC2C=C(OS(=O)(=O)[O-])C=C(OCCCOc3cc(OS(=O)(=O)[O-])cc4oc(-c5ccc(OS(=O)(=O)[O-])c(OS(=O)(=O)[O-])c5)c(OS(=O)(=O)[O-])c(=O)c34)C12,IC50,118000,32502864,10.7270/Q2542SS4
+f13a1,P00488,Coagulation factor XIII A chain,577548,CCCC[C@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)[C@@H](CC(=O)O)NC(C)=O)C(=O)N[C@@H](CCCC)C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)N1CCC[C@H]1C(=O)O,IC50,110,32502864,10.7270/Q2542SS4
+f13a1,P00488,Coagulation factor XIII A chain,50608718,CCCC[C@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)c1csc(C)n1)C(=O)N[C@H](C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(N)=O)C(C)CC,IC50,139,32502864,10.7270/Q2542SS4
+f13a1,P00488,Coagulation factor XIII A chain,50608719,CCOC(=O)c1nc(C(=O)N[C@@H](CC/C=C/C(=O)OC)C(=O)N[C@@H](CC(C)C)C(=O)N[C@H](C(=O)N[C@@H](CC(C)C)C(=O)N2CCC[C@H]2C(=O)N[C@@H](Cc2c[nH]c3ccccc23)C(=O)N2CCC[C@H]2C(N)=O)C(C)CC)cs1,IC50,29,32502864,10.7270/Q2542SS4
+f13a1,P00488,Coagulation factor XIII A chain,50608720,CCC(C)[C@H](NC(=O)[C@H](CC(C)C)NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)c1nc2ccccc2[nH]1)C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)N1CCC[C@H]1C(N)=O,IC50,102,32502864,10.7270/Q2542SS4
+f13a1,P00488,Coagulation factor XIII A chain,50608716,[NaH].[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].OS(=O)(=O)Oc1cc(OCCOc2cc(ccc2OS([O-])(=O)=O)-c2oc3cc(OS([O-])(=O)=O)cc(OCCOc4cc(OS([O-])(=O)=O)cc5oc(-c6ccc(OS([O-])(=O)=O)c(OS([O-])(=O)=O)c6)c(OS([O-])(=O)=O)c(=O)c45)c3c(=O)c2OS([O-])(=O)=O)c2c(c1)oc(-c1ccc(OS(O)(=O)=O)c(OS([O-])(=O)=O)c1)c(OS([O-])(=O)=O)c2=O,IC50,76300,32502864,10.7270/Q2542SS4
+f13a1,P00488,Coagulation factor XIII A chain,577483,COC(=O)\C=C\CC[C@H](NC(=O)c1ccncc1C(O)=O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,16,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577483,COC(=O)\C=C\CC[C@H](NC(=O)c1ccncc1C(O)=O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,24,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577483,COC(=O)\C=C\CC[C@H](NC(=O)c1ccncc1C(O)=O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,24,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577484,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(ccc1C(O)=O)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,11,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577485,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(ccc1C(O)=O)[N+]([O-])=O)C(=O)N[C@@H](CC1CC1)C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O,IC50,16,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577486,COC(=O)/C=C/CC[C@H](NC(=O)c1nccnc1C(=O)O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,IC50,20,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577487,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(cc(c1)[N+]([O-])=O)C(O)=O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,13,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577483,COC(=O)\C=C\CC[C@H](NC(=O)c1ccncc1C(O)=O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,16,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577488,COC(=O)\C=C\CC[C@H](NC(=O)c1cnc(O)c(c1)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,17,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577489,CCOC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,IC50,21,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577490,CCOC(=O)\C=C\CC[C@H](NC(=O)c1ccncc1C(O)=O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,21,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577491,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(ccc1C(O)=O)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1C[C@H](O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,139,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577492,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(ccc1C(O)=O)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1C[C@H](C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)Oc1ccccc1)C(C)(C)C,IC50,42,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577493,COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1C[C@H](Oc2ccccc2)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,IC50,70,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577494,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(ccc1C(O)=O)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1C[C@@H](C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)OCc1ccccc1)C(C)(C)C,IC50,51,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577495,COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1CC[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,IC50,96,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577496,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(ccc1C(O)=O)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1CCCC[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,26,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577497,CC(C)(C)[C@H](NC(=O)[C@H](CC/C=C/C(N)=O)NC(=O)c1ccncc1C(=O)O)C(=O)N1CC(=O)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1,IC50,69,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577498,COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1CCC[C@@H](C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C2CCCCC2)C2CCCCC2)C1)C(C)(C)C,IC50,106,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577499,CNC(=O)/C=C/CC[C@H](NC(=O)c1ccncc1C(=O)O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,IC50,41,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577500,COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1C[C@H]2[C@@H]([C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C2(C)C)C(C)(C)C,IC50,510,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577501,COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1C2CCCCC2C[C@H]1C(=O)NC(C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,IC50,141,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577502,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(ccc1C(O)=O)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1C[C@H](F)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,156,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577503,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(ccc1C(O)=O)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1C[C@@H](F)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,59,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577504,COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1CC=C[C@H]1C(=O)NC(C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,IC50,42,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577505,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(ccc1C(O)=O)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1CC(F)(F)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,91,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577506,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(ccc1C(O)=O)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1CC(=C)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,18,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577507,COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1CCOC[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,IC50,20,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577508,COC(=O)/C=C/CC[C@H](NC(=O)c1cc([N+](=O)[O-])ccc1C(=O)O)C(=O)N[C@H](C(=O)N1COC[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(N)=O)C1CCCCC1)C1CCCCC1)C(C)(C)C,IC50,43,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577509,COC(=O)\C=C\CC[C@H](NC(=O)c1cncc(c1)C(O)=O)C(=O)N[C@H](C(=O)N1CCC[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,27,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577510,COC(=O)\C=C\CC[C@H](NC(=O)c1cnc(O)c(c1)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1C[C@@H]2CCC[C@@H]2[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,36,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577511,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(Cl)c(Cl)cc1C(O)=O)C(=O)N[C@H](C(=O)N1C[C@H]2[C@@H]([C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C2(C)C)C(C)(C)C,IC50,24,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577512,COC(=O)\C=C\CC[C@H](NC(=O)c1ccc(cc1C(O)=O)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1COC[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,15,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577509,COC(=O)\C=C\CC[C@H](NC(=O)c1cncc(c1)C(O)=O)C(=O)N[C@H](C(=O)N1CCC[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,10,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577511,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(Cl)c(Cl)cc1C(O)=O)C(=O)N[C@H](C(=O)N1C[C@H]2[C@@H]([C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C2(C)C)C(C)(C)C,IC50,12,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577515,CCCC[C@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)c1ccc([N+](=O)[O-])cc1C(=O)O)C(=O)N1CCC[C@H]1C(=O)Nc1cccn(CC(=O)N[C@@H](Cc2c[nH]c3ccccc23)C(=O)N2CCC[C@H]2C(N)=O)c1=O,IC50,2138,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577516,COC(=O)\C=C\CC[C@H](NC(=O)c1ccncc1C(O)=O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(O)=O)C(C)(C)C,IC50,123,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577517,COC(=O)/C=C/CC[C@H](NC(=O)c1ccncc1C(=O)O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(=O)OC)C1CCCCC1)C1CCCCC1)C(C)(C)C,IC50,86,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577518,CNC(=O)[C@@H](NC(=O)[C@@H](NC(=O)[C@@H]1CC(=O)CN1C(=O)[C@@H](NC(=O)[C@H](CC\C=C\C(=O)OC)NC(=O)c1ccncc1C(O)=O)C(C)(C)C)C1CCCCC1)C1CCCCC1,IC50,41,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577519,COC(=O)\C=C\CC[C@H](NC(=O)c1ccncc1C(O)=O)C(=O)N[C@@H](CCSC)C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O,IC50,69,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577520,COC(=O)/C=C/CC[C@H](NC(=O)c1ccccc1C(=O)O)C(=O)Nc1cccn(CC(=O)N2CCC[C@H]2C(=O)N[C@@H](Cc2c[nH]c3ccccc23)C(=O)N2CCC[C@H]2C(N)=O)c1=O,IC50,>10000,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577521,CCCC[C@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)c1ccccc1C(=O)O)C(=O)Nc1cccn(CC(=O)N2CCC[C@H]2C(=O)N[C@@H](Cc2c[nH]c3ccccc23)C(=O)N2CCC[C@H]2C(N)=O)c1=O,IC50,>10000,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577522,CCCC[C@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)c1ccccc1C(=O)O)C(=O)Nc1cccn(CC(=O)N[C@@H](Cc2c[nH]c3ccccc23)C(=O)N2CCC[C@H]2C(N)=O)c1=O,IC50,>10000,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577523,COC(=O)\C=C\CC[C@H](NC(=O)c1ccccc1C(O)=O)C(=O)N[C@H](C(=O)N1CCC[C@@H](C1)C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C)C(N)=O)C(C)(C)C,IC50,>10000,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577524,CCC[C@H](NC(=O)[C@H](CC\C=C\C(=O)OC)NC(=O)c1ccccc1C(O)=O)C(=O)N1CCC[C@@]1(C)C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O,IC50,9762,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577525,CCOC(=O)\C=C\CC[C@H](NC(=O)OCc1ccccc1)C(=O)N[C@@H](C(C)C)C(=O)N1CCCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)OC,IC50,>10000,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577526,CCOC(=O)\C=C\CC[C@H](NC(=O)OCc1ccccc1)C(=O)N[C@@H](C(C)C)C(=O)N1C2CCCCC2C[C@H]1C(=O)N[C@@H](CC(C)C)C(N)=O,IC50,>10000,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577527,CCOC(=O)\C=C\CC[C@H](NC(=O)OCc1ccccc1)C(=O)N[C@@H](C(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C1CCCCC1)C(N)=O,IC50,3648,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577528,CCOC(=O)\C=C\CC[C@H](NC(=O)c1cc(Cl)c(Cl)cc1C(O)=O)C(=O)N[C@@H](C(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C1CCCCC1)C(N)=O,IC50,47,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577529,CCOC(=O)\C=C\CC[C@H](NC(=O)OCc1ccccc1)C(=O)N[C@@H](CCC(N)=O)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C1CCCCC1)C(N)=O,IC50,5690,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577530,CCOC(=O)\C=C\CC[C@H](NC(=O)c1cnccc1C(O)=O)C(=O)N[C@H](C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,39,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577531,CCOC(=O)\C=C\CC[C@H](NC(=O)OCc1ccccc1)C(=O)N[C@@H](C(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)NCCC(C)C,IC50,8183,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577532,CCOC(=O)\C=C\CC[C@H](NC(=O)c1cc(cc(c1)[N+]([O-])=O)C(O)=O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)NCCC(C)C)C(C)(C)C,IC50,81,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577533,CCOC(=O)\C=C\CC[C@H](NC(=O)c1cccs1)C(=O)N[C@@H](CCC(N)=O)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C1CCCCC1)C(N)=O,IC50,5361,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577534,CCOC(=O)\C=C\CC[C@H](NC(=O)c1ccc(cc1C(O)=O)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1CC(=C)C[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,127,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577535,CCOC(=O)\C=C\CC[C@H](NC(=O)OCc1ccccc1)C(=O)N[C@@H](C1CCCCC1)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C1CCCCC1)C(N)=O,IC50,6771,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577534,CCOC(=O)\C=C\CC[C@H](NC(=O)c1ccc(cc1C(O)=O)[N+]([O-])=O)C(=O)N[C@H](C(=O)N1CC(=C)C[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,56,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577536,CCCC[C@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)[C@@H](CC(=O)O)NC(C)=O)C(=O)N[C@@H](CCCC)C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)O,IC50,465,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577537,CCCC[C@H](NC(=O)[C@H](CC\C=C\C(=O)OC)NC(=O)[C@@H](CC(O)=O)NC(C)=O)C(=O)N[C@@H](CCCC)C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(O)=O,IC50,>10,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577538,COC(=O)\C=C\CC[C@H](NC(=O)c1cc(cc(c1)[N+]([O-])=O)C(O)=O)C(=O)N[C@H](C(=O)N1CC(=C)C[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(O)=O)C(C)(C)C,IC50,158,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577539,CCCC[C@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)[C@@H]1CC(=O)CN1)C(=O)N[C@H](C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)O)C(C)CC,IC50,226,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577540,CCCC[C@H](NC(=O)[C@H](CC\C=C\C(=O)OC)NC(=O)[C@@H]1CC(=O)CN1)C(=O)N[C@@H](C(C)CC)C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(O)=O,IC50,>10,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577541,COC(=O)\C=C\CC[C@H](NC(=O)[C@@H]1CC(=O)CN1)C(=O)N[C@@H](CC1CC1)C(=O)N1CCOC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(O)=O,IC50,141,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577542,COC(=O)\C=C\CC[C@H](NC(=O)[C@H](CC(N)=O)NC(C)=O)C(=O)N[C@@H](CCC(O)=O)C(=O)N[C@@H](CCC(N)=O)C(=O)N[C@@H](C(C)C)C(=O)N[C@@H](CO)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C(C)O)C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](CCCCN)C(O)=O,IC50,420,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577543,COC(=O)\C=C\CC[C@H](NC(=O)[C@H](CC(N)=O)NC(C)=O)C(=O)N[C@@H](CCC(O)=O)C(=O)N[C@@H](CCC(N)=O)C(=O)N[C@@H](C(C)C)C(=O)N[C@@H](CO)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C(C)O)C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](CC(C)C)C(O)=O,IC50,995,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577544,COC(=O)\C=C\CC[C@H](NC(=O)[C@H](CC(N)=O)NC(C)=O)C(=O)N[C@@H](CCC(O)=O)C(=O)N[C@@H](CCC(N)=O)C(=O)N[C@@H](C(C)C)C(=O)N[C@@H](CO)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C(C)O)C(=O)N[C@@H](CC(C)C)C(O)=O,IC50,4975,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577545,COC(=O)\C=C\CC[C@H](NC(=O)[C@H](CC(N)=O)NC(C)=O)C(=O)N[C@@H](CCC(O)=O)C(=O)N[C@@H](CCC(N)=O)C(=O)N[C@@H](C(C)C)C(=O)N[C@@H](CO)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C(C)O)C(O)=O,IC50,8475,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577546,COC(=O)\C=C\CC[C@H](NC(=O)[C@H](CC(N)=O)NC(C)=O)C(=O)N[C@@H](CCC(O)=O)C(=O)N[C@@H](CCC(N)=O)C(=O)N[C@@H](C(C)C)C(=O)N[C@@H](CO)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(O)=O,IC50,>10,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577547,COC(=O)\C=C\CC[C@H](NC(=O)c1ccncc1C(O)=O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C(C)C)C(=O)N[C@@H](C1CCCCC1)C(O)=O)C(C)(C)C,IC50,35,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577548,CCCC[C@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)[C@@H](CC(=O)O)NC(C)=O)C(=O)N[C@@H](CCCC)C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)N1CCC[C@H]1C(=O)O,IC50,110,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577549,CCCC[C@H](NC(=O)[C@H](CC/C=C/C(=O)OC)NC(=O)[C@@H]1CC(=O)CN1)C(=O)N[C@H](C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)N1CCC[C@H]1C(=O)O)C(C)CC,IC50,56,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,577550,COC(=O)\C=C\CC[C@H](NC(=O)[C@H](CC(N)=O)NC(C)=O)C(=O)N[C@@H](CCC(O)=O)C(=O)N[C@@H](CCC(N)=O)C(=O)NC(C(C)C)C(=O)N[C@@H](CO)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](C(C)O)C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](CCCCNC(=O)OCC=C)C(O)=O,IC50,306,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,50245478,CCC(CC)CNC(=O)Cn1cccc(NC(=O)[C@H](CC\C=C\C(=O)OC)NC(=O)c2cncn2C)c1=O |r|,IC50,>10,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII A chain,50033763,CC[C@H](C)[C@H](NC(=O)[C@H](CC(C)C)NC(=O)[C@H](CCC(O)=O)NC(=O)[C@H](CO)NC(=O)[C@H](CCCNC(N)=N)NC(=O)[C@@H]1CCCN1C(=O)[C@@H](N)CCCNC(N)=N)C(=O)N[C@@H](CCCCN)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CCSC)C(=O)N[C@@H](CC(O)=O)C(=O)N[C@@H](CC(O)=O)C(=O)N[C@@H]([C@@H](C)CC)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)N[C@@H](CCC(N)=O)C(=O)N[C@@H](CCCNC(N)=N)C(=O)N1CCC[C@H]1C(=O)N[C@@H](C(C)C)C(=O)N[C@@H](CCC(O)=O)C(=O)N[C@@H](Cc1ccccc1)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(N)=O)C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](CCCCN)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CCCNC(N)=N)C(=O)N[C@@H](CCC(O)=O)C(O)=O |r|,IC50,2200,25415134,10.1021/jm501058g
+f13a1,P00488,Coagulation factor XIII A chain,50033764,CC[C@H](C)[C@H](NC(=O)[C@H](CC(C)C)NC(=O)[C@H](CCC(O)=O)NC(=O)[C@@H](N)CO)C(=O)N[C@@H](CCCCN)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CCSC)C(=O)N[C@@H](CC(O)=O)C(=O)N[C@@H](CC(O)=O)C(=O)N[C@@H]([C@@H](C)CC)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)N[C@@H](CCC(N)=O)C(=O)N[C@@H](CCCNC(N)=N)C(=O)N1CCC[C@H]1C(=O)N[C@@H](C(C)C)C(=O)N[C@@H](CCC(O)=O)C(=O)N[C@@H](Cc1ccccc1)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(N)=O)C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(O)=O |r|,IC50,1900,25415134,10.1021/jm501058g
+f13a1,P00488,Coagulation factor XIII A chain,50033765,CC[C@H](C)[C@H](NC(=O)[C@H](CC(C)C)NC(=O)[C@H](CCC(O)=O)NC(=O)[C@H](CO)NC(=O)[C@H](CCCNC(N)=N)NC(=O)[C@@H]1CCCN1C(=O)[C@H](CCCNC(N)=N)NC(=O)[C@H](CS)NC(=O)[C@H](CCC(N)=O)NC(=O)[C@@H]1CCCN1C(=O)[C@@H](NC(=O)[C@H](Cc1ccccc1)NC(=O)[C@H](C)N)[C@@H](C)CC)C(=O)N[C@@H](CCCCN)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CCSC)C(=O)N[C@@H](CC(O)=O)C(=O)N[C@@H](CC(O)=O)C(=O)N[C@@H]([C@@H](C)CC)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)N[C@@H](CCC(N)=O)C(=O)N[C@@H](CCCNC(N)=N)C(=O)N1CCC[C@H]1C(=O)N[C@@H](C(C)C)C(=O)N[C@@H](CCC(O)=O)C(=O)N[C@@H](Cc1ccccc1)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(N)=O)C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](CCCCN)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CCCNC(N)=N)C(=O)N[C@@H](CCC(O)=O)C(O)=O |r|,IC50,1700,25415134,10.1021/jm501058g
+f13a1,P00488,Coagulation factor XIII A chain,50164217,NCCCCCCNc1nsc2nccn12,IC50,11000,15801818,10.1021/jm049221w
+f13a1,P00488,Coagulation factor XIII A chain,50164215,[O-][N+](=O)c1cccnc1NCCCCCCNS(=O)(=O)c1ccccc1[N+]([O-])=O,IC50,170000,15801818,10.1021/jm049221w
+f13a1,P00488,Coagulation factor XIII A chain,50164218,[O-][N+](=O)c1cccc(c1)S(=O)(=O)NCCCCCCNc1n[s+]c2[n-]ccn12,IC50,1900,15801818,10.1021/jm049221w
+f13a1,P00488,Coagulation factor XIII A chain,50164219,O=S(=O)(NCCCCCCNc1nsc2nccn12)c1ccccc1,IC50,2300,15801818,10.1021/jm049221w
+f13a1,P00488,Coagulation factor XIII A chain,50164220,CCCCCCNS(=O)(=O)c1ccccc1[N+]([O-])=O,IC50,>100000,15801818,10.1021/jm049221w
+f13a1,P00488,Coagulation factor XIII A chain,50164221,Cc1ccc(cc1)S(=O)(=O)NCCCCCCNc1nsc2nccn12,IC50,2200,15801818,10.1021/jm049221w
+f13a1,P00488,Coagulation factor XIII A chain,50164222,[O-][N+](=O)c1ccccc1S(=O)(=O)NCCCCCCNc1n[s+]c2[n-]ccn12,IC50,130,15801818,10.1021/jm049221w
+f13a1,P00488,Coagulation factor XIII A chain,50164224,OC(=O)CN(CCCCCCNS(=O)(=O)c1ccccc1[N+]([O-])=O)c1n[s+]c2[n-]ccn12,IC50,620,15801818,10.1021/jm049221w
+f13a1,P00488,Coagulation factor XIII A chain,50164223,NC(=O)CN(CCCCCCNS(=O)(=O)c1ccccc1[N+]([O-])=O)c1n[s+]c2[n-]ccn12,IC50,420,15801818,10.1021/jm049221w
+f13a1,P00488,Coagulation factor XIII A chain,50164225,Cc1ccccc1S(=O)(=O)NCCCCCCNc1nsc2nccn12,IC50,700,15801818,10.1021/jm049221w
+f13a1,P00488,Coagulation factor XIII A chain,50164216,CN(CCCCCCNS(=O)(=O)c1ccccc1[N+]([O-])=O)c1n[s+]c2[n-]ccn12,IC50,110,15801818,10.1021/jm049221w
+f13a1,P00488,Coagulation factor XIII A chain,50164226,[O-][N+](=O)c1ccc(cc1)S(=O)(=O)NCCCCCCNc1n[s+]c2[n-]ccn12,IC50,910,15801818,10.1021/jm049221w
+f13a1,P00488,Coagulation factor XIII A chain,50164227,CC(=O)CSc1n[n+]2c(C)csc2s1,IC50,100,15801818,10.1021/jm049221w
+f13a1,P00488,Coagulation factor XIII A chain,50083717,NC(=O)[C@@H]1O[C@@H]1C(=O)Nc1ccc(Oc2ccc(NC(=O)c3ccc(F)cc3)cc2)cc1 |r|,IC50,100,26005023,10.1016/j.ejmech.2015.05.019
+f13a1,P00488,Coagulation factor XIII A chain,50083718,NC(=O)[C@@H]1O[C@@H]1C(=O)Nc1ccc(Oc2ccc(N)cc2)cc1 |r|,IC50,86,26005023,10.1016/j.ejmech.2015.05.019
+f13a1,P00488,Coagulation factor XIII A chain,50083719,NC(=O)[C@@H]1O[C@@H]1C(=O)Nc1ccc(Oc2ccc(cc2)[N+]([O-])=O)cc1 |r|,IC50,430,26005023,10.1016/j.ejmech.2015.05.019
+f13a1,P00488,Coagulation factor XIII A chain,50083720,NC(=O)[C@@H]1O[C@@H]1C(=O)Nc1ccc(CCNS(=O)(=O)c2ccccc2[N+]([O-])=O)cc1 |r|,IC50,90,26005023,10.1016/j.ejmech.2015.05.019
+f13a1,P00488,Coagulation factor XIII A chain,50083721,Cc1ccc(NC(=O)[C@H]2O[C@H]2C(N)=O)cc1C |r|,IC50,110,26005023,10.1016/j.ejmech.2015.05.019
+f13a1,P00488,Coagulation factor XIII A chain,50083722,NC(=O)[C@@H]1O[C@@H]1C(=O)Nc1ccc(Br)c(Cl)c1 |r|,IC50,4.0,26005023,10.1016/j.ejmech.2015.05.019
+f13a1,P00488,Coagulation factor XIII A chain,50083723,NC(=O)[C@@H]1O[C@@H]1C(=O)Nc1ccc(Br)cc1 |r|,IC50,130,26005023,10.1016/j.ejmech.2015.05.019
+f13a1,P00488,Coagulation factor XIII A chain,50083724,NC(=O)[C@@H]1O[C@@H]1C(=O)Nc1ccccc1 |r|,IC50,720,26005023,10.1016/j.ejmech.2015.05.019
+f13a1,P00488,Coagulation factor XIII A chain,50083725,NC(=O)[C@H]1O[C@H]1C(=O)Nc1cccc(Oc2ccccc2)c1 |r|,IC50,4.0,26005023,10.1016/j.ejmech.2015.05.019
+f13a1,P00488,Coagulation factor XIII A chain,50083726,NC(=O)[C@H]1O[C@H]1C(=O)Nc1cccc(Cl)c1 |r|,IC50,48,26005023,10.1016/j.ejmech.2015.05.019
+f13a1,P00488,Coagulation factor XIII A chain,50083728,NC(=O)[C@H]1O[C@H]1C(=O)Nc1ccc(Oc2ccccc2)cc1 |r|,IC50,55,26005023,10.1016/j.ejmech.2015.05.019
+f13a1,P00488,Coagulation factor XIII A chain,50083759,CCCCc1ccc(NC(=O)[C@@H]2O[C@@H]2C(N)=O)cc1 |r|,IC50,220,26005023,10.1016/j.ejmech.2015.05.019
+f13a1,P00488,Coagulation factor XIII A chain,50009248,C/C=C/C/C=C/CCC(=O)[C@@H]1[C@@H](O1)C(=O)N,IC50,4000,26005023,10.1016/j.ejmech.2015.05.019
+f13a1,P00488,Coagulation factor XIII A chain,50009248,C/C=C/C/C=C/CCC(=O)[C@@H]1[C@@H](O1)C(=O)N,IC50,18000,26005023,10.1016/j.ejmech.2015.05.019
+f13a1,P00488,Coagulation factor XIII A chain,50392881,C=CC(=O)NC1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)OCc2ccccc2)cc1,IC50,3600,24900540,10.1021/ml3001352
+f13a1,P00488,Coagulation factor XIII A chain,50392906,COc1ccc(CCNC(=O)c2ccc(cc2)S(=O)(=O)N2CCC(CC2)NC(=O)C=C)cc1,IC50,6400,24900540,10.1021/ml3001352
+f13a1,P00488,Coagulation factor XIII A chain,50400619,CC(C)(C)OC(=O)CNC(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,IC50,>80000,24900424,10.1021/ml300241m
+f13a1,P00488,Coagulation factor XIII A chain,50400621,Cc1cccc(n1)N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)Cc1ccccc1 |r|,IC50,35000,24900424,10.1021/ml300241m
+f13a1,P00488,Coagulation factor XIII A chain,50400625,Clc1ccccc1N1CCN(CC1)C(=O)[C@H](CCCCNC(=O)C=C)NC(=O)OCc1ccccc1 |r|,IC50,67000,24900424,10.1021/ml300241m
+f13a1,P00488,Coagulation factor XIII A chain,50400626,C=CC(=O)NCCCC[C@H](NC(=O)OCc1ccccc1)C(=O)N1CCC(CC1)c1ccccc1 |r|,IC50,21000,24900424,10.1021/ml300241m
+f13a1,P00488,Coagulation factor XIII A chain,50420435,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OCc1ccc2ccccc2c1,IC50,720,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420436,FC(F)(F)c1ccc(nc1)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,570,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420437,CC(C)(C)OC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,430,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420443,FC(F)(F)c1cccnc1N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,250,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420444,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)c1ccccc1,IC50,370,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420445,FC(F)(F)c1ccccc1N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,1400,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420446,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CCCc2ccccc2)CC1,IC50,1200,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420447,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CCCCc2ccccc2)CC1,IC50,980,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420448,CC(C)(C)OC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)nc1,IC50,1600,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420449,C=CC(=O)Nc1ccc(cn1)S(=O)(=O)N1CCN(CC1)C(=O)OCc1ccccc1,IC50,1300,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420450,C=CC(=O)Nc1ccc(cn1)S(=O)(=O)N1CCN(CC1)C(=O)C1CC1,IC50,1500,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420451,C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)C34CC5CC(CC(C5)C3)C4)CC2)cn1,IC50,2200,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420452,CC(C)(C)OC(=O)N1CCN(CC1)S(=O)(=O)c1cnc(NC(=O)C=C)nc1,IC50,3300,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420453,C=CC(=O)Nc1ncc(cn1)S(=O)(=O)N1CCN(CC1)C(=O)OCc1ccccc1,IC50,>80000,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420454,C=CC(=O)Nc1ncc(S(=O)(=O)N2CCN(C(=O)C34CC5CC(CC(C5)C3)C4)CC2)cn1,IC50,2500,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420455,NCc1ccc(CNC(=O)c2cccc(c2)-c2noc(CN(Cc3ccccn3)S(=O)(=O)\C=C\c3ccccc3)n2)cc1,IC50,>26000,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420456,Brc1ccc(NC(=O)C=C)cc1,IC50,2400,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420457,CC(C)(C)OC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1F,IC50,51,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420458,CC(C)(C)OC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1Cl,IC50,66,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420495,CC#CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OC(C)(C)C,IC50,6700,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420460,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N2CCCC2,IC50,770,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420520,CC(C)C[C@H](NC(=O)[C@H](CCC(=O)[CH-][N+]#N)NC(=O)[C@@H]1CCCN1C(C)=O)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1ccccc1)C(N)=O |r|,IC50,>80000,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420521,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCNCC1,IC50,1100,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420522,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OCc1ccccc1,IC50,420,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420524,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N[C@@H]1CCN(C1)C(=O)OCc1ccccc1 |r|,IC50,410,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420523,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CC[C@@H](C1)NC(=O)OCc1ccccc1 |r|,IC50,720,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420438,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N[C@H]1CCN(C1)C(=O)OCc1ccccc1 |r|,IC50,500,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420439,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CC[C@H](C1)NC(=O)OCc1ccccc1 |r|,IC50,960,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420440,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CC2CN(CC2C1)C(=O)OCc1ccccc1,IC50,600,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420441,CN(CCN(C)S(=O)(=O)c1ccc(NC(=O)C=C)cc1)C(=O)OCc1ccccc1,IC50,850,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420442,CC(C)(C)OC(=O)N1CC2CC1CN2S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,2100,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420475,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCC(CNC(=O)OCc2ccccc2)CC1,IC50,440,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420476,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)NCC1CCN(CC1)C(=O)OCc1ccccc1,IC50,520,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420461,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCC(CC1)NC(=O)OCc1ccccc1,IC50,310,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420477,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)NC1CCN(CC1)C(=O)OCc1ccccc1,IC50,480,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420462,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCCN(CC1)C(=O)OCc1ccccc1,IC50,670,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420478,C=CC(=O)Nc1cccc(c1)S(=O)(=O)N1CCN(CC1)C(=O)OCc1ccccc1,IC50,350,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420463,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)C1CCCC1,IC50,280,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420480,CC(C)(C)OC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C(F)=C)cc1,IC50,8900,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420481,CC(=C)C(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OC(C)(C)C,IC50,>80000,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420482,C\C=C/C(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OC(C)(C)C,IC50,>80000,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420484,C\C=C(/C)C(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OC(C)(C)C,IC50,>80000,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420487,CC(C)(C)OC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)\C=C/Cl)cc1,IC50,870,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420494,CC(C)(C)OC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(cc1)C#N,IC50,>80000,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420497,CCOC(=O)\C=C\Cc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OCc1ccccc1,IC50,6800,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420498,O=C(CCc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OCc1ccccc1)[CH-][N+]#N,IC50,46000,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420499,CC(C)CN(C)c1cc(ccc1NC(=O)C=C)S(=O)(=O)N1CCN(CC1)C(=O)OCc1ccccc1,IC50,>80000,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420500,Fc1cc(ccc1NC(=O)C=C)S(=O)(=O)N1CCN(CC1)C(=O)OCc1ccccc1,IC50,16000,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420501,COc1cc(NC(=O)C=C)ccc1S(=O)(=O)N1CCN(CC1)C(=O)OC(C)(C)C,IC50,740,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420502,Cc1cc(NC(=O)C=C)ccc1S(=O)(=O)N1CCN(CC1)C(=O)OC(C)(C)C,IC50,210,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420503,FC(F)(F)c1cc(NC(=O)C=C)ccc1S(=O)(=O)N1CCN(CC1)C(=O)OCc1ccccc1,IC50,39,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420464,Fc1cccc(COC(=O)N2CCN(CC2)S(=O)(=O)c2ccc(NC(=O)C=C)cc2)c1F,IC50,320,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420504,Fc1ccc(COC(=O)N2CCN(CC2)S(=O)(=O)c2ccc(NC(=O)C=C)cc2)cc1,IC50,330,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420465,Fc1cc(F)cc(COC(=O)N2CCN(CC2)S(=O)(=O)c2ccc(NC(=O)C=C)cc2)c1,IC50,500,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420505,Clc1ccccc1COC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,250,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420506,FC(F)(F)c1ccccc1COC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,340,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420507,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OCc1ccccc1Oc1ccccc1,IC50,630,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420508,Cc1ccccc1COC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,230,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420509,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OCc1cccc2ccccc12,IC50,380,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420510,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OCc1cccc(Oc2ccccc2)c1,IC50,670,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420511,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OCc1ccc(Oc2ccccc2)cc1,IC50,470,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420512,COC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,310,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420466,CCOC(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,180,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420519,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OC1CCCC1,IC50,240,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420513,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)CCc1ccccc1,IC50,760,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420467,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)C1C[C@@H]1c1ccccc1 |r|,IC50,200,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420514,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)C1CC1,IC50,310,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420515,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)N1CCC2CCCCC2C1,IC50,280,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420468,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)N1CCCC2CCCCC12,IC50,330,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420469,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)N1CCCCC1,IC50,300,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420470,FC1(F)CCN(CC1)C(=O)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,310,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420516,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)N1CCCC1,IC50,570,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420459,C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)C34CC5CC(CC(C5)C3)C4)CC2)cc1,IC50,180,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420517,C=CC(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)c1ccccn1,IC50,500,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420471,Cc1cccnc1N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,340,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420518,Cc1cccc(n1)N1CCN(CC1)S(=O)(=O)c1ccc(NC(=O)C=C)cc1,IC50,220,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50420483,C\C=C\C(=O)Nc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)OC(C)(C)C,IC50,27000,22224594,10.1021/jm201310y
+f13a1,P00488,Coagulation factor XIII A chain,50438566,CC[S+](CC)CC(=O)CC[C@H](NC(=O)CNC(=O)OCc1ccccc1)C(O)=O |r|,IC50,>200000,23835447,10.1016/j.ejmech.2013.05.018
+f13a1,P00488,Coagulation factor XIII A chain,50438567,C[S+](C)CC(=O)CC[C@H](NC(=O)CNC(=O)OCc1ccccc1)C(O)=O |r|,IC50,>200000,23835447,10.1016/j.ejmech.2013.05.018
+f13a1,P00488,Coagulation factor XIII A chain,50438568,CCCc1c(CCC)[n+](C)c(SCC(=O)CC[C@H](NC(=O)CNC(=O)OCc2ccccc2)C(O)=O)n1C |r|,IC50,20000,23835447,10.1016/j.ejmech.2013.05.018
+f13a1,P00488,Coagulation factor XIII A chain,50438569,Cc1c(C)[n+](C)c(SCC(=O)CC[C@H](NC(=O)CNC(=O)OCc2ccccc2)C(O)=O)n1Cc1ccccc1 |r|,IC50,>200000,23835447,10.1016/j.ejmech.2013.05.018
+f13a1,P00488,Coagulation factor XIII A chain,50438570,Cc1c(C)[n+](C)c(SCC(=O)CC[C@H](NC(=O)CNC(=O)OCc2ccccc2)C(O)=O)n1-c1ccccc1 |r|,IC50,>200000,23835447,10.1016/j.ejmech.2013.05.018
+f13a1,P00488,Coagulation factor XIII A chain,50438571,CCC[n+]1c(C)c(C)n(C)c1SCC(=O)CC[C@H](NC(=O)CNC(=O)OCc1ccccc1)C(O)=O |r|,IC50,30000,23835447,10.1016/j.ejmech.2013.05.018
+f13a1,P00488,Coagulation factor XIII A chain,50438572,CCn1c(C)c(C)[n+](CC)c1SCC(=O)CC[C@H](NC(=O)CNC(=O)OCc1ccccc1)C(O)=O |r|,IC50,>200000,23835447,10.1016/j.ejmech.2013.05.018
+f13a1,P00488,Coagulation factor XIII A chain,50438573,Cc1c(C)[n+](C)c(SCC(=O)CC[C@H](NC(=O)CNC(=O)OCc2ccccc2)C(O)=O)n1C |r|,IC50,2000,23835447,10.1016/j.ejmech.2013.05.018
+f13a1,P00488,Coagulation factor XIII A chain,50438574,CC[S+](CC)CC(=O)CC[C@H](NC(=O)[C@H](Cc1ccccc1)NC(=O)OCc1ccccc1)C(O)=O |r|,IC50,>200000,23835447,10.1016/j.ejmech.2013.05.018
+f13a1,P00488,Coagulation factor XIII A chain,50438575,C[S+](C)CC(=O)CC[C@H](NC(=O)[C@H](Cc1ccccc1)NC(=O)OCc1ccccc1)C(O)=O |r|,IC50,105000,23835447,10.1016/j.ejmech.2013.05.018
+f13a1,P00488,Coagulation factor XIII A chain,50438576,CCCc1c(CCC)[n+](C)c(SCC(=O)CC[C@H](NC(=O)[C@H](Cc2ccccc2)NC(=O)OCc2ccccc2)C(O)=O)n1C |r|,IC50,10000,23835447,10.1016/j.ejmech.2013.05.018
+f13a1,P00488,Coagulation factor XIII A chain,50438577,Cc1c(C)[n+](C)c(SCC(=O)CC[C@H](NC(=O)[C@H](Cc2ccccc2)NC(=O)OCc2ccccc2)C(O)=O)n1Cc1ccccc1 |r|,IC50,>200000,23835447,10.1016/j.ejmech.2013.05.018
+f13a1,P00488,Coagulation factor XIII A chain,50438578,Cc1c(C)[n+](C)c(SCC(=O)CC[C@H](NC(=O)[C@H](Cc2ccccc2)NC(=O)OCc2ccccc2)C(O)=O)n1-c1ccccc1 |r|,IC50,>200000,23835447,10.1016/j.ejmech.2013.05.018
+f13a1,P00488,Coagulation factor XIII A chain,50438579,CCC[n+]1c(C)c(C)n(C)c1SCC(=O)CC[C@H](NC(=O)[C@H](Cc1ccccc1)NC(=O)OCc1ccccc1)C(O)=O |r|,IC50,>200000,23835447,10.1016/j.ejmech.2013.05.018
+f13a1,P00488,Coagulation factor XIII A chain,50438580,CCn1c(C)c(C)[n+](CC)c1SCC(=O)CC[C@H](NC(=O)[C@H](Cc1ccccc1)NC(=O)OCc1ccccc1)C(O)=O |r|,IC50,50000,23835447,10.1016/j.ejmech.2013.05.018
+f13a1,P00488,Coagulation factor XIII A chain,50438581,Cc1c(C)[n+](C)c(SCC(=O)CC[C@H](NC(=O)[C@H](Cc2ccccc2)NC(=O)OCc2ccccc2)C(O)=O)n1C |r|,IC50,5000,23835447,10.1016/j.ejmech.2013.05.018
+f13a1,P00488,Coagulation factor XIII A chain,50444512,COC(=O)[C@H](CC(C)C)NC(=O)[C@@H]1CCCN1C(=O)[C@H](CCC(N)=O)NC(=O)[C@H](CCC=CS(C)(=O)=O)NC(=O)OCc1ccccc1,IC50,>100000,24432384,10.1016/j.bmcl.2013.09.060
+f13a1,P00488,Coagulation factor XIII A chain,50444513,CCOC(=O)\C=C\CC[C@H](NC(=O)OCc1ccccc1)C(=O)N[C@@H](C(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)OC |r|,IC50,>50000,24432384,10.1016/j.bmcl.2013.09.060
+f13a1,P00488,Coagulation factor XIII A chain,50444514,CCOC(=O)\C=C\CC[C@H](NC(=O)OCc1ccccc1)C(=O)N[C@@H](CCC(N)=O)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)OC |r|,IC50,>50000,24432384,10.1016/j.bmcl.2013.09.060
+f13a1,P00488,Coagulation factor XIII A chain,50608716,[NaH].[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].OS(=O)(=O)Oc1cc(OCCOc2cc(ccc2OS([O-])(=O)=O)-c2oc3cc(OS([O-])(=O)=O)cc(OCCOc4cc(OS([O-])(=O)=O)cc5oc(-c6ccc(OS([O-])(=O)=O)c(OS([O-])(=O)=O)c6)c(OS([O-])(=O)=O)c(=O)c45)c3c(=O)c2OS([O-])(=O)=O)c2c(c1)oc(-c1ccc(OS(O)(=O)=O)c(OS([O-])(=O)=O)c1)c(OS([O-])(=O)=O)c2=O,Kd,25300,32502864,10.7270/Q2542SS4
+f13a1,P00488,Coagulation factor XIII A chain,50033766,CC[C@H](C)[C@H](NC(=O)CNC(=O)[C@H](CCC(N)=O)NC(=O)[C@H](Cc1cnc[nH]1)NC(=O)[C@H](Cc1c[nH]c2ccccc12)NC(=O)[C@H](CCC(=O)O)NC(=O)[C@H](CCCCN)NC(=O)[C@H](CS)NC(=O)[C@@H]1CCCN1C(=O)[C@H](CC(C)C)NC(=O)[C@H](CC(C)C)NC(=O)[C@H](CCCCN)NC(=O)c1ccccc1-c1c2ccc(=O)cc-2oc2cc(O)ccc12)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(N)=O)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CCCNC(=N)N)C(=O)N[C@@H](CS)C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)N[C@@H](CS)C(=O)NCC(=O)N[C@@H](C)C(=O)N[C@@H](CC(=O)O)C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](CCC(=O)O)C(=O)N[C@@H](CS)C(=O)N[C@@H](C)C(=O)N[C@@H](CCC(N)=O)C(=O)N[C@@H](CC(=O)O)C(=O)N[C@@H](CCC(N)=O)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)N[C@@H](CS)C(=O)N[C@@H](C)C(=O)N[C@@H](Cc1ccccc1)C(=O)N[C@H](C(=O)N1CCC[C@H]1C(=O)N[C@@H](CCC(N)=O)C(=O)N[C@@H](CS)C(=O)O)[C@@H](C)CC,Kd,<100,25415134,10.1021/jm501058g
+f13a1,P00488,Coagulation factor XIII A chain,50033803,CC[C@H](C)[C@H](NC(=O)[C@H](CC(C)C)NC(=O)[C@H](CCC(O)=O)NC(=O)[C@H](CO)NC(=O)[C@H](CCCNC(N)=N)NC(=O)[C@@H]1CCCN1C(=O)[C@H](CCCNC(N)=N)NC(=O)c1ccccc1-c1c2ccc(O)cc2oc2cc(=O)ccc12)C(=O)N[C@@H](CCCCN)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CCSC)C(=O)N[C@@H](CC(O)=O)C(=O)N[C@@H](CC(O)=O)C(=O)N[C@@H]([C@@H](C)CC)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)N[C@@H](CCC(N)=O)C(=O)N[C@@H](CCCNC(N)=N)C(=O)N1CCC[C@H]1C(=O)N[C@@H](C(C)C)C(=O)N[C@@H](CCC(O)=O)C(=O)N[C@@H](Cc1ccccc1)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(N)=O)C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](CCCCN)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CCCNC(N)=N)C(=O)N[C@@H](CCC(O)=O)C(O)=O |r|,Kd,800,25415134,10.1021/jm501058g
+f13a1,P00488,Coagulation factor XIII B chain,577483,COC(=O)\C=C\CC[C@H](NC(=O)c1ccncc1C(O)=O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,10,,10.7270/Q2WW7MZ9
+f13a1,P00488,Coagulation factor XIII B chain,577483,COC(=O)\C=C\CC[C@H](NC(=O)c1ccncc1C(O)=O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,4.00,,10.7270/Q2WW7MZ9

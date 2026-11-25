@@ -1,0 +1,2 @@
+target_name,uniprot,query,monomerid,smile,affinity_type,affinity,pmid,doi
+tgm7,Q96PF1,Protein-glutamine gamma-glutamyltransferase Z,577483,COC(=O)\C=C\CC[C@H](NC(=O)c1ccncc1C(O)=O)C(=O)N[C@H](C(=O)N1CC(=O)C[C@H]1C(=O)N[C@@H](C1CCCCC1)C(=O)N[C@@H](C1CCCCC1)C(N)=O)C(C)(C)C,IC50,21330,,10.7270/Q2WW7MZ9
