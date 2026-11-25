@@ -109,15 +109,23 @@ improving the predictions. **No further GPU spending on this arm is justified.**
   the recommendation against doing so is in §12.**
 - [`docs/smiles_aug_followup_design_2026-11-24.md`](docs/smiles_aug_followup_design_2026-11-24.md) —
   the follow-up design: budget-neutral arms that vary canonical share (100/50/20/0%) with the
-  committed `det20` arm as the already-trained matched control. **Stage 1 approved and run; stage 2
-  is not approved.**
+  committed `det20` arm as the already-trained matched control. **Both stages approved and run.**
 - [`docs/smiles_aug_stage1_2026-11-24.md`](docs/smiles_aug_stage1_2026-11-24.md) — **the answer:
   invariance is available for free.** At exactly arm A's budget, a 50/50 canonical-variant mixture
   (arm E) takes flips from 25.8% → 3.6% and Spearman from 0.548 → 0.886 at a canonical AUROC cost
   of −0.001, and it is *more* confident, not less. All four prespecified criteria met, so arm E is
   promotable. Two caveats that matter: calibration still degrades (ECE +0.066), and the share curve
   is **non-monotonic** — 20% canonical (arm D) loses 0.120 AUROC while 0% loses 0.002.
-  **3 seeds, development evidence; stage 2 on seeds 3–7 awaits approval.**
+  **3 seeds, development evidence — and stage 2 did not confirm it. Read the next entry before
+  relying on anything here.**
+- [`docs/smiles_aug_stage2_2026-11-24.md`](docs/smiles_aug_stage2_2026-11-24.md) — **confirmation
+  fails.** The same arm on the five prespecified held-out seeds 3–7 *raises* the flip rate, 16.8% →
+  22.8%. The flip-rate sign reproduces on 2/5 seeds and Spearman on 1/5, against 4/5 required; only
+  the accuracy criterion holds (+0.002 mean canonical AUROC, 5/5 seeds inside the margin). What did
+  reproduce is rewritten AUROC (+0.030 on 4/5 seeds), and the arm is 0.66× as confident as the
+  control on 5/5 seeds, which plausibly explains why a ranking gain coexists with a decision-level
+  loss. **Arm E is not promoted. No criterion was adjusted and nothing else was tried on seeds
+  3–7.**
 
 **Where it was heading**
 - [`docs/experimental_plan.md`](docs/experimental_plan.md) — the preregistered 16-compound study
@@ -171,11 +179,17 @@ representation instability and costs a tenth of its accuracy doing it** (pilot, 
 molecules when the string is rewritten; augmentation takes that to 8.1% with Spearman 0.912, and a
 matched-compute repetition control shows the gain comes from representation diversity rather than
 from the extra training or from reduced confidence. But canonical AUROC falls 0.884 → 0.784 on
-3/3 seeds. **A budget-neutral follow-up has now removed that cost**
+3/3 seeds. A budget-neutral follow-up appeared to remove that cost
 (`docs/smiles_aug_stage1_2026-11-24.md`): at the unaugmented arm's exact item and optimizer-step
-budget, a 50/50 canonical-variant mixture takes flips to 3.6% with Spearman 0.886 while canonical
-AUROC holds at 0.883, so the pilot's penalty came from its particular mixture, not from invariance
-itself. **Awaiting review; 3 seeds, not expanded to 20, and the manuscript is unchanged.** One
+budget, a 50/50 canonical-variant mixture took flips to 3.6% with Spearman 0.886 while canonical
+AUROC held at 0.883. **That did not survive confirmation.** On the five prespecified held-out seeds
+the same configuration raises the flip rate instead (16.8% → 22.8%), reproducing the direction on
+2/5 seeds where 4/5 was required (`docs/smiles_aug_stage2_2026-11-24.md`). What survives is narrower
+and worth stating precisely: the pilot's accuracy penalty is reproduced at zero extra exposure by a
+20%-canonical arm, so that cost came from representation share rather than exposure volume; and the
+mixture does improve *rewritten* AUROC on 4/5 held-out seeds without hurting canonical accuracy. The
+claim that invariance is available for free at constant budget is **not** supported. **3 + 5 seeds,
+not expanded to 20, and the manuscript is unchanged.** One
 thing it turned up is worth the manuscript's attention: the canonical arm scores 0.884 on canonical
 SMILES and 0.711 on re-spellings of the same molecules, so a large part of the headline number is a
 canonical-spelling bonus rather than representation-independent chemistry. Below ~0.4 Tanimoto every model ranks at chance on TG2
@@ -193,11 +207,14 @@ justified.**
 ```bash
 cd ~/projects/celiac-ai-research
 bash scripts/setup_env.sh && source .venv/bin/activate
-pytest                                  # 1,202 tests, ~6 min
+pytest                                  # 1,212 tests, ~6 min
 python scripts/check_paper.py           # 418 paper values recomputed from results/
 python scripts/check_smiles_aug_report.py          # 53 pilot values recomputed from results/
 python scripts/check_smiles_aug_stage1_report.py   # 89 stage-1 values recomputed from results/
+python scripts/check_smiles_aug_stage2_report.py   # 62 stage-2 values recomputed from results/
 python scripts/check_smiles_aug_budget.py          # 90 budget-integrity checks on the stage-1 arms
+python scripts/check_smiles_aug_budget.py --arms smilesaug_E2 --seeds 8 --control tg2v2_det20
+#                                                 # 48 of the same checks on the stage-2 arm
 ```
 
 All four counts were last confirmed on 2026-11-24, after stage 1.

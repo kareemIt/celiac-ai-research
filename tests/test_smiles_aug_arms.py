@@ -263,3 +263,45 @@ def test_the_stage2_arm_is_trained_under_its_own_tag():
     assert "ARM=smilesaug_E2" in sh
     assert "--aug-canonical-p 0.5" in sh, "stage 2 must run the arm that was promoted"
     assert "SEED_START=3" in sh and "SEEDS=8" in sh
+
+
+def test_the_paired_block_and_its_verdicts_survive_a_non_default_control(tmp_path):
+    """A control other than smilesaug_A must still reach the prespecified criteria.
+
+    The verdict tests above call stage2_verdicts directly, so they all passed while the pipeline
+    skipped the paired block entirely: its gate read the literal "smilesaug_A" rather than the
+    `control` argument, and stage 2 pairs against tg2v2_det20. A skipped criterion prints nothing,
+    so nothing failed -- the confirmation simply went unevaluated. This drives main() instead.
+    """
+    import importlib.util
+    import io
+    import contextlib
+    import pandas as pd
+    spec = importlib.util.spec_from_file_location(
+        "ana2", ROOT / "scripts" / "analyse_smiles_aug.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    cols = ["auroc_canonical", "auprc_canonical", "brier_canonical", "ece_canonical",
+            "logloss_canonical", "auroc_rewritten", "auprc_rewritten", "brier_rewritten",
+            "ece_rewritten", "logloss_rewritten", "auroc_drop", "auprc_drop", "spearman",
+            "flip_rate", "flip_rate_confident_half", "abs_logodds_shift", "shift_over_sd",
+            "mean_abs_logodds", "sd_logodds", "flip_rate_named", "flip_rate_unnamed",
+            "auroc_canonical_named", "auroc_canonical_unnamed", "n_named", "n_unnamed"]
+    rows = [{"arm": arm, "seed": s, "n_molecules": 50, **{c: 0.5 for c in cols}}
+            for arm in ("ctrl", "treat") for s in range(3, 8)]
+    ps = pd.DataFrame(rows)
+    mod.load = lambda arms: pd.DataFrame({"arm": [], "seed": []})
+    mod.per_seed_metrics = lambda d: ps
+    mod.per_molecule = lambda d: pd.DataFrame({"arm": [], "slice": [], "value": []})
+    # outputs() hardcodes results/, and a test must not write into the archived evidence directory.
+    mod.outputs = lambda prefix: {k: str(tmp_path / f"{k}.csv")
+                                  for k in ("per_seed", "summary", "per_molecule", "slices")}
+
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        mod.main(["ctrl", "treat"], prefix="unused", criteria="stage2", control="ctrl")
+    out = buf.getvalue()
+    assert "paired by seed" in out, out
+    assert "criterion" in out, out
+    assert "5 seeds" in out, out   # not the old hardcoded "3 seeds"

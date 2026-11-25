@@ -286,7 +286,8 @@ def main(arms, prefix=DEFAULT_PREFIX, criteria="pilot", control="smilesaug_A"):
     summary.insert(0, "seeds", ps.groupby("arm").seed.nunique())
     summary.to_csv(o["summary"])
 
-    print("\n## Per-arm means over seeds (3 seeds: descriptive, not significance)\n")
+    print(f"\n## Per-arm means over seeds ({ps.seed.nunique()} seeds: descriptive, "
+          "not significance)\n")
     print(summary.rename(index=LABEL).to_string())
 
     if criteria == "pilot":
@@ -297,10 +298,13 @@ def main(arms, prefix=DEFAULT_PREFIX, criteria="pilot", control="smilesaug_A"):
             print(f"{LABEL.get(arm, arm)}: " +
                   "  ".join(f"{n} {'MET' if ok else 'not met'} ({v})" for n, ok, v in checks))
 
-    if len(summary) > 1 and "smilesaug_A" in summary.index:
-        print("\n## Against arm A, paired by seed\n")
-        base = ps[ps.arm == "smilesaug_A"].set_index("seed")
-        for arm in [a for a in arms if a != "smilesaug_A" and a in set(ps.arm)]:
+    # Keyed on `control`, not on a literal arm name. When this gate read "smilesaug_A" it silently
+    # skipped the whole block -- paired deltas AND the prespecified verdicts -- for every control
+    # but stage 1's, so stage 2's confirmation criteria went unevaluated and unmentioned.
+    if len(summary) > 1 and control in summary.index:
+        print(f"\n## Against {LABEL.get(control, control)}, paired by seed\n")
+        base = ps[ps.arm == control].set_index("seed")
+        for arm in [a for a in arms if a != control and a in set(ps.arm)]:
             other = ps[ps.arm == arm].set_index("seed")
             shared = sorted(set(base.index) & set(other.index))
             if not shared:

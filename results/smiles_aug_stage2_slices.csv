@@ -1,0 +1,15 @@
+model,slice,value,molecules,seeds_scored
+smilesaug_E2,"similarity_band:(-0.001, 0.3]",,7,0
+smilesaug_E2,"similarity_band:(0.3, 0.4]",,13,0
+smilesaug_E2,"similarity_band:(0.4, 0.5]",0.3,18,3
+smilesaug_E2,"similarity_band:(0.5, 0.7]",0.8671572871572872,111,5
+smilesaug_E2,"similarity_band:(0.7, 1.0]",0.8460336151368761,147,5
+tg2v2_det20,"similarity_band:(-0.001, 0.3]",,7,0
+tg2v2_det20,"similarity_band:(0.3, 0.4]",,13,0
+tg2v2_det20,"similarity_band:(0.4, 0.5]",0.5,18,3
+tg2v2_det20,"similarity_band:(0.5, 0.7]",0.7659076985392774,111,5
+tg2v2_det20,"similarity_band:(0.7, 1.0]",0.8562366287094548,147,5
+smilesaug_E2,pairwise_accuracy:cliff,0.5763351201111773,113,5
+smilesaug_E2,pairwise_accuracy:near_threshold,0.3515969316596932,308,5
+tg2v2_det20,pairwise_accuracy:cliff,0.42555186855365534,113,5
+tg2v2_det20,pairwise_accuracy:near_threshold,0.31039923291492333,308,5

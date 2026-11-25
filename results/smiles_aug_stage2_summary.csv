@@ -1,0 +1,3 @@
+arm,seeds,auroc_canonical,auprc_canonical,brier_canonical,ece_canonical,logloss_canonical,auroc_rewritten,auprc_rewritten,brier_rewritten,ece_rewritten,logloss_rewritten,auroc_drop,auprc_drop,spearman,flip_rate,flip_rate_confident_half,abs_logodds_shift,shift_over_sd,mean_abs_logodds,sd_logodds,flip_rate_named,flip_rate_unnamed,auroc_canonical_named,auroc_canonical_unnamed,n_named,n_unnamed
+smilesaug_E2,5,0.8359,0.8672,0.1489,0.1612,0.4692,0.8032,0.8338,0.2129,0.2354,0.6188,0.0328,0.0335,0.7757,0.2285,0.1889,0.8191,0.4769,1.5303,1.6901,0.1942,0.2968,0.8236,0.7965,43.8,20.8
+tg2v2_det20,5,0.8342,0.8779,0.1734,0.1848,0.5454,0.7734,0.8127,0.2475,0.2654,0.74,0.0608,0.0652,0.7955,0.1676,0.1577,1.202,0.5117,2.3242,2.4388,0.1406,0.2354,0.8072,0.8521,43.8,20.8
