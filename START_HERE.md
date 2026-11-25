@@ -149,7 +149,17 @@ improving the predictions. **No further GPU spending on this arm is justified.**
   at exactly the 10/15 threshold — on margins as thin as 0.004, so it is reported as unresolved
   rather than as a win. The arms do differ in direction: E2's flip rate rises with training on 5/5
   seeds, the control's on 0/5. Stage 2's 0.66× confidence gap is itself a late-checkpoint property
-  (0.914 at epoch 1). **Nothing promoted; seeds 8–12 remain the only unused confirmation folds.**
+  (0.914 at epoch 1). **Nothing promoted.**
+- [`docs/smiles_aug_stage4_design_2026-11-25.md`](docs/smiles_aug_stage4_design_2026-11-25.md) — a
+  reliability-aware checkpoint-selection design, **proposed with a recommendation not to run it.**
+  The audit it required found that **there are no unused confirmation folds**: the committed control
+  `tg2v2_det20` has results on all twenty seeds, so the repeated claim in the stage 2, stage-3
+  design, step-A and step-B reports that "seeds 8–12 remain unused" is false. It also found the
+  scaffold test folds overlap (seeds 8–12's union is 48% molecules already used as test data), and
+  that no validation-fold invariance exists anywhere, so such a rule needs new training plus new
+  inference (~5.9 GPU-h, or ~11–12 to test it properly). It does confirm the evaluation spellings
+  are identical across all matched epochs and both arms, 1615/1615, so step B carries no redraw
+  confound. **Nothing launched.**
 
 **Where it was heading**
 - [`docs/experimental_plan.md`](docs/experimental_plan.md) — the preregistered 16-compound study
@@ -231,7 +241,7 @@ justified.**
 ```bash
 cd ~/projects/celiac-ai-research
 bash scripts/setup_env.sh && source .venv/bin/activate
-pytest                                  # 1,225 tests, ~6 min
+pytest                                  # 1,226 tests, ~6 min
 python scripts/check_paper.py           # 418 paper values recomputed from results/
 python scripts/check_smiles_aug_report.py          # 53 pilot values recomputed from results/
 python scripts/check_smiles_aug_stage1_report.py   # 89 stage-1 values recomputed from results/
