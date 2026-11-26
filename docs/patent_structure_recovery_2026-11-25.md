@@ -1,7 +1,11 @@
 # Recovering the WO 2025/008627 A1 structures from their drawings
 
-Date: 2026-11-25. Status: **25 of the 28 unresolved patent compounds recovered and admitted; 3
-remain unresolved and are reported as such.** No structure was guessed. The pinned research
+Date: 2026-11-25, **completed 2026-11-26**. Status: **all 30 Table 23 compounds now have a
+structure; nothing remains unresolved.** This document records the first pass, which recovered
+25 of 28 and left Ex-28, Ex-29 and Ex-32 outstanding. Those three were finished the next day by
+fetching the remaining page images: see `docs/discovery_decision_2026-11-26.md` section 1 for
+the reconciled counts, the third positive control (Ex-31) and the one recognition failure
+(Ex-32, whose deuterium labels were read as iodine and which the mass check rejected). No structure was guessed. The pinned research
 environment was not modified.
 
 This closes the blocker Stage D2 and Stage D3 both named first: the patent's example compounds have

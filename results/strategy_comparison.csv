@@ -1,0 +1,7 @@
+strategy,data_available,unit,key_statistic,statistic_name,supported_by_our_data
+ligand-based similarity,121,potent anchors,-0.172,"publication-held-out Spearman(sim to anchor, log IC50)",False
+matched molecular pairs,6281,same-assay matched pairs,6.0,transformations with 3+ examples,False
+experimental SAR series,267,structures in readable series,18.0,series with 5+ members and 1+ log spread,True
+pharmacophore,23,potent compounds in a shared-scaffold family,4.0,scaffolds with 5+ potent members,True
+structure-based covalent docking,0,protein structures in repo,,needs TG2 open-form structure + covalent docking,False
+transfer learning,656,labelled structures available to fine-tune on,,prior attempt found no advantage over baselines,False

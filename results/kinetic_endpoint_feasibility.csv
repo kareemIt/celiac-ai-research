@@ -1,0 +1,5 @@
+endpoint,assay_family,rows,rows_after_reservation,reserved_rows_dropped,structures,references,log10_range,assay_comparable,folds,usable_folds,viable
+kinact (min^-1),colorimetric_al5,265,17.0,248.0,6,9,0.76,True,2.0,2.0,False
+kinact/KI (10^3 /M/min),colorimetric_al5,270,20.0,250.0,7,9,2.79,True,2.0,2.0,False
+kinact/KI (10^3 /M/min),fluor_transamidation,104,68.0,36.0,34,3,2.11,True,2.0,2.0,False
+Ki (nM),all (characterised only),233,,,233,233,4.26,False,,,

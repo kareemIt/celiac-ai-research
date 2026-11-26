@@ -150,8 +150,12 @@ def test_recovered_structures_keep_their_measurement_and_their_novelty_flag():
     d = pd.read_csv(RECOVERED)
     assert "tg2_ic50_nM" in d and "already_in_master" in d
     adm = d[d.admitted]
-    # Ex-19 is the one admitted structure with no TG2 IC50: table 23 skips it.
-    assert adm.tg2_ic50_nM.notna().sum() == len(adm) - 1
+    # Table 23 skips a few examples, so some admitted structures carry no IC50 (Ex-19, Ex-30).
+    # Those are a bonus, not a defect -- but every one of them must be named, so that a compound
+    # silently losing its measurement cannot hide among them.
+    missing = set(adm.loc[adm.tg2_ic50_nM.isna(), "label"])
+    assert missing <= {"Ex-19", "Ex-30"}, f"unexpected admitted structure with no IC50: {missing}"
+    assert adm.tg2_ic50_nM.notna().sum() == len(adm) - len(missing)
 
 
 def test_no_stereochemistry_was_invented():
@@ -161,6 +165,13 @@ def test_no_stereochemistry_was_invented():
         pytest.skip("recovery has not been run")
     from src.data import identity
     d = pd.read_csv(RECOVERED)
-    tiers = [identity.identify(s)["tier"] for s in d[d.admitted].recognised_smiles]
-    assert tiers.count("fully_specified") <= 1
+    adm = d[d.admitted]
+    # The *admitted* structure, not the model's raw output: where a human reading replaced a
+    # failed recognition (Ex-32), the raw output is the rejected one and tells us nothing about
+    # what entered the dataset.
+    smiles = adm.admitted_smiles.fillna(adm.recognised_smiles) if "admitted_smiles" in adm \
+        else adm.recognised_smiles
+    tiers = [identity.identify(s)["tier"] for s in smiles]
+    # Only Ex-19's drawing carries a configuration (a bold wedge on the alanine methyl).
+    assert tiers.count("fully_specified") <= 1, dict(pd.Series(tiers).value_counts())
     assert tiers.count("achiral") >= len(tiers) - 1

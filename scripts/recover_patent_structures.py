@@ -118,13 +118,39 @@ def assess(smiles, row, reference, tol):
     `admitted` requires the scaffold, a parse, and an identification that is not the mass:
     either the OPSIN InChIKey or a recorded human reading of the drawing. Mass is necessary and
     never sufficient -- `mass_ok` alone leaves the row `needs_manual_review`.
+
+    A row may carry `manual_smiles`, a structure read from the drawing by a person. It is used
+    **only after** the model's own output has been assessed and failed, it is marked as such in
+    `structure_source`, and it still has to pass every check the model's output would have had to
+    pass. Ex-32 is why this exists: its drawing labels the two terminal deuteriums `D`, DECIMER
+    read one as iodine, and the resulting structure missed the reported mass by 125 Da. The
+    recovery is a human reading, so the record says so rather than crediting the model.
     """
     rec = {"recognised_smiles": smiles, "parses": False, "mass_ok": None,
            "scaffold_ok": False, "opsin_check": "no reference", "admitted": False,
-           "needs_manual_review": True, "reason": ""}
+           "needs_manual_review": True, "reason": "", "structure_source": "decimer"}
+    verdict = _assess_one(smiles, row, reference, tol, rec)
+    manual = row.get("manual_smiles")
+    if not verdict["admitted"] and isinstance(manual, str) and manual.strip():
+        alt = {"recognised_smiles": smiles, "parses": False, "mass_ok": None,
+               "scaffold_ok": False, "opsin_check": "no reference", "admitted": False,
+               "needs_manual_review": True, "reason": "",
+               "structure_source": "human reading (DECIMER output failed validation)",
+               "decimer_failure": verdict["reason"]}
+        alt = _assess_one(manual.strip(), row, reference, tol, alt)
+        alt["recognised_smiles"] = smiles      # keep what the model actually said
+        alt["admitted_smiles"] = manual.strip()
+        if alt["admitted"]:
+            return alt
+    verdict["admitted_smiles"] = smiles if verdict["admitted"] else None
+    return verdict
+
+
+def _assess_one(smiles, row, reference, tol, rec):
+    """The checks themselves, against one candidate structure."""
     mol = Chem.MolFromSmiles(smiles) if isinstance(smiles, str) and smiles else None
     if mol is None:
-        rec["reason"] = "DECIMER output does not parse as a molecule"
+        rec["reason"] = "candidate structure does not parse as a molecule"
         return rec
     rec.update({"parses": True, "formula": CalcMolFormula(mol),
                 "computed_mh_plus": round(ExactMolWt(mol) + PROTON, 4),
