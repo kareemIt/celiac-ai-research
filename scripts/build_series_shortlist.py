@@ -23,9 +23,12 @@ ZED1227 is a third chemotype again -- a peptidomimetic pyridinone with an ester 
 and nothing here extends to it either.
 
 **What the computation is allowed to do.** Within topology B, leave-one-compound-out Spearman is
-+0.674 (RMSE 0.79), which is interpolation among measured analogues and is the one regime this
-project has evidence for. It is *not* validated across publications, because 63 of the 65 series
-members come from a single reference -- there is no second publication to hold out. The proposals
+interpolation among measured analogues and is the one regime this project has evidence for. (The
+figures this docstring first quoted, +0.674 over 65 members, predate the scaffold-definition fix
+below; the current run's numbers are printed by the script and reported in
+docs/series_sar_shortlist_2026-11-26.md section 2, which is the place to read them.) It is *not*
+validated across publications, because all but one of the series members come from a single
+reference -- there is no second publication to hold out. The proposals
 below are therefore **interpolations**, and every one carries the measured compounds that support
 it so a chemist can judge the reasoning rather than the score.
 

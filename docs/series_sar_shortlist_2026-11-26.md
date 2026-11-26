@@ -170,9 +170,12 @@ it is stated so it can be argued with.
    figure has no across-publication check and should be discounted.
 2. **One assay.** Everything here is `fluor_transamidation`. The patent's compounds are
    biotin-cadaverine and are not comparable; nothing in §5 is ranked against them.
-3. **No selectivity data for these compounds.** Stage D3 found only 74 assay-matched TG2/FXIII-A
+3. ~~**No selectivity data for these compounds.** Stage D3 found only 74 assay-matched TG2/FXIII-A
    pairs in the whole project and no publication-held-out selectivity estimate at all. None of the
-   six candidates has a measured selectivity ratio here.
+   six candidates has a measured selectivity ratio here.~~
+   **Withdrawn 2026-11-26 — see the correction block at the end of this document. All six have a
+   measured, assay-matched FXIII-A and TGM1 ratio; five have TGM3.** The part that stands is the
+   second sentence: there is still no publication-held-out *predictive* selectivity estimate.
 4. **No exposure data, which is the axis that decides the therapy.** `docs/adme_analysis.md` rests
    on 37 molecules across 9 papers. §3.3 and §5 use cLogP and TPSA as *proxies* for gut
    restriction; they are computed properties, not measurements, and they are not a substitute for
@@ -197,3 +200,39 @@ small:
 Both are experiments, which is the honest shape of path C: the computation has told us what it can
 (the series is readable, saturated at the top, and not lipophilicity-driven), and the next
 information has to come from a bench.
+
+---
+
+## Correction, 2026-11-26 (same day)
+
+Two claims in this document are withdrawn. Both were found while finalising the shortlist in
+[`candidate_shortlist_2026-11-26.md`](candidate_shortlist_2026-11-26.md), which supersedes §5 and
+§6.3 here.
+
+**1. §6.3's "no selectivity data for these compounds" is false.** All six candidates have measured
+IC50 values against **FXIII-A and TGM1**, five against **TGM3**, one against **TGM6** and one
+against **mouse TG2** — every one in the same assay technology (`fluor_transamidation`), from the
+same publication, on the same readout as the TG2 value. Three also have a **cell-based** TG2 IC50.
+
+The cause was that `scripts/build_series_shortlist.py` reads `tg2_master_labels.csv`, the
+**TG2-only** label table, while the master *measurement* table holds eleven targets. The data was
+there and had not been queried — the same mechanical mistake that produced the withdrawn claim in
+[`adme_analysis.md`](adme_analysis.md) §0.
+
+The measured FXIII-A folds are **18× (10 nM), 179× (14 nM), 147× (15 nM), 14× (20 nM), 14× (25 nM)
+and 127× (26 nM Boc/pyrimidine)**. §5's recommendation — prefer the 14 nM pyrimidine over the 10 nM
+benzene compound — **survives, and for a better reason than the one given**: it was argued on
+polarity alone, and the pyrimidine turns out to be an order of magnitude more FXIII-A-selective as
+well. §7's second suggested next step, "get selectivity on the six", is therefore **already
+answered from existing data** and does not need an experiment.
+
+**2. §5's table is not "the top 6" of `results/series_candidates.csv`.** **Two** compounds measure
+26 nM — a decahydroquinoline-1-carbonyl on a benzene ring (cLogP 2.89) and the Boc on a pyrimidine
+(cLogP 0.84). The table lists the second, correctly, but `nsmallest(6)` on that file returns the
+first. The shortlist is now selected by structure in `scripts/finalise_candidates.py`, and
+`tests/test_candidate_dossier.py::test_the_boc_pyrimidine_is_in_the_shortlist_and_the_tie_cannot_drop_it`
+pins it so the tie cannot silently substitute one for the other again.
+
+Everything else in this document stands: the topology split, the leave-one-compound-out figures,
+the measured SAR, the finding that potency here is not lipophilicity-driven, and the conclusion that
+the series is saturated at the top.

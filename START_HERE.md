@@ -190,8 +190,26 @@ you only want the conclusions.
   are identical across all matched epochs and both arms, 1615/1615, so step B carries no redraw
   confound. **Nothing launched.**
 
+**The discovery phase, finished — read these three if you read nothing else from it (2026-11-26)**
+- [`docs/discovery_report_2026-11-26.md`](docs/discovery_report_2026-11-26.md) — **the final
+  deliverable.** The whole discovery phase in one document: dataset expansion, patent structure
+  recovery, the model failures, the applicability-domain gate that made things worse, the
+  within-series SAR, the shortlist and what remains unknown. It states plainly that **no novel
+  inhibitor was discovered, no gut restriction was demonstrated and no treatment was developed**
+- [`docs/candidate_shortlist_2026-11-26.md`](docs/candidate_shortlist_2026-11-26.md) — the six
+  compounds, with canonical SMILES, InChIKeys, PubChem/ChEMBL/BindingDB ids, assay conditions,
+  measured selectivity, computed descriptors kept separate from measurements, sourcing and costs.
+  **All six are published compounds from Prime et al. 2012**, a Huntington's programme. Its §1
+  withdraws the "no selectivity data" claim in the SAR document: all six turned out to carry a
+  measured, assay-matched FXIII-A/TGM1/TGM3 panel we had not queried
+- [`docs/validation_plan_2026-11-26.md`](docs/validation_plan_2026-11-26.md) — the staged bench
+  plan, six tiers, ZED1227 as the reference compound on every plate, and what to buy first if the
+  budget is limited. **Kept explicitly separate from the preregistered 16-compound study**
+
 **Where it was heading**
-- [`docs/experimental_plan.md`](docs/experimental_plan.md) — the preregistered 16-compound study
+- [`docs/experimental_plan.md`](docs/experimental_plan.md) — the preregistered 16-compound study.
+  **Still frozen and never run**; the 2026-11-26 plan above is a different study with a different
+  subject, and neither supersedes the other
 - [`docs/collaboration/`](docs/collaboration/) — summary, proposal, and **unsent** outreach drafts
 
 ## Two things to read first if you are returning after 2026-11-11
@@ -262,15 +280,19 @@ already in our training data, and our own compounds beat it on both potency and 
 it has that they lack is gut-restricted delivery. That axis does exist in the data after all —
 ChEMBL files ADME under the molecule, not the target, and our two most selective compounds turn out
 to be highly permeable, which is the wrong direction for a celiac drug. It is still 37 molecules
-across 9 papers, far too thin to model. **No candidate shortlist has been produced and none is
-justified.**
+across 9 papers, far too thin to model. The sentence that stood here until 2026-11-26 — "no
+candidate shortlist has been produced and none is justified" — has been **superseded, narrowly**:
+a six-compound shortlist now exists, but every one of its compounds is **previously published**,
+none was ranked by a model, and the exposure axis remains unmeasured for all six. See
+[`docs/discovery_report_2026-11-26.md`](docs/discovery_report_2026-11-26.md). A shortlist produced
+by *screening* is still not justified, for the reasons that document's §§3–4 set out.
 
 ## Running it
 
 ```bash
 cd ~/projects/celiac-ai-research
 bash scripts/setup_env.sh && source .venv/bin/activate
-pytest                                  # 1,226 tests, ~6 min
+pytest                                  # 1,427 tests, ~7 min
 python scripts/check_paper.py           # 467 paper values recomputed from results/
 python scripts/check_smiles_aug_report.py          # 53 pilot values recomputed from results/
 python scripts/check_smiles_aug_stage1_report.py   # 89 stage-1 values recomputed from results/
@@ -279,9 +301,12 @@ python scripts/check_smiles_aug_stage3a_report.py  # 54 stage-3 step-A values re
 python scripts/check_smiles_aug_stage3b_report.py  # 41 stage-3 step-B values recomputed
 python scripts/check_stage3b_gate.py               # 16 checks: the retrained control == det20
 python scripts/check_discovery_report.py           # 24 Stage D1 report counts recomputed
-python scripts/check_stage_d2_report.py            # 86 Stage D2 report counts recomputed
+python scripts/check_stage_d2_report.py            # 91 Stage D2 report counts recomputed
+python scripts/check_stage_d3_report.py            # 152 Stage D3 report values recomputed
 python scripts/reconcile_discovery_counts.py       # every molecule count under one identity rule
 python scripts/build_discovery_splits.py           # evaluation protocols, leakage asserted
+python scripts/finalise_candidates.py              # the six-compound dossier, all targets, zero GPU
+python scripts/check_candidate_shortlist.py        # 59 values + 30 identifiers across the 3 reports
 python scripts/audit_discovery_sources.py          # the discovery data audit, zero GPU
 python scripts/audit_stereo_duplicates.py          # the 512-constitution finding and its leakage check
 python scripts/analyse_matched_epoch.py            # the 15-cell matched-epoch verdicts
@@ -291,7 +316,9 @@ python scripts/check_smiles_aug_budget.py --arms smilesaug_E2 --seeds 8 --contro
 #                                                 # 48 of the same checks on the stage-2 arm
 ```
 
-Every count above was last confirmed on 2026-11-25, after the paper's revision 6.
+Every count above was last confirmed on 2026-11-26, after the discovery phase's final report. (The
+paper's own counts were last confirmed on 2026-11-25, at revision 6; the evaluation phase is
+closed and they have not moved since.)
 
 There are **two copies of this repository**, and only one of them can run anything. The Linux copy
 above (WSL Ubuntu-22.04, `~/projects/celiac-ai-research`) owns the only working environment —
