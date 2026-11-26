@@ -1,0 +1,26 @@
+smiles,measured_IC50_nM,assay_family,topology,clogp,mw,tpsa,rot_bonds,hbd,rgroup,reference,evidence
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)C34CC5CC(CC(C5)C3)C4)CC2)cc1,10.0,fluor_transamidation,B (aniline acrylamide),2.86,457.6,86.8,5,1,*C(=O)C12CC3CC(CC(C3)C1)C2,AID:1922388,measured
+C=CC(=O)Nc1ncc(S(=O)(=O)N2CCN(C(=O)C34CC5CC(CC(C5)C3)C4)CC2)cn1,14.0,fluor_transamidation,B (aniline acrylamide),1.65,459.6,112.6,5,1,*C(=O)C12CC3CC(CC(C3)C1)C2,AID:683883,measured
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)C34CC5CC(CC(C5)C3)C4)CC2)cn1,15.0,fluor_transamidation,B (aniline acrylamide),2.26,458.6,99.7,5,1,*C(=O)C12CC3CC(CC(C3)C1)C2,AID:683883,measured
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)N3CCC4CCCCC4C3)CC2)cc1,20.0,fluor_transamidation,B (aniline acrylamide),2.75,460.6,90.0,4,1,*C(=O)N1CCC2CCCCC2C1,AID:683883,measured
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(c3ncccc3C)CC2)cc1,25.0,fluor_transamidation,B (aniline acrylamide),2.03,386.5,82.6,5,1,*c1ncccc1C,AID:683883,measured
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)N3CCCC4CCCCC43)CC2)cc1,26.0,fluor_transamidation,B (aniline acrylamide),2.89,460.6,90.0,4,1,*C(=O)N1CCCC2CCCCC21,AID:683883,measured
+C=CC(=O)Nc1ncc(S(=O)(=O)N2CCN(C(=O)OC(C)(C)C)CC2)cn1,26.0,fluor_transamidation,B (aniline acrylamide),0.84,397.5,121.8,4,1,*C(=O)OC(C)(C)C,AID:683883,measured
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)C3CCCC3)CC2)cc1,32.0,fluor_transamidation,B (aniline acrylamide),1.83,391.5,86.8,5,1,*C(=O)C1CCCC1,AID:683883,measured
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)[C@H]3C[C@@H]3c3ccccc3)CC2)cc1,34.0,fluor_transamidation,B (aniline acrylamide),2.45,439.5,86.8,6,1,*C(=O)[C@H]1C[C@@H]1c1ccccc1,AID:683883,measured
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(c3cccc(C)n3)CC2)cc1,35.0,fluor_transamidation,B (aniline acrylamide),2.03,386.5,82.6,5,1,*c1cccc(C)n1,AID:683883,measured
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)N3CCCCC3)CC2)cc1,37.0,fluor_transamidation,B (aniline acrylamide),1.72,406.5,90.0,4,1,*C(=O)N1CCCCC1,AID:683883,measured
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)N3CCC(F)(F)CC3)CC2)cc1,41.0,fluor_transamidation,B (aniline acrylamide),1.97,442.5,90.0,4,1,*C(=O)N1CCC(F)(F)CC1,AID:683883,measured
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OC3CCCC3)CC2)cc1,44.0,fluor_transamidation,B (aniline acrylamide),2.2,407.5,96.0,5,1,*C(=O)OC1CCCC1,AID:683883,measured
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3cccc(F)c3F)CC2)cc1,46.0,fluor_transamidation,B (aniline acrylamide),2.73,465.5,96.0,6,1,*C(=O)OCc1cccc(F)c1F,AID:683883,measured
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(c3ncccc3C(F)(F)F)CC2)cc1,52.0,fluor_transamidation,B (aniline acrylamide),2.74,440.4,82.6,5,1,*c1ncccc1C(F)(F)F,AID:683883,measured
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3ccc(F)cc3)CC2)cc1,54.0,fluor_transamidation,B (aniline acrylamide),2.59,447.5,96.0,6,1,*C(=O)OCc1ccc(F)cc1,AID:683883,measured
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3cccc(Oc4ccccc4)c3)CC2)cc1,54.0,fluor_transamidation,B (aniline acrylamide),4.25,521.6,105.2,8,1,*C(=O)OCc1cccc(Oc2ccccc2)c1,AID:683883,measured
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(c3ccccn3)CC2)cc1,55.0,fluor_transamidation,B (aniline acrylamide),1.72,372.5,82.6,5,1,*c1ccccn1,AID:683883,measured
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)N3CCCC3)CC2)cc1,57.0,fluor_transamidation,B (aniline acrylamide),1.33,392.5,90.0,4,1,*C(=O)N1CCCC1,AID:683883,measured
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3ccc(Oc4ccccc4)cc3)CC2)cc1,60.0,fluor_transamidation,B (aniline acrylamide),4.25,521.6,105.2,8,1,*C(=O)OCc1ccc(Oc2ccccc2)cc1,AID:683883,measured
+C=CC(=O)Nc1ncc(S(=O)(=O)N2CCN(C(=O)OCc3ccccc3)CC2)cn1,69.0,fluor_transamidation,B (aniline acrylamide),1.24,431.5,121.8,6,1,*C(=O)OCc1ccccc1,AID:683883,measured
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3cc(F)cc(F)c3)CC2)cc1,70.0,fluor_transamidation,B (aniline acrylamide),2.73,465.5,96.0,6,1,*C(=O)OCc1cc(F)cc(F)c1,AID:683883,measured
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OCc3ccccc3C)CC2)cc1,70.0,fluor_transamidation,B (aniline acrylamide),2.76,443.5,96.0,6,1,*C(=O)OCc1ccccc1C,AID:683883,measured
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(C(=O)OCC)CC2)cc1,72.0,fluor_transamidation,B (aniline acrylamide),1.27,367.4,96.0,5,1,*C(=O)OCC,AID:683883,measured
+C=CC(=O)Nc1ccc(S(=O)(=O)N2CCN(c3ccc(C(F)(F)F)cn3)CC2)cc1,76.0,fluor_transamidation,B (aniline acrylamide),2.74,440.4,82.6,5,1,*c1ccc(C(F)(F)F)cn1,AID:683883,measured
