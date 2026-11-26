@@ -1,0 +1,4 @@
+off_target,target_key,endpoint_name_pairs,same_family_any,same_named_family,constitutions,families,available
+FXIII-A,f13a1,150,150,74,72,biotin_cadaverine|fluor_transamidation,True
+TGM1,tgm1,84,84,71,69,fluor_transamidation,True
+TGM3,tgm3,18,18,12,12,fluor_transamidation,False

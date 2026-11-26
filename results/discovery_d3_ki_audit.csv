@@ -1,0 +1,7 @@
+protocol,scope,structures,folds,folds_with_both_classes,smallest_fold,viable
+publication-held-out,trainable pool only,37,6,1,1,False
+publication-held-out,whole Ki set,217,12,5,5,True
+scaffold-held-out,trainable pool only,45,5,2,4,True
+scaffold-held-out,whole Ki set,233,5,4,46,True
+temporal,trainable pool only,1,1,0,1,False
+temporal,whole Ki set,17,2,1,1,False

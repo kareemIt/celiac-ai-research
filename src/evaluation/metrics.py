@@ -78,3 +78,77 @@ def regression(y, pred):
         "pearson": np.nan if const else pearsonr(y, pred)[0],
         "spearman": np.nan if const else spearmanr(y, pred)[0],
     }
+
+
+def ranking(y, p, ks=(5, 10, 20), ef_fracs=(0.01, 0.05, 0.10)):
+    """Top-of-list metrics, which are what a screening campaign actually consumes.
+
+    AUROC answers "would the model rank a random active above a random inactive"; a screen asks
+    "of the twenty compounds I can afford to buy, how many are real". Those come apart badly on
+    this project's data, where Stage D2 found the applicability domain collapses ranking while
+    leaving the error rate flat, so both are reported and the ranking one decides.
+
+    `precision_at_k` is nan when the fold holds fewer than k molecules rather than being computed
+    over a short list, which would silently mix a P@10 over 10 with a P@10 over 4.
+
+    The enrichment factor is the top-fraction hit rate divided by the fold's own base rate, so 1.0
+    is "no better than picking at random from this fold" whatever the fold's class prior. It is nan
+    when the fold has no actives (the base rate is 0 and the ratio is undefined) or when the top
+    fraction rounds to no molecules.
+    """
+    y, p = np.asarray(y), np.asarray(p)
+    n = len(y)
+    order = np.argsort(-p, kind="stable")  # stable so ties keep table order, which is pinned
+    ys = y[order]
+    base = y.mean()
+    out = {}
+    for k in ks:
+        out[f"p_at_{k}"] = float(ys[:k].mean()) if n >= k else np.nan
+    for f in ef_fracs:
+        top = int(np.floor(n * f))
+        out[f"ef_{int(f * 100)}"] = (float(ys[:top].mean() / base)
+                                     if top >= 1 and base > 0 else np.nan)
+    out["base_rate"] = float(base)
+    out["n"] = n
+    return out
+
+
+def cluster_ci(values, clusters, stat=np.nanmean, n_boot=1000, seed=0, alpha=0.05):
+    """Percentile bootstrap interval, resampling whole clusters with replacement.
+
+    The cluster is the publication. `docs/paper.md` section 5.20 established that the class prior
+    varies by publication, so resampling molecules treats correlated rows as independent and
+    returns an interval that is too narrow. Resampling publications is the honest unit.
+
+    `values` is one number per unit (usually one metric per fold) and `clusters` its publication.
+    Returns (point, low, high, n_units, n_clusters). nan values are carried through to `stat`,
+    which defaults to nanmean, so a fold where the metric was undefined contributes nothing rather
+    than being counted as zero.
+    """
+    values = np.asarray(values, dtype=float)
+    clusters = np.asarray(clusters)
+    keep = ~np.isnan(values)
+    if not keep.any():
+        return np.nan, np.nan, np.nan, 0, 0
+    values, clusters = values[keep], clusters[keep]
+    uniq = np.unique(clusters)
+    idx = {c: np.where(clusters == c)[0] for c in uniq}
+    rng = np.random.default_rng(seed)
+    draws = np.empty(n_boot)
+    for b in range(n_boot):
+        pick = rng.choice(uniq, size=len(uniq), replace=True)
+        draws[b] = stat(np.concatenate([values[idx[c]] for c in pick]))
+    return (float(stat(values)), float(np.nanpercentile(draws, 100 * alpha / 2)),
+            float(np.nanpercentile(draws, 100 * (1 - alpha / 2))), len(values), len(uniq))
+
+
+def paired_cluster_ci(a, b, clusters, **kw):
+    """Interval on the *paired* per-fold difference a - b, clustered by publication.
+
+    Two arms evaluated on the same folds share those folds' difficulty, so the paired difference
+    has a much tighter interval than the difference of two independent intervals -- and it is the
+    quantity the Stage D3 decision rule is written against. Overlapping marginal intervals do not
+    mean the difference is zero.
+    """
+    a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
+    return cluster_ci(a - b, clusters, **kw)

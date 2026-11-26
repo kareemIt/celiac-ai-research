@@ -1,0 +1,12 @@
+quantity,count
+committed structures,730
+discovery structures,843
+shared,516
+committed-only,214
+union,1057
+IC50 labelled,722
+IC50 labelled and potent,362
+IC50 irreducible conflicts,17
+IC50 eligible for publication split,520
+IC50 eligible for assay-matched work,296
+measurement rows,5957

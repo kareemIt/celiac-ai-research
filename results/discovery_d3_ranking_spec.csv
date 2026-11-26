@@ -1,0 +1,12 @@
+axis,evidence,definition,caveat
+predicted_tg2_potent_prob,predicted,classifier probability of IC50 < 1 uM,higher is better; meaningless outside the descriptor's measured domain
+predicted_log10_ic50_nM,predicted,regression estimate of potency,use for ordering only if the regression cleared its prespecified Spearman gate
+predicted_selectivity_log_ratio,predicted,log10(off-target IC50 / TG2 IC50),only for pairings that cleared the assay-matched pair gate; otherwise 'unknown'
+prediction_uncertainty,predicted,random-forest vote spread,usable as a rank axis only if it tracked error on held-out publications
+domain_flag,predicted,"inside/outside, per descriptor and measured threshold","always written as descriptor+threshold, never as a bare number"
+scaffold_cluster,measured,Murcko scaffold group of the candidate,the diversity axis: cap candidates per cluster rather than ranking by similarity
+measured_tg2_potency,measured,"an experimental value, with its assay family","never imputed; absent means 'unknown', not 'inactive'"
+measured_off_target_potency,measured,"experimental off-target value, same assay family",a cross-assay ratio is not a selectivity ratio
+pharmacological_evidence,measured,cellular or in vivo evidence from the literature,cited per compound; absence is 'unknown'
+intestinal_exposure,unknown,gut-restricted exposure,"37 molecules across 9 papers (docs/adme_analysis.md): not modellable, carried as 'unknown'"
+chemical_feasibility,unknown,synthesis or commercial availability,needs a catalogue lookup not performed in this stage

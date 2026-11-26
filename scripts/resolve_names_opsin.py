@@ -37,6 +37,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -65,23 +66,36 @@ NAME_PATTERNS = [
 
 
 def get(url, tries=3):
+    """(payload, failure) -- exactly one of them is None.
+
+    EBI answers a name OPSIN cannot parse with **HTTP 404**, not with a JSON body saying so. Folding
+    that into one "unreachable" result made a parse verdict look like a transient network problem,
+    so 54 names in the Stage D3 literature pass were reported as retryable when the service had in
+    fact already given its answer -- and retrying them produced the same 54 failures and no new
+    information. A 404 is now final and is never retried; everything else is.
+    """
     for i in range(tries):
         try:
             with urllib.request.urlopen(url, timeout=120) as r:
-                return json.loads(r.read())
+                return json.loads(r.read()), None
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None, "OPSIN could not parse the name (HTTP 404)"
+            if i == tries - 1:
+                return None, f"web service error HTTP {e.code}"
         except Exception:
             if i == tries - 1:
-                return None
-            time.sleep(1.5 * (i + 1))
-    return None
+                return None, "web service unreachable"
+        time.sleep(1.5 * (i + 1))
+    return None, "web service unreachable"
 
 
 def opsin(name):
     """(smiles, inchikey, status) for one systematic name."""
     clean = re.sub(r"\s+", "", name)
-    d = get(OPSIN.format(name=urllib.parse.quote(clean, safe="")))
+    d, failure = get(OPSIN.format(name=urllib.parse.quote(clean, safe="")))
     if not d:
-        return None, None, "web service unreachable"
+        return None, None, failure
     if d.get("status") != "SUCCESS" or not d.get("smiles"):
         return None, None, f"OPSIN could not parse the name ({d.get('status')})"
     return d["smiles"], d.get("stdinchikey"), "parsed"
@@ -145,18 +159,53 @@ def names_from_patent(number):
     return pd.DataFrame(out.values())
 
 
-def main(inp, out, tol, patent):
+#: Statuses worth asking again: the service refused or did not answer, which says nothing about the
+#: name. A parse failure or a failed validation is a verdict and is never retried -- retrying those
+#: until one passes would be exactly the fishing this pipeline exists to avoid.
+TRANSIENT = ("web service unreachable",)
+
+
+def main(inp, out, tol, patent, resume=False, pause=0.3):
     if patent:
         d = names_from_patent(patent)
         d["source"] = patent
         print(f"{patent}: {len(d)} example compounds are named in the text")
     else:
         d = pd.read_csv(inp)
+
+    # Only the *verdict* is carried forward on a resume, never the whole previous row. Reusing the
+    # row wholesale silently restored the old input columns too, so a corrected input file appeared
+    # to have had no effect: the rebuilt potency-label columns were overwritten by the stale ones.
+    VERDICT_FIELDS = ("opsin_status", "opsin_smiles", "opsin_inchikey", "name_spelling_used",
+                      "validated", "checks", "validation", "structure_smiles", "structure_id",
+                      "constitution_id", "stereo_tier", "flat_smiles")
+    done = {}
+    if resume and os.path.exists(out):
+        prev = pd.read_csv(out)
+        for r in prev.to_dict("records"):
+            if r.get("opsin_status") not in TRANSIENT:
+                done[str(r.get("name"))] = {k: r[k] for k in VERDICT_FIELDS if k in r}
+        print(f"resuming: {len(done)} names already have a verdict, "
+              f"{len(prev) - len(done)} to ask again")
     rows = []
     for r in d.to_dict("records"):
+        if str(r.get("name")) in done:
+            rows.append({**r, **done[str(r["name"])]})
+            continue
         smiles, key, status = opsin(r["name"])
-        time.sleep(0.3)
-        rec = {**r, "opsin_status": status, "opsin_smiles": smiles, "opsin_inchikey": key}
+        time.sleep(pause)
+        used = "as printed"
+        # A caller may supply `name_alt`, a second spelling of the same name, and it is tried only
+        # when the printed one does not parse. Which spelling produced the structure is recorded,
+        # because "resolved from a rewritten name" is weaker provenance than "resolved from the
+        # name the paper printed" and the report has to be able to tell them apart.
+        if not smiles and isinstance(r.get("name_alt"), str) and r["name_alt"].strip():
+            alt_smiles, alt_key, alt_status = opsin(r["name_alt"])
+            time.sleep(pause)
+            if alt_smiles:
+                smiles, key, status, used = alt_smiles, alt_key, alt_status, "normalised spelling"
+        rec = {**r, "opsin_status": status, "opsin_smiles": smiles, "opsin_inchikey": key,
+               "name_spelling_used": used if smiles else None}
         if smiles:
             ok, checks, why = validate(smiles, r, tol)
             rec.update({"validated": ok, "checks": "|".join(checks), "validation": why})
@@ -185,7 +234,12 @@ if __name__ == "__main__":
     ap.add_argument("--out", default="data/discovery/processed/opsin_resolved.csv")
     ap.add_argument("--tol", type=float, default=0.3)
     ap.add_argument("--patent")
+    ap.add_argument("--resume", action="store_true",
+                    help="keep every verdict already in --out and re-ask only the names the web "
+                         "service failed to answer")
+    ap.add_argument("--pause", type=float, default=0.3,
+                    help="seconds between requests; raise it if the service starts refusing")
     a = ap.parse_args()
     if not a.inp and not a.patent:
         a.patent = "WO2025008627A1"
-    sys.exit(main(a.inp, a.out, a.tol, a.patent))
+    sys.exit(main(a.inp, a.out, a.tol, a.patent, a.resume, a.pause))
