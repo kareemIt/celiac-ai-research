@@ -1,0 +1,8 @@
+quantity,count
+mapped example drawings,26
+admitted,26
+flagged for manual review,0
+positive controls matched,2
+positive controls mismatched,0
+admitted and new to the master dataset,26
+admitted with a measured TG2 IC50,25
