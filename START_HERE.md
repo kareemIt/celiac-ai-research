@@ -190,7 +190,11 @@ you only want the conclusions.
   are identical across all matched epochs and both arms, 1615/1615, so step B carries no redraw
   confound. **Nothing launched.**
 
-**The discovery phase, finished — read these three if you read nothing else from it (2026-11-26)**
+**The discovery phase, finished — read these four if you read nothing else from it (2026-11-26)**
+- [`docs/handoff_2026-11-26.md`](docs/handoff_2026-11-26.md) — **start here, and the one to send to
+  a supervisor or a medicinal chemist.** What we accomplished, what the models could and could not
+  do, the two primary compounds with the evidence for them, the uncertainties, the minimum
+  experiment, unverified cost estimates, and how to reproduce all of it
 - [`docs/discovery_report_2026-11-26.md`](docs/discovery_report_2026-11-26.md) — **the final
   deliverable.** The whole discovery phase in one document: dataset expansion, patent structure
   recovery, the model failures, the applicability-domain gate that made things worse, the
@@ -276,7 +280,10 @@ SMILES and 0.711 on re-spellings of the same molecules, so a large part of the h
 canonical-spelling bonus rather than representation-independent chemistry. Below ~0.4 Tanimoto every model ranks at chance on TG2
 (but not on CDK2 or MAO-B — that floor is dataset-specific). Selectivity against FXIII-A is
 predictable inside *one* 69-molecule series and nowhere else. The clinical compound ZED1227 is
-already in our training data, and our own compounds beat it on both potency and selectivity — what
+already in our training data, and some compounds in our dataset beat it on both potency and
+selectivity (**not** the six shortlisted ones, which are behind it on every selectivity axis and
+whose potency edge is cross-assay — see
+[`docs/candidate_shortlist_2026-11-26.md`](docs/candidate_shortlist_2026-11-26.md) §2.6) — what
 it has that they lack is gut-restricted delivery. That axis does exist in the data after all —
 ChEMBL files ADME under the molecule, not the target, and our two most selective compounds turn out
 to be highly permeable, which is the wrong direction for a celiac drug. It is still 37 molecules
@@ -292,7 +299,7 @@ by *screening* is still not justified, for the reasons that document's §§3–4
 ```bash
 cd ~/projects/celiac-ai-research
 bash scripts/setup_env.sh && source .venv/bin/activate
-pytest                                  # 1,427 tests, ~7 min
+pytest                                  # 1,433 tests, ~6 min
 python scripts/check_paper.py           # 467 paper values recomputed from results/
 python scripts/check_smiles_aug_report.py          # 53 pilot values recomputed from results/
 python scripts/check_smiles_aug_stage1_report.py   # 89 stage-1 values recomputed from results/

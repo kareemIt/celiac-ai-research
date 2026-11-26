@@ -4,9 +4,10 @@ Date: 2026-11-26. Status: **complete for this series.** CPU only, no screening, 
 reserved Ki set untouched, nothing pushed.
 
 **The short version.** The series can be read, and a model interpolates inside it well
-(leave-one-compound-out Spearman +0.723, 89% of predictions within 1 log). But **it is saturated at
-the top**: of 34 untested combinations of measured parts, **none** is predicted to beat the 10 nM
-compound already in hand. The useful output is therefore not a list of proposed molecules — it is
+(leave-one-compound-out Spearman +0.723, 89% of predictions within 1 log). But **the recombination space of
+its already-measured parts is saturated at the top**: of the 34 untested combinations in which both
+halves are separately measured, **none** is predicted to beat the 10 nM compound already in hand.
+That is a claim about those 34 combinations, not about the chemotype (§4). The useful output is therefore not a list of proposed molecules — it is
 the measured SAR, and the observation that **potency in this series does not have to be bought with
 lipophilicity**, which is the axis that matters for a gut-restricted celiac drug.
 
@@ -96,15 +97,29 @@ combination goes further: **26 nM at cLogP 0.84 and TPSA 122**.
 I expected the opposite and checked, because if potency in this series required lipophilicity then
 optimising it would work directly against gut restriction. It does not:
 
-| property | Spearman vs log IC50 | p |
-|---|---|---|
-| cLogP | +0.174 | 0.20 |
-| molecular weight | −0.093 | 0.49 |
-| TPSA | +0.083 | 0.54 |
+| property | Spearman vs log IC50 | p | 95% CI (10,000 bootstrap resamples) |
+|---|---|---|---|
+| cLogP | +0.174 | 0.20 | **[−0.075, +0.391]** |
+| molecular weight | −0.093 | 0.49 | [−0.348, +0.164] |
+| TPSA | +0.083 | 0.54 | [−0.202, +0.372] |
 
 None is significant. The ten most potent average cLogP **2.16**; the ten weakest average **2.52**.
-Potency in topology B is shape-specific rather than lipophilicity-driven, which is the favourable
-case for a gut-restricted drug and is not something this project had established before.
+
+**Corrected 2026-11-26 (same day).** This section first concluded that "potency in topology B is
+shape-specific rather than lipophilicity-driven." **A non-significant correlation does not
+establish independence, and the confidence intervals above — added in the correction — show why.**
+At n = 56 the cLogP interval runs to **+0.391**, so a *moderate* positive relationship is well
+inside the data; only a *strong* one is excluded, and even the upper bound would account for at most
+~13% of the rank variance. The point estimate's sign is at least the favourable direction (positive
+ρ against log IC50 means higher cLogP goes with weaker potency), and all 56 members come from one
+laboratory.
+
+**What survives is better than the correlation anyway, because it is a direct observation rather
+than an inference:** with the same adamantoyl R group the pyrimidine ring gives **14 nM at cLogP
+1.65** against benzene's 10 nM at 2.86, and the Boc/pyrimidine reaches 26 nM at **cLogP 0.84**.
+Potent compounds in this series demonstrably exist at low cLogP. That is the favourable case for a
+gut-restricted drug, it is what §3.2 and §5 actually rest on, and it holds whatever the correlation
+turns out to be.
 
 ---
 
@@ -115,7 +130,13 @@ this series. The model's ten best are in `results/series_shortlist.csv`; the top
 pyridine/octahydroisoquinoline pair at a predicted 22.8 nM.
 
 **None of the 34 is predicted to beat the 10 nM already measured.** That is not a disappointing
-result to be worked around; it is the series telling us it is saturated at the top. The best R
+result to be worked around; it is the series telling us that **the recombination space of
+already-measured parts** is saturated at the top. *(Scope corrected 2026-11-26: this document and
+its summary first said "the series is saturated", which is broader than the evidence. The claim
+covers exactly these 34 combinations — those whose scaffold and R group are each separately
+measured in topology B — and says nothing about new scaffolds, new R groups, modifications to the
+warhead, linker or piperazine, topology A, or ZED1227's chemotype. It is also a model statement,
+from a model validated only by leave-one-compound-out within one publication.)* The best R
 group has already been measured on all three productive rings, and every remaining gap pairs a
 weaker R with a ring change worth about 1.5×. Enumerating more of them would be activity, not
 discovery.
@@ -198,8 +219,9 @@ small:
   candidate list.
 
 Both are experiments, which is the honest shape of path C: the computation has told us what it can
-(the series is readable, saturated at the top, and not lipophilicity-driven), and the next
-information has to come from a bench.
+(the series is readable, its measured-part recombinations are saturated at the top, and its
+potency is not *strongly* lipophilicity-driven — with potent compounds demonstrably available at
+low cLogP), and the next information has to come from a bench.
 
 ---
 
@@ -212,7 +234,10 @@ Two claims in this document are withdrawn. Both were found while finalising the 
 **1. §6.3's "no selectivity data for these compounds" is false.** All six candidates have measured
 IC50 values against **FXIII-A and TGM1**, five against **TGM3**, one against **TGM6** and one
 against **mouse TG2** — every one in the same assay technology (`fluor_transamidation`), from the
-same publication, on the same readout as the TG2 value. Three also have a **cell-based** TG2 IC50.
+same publication, on the same readout as the TG2 value. **Two** also have a **cell-based** TG2 IC50
+— compounds at 10 nM (770 nM in HEK cells, a 77× drop-off) and 25 nM (990 nM, 40×). *(This sentence
+first read "three": the third cell-based value belongs to the decahydroquinoline/benzene compound
+that item 2 below shows was wrongly substituted for the Boc/pyrimidine.)*
 
 The cause was that `scripts/build_series_shortlist.py` reads `tg2_master_labels.csv`, the
 **TG2-only** label table, while the master *measurement* table holds eleven targets. The data was
@@ -234,5 +259,7 @@ first. The shortlist is now selected by structure in `scripts/finalise_candidate
 pins it so the tie cannot silently substitute one for the other again.
 
 Everything else in this document stands: the topology split, the leave-one-compound-out figures,
-the measured SAR, the finding that potency here is not lipophilicity-driven, and the conclusion that
-the series is saturated at the top.
+and the measured SAR. The two claims whose **wording** is narrowed above, without any number
+changing, are the lipophilicity conclusion (§3.3) and the saturation conclusion (§4): a
+non-significant correlation is not independence, and what is saturated is the recombination space of
+measured parts rather than the series.

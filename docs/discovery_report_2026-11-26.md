@@ -274,18 +274,48 @@ is the most rigid and most three-dimensional. The aromatic ring is worth about 1
 that is the useful part — with the same adamantoyl group, benzene gives 10 nM at cLogP 2.86 while
 pyrimidine gives 14 nM at cLogP **1.65** and 26 Å² more polar surface.
 
-**Potency here is not bought with lipophilicity**, which was checked precisely because the opposite
-would have meant optimising potency works against gut restriction. cLogP against log IC50 is
-Spearman +0.174 (p = 0.20); MW −0.093; TPSA +0.083. None is significant. The ten most potent average
-cLogP 2.16, the ten weakest 2.52. **That is the favourable case for a gut-restricted drug and the
-project had not established it before.**
+**Potency here is not *strongly* bought with lipophilicity** — which is a weaker statement than the
+one this project made first, and the weaker statement is the correct one. It was checked because the
+opposite would have meant optimising potency works against gut restriction. Within the 56 members:
 
-**The series is saturated at the top, and that is the honest output.** 34 untested (scaffold, R)
-combinations exist whose halves are separately measured. **None is predicted to beat the 10 nM
-already in hand.** The best R group has already been measured on all three productive rings, and
-every remaining gap pairs a weaker R with a ring change worth about 1.5×. Enumerating more would be
-activity, not discovery — so the deliverable is the measured SAR and six measured compounds, not a
-list of proposals.
+| property | Spearman vs log IC50 | p | 95% CI (10,000 bootstrap resamples) |
+|---|---|---|---|
+| cLogP | **+0.174** | 0.199 | **[−0.075, +0.391]** |
+| molecular weight | −0.093 | 0.494 | [−0.348, +0.164] |
+| TPSA | +0.083 | 0.542 | [−0.202, +0.372] |
+
+**A non-significant correlation does not establish independence, and an earlier draft of this
+report said it did.** With n = 56 the cLogP interval runs to **+0.391**, so the data is consistent
+with anything from a weak negative relationship to a **moderate positive** one — and at the upper
+bound cLogP would still account for at most ~13% of the rank variance. What is genuinely excluded is
+a *strong* lipophilicity dependence; what is not excluded is a moderate one. Two further caveats:
+the point estimate's sign is the *favourable* direction (positive ρ against log IC50 means higher
+cLogP goes with **weaker** potency), and all of this is within one publication, so it is a statement
+about 56 analogues from one laboratory and not about the chemotype.
+
+The claim that does **not** depend on a correlation is the one worth carrying forward, because it is
+a direct observation: with the same adamantoyl R group, the pyrimidine ring gives **14 nM at cLogP
+1.65** while benzene gives 10 nM at 2.86, and the Boc/pyrimidine gives 26 nM at **0.84**. **Potent
+compounds in this series demonstrably exist at low cLogP.** That is the favourable fact for a
+gut-restricted drug, and it survives regardless of what the correlation is.
+
+**The series is saturated at the top — within the space that was enumerated, which is narrow.** The
+claim has a precise scope and it is smaller than "this series is exhausted":
+
+- It covers **exactly 34** untested (scaffold, R) combinations: those in which **both** halves are
+  separately measured in topology B. None is predicted to beat the 10 nM already in hand.
+- It therefore says nothing about **new** scaffolds or **new** R groups, about any part of topology
+  A, about ZED1227's chemotype, or about any modification outside the two positions this
+  decomposition varies (the warhead, the sulfonamide linker, the piperazine itself).
+- And "none is predicted to beat it" is a **model** statement, from a model validated only by
+  leave-one-compound-out inside a single publication — the most optimistic estimate available.
+
+So the defensible version is: **the recombination space of already-measured parts is exhausted at
+the top.** The best R group has already been measured on all three productive rings, and every
+remaining gap pairs a weaker R with a ring change worth about 1.5×. Enumerating more of *that* space
+would be activity rather than discovery — which is why the deliverable is the measured SAR and six
+measured compounds rather than a list of proposals. It is not a claim that the chemotype cannot be
+improved.
 
 **Two construction bugs were caught before anything was proposed**, both by the same round-trip
 check — rebuild every measured member from its own parts, refuse to propose if any fails:
@@ -332,10 +362,11 @@ does not. All of it comes from one publication and one assay technology
 [`covalent.md`](covalent.md) measured a **0.50 log inter-laboratory offset**, larger than most
 differences here, so **no cross-publication ratio is computed anywhere in this project**.
 
-Beyond potency and selectivity: compounds 1 and 5 have a **cell-based** TG2 IC50 (770 nM and 990
-nM — a 20–77× drop-off from the enzyme assay, which is itself worth a chemist's attention),
-compound 1 has a mouse TG2 IC50 of 16 nM, and five of six have a TGM3 value, mostly censored at
-`> 80,000 nM`.
+Beyond potency and selectivity: **two of the six** — compounds 1 and 5 — have a **cell-based** TG2
+IC50, at 770 nM and 990 nM, a **77×** and **40×** drop-off from the enzyme assay respectively.
+Neither of the two primary candidates has one. Compound 1 also has a mouse TG2 IC50 of 16 nM.
+**Five of six have a TGM3 value**, four of them censored at `> 80,000 nM`; compound 6's is absent
+because it was not in that assay's rows, not because it was measured and found high.
 
 All physicochemical values are **computed**, not measured. **No exposure property of any of the six
 has ever been measured.**
@@ -349,9 +380,24 @@ and 127× over FXIII-A — with the caveat that its *tert*-butyl carbamate is an
 group and gastric stability is untested.
 
 **Compound 1, the 10 nM benzene compound, is a comparator and not a candidate.** It is the most
-potent thing measured and only **18×** selective over FXIII-A, the weakest in the set. An earlier
-document recommended the pyrimidine over it on polarity grounds alone; the selectivity data
-recovered on 2026-11-26 supports that recommendation for a reason its author did not have.
+potent thing measured and sits in the **low**-selectivity group at 18.0× over FXIII-A. It is
+**not** the least selective of the six — compounds 5 (13.6×) and 4 (14.0×) are below it — and an
+earlier draft of this report said it was. The correct statement is that the set splits into a low
+group (compounds 1, 4, 5 at 13.6–18.0×) and a high group (compounds 2, 3, 6 at 126.9–178.6×), and
+**the most potent compound is in the low group**: potency and FXIII-A selectivity are not aligned
+in this series. An earlier document recommended the pyrimidine over compound 1 on polarity grounds
+alone; the selectivity data recovered on 2026-11-26 supports that recommendation for a reason its
+author did not have.
+
+**None of this makes the shortlist competitive with the clinical compound on selectivity.**
+ZED1227's published FXIII-A figure is **> 900×** against a best-of-six of 178.6×, and it is more
+selective than all six against TGM1 as well. The claim appearing elsewhere in this project that
+"our compounds beat ZED1227 on both potency and selectivity" is true of *other* molecules in our
+dataset — the lysine-based Huntington's series, one at 2,500× — and **is not true of these six**.
+Even the potency comparison (10–26 nM against 53 nM) is cross-assay and sits inside the 0.50 log
+inter-laboratory offset [`covalent.md`](covalent.md) measured, so it should not be leaned on.
+[`candidate_shortlist_2026-11-26.md`](candidate_shortlist_2026-11-26.md) §2.6 sets the full
+comparison out.
 
 **That ordering is a judgement about the therapeutic objective, not a model output**, and it is
 stated so it can be argued with.
@@ -364,9 +410,9 @@ Stated as plainly as it can be, because this is the distinction most easily lost
 
 | | |
 |---|---|
-| **Previously published inhibitors** | **All six shortlisted compounds** (Prime et al. 2012). **ZED1227** — the clinical compound, which was already in our training data, and which our own compounds beat on both potency and selectivity while lacking the one thing it has: gut-restricted delivery. The **31 WO 2025/008627 patent structures**, which are published disclosures whose *structures* we recovered from drawings; recovering a structure from a drawing is a data-extraction result, not a discovery. |
+| **Previously published inhibitors** | **All six shortlisted compounds** (Prime et al. 2012). **ZED1227** — the clinical compound, which was already in our training data. The **31 WO 2025/008627 patent structures**, which are published disclosures whose *structures* we recovered from drawings; recovering a structure from a drawing is a data-extraction result, not a discovery. |
 | **Newly discovered compounds** | **None.** |
-| **What is genuinely new here** | The reconciled dataset and its identity rule. The patent structure recovery and its validation guards. The measured, assay-matched cross-target panel assembled for these six. The within-series SAR, including that potency in topology B is not lipophilicity-driven. And four documented negative results: publication-held-out models cannot pick a candidate, they fail on a truly held-out patent, the applicability-domain gate makes things worse, and similarity-based selection is an artefact of how the dataset was built. |
+| **What is genuinely new here** | The reconciled dataset and its identity rule. The patent structure recovery and its validation guards. The measured, assay-matched cross-target panel assembled for these six. The within-series SAR, including the direct observation that potent compounds in topology B exist at low cLogP (§6 — *not* a claim that potency is independent of lipophilicity, which the data cannot support). And four documented negative results: publication-held-out models cannot pick a candidate, they fail on a truly held-out patent, the applicability-domain gate makes things worse, and similarity-based selection is an artefact of how the dataset was built. |
 
 **The 34 untested (scaffold, R) combinations in `results/series_shortlist.csv` are proposals, not
 discoveries, and none is predicted to beat a compound already in hand.** They are published as a

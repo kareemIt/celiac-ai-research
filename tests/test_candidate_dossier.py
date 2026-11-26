@@ -151,3 +151,55 @@ def test_measured_and_computed_columns_are_distinguishable_by_name(d):
 def test_no_prediction_is_present_in_the_dossier(d):
     """Every potency in the shortlist is a measurement. Stage D4 is why that matters."""
     assert not any("predict" in c.lower() for c in d.columns), d.columns.tolist()
+
+
+# --- the 2026-11-26 consistency audit ----------------------------------------------------------
+# Each test below pins one claim that was wrong in the first draft of the three reports.
+
+def test_exactly_two_compounds_have_a_cell_based_tg2_value(d):
+    """The reports said three. Three is the count *before* the 26 nM tie was fixed: the third
+    belongs to the decahydroquinoline/benzene compound that is not in the shortlist."""
+    assert d.measured_tg2_cell_IC50_nM.notna().sum() == 2
+    have = set(d[d.measured_tg2_cell_IC50_nM.notna()]["rank"])
+    assert have == {1, 5}, have
+    # And neither of them is a primary candidate, which is the point worth carrying.
+    assert not have & {2, 6}
+
+
+def test_exactly_five_compounds_have_a_tgm3_value_and_one_is_absent_not_zero(d):
+    assert d.measured_tgm3_IC50_nM.notna().sum() == 5
+    missing = d[d.measured_tgm3_IC50_nM.isna()]
+    assert set(missing["rank"]) == {6}
+    # Absent must never be recorded as a potency or a fold.
+    assert missing.measured_selectivity_vs_tgm3_fold.isna().all()
+    assert (missing.measured_tgm3_relation.isna()
+            | (missing.measured_tgm3_relation.astype(str).str.strip() == "")).all()
+
+
+def test_compound_1_is_not_the_least_fxiiia_selective(d):
+    """An early draft called the most potent compound 'the weakest in the set'. It is third."""
+    folds = d.set_index("rank").measured_selectivity_vs_f13a1_fold
+    assert folds[5] < folds[4] < folds[1], "the ascending order 5 < 4 < 1 has changed"
+    assert folds.idxmin() == 5
+    # The claim that replaced it: the most potent compound sits in the low-selectivity group.
+    low = set(folds[folds < 100].index)
+    assert low == {1, 4, 5}, low
+    assert d.set_index("rank").measured_tg2_IC50_nM.idxmin() in low
+
+
+def test_the_two_primary_candidates_are_the_most_fxiiia_selective(d):
+    """The reason compounds 2 and 6 are preferred has to keep being true of the data."""
+    folds = d.set_index("rank").measured_selectivity_vs_f13a1_fold
+    assert folds.idxmax() == 2
+    assert folds[2] > 100 and folds[6] > 100
+    # And they are the two most polar, which is the second and weaker ground.
+    clogp = d.set_index("rank").computed_clogp
+    assert set(clogp.nsmallest(2).index) == {2, 6}
+
+
+def test_no_shortlist_compound_out_selects_zed1227_on_fxiiia(d):
+    """ZED1227's published figure is > 900x. Claiming our six beat it would be the single most
+    misleading thing these documents could do, so the data is asserted against it."""
+    assert d.measured_selectivity_vs_f13a1_fold.max() < 900
+    # Its published TGM1 fold is 469x.
+    assert d.measured_selectivity_vs_tgm1_fold.max() < 469

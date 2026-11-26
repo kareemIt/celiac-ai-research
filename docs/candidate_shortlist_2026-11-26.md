@@ -42,7 +42,15 @@ with a citation, **[I]** our inference, **[U]** unknown or not publicly availabl
 **That is wrong, and this document withdraws it.** All six have measured IC50 values against
 **FXIII-A and TGM1**, five against **TGM3**, one against **TGM6** and one against **mouse TG2** —
 every one of them in the *same* assay technology (`fluor_transamidation`), from the *same*
-publication, on the same readout as the TG2 value. Three also have a **cell-based** TG2 IC50.
+publication, on the same readout as the TG2 value. **Two** also have a **cell-based** TG2 IC50.
+
+*(Corrected 2026-11-26, same day: this sentence first read "three". Three compounds carry a
+cell-based value in `results/series_candidates.csv`, but one of them is the decahydroquinoline/
+benzene compound that the 26 nM tie-break wrongly substituted for the Boc/pyrimidine — see item 2
+of the correction in [`series_sar_shortlist_2026-11-26.md`](series_sar_shortlist_2026-11-26.md). In the
+corrected shortlist only compounds 1 and 5 have one. `results/candidate_measurements.csv` holds
+three cell-based rows per compound, which are the same ChEMBL/PubChem re-deposits counted in
+§2.4.)*
 
 The cause was mechanical and is the same one that produced the withdrawn claim in
 [`adme_analysis.md`](adme_analysis.md) §0. `scripts/build_series_shortlist.py` reads
@@ -59,6 +67,9 @@ Two consequences, and they point in opposite directions:
    benzene compound is only **18-fold** selective over FXIII-A. The 14 nM pyrimidine is
    **179-fold**. The judgement that the pyrimidine was the better starting point was made on
    polarity alone and happens to be right for a reason the author did not have.
+3. **It does not make the shortlist competitive with the clinical compound on selectivity.** It is
+   the opposite: ZED1227's published FXIII-A figure is **> 900-fold** and the best of these six is
+   179-fold. §2.6 states that comparison properly.
 
 ---
 
@@ -135,16 +146,38 @@ cross-publication ratio is computed anywhere.
 
 | n | TG2 IC50 | TG2 in cells | FXIII-A | TGM1 | TGM3 | TGM6 |
 |---|---|---|---|---|---|---|
-| 1 | **10 nM** | 770 nM | 180 nM (**18×**) | 3,400 nM (340×) | > 80,000 nM (> 8,000×) | 840 nM (84×) |
-| 2 | **14 nM** | [U] | 2,500 nM (**179×**) | 3,000 nM (214×) | > 80,000 nM (> 5,714×) | [U] |
-| 3 | 15 nM | [U] | 2,200 nM (**147×**) | 5,600 nM (373×) | > 80,000 nM (> 5,333×) | [U] |
-| 4 | 20 nM | [U] | 280 nM (**14×**) | 7,200 nM (360×) | > 80,000 nM (> 4,000×) | [U] |
-| 5 | 25 nM | 990 nM | 340 nM (**14×**) | 1,700 nM (68×) | 72,000 nM (2,880×) | [U] |
-| 6 | **26 nM** | [U] | 3,300 nM (**127×**) | 1,800 nM (69×) | [U] | [U] |
+| 1 | **10 nM** | 770 nM | 180 nM (**18.0×**) | 3,400 nM (340×) | > 80,000 nM (> 8,000×) | 840 nM (84×) |
+| 2 | **14 nM** | [U] | 2,500 nM (**178.6×**) | 3,000 nM (214×) | > 80,000 nM (> 5,714×) | [U] |
+| 3 | 15 nM | [U] | 2,200 nM (**146.7×**) | 5,600 nM (373×) | > 80,000 nM (> 5,333×) | [U] |
+| 4 | 20 nM | [U] | 280 nM (**14.0×**) | 7,200 nM (360×) | > 80,000 nM (> 4,000×) | [U] |
+| 5 | 25 nM | 990 nM | 340 nM (**13.6×**) | 1,700 nM (68×) | 72,000 nM (2,880×) | [U] |
+| 6 | **26 nM** | [U] | 3,300 nM (**126.9×**) | 1,800 nM (69×) | [U] | [U] |
+
+**The FXIII-A folds are given to one decimal place deliberately.** An earlier version rounded them
+to whole numbers, which printed compounds 4 and 5 as "14×" and "14×" and made the ordering
+unreadable. The actual ascending order is **5 (13.6×) < 4 (14.0×) < 1 (18.0×) ≪ 6 (126.9×) <
+3 (146.7×) < 2 (178.6×)**, and the set splits cleanly into a low group (compounds 1, 4, 5: 13–18×)
+and a high group (compounds 2, 3, 6: 127–179×). **Compound 1 is not the least selective of the six
+— compounds 5 and 4 are below it.** What is true of compound 1 is narrower and is the point worth
+making: *it is the most potent compound in the set and sits in the low-selectivity group*, so
+potency and FXIII-A selectivity are not aligned here.
 
 A `>` carries through into the fold as a floor, never as a number
 (`test_a_censored_off_target_value_stays_a_floor`). Compound 1 additionally has a **mouse** TG2
 IC50 of 16 nM **[E]**.
+
+**Why compound 6 has no TGM3 value.** It is assay coverage in the source, not a censored or failed
+measurement: PubChem AID 683886 (thrombin-activated human TG3) yielded 69 rows across the
+publication's compound set and compound 6 is not among them. Nothing should be inferred from the
+absence — it is recorded as `[U]`, not as a high value. The same is true of the five missing TGM6
+values, where AID 683893 yielded **one** row in total.
+
+**The cell/enzyme drop-off, where it can be computed.** Compound 1 is 770 nM in HEK cells against
+10 nM on the enzyme (**77×**) and compound 5 is 990 nM against 25 nM (**40×**). Those are the only
+two compounds for which both numbers exist. A drop-off of that size between a purified enzyme and a
+cell is unremarkable in itself — permeability, serum binding and intracellular calcium all
+contribute — but it is the only cellular evidence in the shortlist and **it is not available for
+either of the two primary candidates.**
 
 **Replicates, stated precisely.** Each TG2 potency appears as **three source records and one
 distinct value**: ChEMBL, BindingDB and PubChem each re-deposit the same published measurement. So
@@ -169,7 +202,52 @@ series that move toward it on both axes. **This is a descriptor comparison, not 
 result**, and §2.3 of that document is explicit that a TPSA/permeability relationship across these
 publications would be a between-paper comparison in a descriptor's clothing.
 
-### 2.6 What is unknown for all six **[U]**
+### 2.6 Against ZED1227: better on potency, worse on selectivity, and the comparison is cross-assay
+
+This project has repeatedly said that its compounds "beat ZED1227 on both potency and selectivity."
+**For these six that is half wrong, and the half that is right is weaker than it sounds.**
+
+ZED1227's published figures, all from Büchold et al. 2022 **[E]**, against the six:
+
+| | ZED1227 **[E]** | the six **[E]** | comparison |
+|---|---|---|---|
+| TG2 IC50 | 53 nM | 10 – 26 nM | the six are **2–5× more potent** |
+| FXIII-A | > 50,000 nM (**> 900×**) | 180 – 3,300 nM (**13.6 – 178.6×**) | ZED1227 is **at least 5× more selective** than the best of the six |
+| TGM1 | 24,863 nM (469×) | 1,700 – 7,200 nM (68 – 373×) | ZED1227 is more selective than **all six** |
+| TGM3 | > 50,000 nM (> 900×) | 72,000 nM / censored > 80,000 nM | not separable |
+| TGM6 | 6,441 nM (122×) | 840 nM (84×), one compound | ZED1227 is more selective |
+
+**So on every selectivity axis where the two can be placed side by side, ZED1227 is better.** The
+earlier claim is not fabricated — [`zed1227_analysis.md`](zed1227_analysis.md) §3.2 is correct that
+*our dataset* contains compounds exceeding ZED1227 on both axes (one at 14 nM / 35,000 nM, 2,500×).
+**Those are different molecules**, from the lysine-based Huntington's series, and they are **not**
+among these six. Quoting that result in support of this shortlist would be the single most
+misleading thing this document could do.
+
+**And the potency comparison is cross-assay, so even the favourable half is soft.** Three reasons,
+all already on record:
+
+1. **Different assays.** ZED1227's 53 nM comes from a pH 8.0 dansylcadaverine/N,N-dimethylcasein
+   transamidation assay (0.81 µg/mL hTG2, 47.5 mM Tris, 9.5 mM CaCl₂, 9.5 mM glutathione, 30 min at
+   37 °C). The six come from Prime et al.'s fluorescent transamidation assay. [`covalent.md`](covalent.md)
+   measured a **0.50 log inter-laboratory offset** on this very endpoint — larger than the 2–5×
+   difference being claimed, which means **the potency ordering is inside the noise of the
+   comparison.**
+2. **Both are apparent IC50 values for irreversible inhibitors.** Büchold et al. say so explicitly
+   for ZED1227. For a covalent inhibitor the apparent IC50 depends on pre-incubation time, and no
+   pre-incubation step is described for ZED1227 at all. There is no time-independent constant on
+   either side to compare.
+3. **k_inact/K_I — the quantity that would make the comparison meaningful — is [U] for ZED1227**
+   (the authors assume it is "at least in the same range" as a reference compound) **and [U] for all
+   six.**
+
+**The honest one-line version:** these six are in the same potency bracket as the clinical compound
+and clearly behind it on off-target selectivity, and the only comparison that would settle either
+point has not been run on either side. What distinguishes ZED1227 remains what
+[`adme_analysis.md`](adme_analysis.md) concluded: **gut-restricted exposure**, which is unmeasured
+for all six.
+
+### 2.7 What is unknown for all six **[U]**
 
 Solubility at any pH. Permeability in any system. Stability in simulated gastric or intestinal
 fluid, or at pH 7.4. Glutathione or thiol reactivity. Cytotoxicity. Protein binding, microsomal
@@ -315,7 +393,7 @@ stop rules; the one-line version:
 2. **TG2 IC50 confirmation on compounds 1, 2 and 6, with ZED1227 on the same plate.** Everything
    downstream assumes a 14-year-old single measurement replicates.
 3. **FXIII-A counter-screen on the same three.** This is now a *replication*, not a discovery — the
-   18× / 179× / 127× spread in §2.4 is the prediction being tested.
+   18.0× / 178.6× / 126.9× spread in §2.4 is the prediction being tested.
 4. **Stability in SGF, SIF and pH 7.4.** Compound 6's carbamate and every compound's acrylamide are
    both reasons this could fail, and it is cheap.
 5. **Caco-2.** Last, despite being the question the project most wants answered, because it is the
@@ -333,7 +411,9 @@ public data, each with a measured human TG2 IC50 between 10 and 26 nM and — co
 project believed yesterday — a measured, assay-matched selectivity panel against FXIII-A, TGM1 and
 TGM3 from the same paper. Two of them, the 14 nM pyrimidine and the 26 nM Boc-pyrimidine, combine
 that potency with computed polarity moving toward the clinical compound's, and the pyrimidine's
-179-fold FXIII-A selectivity is the strongest in the set. **No model ranked them**: Stage D4
+178.6-fold FXIII-A selectivity is the strongest in the set — **though still well short of
+ZED1227's published > 900×, and on a cross-assay comparison at that** (§2.6). **No model ranked
+them**: Stage D4
 established that nothing we have ranks a novel inhibitor, and these six were chosen by reading
 measured SAR. **No exposure property of any of them has ever been measured**, which is the axis a
 celiac drug is decided on. They are a defensible list of compounds to put on a bench, and nothing

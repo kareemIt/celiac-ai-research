@@ -1,8 +1,14 @@
 # When the Split Decides the Answer: Reliability of Molecular Property Prediction under Publication and Chemical Distribution Shift, with Transglutaminase 2 and Celiac Disease as the Motivating Application
 
-**Draft for supervisor review — rev. 5, 2026-11-18 (corrected 720-molecule labels throughout; the
+**Draft for supervisor review — rev. 7, 2026-11-26 (§5.7 corrected: an assay-matched off-target
+panel exists for compounds this project had recorded as having none, and §7.2's scope is narrowed
+accordingly; the drug-discovery phase is delimited against this paper in §1.3a)**
+
+*Earlier revisions: rev. 6, 2026-11-25 (§5.26, SMILES invariance and the augmentation campaign;
+experimental phase closed). Rev. 5, 2026-11-18 (corrected 720-molecule labels throughout; the
 fine-tuned language-model arm replaced by a deterministic 20-seed run; post-hoc calibration added
-as §5.24; three claims withdrawn)**
+as §5.24; three claims withdrawn). The header read "rev. 5" until 2026-11-26 while §10.3 read
+"revision 6"; the header was stale and is corrected here.*
 
 *Status: complete draft, ready for supervisor review, **not** submission-ready. What remains is
 editorial — no further experiment is required. See §10.3 for the blocking items and
@@ -234,6 +240,44 @@ compound here was synthesised or assayed, every number is a retrospective rankin
 measurements, and nothing in this work identifies a candidate therapy. The therapeutic framing
 explains why the dataset is small and literature-derived — which is precisely what makes it a good
 subject for evaluation methodology — and that is the whole of its role.
+
+### 1.3a This paper and the drug-discovery phase are two different pieces of work
+
+Added in rev. 7, because the repository now contains both and conflating them would misrepresent
+each.
+
+**This paper is the model-reliability study.** Its subject is *evaluation methodology*: whether a
+learned model of molecular bioactivity can be trusted on molecules from an unseen publication and
+an unseen region of chemical space. Its unit of analysis is a **protocol**, its results are AUROCs
+and intervals, and its contribution is methodological. Everything in §§3–11 belongs to it. **It
+ends here**: the experimental phase closed on 2026-11-25 and no further modelling is planned.
+
+**A separate drug-discovery phase ran afterwards** (stages D1–D4 and "path C", 2026-11-25 to
+2026-11-26), documented in [`discovery_report_2026-11-26.md`](discovery_report_2026-11-26.md) and
+its companions. Its subject is *molecules*, its unit of analysis is a compound, and its output is a
+six-compound shortlist for a bench. It has its own expanded dataset (1,057 reconciled structures
+against this paper's 720), its own versioning, and its own directory.
+
+**What each may and may not borrow from the other.**
+
+| | this paper | the discovery phase |
+|---|---|---|
+| dataset | the committed 720-molecule TG2 set | the reconciled 1,057-structure master set, which **contains** the 720 |
+| what is on trial | the evaluation protocol | six published compounds |
+| does it offer a shortlist? | **no** (§7.2, as narrowed in rev. 7) | yes — **six previously published compounds**, none discovered here, none ranked by a model |
+| does either claim a therapy? | no | **no** |
+
+**Two findings travel from this paper into that phase and are the reason it took the shape it
+did.** First, that publication-held-out evaluation is the honest protocol and scaffold splits
+flatter — reproduced on the new data, where the same models score AUROC 0.89 under a scaffold split
+and 0.62–0.71 under a publication split. Second, that below ~0.4 Tanimoto nothing ranks better than
+chance on this target. Together they are why the discovery phase **declined** to run a virtual
+screen and worked inside a measured series instead.
+
+**Nothing travels in the other direction into this paper's results.** The discovery phase's data,
+models and compounds are not inputs to any number in §5, and rev. 7 changes no result here. It
+corrects one factual claim about what measurements exist (§5.7) and narrows one sentence's scope
+(§7.2).
 
 ---
 
@@ -833,6 +877,32 @@ control yields **2 transfer observations** and no interval; selectivity classifi
 molecules above 10-fold in the format-matched subset, 8 of them in one publication; and multi-task
 learning shares a representation across *tasks* when the binding shortage is **groups**. Within a
 single series of 69 molecules, the smallest correlation detectable at 80% power is 0.34.
+
+**Correction, rev. 7 (2026-11-26): one claim about what is measured was wrong, and no modelling
+conclusion changes.** While finalising the discovery phase's shortlist (§1.3a) we recorded that six
+specific compounds had **no** measured off-target data. They have a complete one. All six carry an
+IC50 against **FXIII-A and TGM1**, five against **TGM3**, one against **TGM6** and one against mouse
+TG2 — every value from the same publication, in the **same** fluorescent-transamidation readout as
+the TG2 value, which makes them assay-matched rather than cross-laboratory. Two also carry a
+cell-based TG2 IC50.
+
+The cause was mechanical and is this paper's own §3 problem in miniature: the query read a
+**TG2-only label table** while the measurement table holds eleven targets. It is the fourth time in
+this project that a negative result turned out to be a property of our retrieval rather than of the
+literature, after the ADME axis ([`adme_analysis.md`](adme_analysis.md) §0), the new-TG2-data pull,
+and the kinetic endpoints. **That recurrence is itself a methodological finding and it belongs in
+this paper**, because every "the data does not exist" statement in §§5.7–5.8 and §9 rests on a query
+somebody wrote. §8 now carries it as a limitation.
+
+**What this does *not* change.** Not one number above moves. The claims of §5.7 are about whether
+selectivity is **predictable** across series, and they stand: selectivity regression still has 2
+publications with ≥ 20 pairs; the format-matched subset is still 79 pairs with 13 selective
+molecules; the five-gate cascade is still unbuildable, and for exactly the stated reason — the
+newly-surfaced panel is measured on molecules **already inside the training set**, which is the
+condition that makes the cascade's inputs disjoint. A larger pool of within-set measurements cannot
+fix that. What the correction establishes is narrower and worth stating plainly: **the off-target
+measurements we hold are better than we had recorded, and they are still in the wrong place to
+support prospective screening.**
 
 ### 5.8 Covalent inhibition efficiency — *not established*
 
@@ -2559,6 +2629,31 @@ ranking analogues of known chemotypes and quantifying when to refuse, and that t
 constraint on progress is experimental selectivity data rather than model capacity. **No compound in
 this work is a treatment candidate, and no shortlist is offered.**
 
+*Scope of that last sentence, narrowed in rev. 7.* It is a statement about **this paper**, and it
+remains exactly true of it: no model in §5 ranked a compound for anybody to make. The separate
+drug-discovery phase (§1.3a) does offer a six-compound shortlist, and the distinction matters
+because of how it was arrived at. **No model ranked it.** On the one dataset the models had never
+seen — 30 patent compounds recovered from drawings, with every constitution excluded from training
+before any value was read — the random forest ranked at Spearman 0.070 against a random null of
+±0.358, ordered close analogues at 0.419 (below a coin), and reproduced **2.3%** of a real 1.06 log
+activity cliff. The shortlist came instead from reading measured structure–activity data inside one
+series, which is the regime this paper's §5.6 applicability analysis says is the only defensible
+one. All six compounds were **published in 2012**; none was discovered, and the phase's own report
+states that it demonstrated neither gut restriction nor a treatment.
+
+*Why two of the six are preferred, in one paragraph, since it illustrates this paper's point rather
+than contradicting it.* The two primary candidates are a 14 nM pyrimidine and a 26 nM
+*tert*-butyl-carbamate pyrimidine, and they are preferred over the series' most potent member (a
+10 nM benzene analogue) on two grounds, **neither of which is a model output**. First, measured
+assay-matched selectivity: 178.6× and 126.9× over FXIII-A against the 10 nM compound's 18.0×, so
+the most potent compound is also among the least selective, and potency-first selection would have
+picked the wrong one — which is §5.7's "potency is not the limiting property" observed in a single
+series. Second, computed polarity (cLogP 1.65 and 0.84 against 2.86) moving toward the clinical
+compound's profile, where the operative property is gut-restricted exposure. That second ground is
+**computed, not measured**, and no exposure property of any of the six has ever been measured. The
+ordering is a judgement about a therapeutic objective, stated so it can be argued with — and it is
+the kind of judgement that this paper's results say a model cannot make.
+
 ### 7.3 Reproducibility as a prerequisite rather than a virtue
 
 The determinism work (§5.4) was initially undertaken as housekeeping and turned out to be
@@ -2614,6 +2709,22 @@ of absence.
 
 **No prospective validation.** No compound was tested in any assay. Every prediction here is a
 retrospective ranking of published values.
+
+**Every "the data does not exist" claim in this paper is a claim about a query we wrote.** Added in
+rev. 7, because the project has now been wrong about this **four times** in the same direction, and
+always optimistically about its own retrieval rather than about the literature. In order: intestinal
+ADME data was reported absent, and was present once ChEMBL was asked *by molecule* instead of by
+target — 380 measured values on 113 molecules ([`adme_analysis.md`](adme_analysis.md) §0); new human
+TG2 data was reported absent, and existed in measurement types the loader excluded; the covalent
+kinetics appeared abundant until endpoint-level auditing; and six compounds were recorded as having
+no off-target measurements when an assay-matched FXIII-A/TGM1/TGM3 panel was sitting in a table one
+join away (§5.7, rev. 7). None of these changed a modelling result, which is the only reason the
+pattern is a limitation rather than a retraction. **The methodological reading is that for
+literature-derived datasets, a negative data-availability finding is a weaker kind of evidence than
+a negative modelling finding**: the second is a measurement, the first is the absence of one, and
+this project's own record is that it has been wrong about the first four times out of four. The
+sufficiency audits in §§5.7–5.8 and the data-collection proposals in §9 should be read with that
+discount applied.
 
 **Stereochemistry absent** from the source SMILES, capping achievable performance (§3.4).
 
@@ -3280,6 +3391,22 @@ measures an effect below ~0.05 AUROC, and (iii) a publication-held-out split whe
 assembled from a small number of papers.
 
 ### 10.3 Status of this draft
+
+**Revision 7, 2026-11-26 — one factual correction, one scope narrowing, no result changed.** Rev. 7
+makes no experimental change and adds no number. It does four things. (1) **§5.7 carries a
+correction**: six compounds this project had recorded as having no measured off-target data in fact
+carry an assay-matched FXIII-A/TGM1/TGM3 panel from their own publication, because the query read a
+TG2-only label table while the measurement table holds eleven targets. Every claim in §5.7 about
+whether selectivity is *predictable* stands, and the five-gate cascade is still unbuildable for the
+stated reason — the panel is measured on molecules already inside the training set. (2) **§8 carries
+a new limitation** generalising it: this is the fourth time a "the data does not exist" finding has
+turned out to be a property of our own retrieval, and negative data-availability findings in this
+paper should be discounted accordingly. (3) **§1.3a delimits this paper against the drug-discovery
+phase** that ran after the experimental phase closed, and **§7.2's "no shortlist is offered" is
+narrowed** to this paper, which is where it is true: the discovery phase does offer a six-compound
+shortlist of **previously published** compounds, none of them ranked by a model. (4) The title-block
+revision number was stale — it read "rev. 5" while this section read "revision 6" — and is
+corrected. **No figure, table, metric or conclusion in §5 is affected.**
 
 **Revision 6, 2026-11-25 — the experimental phase is closed.** Rev. 6 adds §5.26 (SMILES
 invariance and the four-stage augmentation campaign), the limitation and future-work entries that

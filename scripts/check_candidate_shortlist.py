@@ -26,6 +26,10 @@ from check_paper import locate  # noqa: E402
 SHORTLIST = "docs/candidate_shortlist_2026-11-26.md"
 PLAN = "docs/validation_plan_2026-11-26.md"
 REPORT = "docs/discovery_report_2026-11-26.md"
+HANDOFF = "docs/handoff_2026-11-26.md"
+#: The two compounds the handoff puts forward. It is the document that leaves this project, so its
+#: identifiers are checked in it specifically and not merely somewhere in the set.
+LEAD_RANKS = (2, 6)
 DOSSIER = "results/candidate_dossier.csv"
 MEASUREMENTS = "results/candidate_measurements.csv"
 
@@ -43,7 +47,10 @@ def numeric_claims(d, m):
         out.append((f"{n}: TPSA", r.computed_tpsa, 1))
         out.append((f"{n}: MW", r.computed_mw, 1))
         out.append((f"{n}: FXIII-A IC50 nM", r.measured_f13a1_IC50_nM, 0))
-        out.append((f"{n}: FXIII-A fold", r.measured_selectivity_vs_f13a1_fold, 0))
+        # To one decimal place as well as whole: the whole-number form printed compounds 4 and 5
+        # as "14x" and "14x", which made the ordering unreadable and produced a wrong claim about
+        # which compound is least selective.
+        out.append((f"{n}: FXIII-A fold", r.measured_selectivity_vs_f13a1_fold, 1))
         out.append((f"{n}: TGM1 IC50 nM", r.measured_tgm1_IC50_nM, 0))
         out.append((f"{n}: TGM1 fold", r.measured_selectivity_vs_tgm1_fold, 0))
         if pd.notna(r.measured_tg2_cell_IC50_nM):
@@ -72,7 +79,7 @@ def main():
     d = pd.read_csv(DOSSIER)
     m = pd.read_csv(MEASUREMENTS)
 
-    docs = {p: io.open(p, encoding="utf-8").read() for p in (SHORTLIST, PLAN, REPORT)}
+    docs = {p: io.open(p, encoding="utf-8").read() for p in (SHORTLIST, PLAN, REPORT, HANDOFF)}
     pooled = "\n".join(docs.values())
     bad = []
 
@@ -93,6 +100,18 @@ def main():
         if not hit:
             bad.append((label, s))
 
+    # The handoff is the document that leaves this project, so the two leads it puts forward must
+    # carry their own identifiers *in it*, not merely somewhere across the set.
+    print(f"\n{'handoff lead identifiers':<34}{'value':>46}  verdict")
+    hand = docs[HANDOFF]
+    for n in LEAD_RANKS:
+        r = d[d["rank"] == n].iloc[0]
+        for field in ("inchikey", "canonical_isomeric_smiles", "molecular_formula"):
+            ok = r[field] in hand
+            print(f"{f'lead {n}: {field}':<34}{str(r[field])[:44]:>46}  {'ok' if ok else 'MISSING'}")
+            if not ok:
+                bad.append((f"handoff lead {n} {field}", r[field]))
+
     # The one guard that is not about drift: the reserved set must still be untouched, and no Ki
     # value may have reached a shortlist document by any route.
     if d.in_reserved_prospective_set.any():
@@ -103,8 +122,8 @@ def main():
         for label, s in bad:
             print(f"  {label} = {s}")
         return 1
-    print(f"\nOK: all {len(claims)} recomputed values and {len(ids)} identifiers appear in the "
-          f"three documents")
+    print(f"\nOK: all {len(claims)} recomputed values and {len(ids)} identifiers appear across the "
+          f"{len(docs)} documents, and both handoff leads carry their own identifiers")
     return 0
 
 
